@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from sqlalchemy import create_engine, event, inspect, text
@@ -16,13 +17,39 @@ class Base(DeclarativeBase):
     pass
 
 
+_PG_URL = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^\s'\"`]+")
+
+
+class DatabaseURLError(ValueError):
+    """Raised with a password-free explanation when the configured URL can't be used."""
+
+
 def normalise_url(url: str) -> str:
-    """Accept provider-style Postgres URLs (postgres://, postgresql://) and use psycopg 3."""
+    """Accept provider-style Postgres URLs and use psycopg 3.
+
+    Forgiving about how the value was pasted into a dashboard: surrounding quotes,
+    a leading "KEY=" or "Key:", extra lines or spaces are ignored; the first
+    postgres:// or postgresql:// URL found is used.
+    """
     url = url.strip()
-    for prefix in ("postgres://", "postgresql://"):
-        if url.startswith(prefix):
-            return "postgresql+psycopg://" + url[len(prefix):]
-    return url
+    if url.startswith("sqlite"):
+        return url
+    m = _PG_URL.search(url)
+    if not m:
+        raise DatabaseURLError(
+            "HQ_DATABASE_URL is set but contains no postgresql://... address. "
+            "Paste only the connection string from Neon into the VALUE box."
+        )
+    found = m.group(0).rstrip(".,;")
+    scheme, rest = found.split("://", 1)
+    if "@" not in rest:
+        raise DatabaseURLError("HQ_DATABASE_URL is missing the user/password part (user:password@host).")
+    return "postgresql+psycopg://" + rest
+
+
+def redact(url: str) -> str:
+    """URL with the password hidden, safe for logs."""
+    return re.sub(r"(://[^:/@]+:)[^@]*@", r"\1****@", url)
 
 
 def default_database_url() -> str:
@@ -38,12 +65,18 @@ def make_engine(url: str) -> Engine:
     kwargs: dict = {}
     if not url.startswith("sqlite"):
         # Hosted Postgres (e.g. Neon) drops idle connections: test before use, recycle often.
-        kwargs.update(pool_pre_ping=True, pool_recycle=300, pool_size=5, max_overflow=5)
+        # prepare_threshold=None keeps psycopg from using server-side prepared statements,
+        # so pooled (PgBouncer, "-pooler") addresses work too.
+        kwargs.update(pool_pre_ping=True, pool_recycle=300, pool_size=5, max_overflow=5,
+                      connect_args={"prepare_threshold": None})
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
         if url in ("sqlite://", "sqlite:///:memory:"):
             kwargs["poolclass"] = StaticPool
-    engine = create_engine(url, **kwargs)
+    try:
+        engine = create_engine(url, **kwargs)
+    except Exception as e:  # never echo the password
+        raise DatabaseURLError(f"Can't use database URL {redact(url)}: {type(e).__name__}") from None
 
     if url.startswith("sqlite"):
         @event.listens_for(engine, "connect")
