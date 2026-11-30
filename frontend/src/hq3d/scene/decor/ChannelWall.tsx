@@ -90,7 +90,8 @@ function useKeepOnScreen() {
 
 function WallContent() {
   const ref = useKeepOnScreen();
-  const { channels, api_key_configured } = useHQ((s) => s.youtube);
+  const { channels, api_key_configured, connected_accounts } = useHQ((s) => s.youtube);
+  const live = api_key_configured || (connected_accounts ?? 0) > 0;
   const [page, setPage] = useState(0);
   const pages = Math.max(1, Math.ceil(channels.length / PER_PAGE));
 
@@ -120,7 +121,7 @@ function WallContent() {
         </div>
       )}
       <div className="hq-cw-foot">
-        {api_key_configured ? 'Live from YouTube' : 'Stats need a YouTube API key'}
+        {live ? 'Live from YouTube' : 'Connect YouTube or add an API key for stats'}
         {pages > 1 && ` · ${page + 1}/${pages}`}
       </div>
     </div>
@@ -136,6 +137,8 @@ export function fmtCount(n: number | null | undefined): string {
 }
 
 function ChannelCard({ c }: { c: HQYouTubeChannel }) {
+  // Private stats only exist in the store for an unlocked owner.
+  const p = useHQ((s) => (s.admin.unlocked ? s.youtubePrivate?.stats[String(c.id)] : undefined));
   return (
     <div className="hq-cw-card">
       <div className="hq-cw-head">
@@ -154,6 +157,15 @@ function ChannelCard({ c }: { c: HQYouTubeChannel }) {
         <div><b>{fmtCount(c.view_count)}</b><span>views</span></div>
         <div><b>{fmtCount(c.video_count)}</b><span>videos</span></div>
       </div>
+      {p && (
+        <div className="hq-cw-private">
+          <span>🔒 28d</span>
+          <b>{fmtCount(p.views)}</b> views
+          <b>{p.watch_minutes != null ? fmtCount(Math.round(p.watch_minutes / 60)) : '—'}</b> hrs
+          <b>{p.subscribers_gained != null && p.subscribers_lost != null ? `${p.subscribers_gained - p.subscribers_lost >= 0 ? '+' : ''}${fmtCount(p.subscribers_gained - p.subscribers_lost)}` : '—'}</b> subs
+          {p.revenue != null && (<><b>${p.revenue.toFixed(2)}</b> rev</>)}
+        </div>
+      )}
       {c.latest_videos.length > 0 ? (
         <div className="hq-cw-videos">
           {c.latest_videos.map((v) => (

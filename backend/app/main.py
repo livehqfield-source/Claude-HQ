@@ -20,7 +20,7 @@ from .hq.realtime import Broadcaster
 from .hq.router import router as hq_router
 from .hq.seed import seed_layout
 from .hq.watchdog import offline_watchdog
-from .hq import youtube
+from .hq import admin, youtube
 
 
 def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[float] = None) -> FastAPI:
@@ -63,6 +63,7 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
     )
     app.include_router(hq_router)
     app.include_router(youtube.router)
+    app.include_router(admin.router)
 
     @app.get("/api/health")
     def health():

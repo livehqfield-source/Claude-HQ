@@ -105,11 +105,36 @@ export interface HQYouTubeChannel {
   url: string;
   last_synced_at: string | null;
   sync_error: string;
+  /** linked to a signed-in YouTube account (private stats available to the owner) */
+  connected?: boolean;
+}
+
+export interface HQYouTubePrivateStats {
+  period_days: number;
+  start: string;
+  end: string;
+  views: number | null;
+  watch_minutes: number | null;
+  avg_view_duration_s: number | null;
+  subscribers_gained: number | null;
+  subscribers_lost: number | null;
+  /** null when the channel isn't monetised / revenue isn't available */
+  revenue: number | null;
+  top_videos: { id: string; title?: string; thumbnail_url?: string; views: number | null; watch_minutes: number | null }[];
+  updated_at: string;
+}
+
+export interface HQYouTubePrivate {
+  accounts: { id: number; label: string; last_error: string; created_at: string | null; channel_ids: number[] }[];
+  stats: Record<string, HQYouTubePrivateStats>;
 }
 
 export interface HQYouTubeState {
   api_key_configured: boolean;
   api_key_problem?: string;
+  oauth_configured?: boolean;
+  admin_configured?: boolean;
+  connected_accounts?: number;
   channels: HQYouTubeChannel[];
 }
 

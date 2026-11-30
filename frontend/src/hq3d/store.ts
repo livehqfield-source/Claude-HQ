@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom, HQYouTubeState } from './types';
+import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom, HQYouTubePrivate, HQYouTubeState } from './types';
 
 export type ConnectionState = 'connecting' | 'open' | 'closed';
 
@@ -11,6 +11,10 @@ interface HQState {
   activities: Record<number, HQActivity>;
   events: HQEvent[];
   youtube: HQYouTubeState;
+  /** owner unlock state (HQ_ADMIN_PASSWORD) and the private YouTube data it reveals */
+  admin: { configured: boolean; unlocked: boolean };
+  youtubePrivate: HQYouTubePrivate | null;
+  notice: { kind: 'ok' | 'error'; text: string } | null;
 
   hoveredRoom: string | null;
   selectedRoom: string | null;
@@ -32,6 +36,9 @@ interface HQState {
   selectAgent: (id: number | null) => void;
   toggleLabels: () => void;
   setWalkMode: (on: boolean) => void;
+  setAdmin: (a: { configured: boolean; unlocked: boolean }) => void;
+  setYouTubePrivate: (p: HQYouTubePrivate | null) => void;
+  setNotice: (n: { kind: 'ok' | 'error'; text: string } | null) => void;
   /** openPanel=false keeps the room panel closed (compact/phone walk UI). */
   setPlayerRoom: (slug: string | null, openPanel?: boolean) => void;
 }
@@ -46,6 +53,9 @@ export const useHQ = create<HQState>((set) => ({
   activities: {},
   events: [],
   youtube: { api_key_configured: false, channels: [] },
+  admin: { configured: false, unlocked: false },
+  youtubePrivate: null,
+  notice: null,
   hoveredRoom: null,
   selectedRoom: null,
   enteredRoom: null,
@@ -97,6 +107,9 @@ export const useHQ = create<HQState>((set) => ({
   overview: () => set((s) => ({ enteredRoom: null, cameraNonce: s.cameraNonce + 1 })),
   selectAgent: (selectedAgent) => set({ selectedAgent }),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
+  setAdmin: (admin) => set(admin.unlocked ? { admin } : { admin, youtubePrivate: null }),
+  setYouTubePrivate: (youtubePrivate) => set({ youtubePrivate }),
+  setNotice: (notice) => set({ notice }),
   setWalkMode: (on) =>
     set((s) =>
       on

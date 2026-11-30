@@ -7,7 +7,7 @@ from app.main import create_app
 UC = "UC" + "a" * 22
 
 
-def fake_youtube(endpoint, params):
+def fake_youtube(endpoint, params, token=None):
     """Stand-in for the YouTube Data API (no network in tests)."""
     if endpoint == "channels":
         if params.get("forHandle", "").lower() == "@missing":

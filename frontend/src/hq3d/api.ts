@@ -1,4 +1,4 @@
-import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQSnapshot, HQYouTubeState } from './types';
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQSnapshot, HQYouTubePrivate, HQYouTubeState } from './types';
 
 const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
 
@@ -38,6 +38,14 @@ export const hqApi = {
   addChannel: (channel: string) => req<HQYouTubeState>('/youtube/channels', json('POST', { channel })),
   removeChannel: (id: number) => req<HQYouTubeState>(`/youtube/channels/${id}`, { method: 'DELETE' }),
   refreshChannels: () => req<HQYouTubeState>('/youtube/refresh', { method: 'POST' }),
+  // owner unlock + private YouTube data
+  adminMe: () => req<{ configured: boolean; admin: boolean }>('/admin/me'),
+  adminLogin: (password: string) => req<{ configured: boolean; admin: boolean }>('/admin/login', json('POST', { password })),
+  adminLogout: () => req<{ configured: boolean; admin: boolean }>('/admin/logout', { method: 'POST' }),
+  youtubePrivate: () => req<HQYouTubePrivate>('/youtube/private'),
+  disconnectYouTube: (accountId: number) => req<HQYouTubePrivate>(`/youtube/accounts/${accountId}`, { method: 'DELETE' }),
+  /** full-page navigation to Google sign-in (server redirects back to the HQ) */
+  connectYouTubeUrl: () => `${BASE}/youtube/oauth/start`,
 };
 
 export function socketUrl(): string {

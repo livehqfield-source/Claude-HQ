@@ -61,6 +61,28 @@ counts plus the latest uploads, set `YOUTUBE_API_KEY` on the server (Render: ser
 API v3**, then **Credentials → Create API key**. Stats refresh every `YOUTUBE_REFRESH_MIN`
 minutes (default 30). Without a key, channels are listed by name only.
 
+### Private YouTube stats ("Connect YouTube account")
+
+The owner can sign in with Google so the studio shows private 28-day analytics (views,
+watch hours, average view duration, subscribers gained/lost, revenue if monetised, top
+videos). Private data is only sent to browsers unlocked with the HQ password.
+
+Render → Environment variables:
+
+| Key | Value |
+|---|---|
+| `HQ_ADMIN_PASSWORD` | a password you choose (unlocks private stats) |
+| `GOOGLE_CLIENT_ID` | OAuth client ID (`….apps.googleusercontent.com`) |
+| `GOOGLE_CLIENT_SECRET` | OAuth client secret (`GOCSPX-…`) |
+
+Google Cloud setup: enable **YouTube Data API v3** and **YouTube Analytics API**; configure
+the OAuth consent screen (External; publish it, or add yourself as a test user; in
+"Testing" mode Google expires sign-ins after 7 days); create an OAuth client of type
+**Web application** with the authorised redirect URI
+`https://<your-site>/api/hq/youtube/oauth/callback`. Then in the studio: unlock → **Connect
+YouTube account**. Sign-in tokens are stored encrypted (key derived from the client
+secret; rotating the secret means reconnecting).
+
 ## The building
 
 | Room | Neon | Purpose |

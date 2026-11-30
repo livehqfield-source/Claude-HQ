@@ -538,7 +538,10 @@ export function WalkHint() {
 // --------------------------------------------------------------------------- youtube channels
 
 function YouTubeChannels() {
-  const { channels, api_key_configured, api_key_problem } = useHQ((s) => s.youtube);
+  const yt = useHQ((s) => s.youtube);
+  const priv = useHQ((s) => s.youtubePrivate);
+  const unlocked = useHQ((s) => s.admin.unlocked);
+  const { channels, api_key_configured, api_key_problem } = yt;
   const { error, busy, run } = useAction();
   const [value, setValue] = useState('');
   const add = (e: FormEvent) => {
@@ -549,6 +552,7 @@ function YouTubeChannels() {
       setValue('');
     });
   };
+  const canRefresh = api_key_configured || (yt.connected_accounts ?? 0) > 0;
   return (
     <section>
       <h4>
@@ -556,31 +560,144 @@ function YouTubeChannels() {
       </h4>
       {channels.length === 0 && <p className="hq-empty">Add a channel and it appears on the studio wall.</p>}
       <ul className="hq-yt-list">
-        {channels.map((c) => (
-          <li key={c.id}>
-            {c.thumbnail_url ? <img src={c.thumbnail_url} alt="" referrerPolicy="no-referrer" /> : <span className="ph">{c.title.replace('@', '').slice(0, 1).toUpperCase()}</span>}
-            <div>
-              <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>
-              <small>
-                {c.subscriber_count != null ? `${fmtCount(c.subscriber_count)} subscribers · ${fmtCount(c.video_count)} videos` : c.sync_error || c.handle}
-              </small>
-            </div>
-            <button title="Remove from wall" disabled={busy} onClick={() => run(() => hqApi.removeChannel(c.id))}>×</button>
-          </li>
-        ))}
+        {channels.map((c) => {
+          const p = unlocked ? priv?.stats[String(c.id)] : undefined;
+          return (
+            <li key={c.id} className={p ? 'has-private' : ''}>
+              <div className="row">
+                {c.thumbnail_url ? <img src={c.thumbnail_url} alt="" referrerPolicy="no-referrer" /> : <span className="ph">{c.title.replace('@', '').slice(0, 1).toUpperCase()}</span>}
+                <div>
+                  <a href={c.url} target="_blank" rel="noreferrer">
+                    {c.title} {c.connected && <span className="hq-yt-linked" title="Connected account">●</span>}
+                  </a>
+                  <small>
+                    {c.subscriber_count != null ? `${fmtCount(c.subscriber_count)} subscribers · ${fmtCount(c.video_count)} videos` : c.sync_error || c.handle}
+                  </small>
+                </div>
+                <button title="Remove from wall" disabled={busy} onClick={() => run(() => hqApi.removeChannel(c.id))}>×</button>
+              </div>
+              {p && <PrivateStatsGrid p={p} />}
+            </li>
+          );
+        })}
       </ul>
       <form className="hq-form-inline" onSubmit={add}>
         <input placeholder="Channel link or @handle" value={value} onChange={(e) => setValue(e.target.value)} />
         <button className="hq-btn" disabled={busy || !value.trim()}>Add</button>
-        {channels.length > 0 && api_key_configured && (
+        {channels.length > 0 && canRefresh && (
           <button type="button" className="hq-btn ghost" disabled={busy} title="Refresh stats" onClick={() => run(() => hqApi.refreshChannels())}>↻</button>
         )}
       </form>
       {api_key_problem && <p className="hq-yt-hint">{api_key_problem}</p>}
-      {!api_key_configured && (
-        <p className="hq-yt-hint">Live subscriber, view and video counts need a YouTube API key on the server (YOUTUBE_API_KEY).</p>
-      )}
+      <OwnerBox />
       {error && <p className="hq-error">{error}</p>}
     </section>
+  );
+}
+
+export function fmtDuration(seconds: number | null | undefined) {
+  if (seconds == null) return '—';
+  const m = Math.floor(seconds / 60), s = Math.round(seconds % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+export function fmtMoney(v: number | null | undefined) {
+  return v == null ? 'n/a' : `$${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+}
+
+function PrivateStatsGrid({ p }: { p: import('../types').HQYouTubePrivateStats }) {
+  const net = p.subscribers_gained != null && p.subscribers_lost != null ? p.subscribers_gained - p.subscribers_lost : null;
+  return (
+    <div className="hq-yt-private">
+      <div className="hdr">🔒 Last {p.period_days} days</div>
+      <div className="grid">
+        <div><b>{fmtCount(p.views)}</b><span>views</span></div>
+        <div><b>{p.watch_minutes != null ? fmtCount(Math.round(p.watch_minutes / 60)) : '—'}</b><span>watch hours</span></div>
+        <div><b>{fmtDuration(p.avg_view_duration_s)}</b><span>avg view</span></div>
+        <div><b>{net == null ? '—' : `${net >= 0 ? '+' : ''}${fmtCount(net)}`}</b><span>subscribers</span></div>
+        <div><b>{fmtMoney(p.revenue)}</b><span>revenue</span></div>
+      </div>
+      {p.top_videos.length > 0 && (
+        <ol className="top">
+          {p.top_videos.slice(0, 3).map((v) => (
+            <li key={v.id}>
+              <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a>
+              <em>{fmtCount(v.views)} views</em>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
+/** Unlock with the HQ password, then connect / disconnect YouTube accounts. */
+function OwnerBox() {
+  const yt = useHQ((s) => s.youtube);
+  const adminState = useHQ((s) => s.admin);
+  const priv = useHQ((s) => s.youtubePrivate);
+  const { error, busy, run } = useAction();
+  const [pw, setPw] = useState('');
+  const configured = adminState.configured || yt.admin_configured;
+
+  if (!configured) {
+    return <p className="hq-yt-hint">Private stats (watch time, revenue): set HQ_ADMIN_PASSWORD on the server to enable the owner lock.</p>;
+  }
+  if (!adminState.unlocked) {
+    return (
+      <form
+        className="hq-owner"
+        onSubmit={(e) => {
+          e.preventDefault();
+          run(async () => {
+            const r = await hqApi.adminLogin(pw);
+            setPw('');
+            useHQ.getState().setAdmin({ configured: r.configured, unlocked: r.admin });
+          });
+        }}
+      >
+        <span>🔒 Private stats</span>
+        <input type="password" placeholder="HQ password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" />
+        <button className="hq-btn" disabled={busy || !pw}>Unlock</button>
+        {error && <p className="hq-error">{error}</p>}
+      </form>
+    );
+  }
+  return (
+    <div className="hq-owner unlocked">
+      <div className="hq-row">
+        <span>🔓 Owner</span>
+        {yt.oauth_configured ? (
+          <a className="hq-btn primary yt" href={hqApi.connectYouTubeUrl()}>Connect YouTube account</a>
+        ) : (
+          <span className="hq-muted">Set GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET to connect YouTube</span>
+        )}
+        <button
+          className="hq-btn ghost"
+          disabled={busy}
+          onClick={() => run(async () => {
+            const r = await hqApi.adminLogout();
+            useHQ.getState().setAdmin({ configured: r.configured, unlocked: false });
+          })}
+        >
+          Lock
+        </button>
+      </div>
+      {priv?.accounts.map((a) => (
+        <div key={a.id} className="hq-yt-account">
+          <span>● {a.label || 'YouTube account'}</span>
+          {a.last_error && <small className="hq-error">{a.last_error}</small>}
+          <button
+            className="hq-btn ghost"
+            disabled={busy}
+            onClick={() => confirm(`Disconnect ${a.label}? Its private stats will be removed.`) &&
+              run(async () => useHQ.getState().setYouTubePrivate(await hqApi.disconnectYouTube(a.id)))}
+          >
+            Disconnect
+          </button>
+        </div>
+      ))}
+      {error && <p className="hq-error">{error}</p>}
+    </div>
   );
 }

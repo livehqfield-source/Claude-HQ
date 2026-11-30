@@ -202,13 +202,44 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
 .hq-yt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .hq-yt-list li { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
 .hq-yt-list img, .hq-yt-list .ph { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; background: #ff1f3d; display: grid; place-items: center; font-weight: 800; color: #fff; }
-.hq-yt-list div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.hq-yt-list .row > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .hq-yt-list a { color: var(--hq-text); text-decoration: none; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hq-yt-list a:hover { color: #ff8c9e; }
 .hq-yt-list small { color: var(--hq-muted); }
 .hq-yt-list button { background: none; border: 0; color: var(--hq-muted); cursor: pointer; font-size: 16px; }
 .hq-yt-list button:hover { color: #ff8ba0; }
 .hq-yt-hint { font-size: 12.5px; color: #ffcf8a; margin: 6px 2px 0; line-height: 1.35; }
+
+/* ---------------------------------------------------------------- youtube owner / private stats */
+.hq-yt-list li { flex-direction: column; align-items: stretch; }
+.hq-yt-list li .row { display: flex; align-items: center; gap: 10px; }
+.hq-yt-linked { color: #3dff8f; font-size: 10px; vertical-align: middle; }
+.hq-yt-private { margin-top: 8px; padding: 8px; border-radius: 8px; background: rgba(255, 31, 61, 0.07); border: 1px solid rgba(255, 31, 61, 0.25); }
+.hq-yt-private .hdr { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #ff8c9e; margin-bottom: 6px; }
+.hq-yt-private .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.hq-yt-private .grid div { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 6px; background: rgba(255, 255, 255, 0.04); }
+.hq-yt-private .grid b { font-family: var(--hq-display); font-size: 12.5px; }
+.hq-yt-private .grid span { font-size: 9.5px; color: var(--hq-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.hq-yt-private .top { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
+.hq-yt-private .top li { display: list-item; padding: 1px 0; background: none; }
+.hq-yt-private .top a { color: var(--hq-text); }
+.hq-yt-private .top em { color: var(--hq-muted); font-style: normal; margin-left: 6px; }
+.hq-owner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding: 8px; border-radius: 8px; border: 1px dashed rgba(255, 216, 77, 0.45); }
+.hq-owner > span { font-weight: 700; color: #ffd84d; }
+.hq-owner input { flex: 1; min-width: 120px; }
+.hq-owner.unlocked { display: block; border-style: solid; }
+.hq-owner .hq-row { flex-wrap: wrap; margin-top: 0; }
+.hq-owner .hq-row > span:first-child { font-weight: 700; color: #ffd84d; }
+.hq-btn.yt { background: #ff1f3d; text-decoration: none; display: inline-block; }
+.hq-yt-account { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13.5px; }
+.hq-yt-account span { color: #3dff8f; flex: 1; }
+.hq-cw-private { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 11.5px; color: #c2c8dc; padding: 5px 7px; border-radius: 7px; background: rgba(255, 31, 61, 0.1); }
+.hq-cw-private span { color: #ff8c9e; font-weight: 700; margin-right: 2px; }
+.hq-cw-private b { font-family: var(--hq-display); font-size: 12px; color: #fff; }
+.hq-notice { position: absolute; left: 50%; top: 78px; transform: translateX(-50%); z-index: 15; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; max-width: calc(100vw - 24px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.hq-notice.ok { background: #0f3d26; border: 1px solid #3dff8f; color: #c9ffe0; }
+.hq-notice.error { background: #3d0f18; border: 1px solid #ff5c7a; color: #ffd0d8; }
+.hq-notice span { margin-left: 10px; opacity: 0.7; }
 
 /* ---------------------------------------------------------------- walk mode */
 .hq-btn.walk { border-color: rgba(255, 216, 77, 0.55); background: rgba(255, 216, 77, 0.08); }

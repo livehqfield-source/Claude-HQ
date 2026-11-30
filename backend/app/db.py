@@ -95,6 +95,8 @@ def make_sessionmaker(engine: Engine) -> sessionmaker:
 # Columns added after the first release: (table, column, DDL type + default).
 ADDED_COLUMNS = [
     ("hq_rooms", "extra_doors", "JSON DEFAULT '[]'"),
+    ("hq_youtube_channels", "account_id", "INTEGER"),
+    ("hq_youtube_channels", "private_stats", "JSON"),
 ]
 
 

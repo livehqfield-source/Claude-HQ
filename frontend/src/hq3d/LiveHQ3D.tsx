@@ -4,6 +4,7 @@ import { useHQ } from './store';
 import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar, WalkHint } from './ui/panels';
 import { Joystick } from './ui/Joystick';
 import { useHQSocket } from './useHQSocket';
+import { useOwner } from './useOwner';
 import './hq3d.css';
 
 /**
@@ -12,6 +13,8 @@ import './hq3d.css';
  */
 export function LiveHQ3D() {
   useHQSocket();
+  useOwner();
+  const notice = useHQ((s) => s.notice);
   const loaded = useHQ((s) => s.loaded);
   const connection = useHQ((s) => s.connection);
   const agentCount = useHQ((s) => Object.keys(s.agents).length);
@@ -40,6 +43,11 @@ export function LiveHQ3D() {
       <AgentPanel />
       <EventTicker />
       <WalkHint />
+      {notice && (
+        <div className={`hq-notice ${notice.kind}`} onClick={() => useHQ.getState().setNotice(null)}>
+          {notice.text} <span>×</span>
+        </div>
+      )}
       <Joystick />
       {loaded && agentCount === 0 && (
         <div className="hq-onboard hq-panel">
