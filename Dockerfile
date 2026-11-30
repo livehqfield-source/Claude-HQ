@@ -12,8 +12,9 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./
 COPY --from=web /web/dist ./static
+# No database URL baked in: set HQ_DATABASE_URL (or DATABASE_URL) on the host for Postgres.
+# Without one the app falls back to SQLite at /app/data/hq.db (temporary on Render's free plan).
 ENV HQ_STATIC_DIR=/app/static \
-    HQ_DATABASE_URL=sqlite:////app/data/hq.db \
     PYTHONUNBUFFERED=1
 RUN mkdir -p /app/data
 EXPOSE 8000
