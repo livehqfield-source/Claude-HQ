@@ -28,6 +28,20 @@ cd frontend && npm install && npm run dev
 Open http://localhost:5173. Vite proxies `/api` (and the `/api/hq/ws` socket) to port 8000.
 Set `HQ_BACKEND` to point the dev proxy at another host.
 
+## Deploy (Render)
+
+The repo ships a `Dockerfile` (builds the frontend, serves it from FastAPI on one port)
+and a `render.yaml` Blueprint.
+
+1. Sign in at https://dashboard.render.com with GitHub.
+2. **New +** → **Blueprint** → pick this repository → **Apply**.
+3. When the build finishes, open the `https://live-hq-….onrender.com` URL.
+
+On the free plan the service sleeps after ~15 min idle (first visit takes up to a minute)
+and the SQLite database resets on every restart/redeploy. For persistent data, either
+attach a disk at `/app/data` on a paid plan, or set `HQ_DATABASE_URL` to a Postgres URL
+(add `psycopg[binary]` to `backend/requirements.txt`).
+
 ## The building
 
 | Room | Neon | Purpose |

@@ -7,10 +7,12 @@ from __future__ import annotations
 import asyncio
 import os
 from contextlib import asynccontextmanager, suppress
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .db import Base, default_database_url, make_engine, make_sessionmaker
 from .hq import models as _hq_models  # noqa: F401  (register tables)
@@ -53,6 +55,11 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
     @app.get("/api/health")
     def health():
         return {"ok": True, "ws_clients": app.state.hq_bus.client_count}
+
+    # Serve the built frontend (single-service deploys). Mounted last so /api wins.
+    static_dir = Path(os.environ.get("HQ_STATIC_DIR") or Path(__file__).resolve().parents[2] / "frontend" / "dist")
+    if (static_dir / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")
 
     return app
 

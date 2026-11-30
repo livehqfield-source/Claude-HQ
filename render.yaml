@@ -1,0 +1,13 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: live-hq
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Seconds without a heartbeat before an agent is marked offline (0 disables).
+      - key: HQ_AGENT_TIMEOUT_S
+        value: "0"
