@@ -220,7 +220,7 @@ function AgentImpl({ agent, rooms }: Props) {
       <mesh ref={tablet} geometry={plane} material={holo(agent.color, 0.35)} position={[0, 1.15, -0.45]} rotation={[-0.5, 0, 0]} scale={[0.45, 0.3, 1]} visible={false} />
 
       {showLabel && (
-        <Html position={[0, 2.25, 0]} center zIndexRange={[3, 0]} style={{ pointerEvents: 'none' }}>
+        <Html position={[0, 2.25, 0]} center zIndexRange={[2, 0]} style={{ pointerEvents: 'none' }}>
           <div className={`hq-agent-tag ${selected ? 'is-selected' : ''}`} style={{ ['--agent' as string]: agent.color }}>
             <span className="dot" style={{ background: STATUS_COLOR[status] }} />
             <span className="name">{agent.name}</span>

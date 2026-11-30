@@ -38,7 +38,7 @@ export function ChannelWall({ width, color, roomSlug }: Props) {
       <mesh geometry={plane} material={header} position={[0, height / 2 + 0.27, 0.04]} scale={[1.5, 0.47, 1]} />
       {inside && (
         // Screen-space display pinned to the wall: stays readable at any zoom/angle.
-        <Html position={[0, 0.1, 0.1]} center zIndexRange={[2, 0]} style={{ pointerEvents: 'none' }}>
+        <Html position={[0, 0.1, 0.1]} center zIndexRange={[3, 3]} /* above name tags (0-2), below UI panels (4+) */ style={{ pointerEvents: 'none' }}>
           <WallContent />
         </Html>
       )}

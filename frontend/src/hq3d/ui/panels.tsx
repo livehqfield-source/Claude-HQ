@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { hqApi } from '../api';
 import { activityScore, roomById, roomBySlug, useHQ } from '../store';
 import { fmtCount } from '../scene/decor/ChannelWall';
+import { useIsTouch } from './Joystick';
 import type { HQActivity, HQAgent, HQEvent, HQRoom } from '../types';
 
 const STATUS_COLOR: Record<string, string> = { working: '#3dff8f', idle: '#ffc94d', offline: '#6b7280' };
@@ -92,11 +93,11 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
           </button>
         )}
         {!entered && !walkMode && (
-          <button className="hq-btn ghost" onClick={() => useHQ.getState().overview()} title="Reset camera">
+          <button className="hq-btn ghost hide-sm" onClick={() => useHQ.getState().overview()} title="Reset camera">
             ⌂ Overview
           </button>
         )}
-        <button className={`hq-btn ghost ${showLabels ? 'on' : ''}`} onClick={() => useHQ.getState().toggleLabels()}>
+        <button className={`hq-btn ghost hide-sm ${showLabels ? 'on' : ''}`} onClick={() => useHQ.getState().toggleLabels()}>
           Labels
         </button>
         <button className="hq-btn primary" onClick={onNewAgent}>
@@ -500,23 +501,36 @@ export function EventTicker() {
 export function WalkHint() {
   const walkMode = useHQ((s) => s.walkMode);
   const playerRoom = useHQ((s) => s.playerRoom);
+  const selectedRoom = useHQ((s) => s.selectedRoom);
   const rooms = useHQ((s) => s.rooms);
+  const isTouch = useIsTouch();
   if (!walkMode) return null;
   const room = roomBySlug(rooms, playerRoom);
   return (
-    <div className="hq-walk-hint hq-panel">
-      <div className="keys">
-        <kbd>↑</kbd>
-        <div>
-          <kbd>←</kbd>
-          <kbd>↓</kbd>
-          <kbd>→</kbd>
+    <div className={`hq-walk-hint hq-panel ${isTouch ? 'touch' : ''}`}>
+      {!isTouch && (
+        <div className="keys">
+          <kbd>↑</kbd>
+          <div>
+            <kbd>←</kbd>
+            <kbd>↓</kbd>
+            <kbd>→</kbd>
+          </div>
         </div>
-      </div>
-      <div>
+      )}
+      <div className="txt">
         <b style={room ? { color: room.color } : undefined}>{room ? room.name : 'Corridor'}</b>
-        <small>Arrows / WASD to walk · Shift to run · drag to rotate · Esc to stop</small>
+        <small>
+          {isTouch
+            ? 'Joystick to walk · push fully to run · drag the view to turn'
+            : 'Arrows / WASD to walk · Shift to run · drag to rotate · Esc to stop'}
+        </small>
       </div>
+      {room && selectedRoom !== room.slug && (
+        <button className="hq-btn info" onClick={() => useHQ.getState().selectRoom(room.slug)} title="Room info">
+          ⓘ
+        </button>
+      )}
     </div>
   );
 }

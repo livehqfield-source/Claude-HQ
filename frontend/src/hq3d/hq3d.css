@@ -215,11 +215,27 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
 .hq-btn.walk:hover:not(:disabled) { background: rgba(255, 216, 77, 0.2); box-shadow: 0 0 14px rgba(255, 216, 77, 0.35); }
 .hq-btn.walk.on { background: #ffd84d; color: #04070f; border-color: transparent; }
 .hq-walk-hint { position: absolute; left: 50%; top: 78px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 14px; z-index: 4; border-color: rgba(255, 216, 77, 0.45); }
-.hq-walk-hint > div:last-child { display: flex; flex-direction: column; }
+.hq-walk-hint .txt { display: flex; flex-direction: column; min-width: 0; }
 .hq-walk-hint b { font-family: var(--hq-display); letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
 .hq-walk-hint small { color: var(--hq-muted); font-size: 12px; }
 .hq-walk-hint .keys { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .hq-walk-hint kbd { display: inline-grid; place-items: center; width: 20px; height: 18px; margin: 0 1px; border-radius: 4px; border: 1px solid rgba(255, 216, 77, 0.6); color: #ffd84d; font-size: 11px; font-family: inherit; }
+
+/* ---------------------------------------------------------------- joystick (touch walk) */
+.hq-joystick {
+  position: absolute; left: calc(22px + env(safe-area-inset-left)); bottom: calc(26px + env(safe-area-inset-bottom));
+  width: 136px; height: 136px; border-radius: 50%; z-index: 7; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle, rgba(255, 216, 77, 0.10), rgba(8, 14, 28, 0.55) 70%);
+  border: 2px solid rgba(255, 216, 77, 0.55); box-shadow: 0 0 22px rgba(255, 216, 77, 0.25);
+  display: grid; place-items: center; backdrop-filter: blur(4px);
+}
+.hq-joystick-knob {
+  width: 58px; height: 58px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fff3b8, #ffd84d 55%, #c9a321);
+  box-shadow: 0 0 18px rgba(255, 216, 77, 0.7);
+}
+.hq-walk-hint.touch { gap: 10px; }
+.hq-btn.info { padding: 4px 10px; font-size: 16px; border-color: rgba(255, 216, 77, 0.6); }
 
 /* ---------------------------------------------------------------- ticker / misc */
 .hq-ticker { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; gap: 3px; pointer-events: none; z-index: 3; max-width: min(640px, 60vw); }
@@ -245,6 +261,19 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
 @keyframes hq-pulse { 50% { opacity: 0.35; } }
 
 @media (max-width: 900px) {
+  .hq-topbar { inset: calc(8px + env(safe-area-inset-top)) 8px auto 8px; gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
+  .hq-brand { font-size: 14px; letter-spacing: 2px; gap: 6px; }
+  .hq-crumb { display: none; }
+  .hq-stats { gap: 8px; }
+  .hq-actions { gap: 5px; }
+  .hq-actions .hq-btn { padding: 6px 9px; font-size: 13px; }
+  .hq-btn.hide-sm { display: none; }
+  .hq-walk-hint { top: auto; bottom: calc(26px + env(safe-area-inset-bottom)); left: auto; right: 10px; transform: none; max-width: calc(100vw - 190px); padding: 6px 10px; }
+  .hq-walk-hint small { font-size: 11px; }
+  .hq-channel-wall { max-width: calc(100vw - 24px); }
+  .hq-cw-grid { grid-template-columns: 1fr; }
+  .hq-cw-videos { display: none; }
+  .hq-onboard { left: 12px; right: 12px; transform: none; bottom: 12px; font-size: 13px; }
   .hq-stats .hq-stat { display: none; }
   .hq-directory { display: none; }
   .hq-room-panel { left: 12px; right: 12px; width: auto; top: auto; height: 55%; }

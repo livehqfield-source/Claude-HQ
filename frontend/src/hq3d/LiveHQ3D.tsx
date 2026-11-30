@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Scene } from './scene/Scene';
 import { useHQ } from './store';
 import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar, WalkHint } from './ui/panels';
+import { Joystick } from './ui/Joystick';
 import { useHQSocket } from './useHQSocket';
 import './hq3d.css';
 
@@ -39,6 +40,7 @@ export function LiveHQ3D() {
       <AgentPanel />
       <EventTicker />
       <WalkHint />
+      <Joystick />
       {loaded && agentCount === 0 && (
         <div className="hq-onboard hq-panel">
           <b>The HQ is empty.</b> Agents appear here when they register with the backend

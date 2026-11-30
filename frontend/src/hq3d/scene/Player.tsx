@@ -26,6 +26,12 @@ const beam = new THREE.CylinderGeometry(0.03, 0.03, 1, 8);
 
 // Keys held right now (arrows + WASD), tracked globally while walk mode is on.
 const held = new Set<string>();
+
+/** On-screen joystick input (phones/tablets): x = right, y = forward, length 0..1. */
+export const touchInput = { x: 0, y: 0 };
+
+/** Small screens get a compact walk UI: the room panel opens on request, not automatically. */
+const isCompact = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, 1], KeyW: [0, 1],
   ArrowDown: [0, -1], KeyS: [0, -1],
@@ -95,6 +101,17 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
         iy += v[1];
       }
     }
+    const keyboard = ix !== 0 || iy !== 0;
+    let speedFactor = held.has('ShiftLeft') || held.has('ShiftRight') ? RUN : 1;
+    if (!keyboard) {
+      // analog joystick: light push walks slowly, full push runs
+      const m = Math.min(1, Math.hypot(touchInput.x, touchInput.y));
+      if (m > 0.12) {
+        ix = touchInput.x;
+        iy = touchInput.y;
+        speedFactor = m > 0.92 ? RUN * 0.85 : Math.max(0.35, m);
+      }
+    }
     const moving = ix !== 0 || iy !== 0;
     if (moving) {
       camera.getWorldDirection(fwd);
@@ -104,8 +121,7 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
       const dx = fwd.x * iy + -fwd.z * ix;
       const dz = fwd.z * iy + fwd.x * ix;
       const len = Math.hypot(dx, dz) || 1;
-      const run = held.has('ShiftLeft') || held.has('ShiftRight') ? RUN : 1;
-      const step = SPEED * run * dt;
+      const step = SPEED * speedFactor * dt;
       // Sub-stepped move + push-out collision: you slide along walls and round
       // door corners instead of sticking, and a slow frame can't tunnel through.
       const n = Math.max(1, Math.ceil(step / 0.1));
@@ -123,13 +139,13 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
       while (d > Math.PI) d -= Math.PI * 2;
       while (d < -Math.PI) d += Math.PI * 2;
       playerState.yaw += d * (1 - Math.exp(-14 * dt));
-      walkPhase.current += dt * 9 * run;
+      walkPhase.current += dt * 9 * speedFactor;
     }
 
     // Room tracking: entering a room cuts its walls away and opens its panel.
     const inside = roomAt(rooms, p.x, p.y)?.slug ?? null;
     const st = useHQ.getState();
-    if (inside !== st.playerRoom) st.setPlayerRoom(inside);
+    if (inside !== st.playerRoom) st.setPlayerRoom(inside, !isCompact());
 
     // Pose
     const swing = moving ? Math.sin(walkPhase.current) : 0;
@@ -168,7 +184,7 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
           <mesh geometry={visor} material={glow} position={[0, 0.02, -0.15]} />
         </group>
       </group>
-      <Html position={[0, 2.25, 0]} center zIndexRange={[3, 0]} style={{ pointerEvents: 'none' }}>
+      <Html position={[0, 2.25, 0]} center zIndexRange={[2, 0]} style={{ pointerEvents: 'none' }}>
         <div className="hq-agent-tag is-selected" style={{ ['--agent' as string]: COLOR }}>
           <span className="dot" style={{ background: COLOR }} />
           <span className="name">You</span>

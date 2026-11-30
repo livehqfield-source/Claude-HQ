@@ -32,7 +32,8 @@ interface HQState {
   selectAgent: (id: number | null) => void;
   toggleLabels: () => void;
   setWalkMode: (on: boolean) => void;
-  setPlayerRoom: (slug: string | null) => void;
+  /** openPanel=false keeps the room panel closed (compact/phone walk UI). */
+  setPlayerRoom: (slug: string | null, openPanel?: boolean) => void;
 }
 
 const MAX_EVENTS = 300;
@@ -103,8 +104,12 @@ export const useHQ = create<HQState>((set) => ({
         : { walkMode: false, playerRoom: null, enteredRoom: null, cameraNonce: s.cameraNonce + 1 },
     ),
   // Walking into a room "enters" it (walls cut away, panel opens) without a camera flight.
-  setPlayerRoom: (slug) =>
-    set((s) => ({ playerRoom: slug, enteredRoom: slug, selectedRoom: slug ?? s.selectedRoom })),
+  setPlayerRoom: (slug, openPanel = true) =>
+    set((s) => ({
+      playerRoom: slug,
+      enteredRoom: slug,
+      selectedRoom: openPanel ? slug ?? s.selectedRoom : slug === null ? null : s.selectedRoom === slug ? slug : null,
+    })),
 }));
 
 // ---- derived helpers (pure, usable inside selectors / components)
