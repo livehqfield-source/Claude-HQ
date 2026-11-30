@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { DOOR_W, WALL_H, WALL_T } from '../layout';
+import { DOOR_W, WALL_H, WALL_T, doorSides } from '../layout';
 import type { DoorSide, HQRoom } from '../types';
 import { M, glass, neon } from './materials';
 
@@ -86,6 +86,7 @@ const NORMALS: Record<DoorSide, [number, number]> = { n: [0, -1], s: [0, 1], e: 
 export function Walls({ room, glow, forceLow }: WallsProps) {
   const { width: w, depth: d, color } = room;
   const sides: DoorSide[] = ['n', 's', 'e', 'w'];
+  const doors = doorSides(room);
   return (
     <group>
       {sides.map((side) => {
@@ -95,7 +96,7 @@ export function Walls({ room, glow, forceLow }: WallsProps) {
         const cx = side === 'e' ? off : side === 'w' ? -off : 0;
         const cz = side === 's' ? off : side === 'n' ? -off : 0;
         const common = { alongX, normal: NORMALS[side], roomPos: [room.x, room.z] as [number, number], color, glow, forceLow };
-        if (side !== room.door_side) {
+        if (!doors.includes(side)) {
           return <WallSegment key={side} cx={cx} cz={cz} length={len} {...common} />;
         }
         const seg = (len - DOOR_W) / 2;

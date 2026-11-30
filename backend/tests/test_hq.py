@@ -136,3 +136,19 @@ def test_existing_building_gains_new_rooms_without_losing_agents(tmp_path):
         assert agents[0]["position"]["room_id"] == rooms["vault"]["id"]
         moved = c.post(f"/api/hq/agents/{a['id']}/move", json={"room_slug": "youtube-studio"}).json()
         assert moved["position"]["workstation_id"] in {w["id"] for w in rooms["youtube-studio"]["workstations"]}
+
+
+def test_old_database_is_upgraded_with_office_front_door(tmp_path):
+    """A database from before extra_doors existed gains the column and the office front door."""
+    from sqlalchemy import text
+
+    url = f"sqlite:///{tmp_path / 'old.db'}"
+    with TestClient(create_app(url)) as c:
+        c.post("/api/hq/agents", json={"name": "Keeper"})
+        with c.app.state.engine.begin() as conn:
+            conn.execute(text("ALTER TABLE hq_rooms DROP COLUMN extra_doors"))
+    with TestClient(create_app(url)) as c:
+        rooms = {r["slug"]: r for r in c.get("/api/hq/rooms").json()}
+        assert rooms["open-office"]["extra_doors"] == ["s"]
+        assert rooms["youtube-studio"]["extra_doors"] == []
+        assert [a["name"] for a in c.get("/api/hq/agents").json()] == ["Keeper"]

@@ -115,6 +115,7 @@ LAYOUT: list[dict] = [
         "purpose": "Day-to-day operations floor. General-purpose agents pick up tasks, write, "
                    "code, research and report here.",
         "x": 0, "z": 5, "width": 11, "depth": 19, "door_side": "n",
+        "extra_doors": ["s"],  # front door, straight across the corridor into the YouTube Studio
         "workstations": [
             (f"Desk {r * 4 + c + 1}", "desk", x, z, 0)
             for r, z in enumerate((-3.0, 0.2, 3.4, 6.6))
@@ -175,7 +176,8 @@ def _build_room(spec: dict, order: int) -> Room:
     room = Room(
         slug=spec["slug"], name=spec["name"], purpose=spec["purpose"], color=spec["color"],
         accent_color=spec["accent_color"], x=spec["x"], z=spec["z"], width=spec["width"],
-        depth=spec["depth"], door_side=spec["door_side"], sort_order=order,
+        depth=spec["depth"], door_side=spec["door_side"], extra_doors=list(spec.get("extra_doors", [])),
+        sort_order=order,
     )
     room.workstations = [
         Workstation(label=label, kind=kind, x=x, z=z, rotation=rot)
@@ -192,13 +194,17 @@ def seed_layout(db: Session) -> bool:
     """Bring the building up to date with LAYOUT. Returns True if anything changed.
 
     Rooms are matched by slug: missing rooms are added (existing rooms, their seats and
-    any agents in them are left untouched), and retired decor is removed.
+    any agents in them are left untouched), doorways are synced, and retired decor is removed.
     """
-    existing = set(db.scalars(select(Room.slug)))
+    existing = {r.slug: r for r in db.scalars(select(Room))}
     changed = False
     for order, spec in enumerate(LAYOUT):
-        if spec["slug"] not in existing:
+        room = existing.get(spec["slug"])
+        if room is None:
             db.add(_build_room(spec, order))
+            changed = True
+        elif list(room.extra_doors or []) != list(spec.get("extra_doors", [])):
+            room.extra_doors = list(spec.get("extra_doors", []))  # doorways are layout-owned
             changed = True
     for slug, kind in RETIRED_ASSETS:
         room = db.scalar(select(Room).where(Room.slug == slug))

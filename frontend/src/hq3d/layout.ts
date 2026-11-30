@@ -10,8 +10,13 @@ export const SEAT_OFFSET = 0.78; // agent distance from desk centre
 
 const inward: Record<DoorSide, P2> = { s: [0, -1], n: [0, 1], e: [-1, 0], w: [1, 0] };
 
-export function doorCenter(r: HQRoom): P2 {
-  switch (r.door_side) {
+/** Every doorway side of a room: the main door first, then extras. */
+export function doorSides(r: HQRoom): DoorSide[] {
+  return [r.door_side, ...(r.extra_doors ?? []).filter((d) => d !== r.door_side)];
+}
+
+export function doorCenter(r: HQRoom, side: DoorSide = r.door_side): P2 {
+  switch (side) {
     case 's': return [r.x, r.z + r.depth / 2];
     case 'n': return [r.x, r.z - r.depth / 2];
     case 'e': return [r.x + r.width / 2, r.z];
@@ -19,15 +24,15 @@ export function doorCenter(r: HQRoom): P2 {
   }
 }
 
-export function doorInside(r: HQRoom, dist = 1.1): P2 {
-  const [cx, cz] = doorCenter(r);
-  const [ix, iz] = inward[r.door_side];
+export function doorInside(r: HQRoom, dist = 1.1, side: DoorSide = r.door_side): P2 {
+  const [cx, cz] = doorCenter(r, side);
+  const [ix, iz] = inward[side];
   return [cx + ix * dist, cz + iz * dist];
 }
 
-export function doorOutside(r: HQRoom, dist = 0.5): P2 {
-  const [cx, cz] = doorCenter(r);
-  const [ix, iz] = inward[r.door_side];
+export function doorOutside(r: HQRoom, dist = 0.5, side: DoorSide = r.door_side): P2 {
+  const [cx, cz] = doorCenter(r, side);
+  const [ix, iz] = inward[side];
   return [cx - ix * dist, cz - iz * dist];
 }
 
@@ -68,8 +73,25 @@ export function corridorRoute(from: HQRoom, to: HQRoom, rooms: HQRoom[]): P2[] {
   return [a, junction, b];
 }
 
+/** Facing doorways of two rooms across a corridor, if any (e.g. office front door -> studio). */
+function directDoors(a: HQRoom, b: HQRoom): [DoorSide, DoorSide] | null {
+  for (const sa of doorSides(a)) {
+    for (const sb of doorSides(b)) {
+      const [ax, az] = doorOutside(a, 0.5, sa);
+      const [bx, bz] = doorOutside(b, 0.5, sb);
+      if (Math.hypot(ax - bx, az - bz) < 0.6) return [sa, sb];
+    }
+  }
+  return null;
+}
+
 export function fullRoute(from: P2, fromRoom: HQRoom | undefined, to: P2, toRoom: HQRoom, rooms: HQRoom[]): P2[] {
   if (!fromRoom || fromRoom.id === toRoom.id) return [from, to];
+  const direct = directDoors(fromRoom, toRoom);
+  if (direct) {
+    const [sa, sb] = direct;
+    return [from, doorInside(fromRoom, 1.1, sa), doorInside(toRoom, 1.1, sb), to];
+  }
   return [from, doorInside(fromRoom), ...corridorRoute(fromRoom, toRoom, rooms), doorInside(toRoom), to];
 }
 
@@ -113,10 +135,11 @@ export function wallBoxes(rooms: HQRoom[]): Box[] {
         out.push({ minZ: r.z + gap, maxZ: z1, ...xx });
       }
     };
-    horiz(z0 + WALL_T / 2, r.door_side === 'n');
-    horiz(z1 - WALL_T / 2, r.door_side === 's');
-    vert(x0 + WALL_T / 2, r.door_side === 'w');
-    vert(x1 - WALL_T / 2, r.door_side === 'e');
+    const doors = doorSides(r);
+    horiz(z0 + WALL_T / 2, doors.includes('n'));
+    horiz(z1 - WALL_T / 2, doors.includes('s'));
+    vert(x0 + WALL_T / 2, doors.includes('w'));
+    vert(x1 - WALL_T / 2, doors.includes('e'));
   }
   return out;
 }

@@ -14,7 +14,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .db import Base, default_database_url, make_engine, make_sessionmaker
+from .db import Base, default_database_url, make_engine, make_sessionmaker, upgrade_schema
 from .hq import models as _hq_models  # noqa: F401  (register tables)
 from .hq.realtime import Broadcaster
 from .hq.router import router as hq_router
@@ -31,6 +31,7 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         Base.metadata.create_all(engine)
+        upgrade_schema(engine)
         with Session() as db:
             seed_layout(db)
         task = None

@@ -34,6 +34,8 @@ export interface HQRoom {
   width: number;
   depth: number;
   door_side: DoorSide;
+  /** additional doorways besides the main door (may be absent on old servers) */
+  extra_doors?: DoorSide[];
   sort_order: number;
   workstations: HQWorkstation[];
   assets: HQAsset[];

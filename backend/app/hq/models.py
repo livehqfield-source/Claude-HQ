@@ -34,6 +34,8 @@ class Room(Base):
     width: Mapped[float] = mapped_column(Float)
     depth: Mapped[float] = mapped_column(Float)
     door_side: Mapped[str] = mapped_column(String(1))  # n | s | e | w
+    # Additional doorways (sides), e.g. ["s"]; the main door_side is what corridors route through.
+    extra_doors: Mapped[list] = mapped_column(JSON, default=list)
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
 
     workstations: Mapped[list["Workstation"]] = relationship(
