@@ -29,9 +29,9 @@ def fake_youtube(endpoint, params):
 
 
 @pytest.fixture()
-def client(monkeypatch):
+def client(monkeypatch, db_url):
     monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
-    app = create_app("sqlite://")
+    app = create_app(db_url)
     app.state.youtube_fetch = fake_youtube
     with TestClient(app) as c:
         yield c

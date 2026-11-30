@@ -5,8 +5,8 @@ from app.main import create_app
 
 
 @pytest.fixture()
-def client():
-    app = create_app("sqlite://")
+def client(db_url):
+    app = create_app(db_url)
     with TestClient(app) as c:
         yield c
 

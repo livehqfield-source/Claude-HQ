@@ -20,7 +20,7 @@ from typing import Any, Callable, Optional
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import JSON, DateTime, Integer, String, Text, func, select
+from sqlalchemy import JSON, BigInteger, DateTime, Integer, String, Text, func, select
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from ..db import Base
@@ -41,9 +41,9 @@ class YouTubeChannel(Base):
     title: Mapped[str] = mapped_column(String(200), default="")
     handle: Mapped[str] = mapped_column(String(120), default="")
     thumbnail_url: Mapped[str] = mapped_column(Text, default="")
-    subscriber_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)  # None if hidden/unknown
-    view_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
-    video_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    subscriber_count: Mapped[Optional[int]] = mapped_column(BigInteger, nullable=True)  # None if hidden/unknown
+    view_count: Mapped[Optional[int]] = mapped_column(BigInteger, nullable=True)
+    video_count: Mapped[Optional[int]] = mapped_column(BigInteger, nullable=True)
     latest_videos: Mapped[list] = mapped_column(JSON, default=list)  # [{id,title,thumbnail_url,published_at}]
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
     last_synced_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

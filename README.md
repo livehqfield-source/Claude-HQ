@@ -37,12 +37,22 @@ and a `render.yaml` Blueprint.
 2. **New +** → **Blueprint** → pick this repository → **Apply**.
 3. When the build finishes, open the `https://live-hq-….onrender.com` URL.
 
-On the free plan the service sleeps after ~15 min idle (first visit takes up to a minute)
-and the SQLite database resets on every restart/redeploy. For persistent data, either
-attach a disk at `/app/data` on a paid plan, or set `HQ_DATABASE_URL` to a Postgres URL
-(add `psycopg[binary]` to `backend/requirements.txt`).
+On the free plan the service sleeps after ~15 min idle (first visit takes up to a minute).
 
-### YouTube channel wall
+### Permanent data (free): Neon Postgres
+
+Render's free plan has no persistent disk, so the default SQLite database resets on every
+restart. To keep agents, tasks, events and channels:
+
+1. Create a free project at https://neon.tech and copy its **connection string**
+   (`postgresql://user:password@….neon.tech/neondb?sslmode=require`).
+2. In Render: **live-hq → Environment → Add Environment Variable**:
+   `HQ_DATABASE_URL` = that connection string. Save; the service restarts.
+
+Tables and the building layout are created automatically on first start. `DATABASE_URL`
+works too, and `postgres://` / `postgresql://` URLs are accepted as-is.
+
+## YouTube channel wall
 
 Add your channels in the YouTube Studio's side panel by pasting a channel link or @handle.
 When you enter the studio, they appear on its back wall. For live subscriber, view and video

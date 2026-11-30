@@ -16,16 +16,29 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalise_url(url: str) -> str:
+    """Accept provider-style Postgres URLs (postgres://, postgresql://) and use psycopg 3."""
+    url = url.strip()
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 def default_database_url() -> str:
-    url = os.environ.get("HQ_DATABASE_URL")
+    url = os.environ.get("HQ_DATABASE_URL") or os.environ.get("DATABASE_URL")
     if url:
-        return url
+        return normalise_url(url)
     DEFAULT_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     return f"sqlite:///{DEFAULT_DB_PATH}"
 
 
 def make_engine(url: str) -> Engine:
+    url = normalise_url(url)
     kwargs: dict = {}
+    if not url.startswith("sqlite"):
+        # Hosted Postgres (e.g. Neon) drops idle connections: test before use, recycle often.
+        kwargs.update(pool_pre_ping=True, pool_recycle=300, pool_size=5, max_overflow=5)
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
         if url in ("sqlite://", "sqlite:///:memory:"):
