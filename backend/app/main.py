@@ -59,7 +59,8 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "ws_clients": app.state.hq_bus.client_count}
+        # "database" shows which engine is live (sqlite = temporary on Render's free plan)
+        return {"ok": True, "ws_clients": app.state.hq_bus.client_count, "database": engine.dialect.name}
 
     # Serve the built frontend (single-service deploys). Mounted last so /api wins.
     static_dir = Path(os.environ.get("HQ_STATIC_DIR") or Path(__file__).resolve().parents[2] / "frontend" / "dist")
