@@ -1,6 +1,6 @@
 # Live HQ: 3D Headquarters
 
-An interactive isometric 3D headquarters for your AI agents. Eight neon rooms surround a
+An interactive isometric 3D headquarters for your AI agents. Neon rooms surround a
 central open office, and every agent, task and event shown comes live from the FastAPI
 backend over a WebSocket.
 
@@ -54,6 +54,7 @@ attach a disk at `/app/data` on a paid plan, or set `HQ_DATABASE_URL` to a Postg
 | Breeding Arena | pink | evaluating agent variants |
 | Open Office | cyan/blue | day-to-day operations (centre) |
 | Vault | violet | secure storage |
+| YouTube Studio | YouTube red/white | filming set, editing bays, podcast table (front of the building) |
 
 The layout (room footprints, doors, workstations and decor) is persisted in the database
 and seeded once from `backend/app/hq/seed.py`. The frontend renders whatever the backend

@@ -50,7 +50,11 @@ export function corridorRoute(from: HQRoom, to: HQRoom, rooms: HQRoom[]): P2[] {
   const ha = isHorizontal(from), hb = isHorizontal(to);
   if (ha && hb) {
     if (Math.abs(a[1] - b[1]) < 0.01) return [a, b];
-    return [a, [a[0], (a[1] + b[1]) / 2], [b[0], (a[1] + b[1]) / 2], b];
+    // different horizontal corridors: link them via the nearest side (vertical) corridor
+    const side = rooms.filter((r) => !isHorizontal(r)).map((r) => doorOutside(r)[0]);
+    const mid = (a[0] + b[0]) / 2;
+    const x = side.length ? side.reduce((best, v) => (Math.abs(v - mid) < Math.abs(best - mid) ? v : best)) : mid;
+    return [a, [x, a[1]], [x, b[1]], b];
   }
   if (!ha && !hb) {
     if (Math.abs(a[0] - b[0]) < 0.01) return [a, b];

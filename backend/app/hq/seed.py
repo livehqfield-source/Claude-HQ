@@ -9,8 +9,9 @@ Floor plan (camera looks from the south-east, +x/+z):
  z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
  z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
  z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
+ z=20               [YT STUDIO]
 
-Corridors run along z=-5 (top) and x=+-6 (sides).
+Corridors run along z=-5 (top), z=15 (front) and x=+-6 (sides).
 """
 from __future__ import annotations
 
@@ -127,7 +128,6 @@ LAYOUT: list[dict] = [
             ("lounge", 3.4, 8.7, 0, 1.0, {}),
             ("wall_screen", -3.2, -9.38, 0, 1.0, {"width": 3.0, "pattern": "bars"}),
             ("wall_screen", 3.2, -9.38, 0, 1.0, {"width": 3.0, "pattern": "radar"}),
-            ("entrance", 0, 9.5, 0, 1.0, {}),
         ],
     },
     {
@@ -144,27 +144,69 @@ LAYOUT: list[dict] = [
             ("laser_grid", 0.8, -1.6, 0, 1.0, {}),
         ],
     },
+    {
+        "slug": "youtube-studio", "name": "YouTube Studio", "color": "#ff1f3d", "accent_color": "#ffffff",
+        "purpose": "Video production for the YouTube channel: scripting, filming, editing, "
+                   "thumbnails, uploads and channel analytics.",
+        "x": 0, "z": 20, "width": 11, "depth": 9, "door_side": "n",
+        "workstations": [("Host Desk", "host", -3.0, 0.3, -H), ("Edit Bay 1", "edit", 1.5, 2.9, 0),
+                         ("Edit Bay 2", "edit", 3.9, 2.9, 0), ("Thumbnail Desk", "edit", 4.1, 0.0, H)],
+        "assets": [
+            ("filming_set", -4.75, 0.3, H, 1.0, {}),
+            # camera, ring light and softboxes are aimed at the host seat (-3.8, 0.3)
+            ("camera_rig", 0.3, 0.3, H, 1.0, {}),
+            ("ring_light", -0.1, -1.2, H + 0.39, 1.0, {}),
+            ("softbox", -1.7, -2.8, 2.55, 1.0, {}),
+            ("softbox", -1.7, 3.3, 0.61, 1.0, {}),
+            ("podcast_table", 2.4, -2.2, 0, 1.0, {}),
+            ("wall_screen", -3.2, -4.38, 0, 1.0, {"width": 3.2, "pattern": "thumbs"}),
+            ("play_awards", 3.3, -4.4, 0, 1.0, {}),
+            ("plant", 5.0, -4.0, 0, 1.0, {}),
+        ],
+    },
 ]
 
 
+# Assets removed from the floor plan after it shipped (room slug, asset kind).
+RETIRED_ASSETS = [("open-office", "entrance")]
+
+
+def _build_room(spec: dict, order: int) -> Room:
+    room = Room(
+        slug=spec["slug"], name=spec["name"], purpose=spec["purpose"], color=spec["color"],
+        accent_color=spec["accent_color"], x=spec["x"], z=spec["z"], width=spec["width"],
+        depth=spec["depth"], door_side=spec["door_side"], sort_order=order,
+    )
+    room.workstations = [
+        Workstation(label=label, kind=kind, x=x, z=z, rotation=rot)
+        for label, kind, x, z, rot in spec["workstations"]
+    ]
+    room.assets = [
+        RoomAsset(kind=kind, x=x, z=z, rotation=rot, scale=scale, props=props)
+        for kind, x, z, rot, scale, props in spec["assets"]
+    ]
+    return room
+
+
 def seed_layout(db: Session) -> bool:
-    """Create rooms/workstations/assets if the building is empty. Returns True if seeded."""
-    if db.scalar(select(Room.id).limit(1)) is not None:
-        return False
+    """Bring the building up to date with LAYOUT. Returns True if anything changed.
+
+    Rooms are matched by slug: missing rooms are added (existing rooms, their seats and
+    any agents in them are left untouched), and retired decor is removed.
+    """
+    existing = set(db.scalars(select(Room.slug)))
+    changed = False
     for order, spec in enumerate(LAYOUT):
-        room = Room(
-            slug=spec["slug"], name=spec["name"], purpose=spec["purpose"], color=spec["color"],
-            accent_color=spec["accent_color"], x=spec["x"], z=spec["z"], width=spec["width"],
-            depth=spec["depth"], door_side=spec["door_side"], sort_order=order,
-        )
-        room.workstations = [
-            Workstation(label=label, kind=kind, x=x, z=z, rotation=rot)
-            for label, kind, x, z, rot in spec["workstations"]
-        ]
-        room.assets = [
-            RoomAsset(kind=kind, x=x, z=z, rotation=rot, scale=scale, props=props)
-            for kind, x, z, rot, scale, props in spec["assets"]
-        ]
-        db.add(room)
-    db.commit()
-    return True
+        if spec["slug"] not in existing:
+            db.add(_build_room(spec, order))
+            changed = True
+    for slug, kind in RETIRED_ASSETS:
+        room = db.scalar(select(Room).where(Room.slug == slug))
+        if room is None:
+            continue
+        for asset in [a for a in room.assets if a.kind == kind]:
+            db.delete(asset)
+            changed = True
+    if changed:
+        db.commit()
+    return changed

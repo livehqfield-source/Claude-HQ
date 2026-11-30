@@ -11,11 +11,11 @@ def client():
         yield c
 
 
-def test_layout_is_seeded_with_eight_rooms(client):
+def test_layout_is_seeded_with_all_rooms(client):
     rooms = client.get("/api/hq/rooms").json()
     slugs = [r["slug"] for r in rooms]
     assert slugs == ["dna-lab", "war-room", "brain-room", "temporal-room", "dream-chamber",
-                     "breeding-arena", "open-office", "vault"]
+                     "breeding-arena", "open-office", "vault", "youtube-studio"]
     office = next(r for r in rooms if r["slug"] == "open-office")
     assert len(office["workstations"]) == 16
     assert all(r["assets"] for r in rooms)
@@ -76,7 +76,7 @@ def test_occupied_workstation_conflict(client):
 def test_websocket_receives_snapshot_and_live_updates(client):
     with client.websocket_connect("/api/hq/ws") as ws:
         snap = ws.receive_json()
-        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 8
+        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 9
         client.post("/api/hq/agents", json={"name": "Echo"})
         m1, m2 = ws.receive_json(), ws.receive_json()
         assert m1["type"] == "agent.upsert" and m1["agent"]["name"] == "Echo"
@@ -106,3 +106,33 @@ def test_watchdog_marks_stale_agents_offline(client):
     assert any(m["type"] == "agent.upsert" and m["agent"]["status"] == "offline" for m in msgs)
     # heartbeat brings it back
     assert client.post(f"/api/hq/agents/{a['id']}/heartbeat").json()["status"] == "idle"
+
+
+def test_existing_building_gains_new_rooms_without_losing_agents(tmp_path):
+    """A database seeded before a room existed gets that room on the next start."""
+    from sqlalchemy import select
+
+    from app.hq import seed
+    from app.hq.models import Room, RoomAsset
+
+    url = f"sqlite:///{tmp_path / 'hq.db'}"
+    original = seed.LAYOUT
+    seed.LAYOUT = [r for r in original if r["slug"] != "youtube-studio"]
+    try:
+        with TestClient(create_app(url)) as c:
+            a = c.post("/api/hq/agents", json={"name": "Keeper", "room_slug": "vault"}).json()
+            with c.app.state.Session() as db:  # simulate the old office entrance decor
+                office = db.scalar(select(Room).where(Room.slug == "open-office"))
+                db.add(RoomAsset(room_id=office.id, kind="entrance", x=0, z=9.5))
+                db.commit()
+    finally:
+        seed.LAYOUT = original
+    with TestClient(create_app(url)) as c:
+        rooms = {r["slug"]: r for r in c.get("/api/hq/rooms").json()}
+        assert "youtube-studio" in rooms and len(rooms["youtube-studio"]["workstations"]) == 4
+        assert not [x for x in rooms["open-office"]["assets"] if x["kind"] == "entrance"]
+        agents = c.get("/api/hq/agents").json()
+        assert [x["id"] for x in agents] == [a["id"]]
+        assert agents[0]["position"]["room_id"] == rooms["vault"]["id"]
+        moved = c.post(f"/api/hq/agents/{a['id']}/move", json={"room_slug": "youtube-studio"}).json()
+        assert moved["position"]["workstation_id"] in {w["id"] for w in rooms["youtube-studio"]["workstations"]}

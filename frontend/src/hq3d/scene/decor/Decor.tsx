@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { HQAsset } from '../../types';
 import { M, glass, holo, holoWire, neon, surface } from '../materials';
-import { screenTexture } from '../textures';
+import { screenTexture, textSignTexture } from '../textures';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 28);
@@ -473,6 +473,208 @@ function LaserGrid({ color }: DecorProps) {
   );
 }
 
+
+// ------------------------------------------------------------------ YOUTUBE STUDIO
+
+const triShape = new THREE.Shape();
+triShape.moveTo(-0.35, -0.4);
+triShape.lineTo(0.45, 0);
+triShape.lineTo(-0.35, 0.4);
+triShape.closePath();
+const tri = new THREE.ShapeGeometry(triShape);
+const headphones = new THREE.TorusGeometry(0.11, 0.018, 6, 20, Math.PI);
+const ringLightTorus = new THREE.TorusGeometry(0.36, 0.045, 10, 48);
+
+/** Neon "play button" logo: rounded red block with a white triangle. Faces +z. */
+function PlayLogo({ color, w = 0.9 }: { color: string; w?: number }) {
+  const h = w * 0.68;
+  return (
+    <group>
+      <mesh geometry={box} material={neon(color, 2.4)} scale={[w, h, 0.05]} />
+      <mesh geometry={box} material={neon(color, 2.4)} scale={[w - h * 0.3, h + h * 0.08, 0.05]} />
+      <mesh geometry={tri} material={neon('#ffffff', 2.2)} position={[0, 0, 0.03]} scale={h * 0.55} />
+    </group>
+  );
+}
+
+const onAirMats = new Map<string, THREE.MeshBasicMaterial>();
+function onAirMat(live: boolean) {
+  const key = live ? 'on' : 'off';
+  let m = onAirMats.get(key);
+  if (!m) {
+    m = new THREE.MeshBasicMaterial({
+      map: textSignTexture('ON AIR', '#ff1f3d'),
+      toneMapped: false,
+      transparent: true,
+      color: new THREE.Color(1, 1, 1).multiplyScalar(live ? 1.9 : 0.3),
+    });
+    onAirMats.set(key, m);
+  }
+  return m;
+}
+
+/** Creator backdrop: acoustic panels, neon logo, LED shelves, ON AIR light, rug. Front faces +z. */
+function FilmingSet({ color, activity }: DecorProps) {
+  const live = activity > 0.02; // lit only while agents are actually working here
+  const panel = surface('acoustic', '#2a0d16', 0.9, 0.1);
+  const panelAlt = surface('acoustic2', '#160a10', 0.9, 0.1);
+  return (
+    <group>
+      {/* backdrop */}
+      <mesh geometry={box} material={surface('backdrop', '#120910', 0.7, 0.2)} position={[0, 1.3, 0]} scale={[4.3, 2.6, 0.1]} />
+      <mesh geometry={box} material={neon(color, 2.4)} position={[0, 2.62, 0.06]} scale={[4.3, 0.04, 0.04]} />
+      <mesh geometry={box} material={neon(color, 2.4)} position={[-2.15, 1.3, 0.06]} scale={[0.04, 2.6, 0.04]} />
+      <mesh geometry={box} material={neon(color, 2.4)} position={[2.15, 1.3, 0.06]} scale={[0.04, 2.6, 0.04]} />
+      {/* acoustic foam panels (left) */}
+      {Array.from({ length: 9 }).map((_, i) => (
+        <mesh key={i} geometry={box} material={i % 2 ? panel : panelAlt}
+          position={[-1.65 + (i % 3) * 0.42, 0.75 + Math.floor(i / 3) * 0.55, 0.08]} scale={[0.38, 0.5, 0.06]} />
+      ))}
+      {/* neon play logo (centre) */}
+      <group position={[0.05, 1.55, 0.09]}>
+        <PlayLogo color={color} w={0.95} />
+      </group>
+      {/* LED shelves with props (right) */}
+      {[0.75, 1.35, 1.95].map((y, i) => (
+        <group key={y} position={[1.45, y, 0.18]}>
+          <mesh geometry={box} material={M.deskTop()} scale={[1.05, 0.04, 0.26]} />
+          <mesh geometry={box} material={neon(i === 1 ? '#ffffff' : color, 1.8)} position={[0, -0.03, 0.12]} scale={[1.05, 0.015, 0.015]} />
+          <mesh geometry={box} material={M.dark()} position={[-0.3, 0.12, 0]} scale={[0.14, 0.2, 0.14]} />
+          <mesh geometry={sphere} material={neon(i === 0 ? '#4dd8ff' : i === 1 ? '#ffd84d' : '#a64dff', 1.6)} position={[0.05, 0.1, 0]} scale={0.07} />
+          <mesh geometry={box} material={surface('book', i === 2 ? '#3a6bff' : '#ffffff', 0.6, 0.1)} position={[0.32, 0.11, 0]} scale={[0.05, 0.18, 0.15]} />
+          <mesh geometry={box} material={surface('book2', '#ff1f3d', 0.6, 0.1)} position={[0.38, 0.1, 0]} scale={[0.05, 0.16, 0.15]} />
+        </group>
+      ))}
+      {/* ON AIR light above the set */}
+      <mesh geometry={plane} material={onAirMat(live)} position={[0, 2.95, 0.05]} scale={[1.15, 0.36, 1]} />
+      {/* rug in front of the set */}
+      <mesh geometry={disc} material={surface('rug', '#2a0a14', 0.95, 0.0)} position={[0, 0.012, 1.55]} scale={[1.6, 1, 1.25]} />
+      <mesh geometry={ring96} material={neon(color, 1.4)} position={[0, 0.014, 1.55]} scale={[1.6, 1, 1.25]} />
+    </group>
+  );
+}
+
+const leg = new THREE.CylinderGeometry(0.018, 0.018, 1, 6);
+
+function Tripod({ h }: { h: number }) {
+  return (
+    <group>
+      {[0, 1, 2].map((i) => {
+        const a = (i * Math.PI * 2) / 3;
+        const r = 0.32;
+        const len = Math.hypot(r, h);
+        return (
+          <mesh key={i} geometry={leg} material={M.dark()} position={[(Math.cos(a) * r) / 2, h / 2, (Math.sin(a) * r) / 2]}
+            rotation={[-Math.sin(a) * Math.atan2(r, h), 0, Math.cos(a) * Math.atan2(r, h)]} scale={[1, len, 1]} />
+        );
+      })}
+    </group>
+  );
+}
+
+/** Cinema camera on a tripod. Lens points -z. Tally light shows when the room is busy. */
+function CameraRig({ activity }: DecorProps) {
+  const tally = useRef<THREE.Mesh>(null!);
+  const live = activity > 0.02;
+  useFrame(({ clock }) => {
+    tally.current.visible = live && Math.sin(clock.elapsedTime * 4) > -0.3;
+  });
+  return (
+    <group>
+      <Tripod h={1.2} />
+      <group position={[0, 1.33, 0]}>
+        <mesh geometry={box} material={M.dark()} scale={[0.24, 0.24, 0.42]} />
+        <mesh geometry={box} material={M.metal()} position={[0, 0.16, 0.05]} scale={[0.05, 0.08, 0.3]} />
+        <mesh geometry={cyl} material={M.dark()} position={[0, 0, -0.34]} rotation={[Math.PI / 2, 0, 0]} scale={[0.09, 0.28, 0.09]} />
+        <mesh geometry={cyl} material={holo('#7ab8ff', 0.6)} position={[0, 0, -0.485]} rotation={[Math.PI / 2, 0, 0]} scale={[0.075, 0.01, 0.075]} />
+        {/* flip-out viewfinder showing the shot */}
+        <mesh geometry={box} material={M.dark()} position={[0.2, 0.05, 0.05]} rotation={[0, -0.6, 0]} scale={[0.02, 0.15, 0.22]} />
+        <mesh geometry={plane} material={neon('#9fd3ff', 1.2, 0.9)} position={[0.215, 0.05, 0.05]} rotation={[0, Math.PI / 2 - 0.6, 0]} scale={[0.19, 0.12, 1]} />
+        <mesh ref={tally} geometry={sphere} material={neon('#ff1f3d', 3)} position={[0, 0.15, -0.17]} scale={0.03} />
+      </group>
+    </group>
+  );
+}
+
+/** Ring light on a stand, facing -z. */
+function RingLight() {
+  return (
+    <group>
+      <Tripod h={0.5} />
+      <mesh geometry={cyl} material={M.metal()} position={[0, 1.0, 0]} scale={[0.02, 1.0, 0.02]} />
+      <group position={[0, 1.55, 0]}>
+        <mesh geometry={ringLightTorus} material={neon('#ffffff', 2.4)} />
+        <mesh geometry={box} material={M.dark()} scale={[0.08, 0.15, 0.02]} />
+      </group>
+    </group>
+  );
+}
+
+/** Softbox studio light on a stand, glowing face toward -z. */
+function Softbox() {
+  return (
+    <group>
+      <Tripod h={0.55} />
+      <mesh geometry={cyl} material={M.metal()} position={[0, 1.05, 0]} scale={[0.02, 1.1, 0.02]} />
+      <group position={[0, 1.75, 0]} rotation={[0.25, 0, 0]}>
+        <mesh geometry={box} material={M.dark()} position={[0, 0, 0.08]} scale={[0.75, 0.55, 0.3]} />
+        <mesh geometry={plane} material={neon('#fff4e6', 1.7)} position={[0, 0, -0.075]} rotation={[0, Math.PI, 0]} scale={[0.68, 0.48, 1]} />
+      </group>
+    </group>
+  );
+}
+
+/** Round podcast table with two mics, headphones and stools. */
+function PodcastTable({ color }: DecorProps) {
+  return (
+    <group>
+      <mesh geometry={cyl} material={M.deskTop()} position={[0, 0.74, 0]} scale={[0.62, 0.05, 0.62]} />
+      <mesh geometry={torus} material={neon(color, 1.8)} position={[0, 0.71, 0]} rotation={[Math.PI / 2, 0, 0]} scale={0.62} />
+      <mesh geometry={cyl} material={M.metal()} position={[0, 0.37, 0]} scale={[0.06, 0.72, 0.06]} />
+      <mesh geometry={cyl} material={M.dark()} position={[0, 0.02, 0]} scale={[0.32, 0.04, 0.32]} />
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          {/* mic on a short desk stand, angled at the guest */}
+          <group position={[side * 0.3, 0.77, 0]} rotation={[0, 0, side * 0.5]}>
+            <mesh geometry={leg} material={M.metal()} position={[0, 0.12, 0]} scale={[1, 0.24, 1]} />
+            <mesh geometry={cyl} material={M.dark()} position={[0, 0.28, 0]} scale={[0.045, 0.14, 0.045]} />
+          </group>
+          <mesh geometry={headphones} material={M.dark()} position={[side * 0.25, 0.78, 0.3]} rotation={[-Math.PI / 2, 0, 0]} />
+          {/* stool */}
+          <group position={[side * 1.05, 0, 0]}>
+            <mesh geometry={cyl} material={M.chair()} position={[0, 0.56, 0]} scale={[0.22, 0.06, 0.22]} />
+            <mesh geometry={cyl} material={M.metal()} position={[0, 0.28, 0]} scale={[0.03, 0.56, 0.03]} />
+            <mesh geometry={torus} material={M.metal()} position={[0, 0.22, 0]} rotation={[Math.PI / 2, 0, 0]} scale={0.16} />
+          </group>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/** Wall-mounted creator award plaques (silver, gold, diamond). Faces +z. */
+function PlayAwards({ color }: DecorProps) {
+  const plates = [
+    { x: -0.85, metal: surface('award-silver', '#dfe5ee', 0.18, 1.0) },
+    { x: 0, metal: surface('award-gold', '#ffc93c', 0.2, 1.0, '#5a3d00', 0.4) },
+    { x: 0.85, metal: surface('award-diamond', '#c9f1ff', 0.08, 0.9, '#2a6f8a', 0.6) },
+  ];
+  return (
+    <group position={[0, 1.75, 0.06]}>
+      {plates.map(({ x, metal }) => (
+        <group key={x} position={[x, 0, 0]}>
+          <mesh geometry={box} material={surface('frame', '#1a1410', 0.6, 0.3)} scale={[0.72, 0.92, 0.06]} />
+          <mesh geometry={box} material={metal} position={[0, 0.03, 0.035]} scale={[0.58, 0.72, 0.02]} />
+          <mesh geometry={box} material={metal} position={[0, 0.08, 0.06]} scale={[0.34, 0.24, 0.04]} />
+          <mesh geometry={tri} material={M.dark()} position={[0, 0.08, 0.085]} scale={0.13} />
+          <mesh geometry={box} material={M.dark()} position={[0, -0.28, 0.05]} scale={[0.36, 0.04, 0.01]} />
+        </group>
+      ))}
+      <mesh geometry={box} material={neon(color, 2)} position={[0, 0.58, 0]} scale={[2.6, 0.03, 0.05]} />
+    </group>
+  );
+}
+
 // ------------------------------------------------------------------ registry
 
 const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
@@ -497,6 +699,12 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   vault_door: VaultDoor,
   data_cubes: DataCubes,
   laser_grid: LaserGrid,
+  filming_set: FilmingSet,
+  camera_rig: CameraRig,
+  ring_light: RingLight,
+  softbox: Softbox,
+  podcast_table: PodcastTable,
+  play_awards: PlayAwards,
 };
 
 export function Decor(props: DecorProps) {

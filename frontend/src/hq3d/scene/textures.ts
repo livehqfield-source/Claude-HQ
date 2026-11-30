@@ -149,6 +149,108 @@ export function screenTexture(pattern: string, color: string): THREE.CanvasTextu
       }
       break;
     }
+    case 'video': {
+      // video player: scene, big play button, red progress bar
+      g.shadowBlur = 0;
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#1b2a55');
+      sky.addColorStop(1, '#3a1430');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#0d1530';
+      g.beginPath();
+      g.moveTo(0, H * 0.75);
+      g.lineTo(W * 0.3, H * 0.45);
+      g.lineTo(W * 0.55, H * 0.7);
+      g.lineTo(W * 0.8, H * 0.4);
+      g.lineTo(W, H * 0.62);
+      g.lineTo(W, H);
+      g.lineTo(0, H);
+      g.fill();
+      g.fillStyle = '#ffcf5c';
+      g.beginPath();
+      g.arc(W * 0.78, H * 0.22, 18, 0, Math.PI * 2);
+      g.fill();
+      playButton(g, W / 2, H / 2 - 8, 92, 64);
+      g.fillStyle = 'rgba(255,255,255,0.25)';
+      g.fillRect(16, H - 18, W - 32, 5);
+      g.fillStyle = '#ff1f3d';
+      g.fillRect(16, H - 18, (W - 32) * (0.25 + rnd() * 0.5), 5);
+      break;
+    }
+    case 'edit': {
+      // editing timeline: preview on top, coloured clips on tracks, playhead
+      g.shadowBlur = 0;
+      g.fillStyle = '#0a0f1e';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#1c2a4d';
+      g.fillRect(W * 0.3, 10, W * 0.4, H * 0.42);
+      playButton(g, W / 2, 10 + H * 0.21, 40, 28);
+      const tracks = ['#4dd8ff', '#a64dff', '#ff1f3d', '#2bff88'];
+      for (let t = 0; t < 4; t++) {
+        let x = 10;
+        const y = H * 0.55 + t * 27;
+        while (x < W - 20) {
+          const w = 30 + rnd() * 90;
+          g.fillStyle = tracks[t];
+          g.globalAlpha = 0.55 + rnd() * 0.4;
+          g.fillRect(x, y, Math.min(w, W - 10 - x), 20);
+          x += w + 4 + rnd() * 18;
+        }
+      }
+      g.globalAlpha = 1;
+      g.fillStyle = '#ffffff';
+      g.fillRect(W * 0.46, H * 0.52, 3, H * 0.48);
+      break;
+    }
+    case 'thumbs': {
+      // grid of video thumbnails with duration badges
+      g.shadowBlur = 0;
+      g.fillStyle = '#0b0b10';
+      g.fillRect(0, 0, W, H);
+      const hues = ['#ff5c7a', '#4dd8ff', '#ffd84d', '#a64dff', '#2bff88', '#ff9f43'];
+      const cw = (W - 50) / 3, ch = (H - 40) / 2;
+      for (let i = 0; i < 6; i++) {
+        const x = 12 + (i % 3) * (cw + 13), y = 12 + Math.floor(i / 3) * (ch + 16);
+        const grad = g.createLinearGradient(x, y, x + cw, y + ch);
+        grad.addColorStop(0, hues[i]);
+        grad.addColorStop(1, '#1a1030');
+        g.fillStyle = grad;
+        g.fillRect(x, y, cw, ch);
+        g.fillStyle = 'rgba(255,255,255,0.85)';
+        g.beginPath();
+        g.arc(x + cw * 0.3, y + ch * 0.5, ch * 0.22, 0, Math.PI * 2);
+        g.fill();
+        g.fillRect(x + cw * 0.55, y + ch * 0.3, cw * 0.35, 9);
+        g.fillRect(x + cw * 0.55, y + ch * 0.5, cw * 0.25, 9);
+        g.fillStyle = 'rgba(0,0,0,0.8)';
+        g.fillRect(x + cw - 34, y + ch - 18, 30, 14);
+        g.fillStyle = '#ff1f3d';
+        g.fillRect(x, y + ch - 3, cw * (0.2 + rnd() * 0.8), 3);
+      }
+      break;
+    }
+    case 'analytics': {
+      // channel analytics: rising line + area, bars underneath (no numbers)
+      g.shadowBlur = 6;
+      const pts: [number, number][] = [];
+      let v = H * 0.7;
+      for (let i = 0; i <= 14; i++) {
+        v = Math.max(H * 0.15, v - rnd() * 18 + 4);
+        pts.push([20 + i * ((W - 40) / 14), v]);
+      }
+      g.globalAlpha = 0.25;
+      g.beginPath();
+      g.moveTo(20, H - 20);
+      pts.forEach(([x, y]) => g.lineTo(x, y));
+      g.lineTo(W - 20, H - 20);
+      g.fill();
+      g.globalAlpha = 1;
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.stroke();
+      break;
+    }
     default: {
       // code / text lines
       g.shadowBlur = 4;
@@ -162,6 +264,57 @@ export function screenTexture(pattern: string, color: string): THREE.CanvasTextu
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   screenCache.set(key, tex);
+  return tex;
+}
+
+function playButton(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number) {
+  g.save();
+  g.shadowColor = '#ff1f3d';
+  g.shadowBlur = 16;
+  g.fillStyle = '#ff1f3d';
+  roundRect(g, cx - w / 2, cy - h / 2, w, h, h * 0.28);
+  g.fill();
+  g.shadowBlur = 0;
+  g.fillStyle = '#ffffff';
+  g.beginPath();
+  g.moveTo(cx - w * 0.13, cy - h * 0.24);
+  g.lineTo(cx + w * 0.17, cy);
+  g.lineTo(cx - w * 0.13, cy + h * 0.24);
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+
+const plainCache = new Map<string, THREE.CanvasTexture>();
+
+/** Simple glowing text sign (e.g. ON AIR). */
+export function textSignTexture(text: string, color: string): THREE.CanvasTexture {
+  const key = `${text}|${color}`;
+  const hit = plainCache.get(key);
+  if (hit) return hit;
+  const W = 512, H = 160;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#12040a';
+  roundRect(g, 6, 6, W - 12, H - 12, 22);
+  g.fill();
+  g.strokeStyle = color;
+  g.lineWidth = 6;
+  g.shadowColor = color;
+  g.shadowBlur = 18;
+  roundRect(g, 6, 6, W - 12, H - 12, 22);
+  g.stroke();
+  g.font = `900 84px ${SIGN_FONT}`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = color;
+  g.shadowBlur = 26;
+  g.fillText(text, W / 2, H / 2 + 4);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  plainCache.set(key, tex);
   return tex;
 }
 

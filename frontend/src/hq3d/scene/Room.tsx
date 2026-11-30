@@ -48,6 +48,8 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
     enterRoom(room.slug);
   };
 
+  // room light: its neon colour softened toward the accent so floors don't oversaturate
+  const lightColor = useMemo(() => new THREE.Color(color).lerp(new THREE.Color(accent), 0.3).getStyle(), [color, accent]);
   const signW = Math.min(w * 0.72, 6.2);
   const sign = useMemo(() => signTexture(room.name, color), [room.name, color, fontsLoaded]);
   const signMat = useMemo(
@@ -78,8 +80,8 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
 
       <Walls room={room} glow={glow} forceLow={entered} />
 
-      {/* selection highlight */}
-      {(selected || hovered) && <SelectionPulse w={w} d={d} color={color} strong={selected} />}
+      {/* selection highlight (not needed once you're inside the room) */}
+      {(selected || hovered) && !entered && <SelectionPulse w={w} d={d} color={color} strong={selected} />}
 
       {room.workstations.map((ws) => {
         const occ = occupants.get(ws.id);
@@ -94,8 +96,8 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
       {/* room light: brighter with live activity */}
       <pointLight
         position={[0, WALL_H - 0.3, 0]}
-        color={color}
-        intensity={(dimmed ? 4 : 14 + activity * 14) * (Math.max(w, d) / 10)}
+        color={lightColor}
+        intensity={(dimmed ? 4 : 13 + activity * 7) * (Math.max(w, d) / 10)}
         distance={Math.max(w, d) * 1.1}
         decay={1.6}
       />

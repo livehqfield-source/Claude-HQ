@@ -115,6 +115,11 @@ function corridorLines(rooms: HQRoom[], b: ReturnType<typeof buildingBounds>): [
   const lines: [P2, P2][] = [];
   const topZ = Math.min(...hz);
   for (const z of hz) lines.push([[b.minX - 0.5, z], [b.maxX + 0.5, z]]);
-  for (const x of vx) lines.push([[x, isFinite(topZ) ? topZ : b.minZ], [x, b.maxZ + 0.5]]);
+  const bottomZ = Math.max(...hz);
+  for (const x of vx) {
+    const z0 = isFinite(topZ) ? topZ : b.minZ;
+    const z1 = isFinite(bottomZ) && bottomZ > z0 ? bottomZ : b.maxZ + 0.5;
+    lines.push([[x, z0], [x, z1]]);
+  }
   return lines;
 }
