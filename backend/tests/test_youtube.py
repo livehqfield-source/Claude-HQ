@@ -63,7 +63,7 @@ def test_without_api_key_channel_is_listed_without_stats(client):
 
 
 def test_with_api_key_stats_and_latest_videos_are_loaded(client, monkeypatch):
-    monkeypatch.setenv("YOUTUBE_API_KEY", "test-key")
+    monkeypatch.setenv("YOUTUBE_API_KEY", "AIza" + "T" * 35)
     with client.websocket_connect("/api/hq/ws") as ws:
         snap = ws.receive_json()
         assert snap["data"]["youtube"]["channels"] == []
@@ -78,7 +78,7 @@ def test_with_api_key_stats_and_latest_videos_are_loaded(client, monkeypatch):
 
 
 def test_unknown_channel_is_kept_with_error(client, monkeypatch):
-    monkeypatch.setenv("YOUTUBE_API_KEY", "test-key")
+    monkeypatch.setenv("YOUTUBE_API_KEY", "AIza" + "T" * 35)
     ch = client.post("/api/hq/youtube/channels", json={"channel": "@missing"}).json()["channels"][0]
     assert "No YouTube channel found" in ch["sync_error"]
 
@@ -112,3 +112,22 @@ def test_existing_studio_is_upgraded_to_channel_wall(tmp_path):
     with TestClient(create_app(url)) as c:
         kinds = [a["kind"] for a in c.get("/api/hq/rooms/youtube-studio").json()["assets"]]
         assert kinds.count("channel_wall") == 1 and "wall_screen" not in kinds
+
+
+KEY = "AIza" + "B" * 35
+
+
+@pytest.mark.parametrize("pasted", [
+    KEY, f" {KEY}\n", f'"{KEY}"', f"YOUTUBE_API_KEY={KEY}",
+    f"API key created\nUse this key in your application\n{KEY}\nCopy",
+])
+def test_api_key_picked_out_of_pasted_text(monkeypatch, pasted):
+    from app.hq.youtube import api_key, api_key_problem
+    monkeypatch.setenv("YOUTUBE_API_KEY", pasted)
+    assert api_key() == KEY and api_key_problem() == ""
+
+
+def test_non_google_key_is_explained(client, monkeypatch):
+    monkeypatch.setenv("YOUTUBE_API_KEY", "client_secret_123.apps.googleusercontent.com")
+    d = client.post("/api/hq/youtube/channels", json={"channel": "@MyChannel"}).json()
+    assert "AIza" in d["api_key_problem"] and "AIza" in d["channels"][0]["sync_error"]

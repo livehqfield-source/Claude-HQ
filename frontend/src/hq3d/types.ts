@@ -109,6 +109,7 @@ export interface HQYouTubeChannel {
 
 export interface HQYouTubeState {
   api_key_configured: boolean;
+  api_key_problem?: string;
   channels: HQYouTubeChannel[];
 }
 

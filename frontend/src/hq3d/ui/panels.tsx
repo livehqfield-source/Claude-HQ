@@ -538,7 +538,7 @@ export function WalkHint() {
 // --------------------------------------------------------------------------- youtube channels
 
 function YouTubeChannels() {
-  const { channels, api_key_configured } = useHQ((s) => s.youtube);
+  const { channels, api_key_configured, api_key_problem } = useHQ((s) => s.youtube);
   const { error, busy, run } = useAction();
   const [value, setValue] = useState('');
   const add = (e: FormEvent) => {
@@ -576,6 +576,7 @@ function YouTubeChannels() {
           <button type="button" className="hq-btn ghost" disabled={busy} title="Refresh stats" onClick={() => run(() => hqApi.refreshChannels())}>↻</button>
         )}
       </form>
+      {api_key_problem && <p className="hq-yt-hint">{api_key_problem}</p>}
       {!api_key_configured && (
         <p className="hq-yt-hint">Live subscriber, view and video counts need a YouTube API key on the server (YOUTUBE_API_KEY).</p>
       )}

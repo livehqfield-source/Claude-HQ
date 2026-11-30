@@ -164,13 +164,31 @@ def channel_dict(c: YouTubeChannel) -> dict[str, Any]:
     }
 
 
+_GOOGLE_KEY = re.compile(r"AIza[0-9A-Za-z_\-]{35}")
+
+
 def api_key() -> str:
-    return os.environ.get("YOUTUBE_API_KEY", "").strip()
+    """The YouTube key, picked out of however it was pasted (quotes, labels, extra text)."""
+    raw = os.environ.get("YOUTUBE_API_KEY", "")
+    m = _GOOGLE_KEY.search(raw)
+    return m.group(0) if m else raw.strip()
+
+
+def api_key_problem() -> str:
+    """Password-free hint when the configured value can't be a Google API key."""
+    raw = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not raw:
+        return ""
+    if not _GOOGLE_KEY.search(raw):
+        return ("YOUTUBE_API_KEY doesn't contain a Google API key (it should start with 'AIza'). "
+                "In Google Cloud: APIs & Services > Credentials > copy the API key.")
+    return ""
 
 
 def state(db: Session) -> dict[str, Any]:
     rows = db.scalars(select(YouTubeChannel).order_by(YouTubeChannel.sort_order, YouTubeChannel.id))
-    return {"api_key_configured": bool(api_key()), "channels": [channel_dict(c) for c in rows]}
+    return {"api_key_configured": bool(api_key()), "api_key_problem": api_key_problem(),
+            "channels": [channel_dict(c) for c in rows]}
 
 
 # ---------------------------------------------------------------- API
@@ -198,6 +216,9 @@ async def _sync(ch: YouTubeChannel, fetch: Fetcher) -> None:
     key = api_key()
     if not key:
         ch.sync_error = "Add a YOUTUBE_API_KEY to load live stats"
+        return
+    if api_key_problem():
+        ch.sync_error = api_key_problem()
         return
     try:
         await asyncio.to_thread(sync_channel, ch, key, fetch)
