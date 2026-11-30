@@ -30,6 +30,8 @@ export interface HQRoom {
   color: string;
   accent_color: string;
   x: number;
+  /** floor height: 0 = main level, negative = lower level reached by stairs */
+  y?: number;
   z: number;
   width: number;
   depth: number;

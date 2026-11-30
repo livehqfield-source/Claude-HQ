@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { buildingBounds, roomAt, wallBoxes, type Box } from '../layout';
+import { buildingBounds, heightAt, railBoxes, roomAt, wallBoxes, type Box } from '../layout';
 import { roomBySlug, useHQ } from '../store';
 import type { HQRoom } from '../types';
 import { holo, neon, surface } from './materials';
 
 /** Live player position, shared with the camera rig (mutable, not React state). */
-export const playerState = { pos: new THREE.Vector2(), yaw: Math.PI, active: false };
+export const playerState = { pos: new THREE.Vector2(), yaw: Math.PI, active: false, y: 0 };
 if (import.meta.env.DEV) (window as unknown as { __hqPlayer: typeof playerState }).__hqPlayer = playerState;
 
 const RADIUS = 0.24;
@@ -47,7 +47,7 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
   const legL = useRef<THREE.Mesh>(null!);
   const legR = useRef<THREE.Mesh>(null!);
   const walkPhase = useRef(0);
-  const walls = useMemo(() => wallBoxes(rooms), [rooms]);
+  const walls = useMemo(() => [...wallBoxes(rooms), ...railBoxes(rooms)], [rooms]);
   const bounds = useMemo(() => buildingBounds(rooms), [rooms]);
   const fwd = useMemo(() => new THREE.Vector3(), []);
 
@@ -150,7 +150,8 @@ export function Player({ rooms }: { rooms: HQRoom[] }) {
     // Pose
     const swing = moving ? Math.sin(walkPhase.current) : 0;
     const t = clock.elapsedTime;
-    root.current.position.set(p.x, 0, p.y);
+    playerState.y = heightAt(rooms, p.x, p.y);
+    root.current.position.set(p.x, playerState.y, p.y);
     root.current.rotation.y = playerState.yaw;
     const bob = moving ? Math.abs(Math.sin(walkPhase.current)) * 0.05 : Math.sin(t * 1.6) * 0.015;
     body.current.position.y = 0.78 + bob;

@@ -37,7 +37,7 @@ export function CameraRig({ rooms }: { rooms: HQRoom[] }) {
       const projW = (room.width + room.depth) * 0.72 + 2;
       const projH = (room.width + room.depth) * 0.42 + 4;
       return {
-        target: new THREE.Vector3(room.x, 0.8, room.z),
+        target: new THREE.Vector3(room.x, (room.y ?? 0) + 0.8, room.z),
         dir: ROOM_DIR.clone(),
         zoom: Math.min(size.width / projW, size.height / projH) * 0.92,
       };
@@ -107,7 +107,7 @@ export function CameraRig({ rooms }: { rooms: HQRoom[] }) {
       const offset = cam.position.clone().sub(c.target);
       c.target.x += (playerState.pos.x - c.target.x) * k;
       c.target.z += (playerState.pos.y - c.target.z) * k;
-      c.target.y += (0.8 - c.target.y) * k;
+      c.target.y += (playerState.y + 0.8 - c.target.y) * k;
       cam.position.copy(c.target).add(offset);
       if (walkZoom.current !== null) {
         cam.zoom += (walkZoom.current - cam.zoom) * (1 - Math.exp(-4 * Math.min(dt, 0.1)));

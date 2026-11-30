@@ -20,6 +20,7 @@ function screenMat(pattern: string, color: string, level: 0 | 1 | 2) {
       map: screenTexture(pattern, color),
       color: new THREE.Color('#ffffff').multiplyScalar([0.25, 0.9, 1.6][level]),
       toneMapped: false,
+      side: THREE.DoubleSide, // curved gaming monitors are seen from inside
     });
     screenMats.set(key, m);
   }
@@ -41,6 +42,7 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
   const pattern = PATTERNS[ws.id % PATTERNS.length];
   const screen = screenMat(pattern, occupantColor ?? color, level);
   const isConsole = ws.kind === 'console';
+  const isSpot = ws.kind === 'spot'; // standing mark, no furniture
 
   return (
     <group position={[ws.x, 0, ws.z]} rotation={[0, ws.rotation, 0]}>
@@ -51,6 +53,8 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
           <mesh geometry={plane} material={screen} position={[0, 1.05, 0.05]} rotation={[-0.65, 0, 0]} scale={[1.05, 0.5, 1]} />
           <mesh geometry={box} material={M.dark()} position={[0, 1.04, 0.03]} rotation={[-0.65, 0, 0]} scale={[1.15, 0.58, 0.03]} />
         </group>
+      ) : isSpot ? null : ws.kind === 'gaming' ? (
+        <GamingDesk color={color} screen={screenMat('game', occupantColor ?? color, level)} />
       ) : ws.kind === 'host' ? (
         <HostDesk color={color} screen={screenMat('video', color, level)} />
       ) : ws.kind === 'edit' ? (
@@ -76,8 +80,8 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
       )}
       {/* chair (desk) or floor pad (console) at the seat */}
       <group position={[0, 0, SEAT_OFFSET]}>
-        {isConsole ? (
-          <mesh geometry={ring} material={neon(color, 1.4)} position={[0, 0.02, 0]} />
+        {isConsole || isSpot ? (
+          <mesh geometry={ring} material={neon(color, isSpot ? 2.4 : 1.4)} position={[0, 0.02, 0]} scale={isSpot ? 1.6 : 1} />
         ) : (
           <group>
             <mesh geometry={cyl} material={M.metal()} position={[0, 0.2, 0]} scale={[0.04, 0.4, 0.04]} />
@@ -88,7 +92,7 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
           </group>
         )}
       </group>
-      {level === 2 && <HoloReadout color={occupantColor ?? color} y={isConsole ? 1.75 : 1.75} />}
+      {level === 2 && !isSpot && <HoloReadout color={occupantColor ?? color} y={isConsole ? 1.75 : 1.75} />}
     </group>
   );
 }
@@ -168,6 +172,34 @@ function EditDesk({ color, left, right }: { color: string; left: THREE.Material;
       ))}
       <mesh geometry={box} material={M.dark()} position={[0, 0.775, 0.14]} scale={[0.5, 0.02, 0.16]} />
       <mesh geometry={box} material={M.dark()} position={[0.38, 0.775, 0.16]} scale={[0.12, 0.02, 0.16]} />
+    </group>
+  );
+}
+
+const curved = new THREE.CylinderGeometry(1.1, 1.1, 0.42, 24, 1, true, Math.PI - 0.55, 1.1);
+const headset = new THREE.TorusGeometry(0.1, 0.02, 6, 16, Math.PI);
+
+/** Gaming rig: ultrawide curved monitor, RGB underglow, headset, racing-style chair. */
+function GamingDesk({ color, screen }: { color: string; screen: THREE.Material }) {
+  return (
+    <group>
+      <mesh geometry={box} material={M.dark()} position={[0, 0.74, 0]} scale={[1.6, 0.05, 0.75]} />
+      <mesh geometry={box} material={neon(color, 2.4)} position={[0, 0.7, 0.37]} scale={[1.6, 0.03, 0.02]} />
+      <mesh geometry={box} material={neon('#25f4ee', 2.2)} position={[0, 0.7, -0.37]} scale={[1.6, 0.03, 0.02]} />
+      <mesh geometry={box} material={M.desk()} position={[-0.72, 0.36, 0]} scale={[0.08, 0.72, 0.66]} />
+      <mesh geometry={box} material={M.desk()} position={[0.72, 0.36, 0]} scale={[0.08, 0.72, 0.66]} />
+      {/* curved ultrawide: inner face shows the game */}
+      <group position={[0, 1.15, 0.85]}>
+        <mesh geometry={curved} material={screen} />
+      </group>
+      <mesh geometry={box} material={M.metal()} position={[0, 0.88, -0.22]} scale={[0.07, 0.24, 0.07]} />
+      {/* PC tower with RGB */}
+      <mesh geometry={box} material={M.dark()} position={[0.95, 0.35, -0.1]} scale={[0.26, 0.7, 0.55]} />
+      <mesh geometry={box} material={neon(color, 2.6)} position={[0.82, 0.35, -0.1]} scale={[0.01, 0.6, 0.45]} />
+      {/* keyboard + mouse + headset */}
+      <mesh geometry={box} material={neon(color, 1.2)} position={[-0.1, 0.775, 0.15]} scale={[0.55, 0.02, 0.16]} />
+      <mesh geometry={box} material={M.dark()} position={[0.35, 0.775, 0.17]} scale={[0.08, 0.025, 0.12]} />
+      <mesh geometry={headset} material={M.dark()} position={[-0.6, 0.86, -0.1]} />
     </group>
   );
 }

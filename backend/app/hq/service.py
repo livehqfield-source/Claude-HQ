@@ -32,7 +32,7 @@ def room_dict(room: Room) -> dict[str, Any]:
     return {
         "id": room.id, "slug": room.slug, "name": room.name, "purpose": room.purpose,
         "color": room.color, "accent_color": room.accent_color,
-        "x": room.x, "z": room.z, "width": room.width, "depth": room.depth,
+        "x": room.x, "y": room.y or 0.0, "z": room.z, "width": room.width, "depth": room.depth,
         "door_side": room.door_side, "extra_doors": list(room.extra_doors or []),
         "sort_order": room.sort_order,
         "workstations": [

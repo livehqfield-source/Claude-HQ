@@ -59,7 +59,7 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
 
   return (
     <group
-      position={[room.x, 0, room.z]}
+      position={[room.x, room.y ?? 0, room.z]}
       onClick={onClick}
       onDoubleClick={onDouble}
       onPointerOver={(e) => {

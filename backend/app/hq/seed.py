@@ -9,9 +9,12 @@ Floor plan (camera looks from the south-east, +x/+z):
  z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
  z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
  z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
- z=20               [YT STUDIO]
+ z=20   [YT CREATE]  [YT STUDIO]  [YT PUBLISH]
+                 ~~~ grand staircase down to the lower level (y=-1.8) ~~~
+ z=39   [TT POSTING] [TT STUDIO]  [TT GAMES]   (open plaza between the stairs and this row)
 
-Corridors run along z=-5 (top), z=15 (front) and x=+-6 (sides).
+Corridors run along z=-5 (top), z=15 (front), z=25 (landing), z=34 (lower level)
+and x=+-6 (sides, main level).
 """
 from __future__ import annotations
 
@@ -165,6 +168,74 @@ LAYOUT: list[dict] = [
             ("plant", 5.0, -4.0, 0, 1.0, {}),
         ],
     },
+    {
+        "slug": "youtube-creation", "name": "YouTube Creation", "color": "#ff6b3d", "accent_color": "#ffd84d",
+        "purpose": "Pre-production for YouTube: ideas, research, scripts, storyboards and thumbnail designs.",
+        "x": -11.5, "z": 20, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Script Desk 1", "desk", -2.6, 0.4, 0), ("Script Desk 2", "desk", 0.2, 0.4, 0),
+                         ("Thumbnail Design", "edit", -2.4, 3.0, 0), ("Research", "desk", 3.6, 0.6, H)],
+        "assets": [
+            ("idea_board", -2.9, -4.38, 0, 1.0, {"width": 3.6}),
+            ("wall_screen", 2.9, -4.38, 0, 1.0, {"width": 2.6, "pattern": "thumbs"}),
+            ("lounge", 2.4, 3.3, 0, 1.0, {}),
+            ("plant", -4.5, -3.8, 0, 1.0, {}),
+            ("plant", 4.5, -3.8, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "youtube-publisher", "name": "YouTube Publisher", "color": "#ff2e63", "accent_color": "#ffffff",
+        "purpose": "Getting videos out: uploads, titles, descriptions, SEO, scheduling and post-launch analytics.",
+        "x": 11.5, "z": 20, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Upload Desk", "edit", -2.4, 1.0, 0), ("SEO Desk", "desk", 0.6, 1.0, 0),
+                         ("Scheduler", "desk", -2.4, 3.4, 0), ("Analytics", "edit", 3.6, 0.6, H)],
+        "assets": [
+            ("schedule_board", -2.9, -4.38, 0, 1.0, {"width": 3.6}),
+            ("wall_screen", 2.9, -4.38, 0, 1.0, {"width": 2.6, "pattern": "analytics"}),
+            ("upload_tower", 3.4, -2.2, 0, 1.0, {}),
+            ("plant", 4.5, 3.8, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "tiktok-studio", "name": "TikTok Studio", "color": "#25f4ee", "accent_color": "#fe2c55",
+        "purpose": "Short-form filming: vertical videos, trends, dances and live streams.",
+        "x": 0, "y": -1.8, "z": 39, "width": 11, "depth": 9, "door_side": "n",
+        # the creator stands on the dance floor at (-1.6, 0.6) facing the phone rig
+        "workstations": [("Creator Spot", "spot", -1.6, -0.18, 0), ("Edit Bay", "edit", 3.4, 3.2, 0)],
+        "assets": [
+            ("dance_floor", -1.6, 0.6, 0, 1.0, {}),
+            ("ring_light", -1.6, -2.4, 3.14159, 1.0, {}),  # lights aimed at the creator spot
+            ("softbox", -4.2, -2.6, -2.46, 1.0, {}),
+            ("softbox", 1.2, -2.8, 2.45, 1.0, {}),
+            ("neon_note", -1.6, -4.38, 0, 1.0, {}),
+            ("phone_wall", 3.4, -4.38, 0, 1.0, {"width": 2.8}),
+        ],
+    },
+    {
+        "slug": "tiktok-posting", "name": "TikTok Posting", "color": "#fe2c55", "accent_color": "#25f4ee",
+        "purpose": "Captions, hashtags, trend research and scheduling posts across TikTok accounts.",
+        "x": -11.5, "y": -1.8, "z": 39, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Caption Desk", "desk", -2.6, 0.6, 0), ("Posting Desk", "edit", 0.4, 0.6, 0),
+                         ("Trends", "desk", -2.6, 3.2, 0)],
+        "assets": [
+            ("phone_wall", -2.9, -4.38, 0, 1.0, {"width": 3.6}),
+            ("schedule_board", 3.0, -4.38, 0, 1.0, {"width": 2.6}),
+            ("lounge", 2.6, 3.4, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "tiktok-games", "name": "TikTok Games", "color": "#b44dff", "accent_color": "#25f4ee",
+        "purpose": "Gaming content: playing, streaming and clipping game footage for TikTok.",
+        "x": 11.5, "y": -1.8, "z": 39, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Gaming Rig 1", "gaming", -2.8, 1.0, 0), ("Gaming Rig 2", "gaming", 0.2, 1.0, 0),
+                         ("Stream Desk", "gaming", -2.8, 3.4, 0)],
+        "assets": [
+            ("big_tv", 1.8, -4.38, 0, 1.0, {}),
+            ("lounge", 1.8, -2.4, 0, 1.0, {}),  # couch facing the TV
+            ("arcade_cabinet", -4.2, -3.6, 0, 1.0, {}),
+            ("arcade_cabinet", -3.0, -3.6, 0, 1.0, {}),
+            ("neon_note", -3.6, -4.38, 0, 0.8, {"text": "GG"}),
+        ],
+    },
 ]
 
 
@@ -175,7 +246,7 @@ RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen")
 def _build_room(spec: dict, order: int) -> Room:
     room = Room(
         slug=spec["slug"], name=spec["name"], purpose=spec["purpose"], color=spec["color"],
-        accent_color=spec["accent_color"], x=spec["x"], z=spec["z"], width=spec["width"],
+        accent_color=spec["accent_color"], x=spec["x"], y=spec.get("y", 0.0), z=spec["z"], width=spec["width"],
         depth=spec["depth"], door_side=spec["door_side"], extra_doors=list(spec.get("extra_doors", [])),
         sort_order=order,
     )
@@ -204,6 +275,9 @@ def seed_layout(db: Session) -> bool:
             db.add(_build_room(spec, order))
             changed = True
         else:
+            if (room.y or 0.0) != spec.get("y", 0.0):
+                room.y = spec.get("y", 0.0)  # floor level is layout-owned
+                changed = True
             if list(room.extra_doors or []) != list(spec.get("extra_doors", [])):
                 room.extra_doors = list(spec.get("extra_doors", []))  # doorways are layout-owned
                 changed = True

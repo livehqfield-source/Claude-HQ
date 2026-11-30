@@ -15,7 +15,8 @@ def test_layout_is_seeded_with_all_rooms(client):
     rooms = client.get("/api/hq/rooms").json()
     slugs = [r["slug"] for r in rooms]
     assert slugs == ["dna-lab", "war-room", "brain-room", "temporal-room", "dream-chamber",
-                     "breeding-arena", "open-office", "vault", "youtube-studio"]
+                     "breeding-arena", "open-office", "vault", "youtube-studio",
+                     "youtube-creation", "youtube-publisher", "tiktok-studio", "tiktok-posting", "tiktok-games"]
     office = next(r for r in rooms if r["slug"] == "open-office")
     assert len(office["workstations"]) == 16
     assert all(r["assets"] for r in rooms)
@@ -76,7 +77,7 @@ def test_occupied_workstation_conflict(client):
 def test_websocket_receives_snapshot_and_live_updates(client):
     with client.websocket_connect("/api/hq/ws") as ws:
         snap = ws.receive_json()
-        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 9
+        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 14
         client.post("/api/hq/agents", json={"name": "Echo"})
         m1, m2 = ws.receive_json(), ws.receive_json()
         assert m1["type"] == "agent.upsert" and m1["agent"]["name"] == "Echo"
@@ -152,3 +153,10 @@ def test_old_database_is_upgraded_with_office_front_door(tmp_path):
         assert rooms["open-office"]["extra_doors"] == ["s"]
         assert rooms["youtube-studio"]["extra_doors"] == []
         assert [a["name"] for a in c.get("/api/hq/agents").json()] == ["Keeper"]
+
+
+def test_tiktok_level_is_lower(client):
+    rooms = {r["slug"]: r for r in client.get("/api/hq/rooms").json()}
+    assert rooms["tiktok-studio"]["y"] < 0 == rooms["youtube-studio"]["y"]
+    a = client.post("/api/hq/agents", json={"name": "Tok", "room_slug": "tiktok-games"}).json()
+    assert a["position"]["room_id"] == rooms["tiktok-games"]["id"] and a["position"]["workstation_id"]

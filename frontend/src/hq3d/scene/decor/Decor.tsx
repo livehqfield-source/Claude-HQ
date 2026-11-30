@@ -5,6 +5,7 @@ import type { HQAsset } from '../../types';
 import { M, glass, holo, holoWire, neon, surface } from '../materials';
 import { screenTexture, textSignTexture } from '../textures';
 import { ChannelWall } from './ChannelWall';
+import { ArcadeCabinet, BigTV, DanceFloor, IdeaBoard, NeonNote, PhoneWall, ScheduleBoard, UploadTower } from './Creator';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 28);
@@ -707,6 +708,14 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   softbox: Softbox,
   podcast_table: PodcastTable,
   play_awards: PlayAwards,
+  idea_board: (p) => <IdeaBoard props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  schedule_board: (p) => <ScheduleBoard props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  upload_tower: (p) => <UploadTower props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  dance_floor: (p) => <DanceFloor props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  phone_wall: (p) => <PhoneWall props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  arcade_cabinet: (p) => <ArcadeCabinet props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  big_tv: (p) => <BigTV props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  neon_note: (p) => <NeonNote props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
   channel_wall: ({ asset, color, roomSlug }) => (
     <ChannelWall width={Number(asset.props.width ?? 4)} color={color} roomSlug={roomSlug} />
   ),

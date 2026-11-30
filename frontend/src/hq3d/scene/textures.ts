@@ -251,6 +251,86 @@ export function screenTexture(pattern: string, color: string): THREE.CanvasTextu
       g.stroke();
       break;
     }
+    case 'game': {
+      // side-scrolling game scene: sky, hills, platforms, player, coins, HUD bar
+      g.shadowBlur = 0;
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#2b1055');
+      sky.addColorStop(1, '#7597de');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#1b3a2a';
+      for (let x = 0; x < W; x += 90) {
+        g.beginPath();
+        g.arc(x + 45, H, 70 + rnd() * 30, Math.PI, 0);
+        g.fill();
+      }
+      g.fillStyle = '#c96f2b';
+      for (let i = 0; i < 4; i++) g.fillRect(40 + i * 120, H - 70 - (i % 2) * 50, 80, 14);
+      g.fillStyle = '#ffd84d';
+      for (let i = 0; i < 6; i++) {
+        g.beginPath();
+        g.arc(70 + i * 75, 70 + (i % 3) * 18, 7, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillStyle = color;
+      g.fillRect(150, H - 104, 22, 30);
+      g.fillStyle = 'rgba(0,0,0,0.55)';
+      g.fillRect(0, 0, W, 22);
+      g.fillStyle = '#3dff8f';
+      g.fillRect(8, 7, 120 + rnd() * 60, 8);
+      g.fillStyle = '#ff5c7a';
+      g.fillRect(W - 140, 7, 100, 8);
+      break;
+    }
+    case 'calendar': {
+      // month grid with coloured scheduled-post blocks
+      g.shadowBlur = 0;
+      g.fillStyle = '#0a0f1e';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = color;
+      g.fillRect(0, 0, W, 26);
+      const cw = W / 7, ch = (H - 30) / 5;
+      g.strokeStyle = 'rgba(255,255,255,0.15)';
+      g.lineWidth = 1;
+      const tags = ['#ff5c7a', '#25f4ee', '#ffd84d', '#3dff8f', '#b44dff'];
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 7; c++) {
+          const x = c * cw, y = 30 + r * ch;
+          g.strokeRect(x + 1, y + 1, cw - 2, ch - 2);
+          if (rnd() > 0.45) {
+            g.fillStyle = tags[Math.floor(rnd() * tags.length)];
+            g.globalAlpha = 0.85;
+            g.fillRect(x + 6, y + 10, cw - 12, 10);
+            if (rnd() > 0.6) g.fillRect(x + 6, y + 24, (cw - 12) * 0.7, 10);
+            g.globalAlpha = 1;
+          }
+        }
+      }
+      break;
+    }
+    case 'shorts': {
+      // vertical short-form video: gradient scene, side action icons, caption lines
+      g.shadowBlur = 0;
+      const bgc = g.createLinearGradient(0, 0, W, H);
+      bgc.addColorStop(0, color);
+      bgc.addColorStop(1, '#0b0b16');
+      g.fillStyle = bgc;
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(255,255,255,0.85)';
+      g.beginPath();
+      g.arc(W * 0.45, H * 0.42, H * 0.16, 0, Math.PI * 2);
+      g.fill();
+      g.fillRect(W * 0.3, H * 0.6, W * 0.3, H * 0.25);
+      for (let i = 0; i < 4; i++) {
+        g.beginPath();
+        g.arc(W * 0.88, H * 0.35 + i * H * 0.14, 12, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillRect(16, H - 40, W * 0.55, 8);
+      g.fillRect(16, H - 24, W * 0.35, 8);
+      break;
+    }
     default: {
       // code / text lines
       g.shadowBlur = 4;

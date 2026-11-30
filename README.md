@@ -96,6 +96,14 @@ secret; rotating the secret means reconnecting).
 | Open Office | cyan/blue | day-to-day operations (centre) |
 | Vault | violet | secure storage |
 | YouTube Studio | YouTube red/white | filming set, editing bays, podcast table (front of the building) |
+| YouTube Creation | orange/gold | ideas, scripts, storyboards, thumbnail design |
+| YouTube Publisher | red/white | uploads, SEO, scheduling, analytics |
+| TikTok Studio | TikTok cyan/pink | dance floor, vertical phone rig (lower level) |
+| TikTok Posting | pink/cyan | phone wall, captions and post scheduling (lower level) |
+| TikTok Games | violet/cyan | gaming rigs, arcade cabinets, big TV (lower level) |
+
+Rooms can sit on different floor levels (`Room.y`). Each lower level gets its own platform
+and a grand staircase from the level above; agents and Walk mode follow the stairs.
 
 The layout (room footprints, doors, workstations and decor) is persisted in the database
 and seeded once from `backend/app/hq/seed.py`. The frontend renders whatever the backend

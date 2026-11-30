@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
-import { fullRoute, seatPosition, type P2 } from '../layout';
+import { fullRoute, heightAt, seatPosition, type P2 } from '../layout';
 import { roomById, useHQ } from '../store';
 import type { HQAgent, HQRoom } from '../types';
 import { holo, neon, surface } from './materials';
@@ -32,7 +32,7 @@ function target(agent: HQAgent, rooms: HQRoom[]): { room?: HQRoom; pos: P2; yaw:
   const ws = p.workstation_id ? room.workstations.find((w) => w.id === p.workstation_id) : undefined;
   if (ws) {
     const s = seatPosition(room, ws);
-    return { room, pos: s.pos, yaw: s.yaw, seated: ws.kind !== 'console' };
+    return { room, pos: s.pos, yaw: s.yaw, seated: ws.kind !== 'console' && ws.kind !== 'spot' };
   }
   // standing spot: face the room centre
   const pos: P2 = [room.x + p.x, room.z + p.z];
@@ -115,7 +115,7 @@ function AgentImpl({ agent, rooms }: Props) {
     const seated = !walking && !!tgt?.seated;
     s.sit = THREE.MathUtils.damp(s.sit, seated ? 1 : 0, 8, dt);
 
-    root.current.position.set(s.pos.x, 0, s.pos.y);
+    root.current.position.set(s.pos.x, heightAt(rooms, s.pos.x, s.pos.y), s.pos.y);
     root.current.rotation.y = s.yaw;
 
     // --- pose
