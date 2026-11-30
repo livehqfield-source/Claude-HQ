@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { HQAsset } from '../../types';
 import { M, glass, holo, holoWire, neon, surface } from '../materials';
 import { screenTexture, textSignTexture } from '../textures';
+import { ChannelWall } from './ChannelWall';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 28);
@@ -26,6 +27,7 @@ interface DecorProps {
   accent: string;
   /** 0..1 how busy the room is: drives animation speed / brightness */
   activity: number;
+  roomSlug?: string;
 }
 
 function Spin({ speed = 0.5, axis = 'y', children, ...rest }: { speed?: number; axis?: 'x' | 'y' | 'z'; children: ReactNode } & JSX.IntrinsicElements['group']) {
@@ -705,6 +707,9 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   softbox: Softbox,
   podcast_table: PodcastTable,
   play_awards: PlayAwards,
+  channel_wall: ({ asset, color, roomSlug }) => (
+    <ChannelWall width={Number(asset.props.width ?? 4)} color={color} roomSlug={roomSlug} />
+  ),
 };
 
 export function Decor(props: DecorProps) {

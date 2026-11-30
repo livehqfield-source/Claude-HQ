@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom } from './types';
+import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom, HQYouTubeState } from './types';
 
 export type ConnectionState = 'connecting' | 'open' | 'closed';
 
@@ -10,6 +10,7 @@ interface HQState {
   agents: Record<number, HQAgent>;
   activities: Record<number, HQActivity>;
   events: HQEvent[];
+  youtube: HQYouTubeState;
 
   hoveredRoom: string | null;
   selectedRoom: string | null;
@@ -43,6 +44,7 @@ export const useHQ = create<HQState>((set) => ({
   agents: {},
   activities: {},
   events: [],
+  youtube: { api_key_configured: false, channels: [] },
   hoveredRoom: null,
   selectedRoom: null,
   enteredRoom: null,
@@ -65,6 +67,7 @@ export const useHQ = create<HQState>((set) => ({
             agents: Object.fromEntries(d.agents.map((a) => [a.id, a])),
             activities: Object.fromEntries(d.activities.map((a) => [a.id, a])),
             events: d.events.slice(-MAX_EVENTS),
+            ...(d.youtube ? { youtube: d.youtube } : {}),
           };
         }
         case 'agent.upsert':
@@ -79,6 +82,8 @@ export const useHQ = create<HQState>((set) => ({
         case 'event.new':
           if (s.events.some((e) => e.id === m.event.id)) return {};
           return { events: [...s.events, m.event].slice(-MAX_EVENTS) };
+        case 'youtube.state':
+          return { youtube: m.youtube };
         default:
           return {};
       }

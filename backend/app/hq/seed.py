@@ -160,7 +160,7 @@ LAYOUT: list[dict] = [
             ("softbox", -1.7, -2.8, 2.55, 1.0, {}),
             ("softbox", -1.7, 3.3, 0.61, 1.0, {}),
             ("podcast_table", 2.4, -2.2, 0, 1.0, {}),
-            ("wall_screen", -3.2, -4.38, 0, 1.0, {"width": 3.2, "pattern": "thumbs"}),
+            ("channel_wall", -3.15, -4.36, 0, 1.0, {"width": 4.1}),  # live channel cards
             ("play_awards", 3.3, -4.4, 0, 1.0, {}),
             ("plant", 5.0, -4.0, 0, 1.0, {}),
         ],
@@ -169,7 +169,7 @@ LAYOUT: list[dict] = [
 
 
 # Assets removed from the floor plan after it shipped (room slug, asset kind).
-RETIRED_ASSETS = [("open-office", "entrance")]
+RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen")]
 
 
 def _build_room(spec: dict, order: int) -> Room:
@@ -203,9 +203,17 @@ def seed_layout(db: Session) -> bool:
         if room is None:
             db.add(_build_room(spec, order))
             changed = True
-        elif list(room.extra_doors or []) != list(spec.get("extra_doors", [])):
-            room.extra_doors = list(spec.get("extra_doors", []))  # doorways are layout-owned
-            changed = True
+        else:
+            if list(room.extra_doors or []) != list(spec.get("extra_doors", [])):
+                room.extra_doors = list(spec.get("extra_doors", []))  # doorways are layout-owned
+                changed = True
+            # decor kinds added to a room after it was created
+            have = {a.kind for a in room.assets}
+            retired = {k for s_, k in RETIRED_ASSETS if s_ == room.slug}
+            for kind, x, z, rot, scale, props in spec["assets"]:
+                if kind not in have and kind not in retired:
+                    room.assets.append(RoomAsset(kind=kind, x=x, z=z, rotation=rot, scale=scale, props=props))
+                    changed = True
     for slug, kind in RETIRED_ASSETS:
         room = db.scalar(select(Room).where(Room.slug == slug))
         if room is None:

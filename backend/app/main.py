@@ -20,6 +20,7 @@ from .hq.realtime import Broadcaster
 from .hq.router import router as hq_router
 from .hq.seed import seed_layout
 from .hq.watchdog import offline_watchdog
+from .hq import youtube
 
 
 def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[float] = None) -> FastAPI:
@@ -34,11 +35,13 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
         upgrade_schema(engine)
         with Session() as db:
             seed_layout(db)
-        task = None
+        tasks = []
         if agent_timeout_s > 0:
-            task = asyncio.create_task(offline_watchdog(app, agent_timeout_s))
+            tasks.append(asyncio.create_task(offline_watchdog(app, agent_timeout_s)))
+        tasks.append(asyncio.create_task(
+            youtube.refresher(app, float(os.environ.get("YOUTUBE_REFRESH_MIN", "30")))))
         yield
-        if task:
+        for task in tasks:
             task.cancel()
             with suppress(asyncio.CancelledError):
                 await task
@@ -52,6 +55,7 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
         CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
     )
     app.include_router(hq_router)
+    app.include_router(youtube.router)
 
     @app.get("/api/health")
     def health():

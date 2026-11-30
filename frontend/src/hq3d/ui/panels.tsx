@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { hqApi } from '../api';
 import { activityScore, roomById, roomBySlug, useHQ } from '../store';
+import { fmtCount } from '../scene/decor/ChannelWall';
 import type { HQActivity, HQAgent, HQEvent, HQRoom } from '../types';
 
 const STATUS_COLOR: Record<string, string> = { working: '#3dff8f', idle: '#ffc94d', offline: '#6b7280' };
@@ -222,6 +223,8 @@ export function RoomPanel() {
           {room.workstations.length} workstations · {freeSeats} free
         </span>
       </div>
+
+      {room.slug === 'youtube-studio' && <YouTubeChannels />}
 
       <section>
         <h4>
@@ -515,5 +518,54 @@ export function WalkHint() {
         <small>Arrows / WASD to walk · Shift to run · drag to rotate · Esc to stop</small>
       </div>
     </div>
+  );
+}
+
+// --------------------------------------------------------------------------- youtube channels
+
+function YouTubeChannels() {
+  const { channels, api_key_configured } = useHQ((s) => s.youtube);
+  const { error, busy, run } = useAction();
+  const [value, setValue] = useState('');
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!value.trim()) return;
+    run(async () => {
+      await hqApi.addChannel(value.trim());
+      setValue('');
+    });
+  };
+  return (
+    <section>
+      <h4>
+        Your channels <span className="hq-muted">{channels.length}</span>
+      </h4>
+      {channels.length === 0 && <p className="hq-empty">Add a channel and it appears on the studio wall.</p>}
+      <ul className="hq-yt-list">
+        {channels.map((c) => (
+          <li key={c.id}>
+            {c.thumbnail_url ? <img src={c.thumbnail_url} alt="" referrerPolicy="no-referrer" /> : <span className="ph">{c.title.replace('@', '').slice(0, 1).toUpperCase()}</span>}
+            <div>
+              <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>
+              <small>
+                {c.subscriber_count != null ? `${fmtCount(c.subscriber_count)} subscribers · ${fmtCount(c.video_count)} videos` : c.sync_error || c.handle}
+              </small>
+            </div>
+            <button title="Remove from wall" disabled={busy} onClick={() => run(() => hqApi.removeChannel(c.id))}>×</button>
+          </li>
+        ))}
+      </ul>
+      <form className="hq-form-inline" onSubmit={add}>
+        <input placeholder="Channel link or @handle" value={value} onChange={(e) => setValue(e.target.value)} />
+        <button className="hq-btn" disabled={busy || !value.trim()}>Add</button>
+        {channels.length > 0 && api_key_configured && (
+          <button type="button" className="hq-btn ghost" disabled={busy} title="Refresh stats" onClick={() => run(() => hqApi.refreshChannels())}>↻</button>
+        )}
+      </form>
+      {!api_key_configured && (
+        <p className="hq-yt-hint">Live subscriber, view and video counts need a YouTube API key on the server (YOUTUBE_API_KEY).</p>
+      )}
+      {error && <p className="hq-error">{error}</p>}
+    </section>
   );
 }

@@ -90,7 +90,7 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
         );
       })}
       {room.assets.map((a) => (
-        <Decor key={a.id} asset={a} color={color} accent={accent} activity={activity} />
+        <Decor key={a.id} asset={a} color={color} accent={accent} activity={activity} roomSlug={room.slug} />
       ))}
 
       {/* room light: brighter with live activity */}
@@ -102,9 +102,12 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
         decay={1.6}
       />
 
-      <Billboard position={[0, WALL_H + 0.95, -d / 2 + 0.6]}>
-        <mesh geometry={plane} material={signMat} scale={[signW, signW * (192 / 1024), 1]} />
-      </Billboard>
+      {/* floating name sign (hidden while you're inside: the top bar names the room) */}
+      {!entered && (
+        <Billboard position={[0, WALL_H + 0.95, -d / 2 + 0.6]}>
+          <mesh geometry={plane} material={signMat} scale={[signW, signW * (192 / 1024), 1]} />
+        </Billboard>
+      )}
     </group>
   );
 }

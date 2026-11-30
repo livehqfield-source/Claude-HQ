@@ -1,4 +1,4 @@
-import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQSnapshot } from './types';
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQSnapshot, HQYouTubeState } from './types';
 
 const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
 
@@ -35,6 +35,9 @@ export const hqApi = {
     req<HQActivity>('/activities', json('POST', body)),
   updateActivity: (id: number, body: Partial<{ title: string; detail: string; status: ActivityStatus; progress: number; agent_id: number }>) =>
     req<HQActivity>(`/activities/${id}`, json('PATCH', body)),
+  addChannel: (channel: string) => req<HQYouTubeState>('/youtube/channels', json('POST', { channel })),
+  removeChannel: (id: number) => req<HQYouTubeState>(`/youtube/channels/${id}`, { method: 'DELETE' }),
+  refreshChannels: () => req<HQYouTubeState>('/youtube/refresh', { method: 'POST' }),
 };
 
 export function socketUrl(): string {

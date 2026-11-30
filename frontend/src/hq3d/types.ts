@@ -84,11 +84,40 @@ export interface HQEvent {
   created_at: string | null;
 }
 
+export interface HQYouTubeVideo {
+  id: string;
+  title: string;
+  thumbnail_url: string;
+  published_at: string | null;
+}
+
+export interface HQYouTubeChannel {
+  id: number;
+  query: string;
+  channel_id: string | null;
+  title: string;
+  handle: string;
+  thumbnail_url: string;
+  subscriber_count: number | null;
+  view_count: number | null;
+  video_count: number | null;
+  latest_videos: HQYouTubeVideo[];
+  url: string;
+  last_synced_at: string | null;
+  sync_error: string;
+}
+
+export interface HQYouTubeState {
+  api_key_configured: boolean;
+  channels: HQYouTubeChannel[];
+}
+
 export interface HQSnapshot {
   rooms: HQRoom[];
   agents: HQAgent[];
   activities: HQActivity[];
   events: HQEvent[];
+  youtube?: HQYouTubeState;
   server_time: string;
 }
 
@@ -98,4 +127,5 @@ export type HQMessage =
   | { type: 'agent.delete'; agent_id: number }
   | { type: 'activity.upsert'; activity: HQActivity }
   | { type: 'event.new'; event: HQEvent }
+  | { type: 'youtube.state'; youtube: HQYouTubeState }
   | { type: 'pong' };

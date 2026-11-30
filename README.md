@@ -42,6 +42,15 @@ and the SQLite database resets on every restart/redeploy. For persistent data, e
 attach a disk at `/app/data` on a paid plan, or set `HQ_DATABASE_URL` to a Postgres URL
 (add `psycopg[binary]` to `backend/requirements.txt`).
 
+### YouTube channel wall
+
+Add your channels in the YouTube Studio's side panel by pasting a channel link or @handle.
+When you enter the studio, they appear on its back wall. For live subscriber, view and video
+counts plus the latest uploads, set `YOUTUBE_API_KEY` on the server (Render: service →
+**Environment** → add variable). Get a key from Google Cloud Console: enable **YouTube Data
+API v3**, then **Credentials → Create API key**. Stats refresh every `YOUTUBE_REFRESH_MIN`
+minutes (default 30). Without a key, channels are listed by name only.
+
 ## The building
 
 | Room | Neon | Purpose |

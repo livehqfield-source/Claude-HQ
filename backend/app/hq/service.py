@@ -7,6 +7,7 @@ from typing import Any, Iterable, Optional
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from . import youtube
 from .models import Agent, AgentPosition, Room, RoomActivity, RoomEvent, Workstation, utcnow
 
 DEFAULT_ROOM = "open-office"
@@ -153,6 +154,7 @@ def snapshot(db: Session) -> dict[str, Any]:
         "agents": [agent_dict(a) for a in load_agents(db)],
         "activities": [activity_dict(a) for a in open_acts + recent_done],
         "events": [event_dict(e) for e in load_events(db, limit=150)],
+        "youtube": youtube.state(db),
         "server_time": _iso(utcnow()),
     }
 
