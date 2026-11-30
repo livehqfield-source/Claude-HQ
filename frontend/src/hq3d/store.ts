@@ -16,6 +16,9 @@ interface HQState {
   enteredRoom: string | null;
   selectedAgent: number | null;
   showLabels: boolean;
+  /** Walk mode: the user steers their own avatar with the keyboard. */
+  walkMode: boolean;
+  playerRoom: string | null;
   /** Incremented whenever the camera should fly somewhere (overview / room). */
   cameraNonce: number;
 
@@ -27,6 +30,8 @@ interface HQState {
   overview: () => void;
   selectAgent: (id: number | null) => void;
   toggleLabels: () => void;
+  setWalkMode: (on: boolean) => void;
+  setPlayerRoom: (slug: string | null) => void;
 }
 
 const MAX_EVENTS = 300;
@@ -43,6 +48,8 @@ export const useHQ = create<HQState>((set) => ({
   enteredRoom: null,
   selectedAgent: null,
   showLabels: true,
+  walkMode: false,
+  playerRoom: null,
   cameraNonce: 0,
 
   setConnection: (connection) => set({ connection }),
@@ -79,10 +86,20 @@ export const useHQ = create<HQState>((set) => ({
 
   hoverRoom: (hoveredRoom) => set({ hoveredRoom }),
   selectRoom: (selectedRoom) => set({ selectedRoom }),
-  enterRoom: (slug) => set((s) => ({ selectedRoom: slug, enteredRoom: slug, cameraNonce: s.cameraNonce + 1 })),
+  enterRoom: (slug) =>
+    set((s) => (s.walkMode ? { selectedRoom: slug } : { selectedRoom: slug, enteredRoom: slug, cameraNonce: s.cameraNonce + 1 })),
   overview: () => set((s) => ({ enteredRoom: null, cameraNonce: s.cameraNonce + 1 })),
   selectAgent: (selectedAgent) => set({ selectedAgent }),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
+  setWalkMode: (on) =>
+    set((s) =>
+      on
+        ? { walkMode: true, selectedAgent: null }
+        : { walkMode: false, playerRoom: null, enteredRoom: null, cameraNonce: s.cameraNonce + 1 },
+    ),
+  // Walking into a room "enters" it (walls cut away, panel opens) without a camera flight.
+  setPlayerRoom: (slug) =>
+    set((s) => ({ playerRoom: slug, enteredRoom: slug, selectedRoom: slug ?? s.selectedRoom })),
 }));
 
 // ---- derived helpers (pure, usable inside selectors / components)

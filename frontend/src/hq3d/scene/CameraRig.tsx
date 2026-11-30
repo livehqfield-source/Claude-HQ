@@ -4,6 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { buildingBounds } from '../layout';
+import { playerState } from './Player';
 import { roomBySlug, useHQ } from '../store';
 import type { HQRoom } from '../types';
 
@@ -26,6 +27,8 @@ export function CameraRig({ rooms }: { rooms: HQRoom[] }) {
   const flight = useRef<{ goal: Goal; t0: number; target: THREE.Vector3; dir: THREE.Vector3; zoom: number } | null>(null);
   const nonce = useHQ((s) => s.cameraNonce);
   const entered = useHQ((s) => s.enteredRoom);
+  const walkMode = useHQ((s) => s.walkMode);
+  const walkZoom = useRef<number | null>(null);
   const initialised = useRef(false);
 
   const computeGoal = (): Goal => {
@@ -64,28 +67,59 @@ export function CameraRig({ rooms }: { rooms: HQRoom[] }) {
       controls.current.update();
       return;
     }
+    if (useHQ.getState().walkMode) return; // the follow camera owns the view while walking
     goal.current = g;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rooms, nonce]);
 
+  // Entering walk mode: drop any flight and ease in closer to the character.
+  useEffect(() => {
+    if (!walkMode) return;
+    goal.current = null;
+    flight.current = null;
+    walkZoom.current = Math.min(size.width, size.height) / 16;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walkMode]);
+
   // Keep the overview framed when the window is resized (only while in overview).
   useEffect(() => {
-    if (initialised.current && !entered) goal.current = computeGoal();
+    if (initialised.current && !entered && !useHQ.getState().walkMode) goal.current = computeGoal();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.width, size.height]);
 
   useEffect(() => {
     const c = controls.current;
-    const cancel = () => (goal.current = null);
+    const cancel = () => {
+      goal.current = null;
+      walkZoom.current = null; // user zoomed/rotated: respect it
+    };
     c.addEventListener('start', cancel);
     return () => c.removeEventListener('start', cancel);
   }, []);
 
-  useFrame(({ clock }) => {
-    const g = goal.current;
-    if (!g) return;
+  useFrame(({ clock }, dt) => {
     const c = controls.current;
     const cam = c.object as THREE.OrthographicCamera;
+
+    if (useHQ.getState().walkMode && playerState.active) {
+      // Follow the player: slide the orbit target, keep the user's rotation/zoom.
+      const k = 1 - Math.exp(-8 * Math.min(dt, 0.1));
+      const offset = cam.position.clone().sub(c.target);
+      c.target.x += (playerState.pos.x - c.target.x) * k;
+      c.target.z += (playerState.pos.y - c.target.z) * k;
+      c.target.y += (0.8 - c.target.y) * k;
+      cam.position.copy(c.target).add(offset);
+      if (walkZoom.current !== null) {
+        cam.zoom += (walkZoom.current - cam.zoom) * (1 - Math.exp(-4 * Math.min(dt, 0.1)));
+        if (Math.abs(cam.zoom - walkZoom.current) < 0.05) walkZoom.current = null;
+        cam.updateProjectionMatrix();
+      }
+      c.update();
+      return;
+    }
+
+    const g = goal.current;
+    if (!g) return;
     if (!flight.current || flight.current.goal !== g) {
       flight.current = {
         goal: g,
@@ -123,7 +157,8 @@ export function CameraRig({ rooms }: { rooms: HQRoom[] }) {
         maxZoom={160}
         minPolarAngle={0.25}
         maxPolarAngle={Math.PI / 2.3}
-        zoomToCursor
+        zoomToCursor={!walkMode}
+        enablePan={!walkMode}
         screenSpacePanning
       />
     </>

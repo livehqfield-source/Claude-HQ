@@ -8,6 +8,7 @@ import type { HQAgent } from '../types';
 import { Agent } from './Agent';
 import { Building } from './Building';
 import { CameraRig } from './CameraRig';
+import { Player } from './Player';
 import { Room } from './Room';
 import { fontsReady } from './textures';
 
@@ -18,6 +19,7 @@ export function Scene() {
   const agents = useHQ((s) => s.agents);
   const activities = useHQ((s) => s.activities);
   const events = useHQ((s) => s.events);
+  const walkMode = useHQ((s) => s.walkMode);
   const [dpr, setDpr] = useState(1.5);
   const [fx, setFx] = useState(true);
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -62,7 +64,7 @@ export function Scene() {
       onPointerMissed={() => {
         const s = useHQ.getState();
         s.selectAgent(null);
-        if (!s.enteredRoom) s.selectRoom(null);
+        if (!s.enteredRoom && !s.walkMode) s.selectRoom(null);
       }}
     >
       <PerformanceMonitor
@@ -86,6 +88,7 @@ export function Scene() {
         {agentList.map((a) => (
           <Agent key={a.id} agent={a} rooms={rooms} />
         ))}
+        {walkMode && rooms.length > 0 && <Player rooms={rooms} />}
       </Suspense>
 
       {fx && (

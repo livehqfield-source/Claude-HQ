@@ -80,3 +80,52 @@ export function buildingBounds(rooms: HQRoom[]) {
   if (!isFinite(minX)) return { minX: -16, maxX: 16, minZ: -15, maxZ: 15, cx: 0, cz: 0, w: 32, d: 30 };
   return { minX, maxX, minZ, maxZ, cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, w: maxX - minX, d: maxZ - minZ };
 }
+
+// ---------------------------------------------------------------- walking / collision
+
+export interface Box { minX: number; maxX: number; minZ: number; maxZ: number }
+
+/** Axis-aligned boxes for every wall segment, leaving a gap at each room's door. */
+export function wallBoxes(rooms: HQRoom[]): Box[] {
+  const out: Box[] = [];
+  const gap = DOOR_W / 2 - 0.08; // door posts narrow the opening slightly
+  for (const r of rooms) {
+    const x0 = r.x - r.width / 2, x1 = r.x + r.width / 2;
+    const z0 = r.z - r.depth / 2, z1 = r.z + r.depth / 2;
+    const T = WALL_T + 0.04;
+    const horiz = (z: number, door: boolean) => {
+      const zz = { minZ: z - T / 2, maxZ: z + T / 2 };
+      if (!door) out.push({ minX: x0, maxX: x1, ...zz });
+      else {
+        out.push({ minX: x0, maxX: r.x - gap, ...zz });
+        out.push({ minX: r.x + gap, maxX: x1, ...zz });
+      }
+    };
+    const vert = (x: number, door: boolean) => {
+      const xx = { minX: x - T / 2, maxX: x + T / 2 };
+      if (!door) out.push({ minZ: z0, maxZ: z1, ...xx });
+      else {
+        out.push({ minZ: z0, maxZ: r.z - gap, ...xx });
+        out.push({ minZ: r.z + gap, maxZ: z1, ...xx });
+      }
+    };
+    horiz(z0 + WALL_T / 2, r.door_side === 'n');
+    horiz(z1 - WALL_T / 2, r.door_side === 's');
+    vert(x0 + WALL_T / 2, r.door_side === 'w');
+    vert(x1 - WALL_T / 2, r.door_side === 'e');
+  }
+  return out;
+}
+
+export function circleHitsBox(x: number, z: number, radius: number, b: Box): boolean {
+  const cx = Math.max(b.minX, Math.min(x, b.maxX));
+  const cz = Math.max(b.minZ, Math.min(z, b.maxZ));
+  return (x - cx) ** 2 + (z - cz) ** 2 < radius * radius;
+}
+
+/** The room whose interior contains a world point, if any. */
+export function roomAt(rooms: HQRoom[], x: number, z: number): HQRoom | undefined {
+  return rooms.find(
+    (r) => Math.abs(x - r.x) < r.width / 2 - WALL_T && Math.abs(z - r.z) < r.depth / 2 - WALL_T,
+  );
+}

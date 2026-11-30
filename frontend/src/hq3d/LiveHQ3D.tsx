@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Scene } from './scene/Scene';
 import { useHQ } from './store';
-import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar } from './ui/panels';
+import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar, WalkHint } from './ui/panels';
 import { useHQSocket } from './useHQSocket';
 import './hq3d.css';
 
@@ -22,6 +22,7 @@ export function LiveHQ3D() {
       if (e.key !== 'Escape' || (e.target as HTMLElement)?.tagName === 'INPUT') return;
       const s = useHQ.getState();
       if (s.selectedAgent != null) s.selectAgent(null);
+      else if (s.walkMode) s.setWalkMode(false);
       else if (s.enteredRoom) s.overview();
       else s.selectRoom(null);
     };
@@ -37,6 +38,7 @@ export function LiveHQ3D() {
       <RoomPanel />
       <AgentPanel />
       <EventTicker />
+      <WalkHint />
       {loaded && agentCount === 0 && (
         <div className="hq-onboard hq-panel">
           <b>The HQ is empty.</b> Agents appear here when they register with the backend

@@ -48,6 +48,7 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
   const activities = useHQ((s) => s.activities);
   const entered = useHQ((s) => s.enteredRoom);
   const showLabels = useHQ((s) => s.showLabels);
+  const walkMode = useHQ((s) => s.walkMode);
   const rooms = useHQ((s) => s.rooms);
   const list = Object.values(agents);
   const working = list.filter((a) => a.status === 'working').length;
@@ -75,12 +76,21 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
         </span>
       </div>
       <div className="hq-actions">
-        {entered && (
+        {walkMode ? (
+          <button className="hq-btn walk on" onClick={() => useHQ.getState().setWalkMode(false)}>
+            ■ Stop walking
+          </button>
+        ) : (
+          <button className="hq-btn walk" onClick={() => useHQ.getState().setWalkMode(true)} title="Walk around with the arrow keys">
+            🚶 Walk
+          </button>
+        )}
+        {entered && !walkMode && (
           <button className="hq-btn" onClick={() => useHQ.getState().overview()}>
             ⤺ Building overview
           </button>
         )}
-        {!entered && (
+        {!entered && !walkMode && (
           <button className="hq-btn ghost" onClick={() => useHQ.getState().overview()} title="Reset camera">
             ⌂ Overview
           </button>
@@ -158,6 +168,7 @@ export function RoomPanel() {
   const activities = useHQ((s) => s.activities);
   const events = useHQ((s) => s.events);
   const entered = useHQ((s) => s.enteredRoom);
+  const walkMode = useHQ((s) => s.walkMode);
   const room = roomBySlug(rooms, slug);
   const { error, busy, run } = useAction();
   const [taskTitle, setTaskTitle] = useState('');
@@ -196,7 +207,9 @@ export function RoomPanel() {
         <p>{room.purpose}</p>
       </div>
       <div className="hq-row">
-        {isIn ? (
+        {walkMode ? (
+          <span className="hq-muted">{isIn ? 'You are in this room' : 'Walk through the door to enter'}</span>
+        ) : isIn ? (
           <button className="hq-btn" onClick={() => useHQ.getState().overview()}>
             ⤺ Exit room
           </button>
@@ -475,6 +488,32 @@ export function EventTicker() {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// --------------------------------------------------------------------------- walk controls hint
+
+export function WalkHint() {
+  const walkMode = useHQ((s) => s.walkMode);
+  const playerRoom = useHQ((s) => s.playerRoom);
+  const rooms = useHQ((s) => s.rooms);
+  if (!walkMode) return null;
+  const room = roomBySlug(rooms, playerRoom);
+  return (
+    <div className="hq-walk-hint hq-panel">
+      <div className="keys">
+        <kbd>↑</kbd>
+        <div>
+          <kbd>←</kbd>
+          <kbd>↓</kbd>
+          <kbd>→</kbd>
+        </div>
+      </div>
+      <div>
+        <b style={room ? { color: room.color } : undefined}>{room ? room.name : 'Corridor'}</b>
+        <small>Arrows / WASD to walk · Shift to run · drag to rotate · Esc to stop</small>
+      </div>
     </div>
   );
 }

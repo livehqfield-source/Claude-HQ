@@ -161,6 +161,17 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
 .hq-agent-tag .state { font-weight: 500; color: var(--hq-muted); text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
 .hq-agent-tag.is-selected { border-color: var(--agent); box-shadow: 0 0 12px var(--agent); }
 
+/* ---------------------------------------------------------------- walk mode */
+.hq-btn.walk { border-color: rgba(255, 216, 77, 0.55); background: rgba(255, 216, 77, 0.08); }
+.hq-btn.walk:hover:not(:disabled) { background: rgba(255, 216, 77, 0.2); box-shadow: 0 0 14px rgba(255, 216, 77, 0.35); }
+.hq-btn.walk.on { background: #ffd84d; color: #04070f; border-color: transparent; }
+.hq-walk-hint { position: absolute; left: 50%; top: 78px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 14px; z-index: 4; border-color: rgba(255, 216, 77, 0.45); }
+.hq-walk-hint > div:last-child { display: flex; flex-direction: column; }
+.hq-walk-hint b { font-family: var(--hq-display); letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
+.hq-walk-hint small { color: var(--hq-muted); font-size: 12px; }
+.hq-walk-hint .keys { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hq-walk-hint kbd { display: inline-grid; place-items: center; width: 20px; height: 18px; margin: 0 1px; border-radius: 4px; border: 1px solid rgba(255, 216, 77, 0.6); color: #ffd84d; font-size: 11px; font-family: inherit; }
+
 /* ---------------------------------------------------------------- ticker / misc */
 .hq-ticker { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; gap: 3px; pointer-events: none; z-index: 3; max-width: min(640px, 60vw); }
 .hq-tick { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 3px 10px; border-radius: 6px; background: rgba(4, 8, 18, 0.6); white-space: nowrap; overflow: hidden; }
