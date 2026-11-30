@@ -1,0 +1,108 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+@pytest.fixture()
+def client():
+    app = create_app("sqlite://")
+    with TestClient(app) as c:
+        yield c
+
+
+def test_layout_is_seeded_with_eight_rooms(client):
+    rooms = client.get("/api/hq/rooms").json()
+    slugs = [r["slug"] for r in rooms]
+    assert slugs == ["dna-lab", "war-room", "brain-room", "temporal-room", "dream-chamber",
+                     "breeding-arena", "open-office", "vault"]
+    office = next(r for r in rooms if r["slug"] == "open-office")
+    assert len(office["workstations"]) == 16
+    assert all(r["assets"] for r in rooms)
+
+
+def test_no_fake_agents_or_activities_seeded(client):
+    snap = client.get("/api/hq/snapshot").json()
+    assert snap["agents"] == [] and snap["activities"] == [] and snap["events"] == []
+
+
+def test_agent_lifecycle(client):
+    a = client.post("/api/hq/agents", json={"name": "Nova", "role": "Researcher"}).json()
+    assert a["status"] == "idle"
+    assert a["position"]["workstation_id"] is not None  # seated in the open office
+
+    # move to the War Room -> takes a console there
+    war = client.get("/api/hq/rooms/war-room").json()
+    moved = client.post(f"/api/hq/agents/{a['id']}/move", json={"room_slug": "war-room"}).json()
+    assert moved["position"]["room_id"] == war["id"]
+    assert moved["position"]["workstation_id"] in {w["id"] for w in war["workstations"]}
+
+    # start a task -> agent becomes working
+    act = client.post("/api/hq/activities", json={"agent_id": a["id"], "title": "Plan Q1 launch"}).json()
+    assert act["room_id"] == war["id"] and act["status"] == "active"
+    agent = client.get("/api/hq/agents").json()[0]
+    assert agent["status"] == "working" and agent["status_message"] == "Plan Q1 launch"
+
+    # progress + complete -> agent idle again
+    client.patch(f"/api/hq/activities/{act['id']}", json={"progress": 50})
+    done = client.patch(f"/api/hq/activities/{act['id']}", json={"status": "completed"}).json()
+    assert done["progress"] == 100 and done["completed_at"]
+    assert client.get("/api/hq/agents").json()[0]["status"] == "idle"
+
+    room = client.get("/api/hq/rooms/war-room").json()
+    kinds = [e["kind"] for e in room["events"]]
+    assert "agent.moved" in kinds and "activity.started" in kinds and "activity.completed" in kinds
+    assert room["stats"]["agents"] == 1
+
+
+def test_full_room_falls_back_to_standing(client):
+    ids = [client.post("/api/hq/agents", json={"name": f"A{i}", "room_slug": "breeding-arena"}).json()
+           for i in range(4)]
+    seated = [a for a in ids if a["position"]["workstation_id"]]
+    standing = [a for a in ids if not a["position"]["workstation_id"]]
+    assert len(seated) == 2 and len(standing) == 2
+    assert (standing[0]["position"]["x"], standing[0]["position"]["z"]) != \
+           (standing[1]["position"]["x"], standing[1]["position"]["z"])
+
+
+def test_occupied_workstation_conflict(client):
+    a = client.post("/api/hq/agents", json={"name": "A"}).json()
+    b = client.post("/api/hq/agents", json={"name": "B"}).json()
+    r = client.post(f"/api/hq/agents/{b['id']}/move",
+                    json={"room_slug": "open-office", "workstation_id": a["position"]["workstation_id"]})
+    assert r.status_code == 409
+
+
+def test_websocket_receives_snapshot_and_live_updates(client):
+    with client.websocket_connect("/api/hq/ws") as ws:
+        snap = ws.receive_json()
+        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 8
+        client.post("/api/hq/agents", json={"name": "Echo"})
+        m1, m2 = ws.receive_json(), ws.receive_json()
+        assert m1["type"] == "agent.upsert" and m1["agent"]["name"] == "Echo"
+        assert m2["type"] == "event.new" and m2["event"]["kind"] == "agent.joined"
+
+
+def test_delete_agent_frees_workstation(client):
+    a = client.post("/api/hq/agents", json={"name": "A", "room_slug": "vault"}).json()
+    ws_id = a["position"]["workstation_id"]
+    assert client.delete(f"/api/hq/agents/{a['id']}").status_code == 204
+    b = client.post("/api/hq/agents", json={"name": "B", "room_slug": "vault"}).json()
+    assert b["position"]["workstation_id"] == ws_id
+
+
+def test_watchdog_marks_stale_agents_offline(client):
+    from datetime import timedelta
+
+    from app.hq.models import Agent, utcnow
+    from app.hq.watchdog import sweep
+
+    a = client.post("/api/hq/agents", json={"name": "Stale"}).json()
+    app = client.app
+    with app.state.Session() as db:
+        db.get(Agent, a["id"]).last_seen_at = utcnow() - timedelta(minutes=30)
+        db.commit()
+    msgs = sweep(app, timeout_s=60)
+    assert any(m["type"] == "agent.upsert" and m["agent"]["status"] == "offline" for m in msgs)
+    # heartbeat brings it back
+    assert client.post(f"/api/hq/agents/{a['id']}/heartbeat").json()["status"] == "idle"

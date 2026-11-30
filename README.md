@@ -1,0 +1,117 @@
+# Live HQ: 3D Headquarters
+
+An interactive isometric 3D headquarters for your AI agents. Eight neon rooms surround a
+central open office, and every agent, task and event shown comes live from the FastAPI
+backend over a WebSocket.
+
+![Building overview](docs/hq-overview.png)
+![Inside the War Room](docs/hq-room.png)
+
+```
+backend/    FastAPI + SQLAlchemy (SQLite by default)
+  app/hq/   models, layout seed, REST + WebSocket router, offline watchdog
+  hq_client.py   stdlib client real agents use to report in
+frontend/   Vite + React + TypeScript
+  src/hq3d/      self-contained 3D module: <LiveHQ3D />
+```
+
+## Run it
+
+```bash
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Open http://localhost:5173. Vite proxies `/api` (and the `/api/hq/ws` socket) to port 8000.
+Set `HQ_BACKEND` to point the dev proxy at another host.
+
+## The building
+
+| Room | Neon | Purpose |
+|---|---|---|
+| DNA Lab | green | engineering agent capabilities |
+| War Room | red | strategy and command |
+| Brain Room | cyan | shared memory and reasoning |
+| Temporal Room | orange | scheduling and forecasting |
+| Dream Chamber | purple | creative ideation |
+| Breeding Arena | pink | evaluating agent variants |
+| Open Office | cyan/blue | day-to-day operations (centre) |
+| Vault | violet | secure storage |
+
+The layout (room footprints, doors, workstations and decor) is persisted in the database
+and seeded once from `backend/app/hq/seed.py`. The frontend renders whatever the backend
+stores. Edit the seed (or the rows) to rearrange the building.
+
+**Controls:** drag to rotate, right-drag to pan, scroll to zoom. Click a room to select it;
+double-click it or press *Enter room* to fly in. *Building overview* or `Esc` returns to the
+full view. Click an agent to inspect it or move it to another room. Walls facing the camera
+cut away automatically to glass partitions, so the interior stays visible from any angle.
+
+## Connecting real agents
+
+Nothing is faked: the HQ starts empty and only shows what agents report. From an agent process:
+
+```python
+from hq_client import HQClient
+
+hq = HQClient("http://localhost:8000")
+hq.register("Nova", role="Research analyst", room="open-office")
+task = hq.start_task("Market research: AI tutoring")   # Nova sits down and starts working
+hq.progress(task, 60)
+hq.move("brain-room")                                  # walks through the corridors
+hq.complete(task)                                      # back to idle
+hq.heartbeat()                                         # periodically
+```
+
+Set `HQ_AGENT_TIMEOUT_S=300` to mark agents offline when they stop heartbeating.
+
+### API (`/api/hq`)
+
+| Method | Path | |
+|---|---|---|
+| GET | `/snapshot` | rooms, agents, open + recent activities, events |
+| GET | `/rooms`, `/rooms/{slug}` | layout + live stats (agents, tasks, events) |
+| POST/PATCH/DELETE | `/agents`, `/agents/{id}` | register, update status, remove |
+| POST | `/agents/{id}/move` | `{room_slug, workstation_id?}` takes a free seat or a standing spot |
+| POST | `/agents/{id}/heartbeat` | |
+| GET/POST/PATCH | `/activities`, `/activities/{id}` | tasks: `queued, active, completed, failed` + progress |
+| GET/POST | `/events` | room event log |
+| WS | `/ws` | `snapshot` on connect, then `agent.upsert`, `agent.delete`, `activity.upsert`, `event.new` |
+
+### Persistent models
+
+`Room`, `RoomAsset`, `Workstation`, `Agent`, `AgentPosition`, `RoomActivity` and `RoomEvent`
+are in `backend/app/hq/models.py`. Set `HQ_DATABASE_URL` for Postgres or similar (default:
+`backend/data/hq.db`).
+
+## Embedding in an existing dashboard
+
+`src/hq3d` has no dependency on the rest of the app:
+
+```tsx
+import { LiveHQ3D } from './hq3d';
+<div style={{ height: '100vh' }}><LiveHQ3D /></div>
+```
+
+Override endpoints with `VITE_HQ_API` / `VITE_HQ_WS` if the backend lives elsewhere.
+
+## Performance notes
+
+- Geometries and materials are shared module-wide and neon is unlit; bloom picks it up
+  with a threshold of 1, so only intended surfaces glow.
+- No shadow maps. Each room has one distance-limited point light whose intensity follows live room activity.
+- `PerformanceMonitor` lowers the pixel ratio on slow GPUs and drops post-processing as a last resort.
+- Agent motion and animation run in `useFrame` refs (no React re-renders per frame).
+
+## Tests
+
+```bash
+cd backend && pytest
+```
+
+```bash
+cd frontend && npm run build
+```

@@ -1,0 +1,480 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { hqApi } from '../api';
+import { activityScore, roomById, roomBySlug, useHQ } from '../store';
+import type { HQActivity, HQAgent, HQEvent, HQRoom } from '../types';
+
+const STATUS_COLOR: Record<string, string> = { working: '#3dff8f', idle: '#ffc94d', offline: '#6b7280' };
+
+function ago(iso: string | null) {
+  if (!iso) return '';
+  const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+  if (s < 60) return `${Math.floor(s)}s ago`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}
+
+/** Re-render periodically so relative times ("12s ago") stay current. */
+function useNow(ms = 10000) {
+  const [, set] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => set((n) => n + 1), ms);
+    return () => clearInterval(t);
+  }, [ms]);
+}
+
+function useAction() {
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { error, busy, run };
+}
+
+// --------------------------------------------------------------------------- top bar
+
+export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
+  const connection = useHQ((s) => s.connection);
+  const agents = useHQ((s) => s.agents);
+  const activities = useHQ((s) => s.activities);
+  const entered = useHQ((s) => s.enteredRoom);
+  const showLabels = useHQ((s) => s.showLabels);
+  const rooms = useHQ((s) => s.rooms);
+  const list = Object.values(agents);
+  const working = list.filter((a) => a.status === 'working').length;
+  const online = list.filter((a) => a.status !== 'offline').length;
+  const open = Object.values(activities).filter((a) => a.status === 'active' || a.status === 'queued').length;
+  const enteredRoom = roomBySlug(rooms, entered);
+
+  return (
+    <header className="hq-topbar">
+      <div className="hq-brand">
+        <span className="hq-logo">◆</span>
+        <span>LIVE&nbsp;HQ</span>
+        {enteredRoom && (
+          <span className="hq-crumb" style={{ color: enteredRoom.color }}>
+            / {enteredRoom.name}
+          </span>
+        )}
+      </div>
+      <div className="hq-stats">
+        <Stat label="Agents online" value={`${online}/${list.length}`} />
+        <Stat label="Working" value={working} color="#3dff8f" />
+        <Stat label="Open tasks" value={open} color="#18c8ff" />
+        <span className={`hq-conn hq-conn-${connection}`}>
+          <i /> {connection === 'open' ? 'Live' : connection === 'connecting' ? 'Connecting' : 'Offline'}
+        </span>
+      </div>
+      <div className="hq-actions">
+        {entered && (
+          <button className="hq-btn" onClick={() => useHQ.getState().overview()}>
+            ⤺ Building overview
+          </button>
+        )}
+        {!entered && (
+          <button className="hq-btn ghost" onClick={() => useHQ.getState().overview()} title="Reset camera">
+            ⌂ Overview
+          </button>
+        )}
+        <button className={`hq-btn ghost ${showLabels ? 'on' : ''}`} onClick={() => useHQ.getState().toggleLabels()}>
+          Labels
+        </button>
+        <button className="hq-btn primary" onClick={onNewAgent}>
+          + Agent
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Stat({ label, value, color }: { label: string; value: string | number; color?: string }) {
+  return (
+    <div className="hq-stat">
+      <b style={color ? { color } : undefined}>{value}</b>
+      <span>{label}</span>
+    </div>
+  );
+}
+
+// --------------------------------------------------------------------------- directory
+
+export function RoomDirectory() {
+  const rooms = useHQ((s) => s.rooms);
+  const agents = useHQ((s) => s.agents);
+  const selected = useHQ((s) => s.selectedRoom);
+  const counts = useMemo(() => {
+    const m = new Map<number, { n: number; w: number }>();
+    for (const a of Object.values(agents)) {
+      if (!a.position) continue;
+      const c = m.get(a.position.room_id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (a.status === 'working') c.w++;
+      m.set(a.position.room_id, c);
+    }
+    return m;
+  }, [agents]);
+  return (
+    <nav className="hq-directory hq-panel">
+      <h4>Rooms</h4>
+      {rooms.map((r) => {
+        const c = counts.get(r.id);
+        return (
+          <button
+            key={r.id}
+            className={`hq-dir-item ${selected === r.slug ? 'active' : ''}`}
+            style={{ ['--room' as string]: r.color }}
+            onClick={() => useHQ.getState().selectRoom(r.slug)}
+            onDoubleClick={() => useHQ.getState().enterRoom(r.slug)}
+            onMouseEnter={() => useHQ.getState().hoverRoom(r.slug)}
+            onMouseLeave={() => useHQ.getState().hoverRoom(null)}
+          >
+            <i />
+            <span>{r.name}</span>
+            <em>{c ? `${c.w}/${c.n}` : '–'}</em>
+          </button>
+        );
+      })}
+      <p className="hq-hint">Click to select · double-click to enter · drag to rotate · right-drag to pan · scroll to zoom</p>
+    </nav>
+  );
+}
+
+// --------------------------------------------------------------------------- room panel
+
+export function RoomPanel() {
+  useNow();
+  const slug = useHQ((s) => s.selectedRoom);
+  const rooms = useHQ((s) => s.rooms);
+  const agents = useHQ((s) => s.agents);
+  const activities = useHQ((s) => s.activities);
+  const events = useHQ((s) => s.events);
+  const entered = useHQ((s) => s.enteredRoom);
+  const room = roomBySlug(rooms, slug);
+  const { error, busy, run } = useAction();
+  const [taskTitle, setTaskTitle] = useState('');
+  const [taskAgent, setTaskAgent] = useState<string>('');
+  const [assign, setAssign] = useState('');
+
+  if (!room) return null;
+
+  const roomAgents = Object.values(agents).filter((a) => a.position?.room_id === room.id);
+  const elsewhere = Object.values(agents).filter((a) => a.position?.room_id !== room.id);
+  const acts = Object.values(activities).filter((a) => a.room_id === room.id);
+  const open = acts.filter((a) => a.status === 'active' || a.status === 'queued').sort(byUpdated);
+  const done = acts.filter((a) => a.status === 'completed' || a.status === 'failed').sort(byUpdated).slice(0, 4);
+  const roomEvents = events.filter((e) => e.room_id === room.id).slice(-12).reverse();
+  const recent = roomEvents.filter((e) => e.created_at && Date.now() - Date.parse(e.created_at) < 600_000).length;
+  const score = activityScore({ agents: roomAgents.length, working: roomAgents.filter((a) => a.status === 'working').length, openTasks: open.length, recentEvents: recent });
+  const isIn = entered === room.slug;
+  const freeSeats = room.workstations.length - roomAgents.filter((a) => a.position?.workstation_id).length;
+
+  const createTask = (e: FormEvent) => {
+    e.preventDefault();
+    if (!taskTitle.trim()) return;
+    run(async () => {
+      await hqApi.createActivity({ title: taskTitle.trim(), room_slug: room.slug, agent_id: taskAgent ? Number(taskAgent) : undefined, status: taskAgent ? 'active' : 'queued' });
+      setTaskTitle('');
+    });
+  };
+
+  return (
+    <aside className="hq-room-panel hq-panel" style={{ ['--room' as string]: room.color, ['--accent' as string]: room.accent_color }}>
+      <button className="hq-close" onClick={() => useHQ.getState().selectRoom(null)} aria-label="Close">
+        ×
+      </button>
+      <div className="hq-room-head">
+        <h2>{room.name}</h2>
+        <p>{room.purpose}</p>
+      </div>
+      <div className="hq-row">
+        {isIn ? (
+          <button className="hq-btn" onClick={() => useHQ.getState().overview()}>
+            ⤺ Exit room
+          </button>
+        ) : (
+          <button className="hq-btn primary room" onClick={() => useHQ.getState().enterRoom(room.slug)}>
+            Enter room →
+          </button>
+        )}
+        <span className="hq-muted">
+          {room.workstations.length} workstations · {freeSeats} free
+        </span>
+      </div>
+
+      <section>
+        <h4>
+          Room activity <span className="hq-muted">{Math.round(score * 100)}%</span>
+        </h4>
+        <div className="hq-meter">
+          <i style={{ width: `${Math.max(3, score * 100)}%` }} />
+        </div>
+      </section>
+
+      <section>
+        <h4>
+          Assigned agents <span className="hq-muted">{roomAgents.length}</span>
+        </h4>
+        {roomAgents.length === 0 && <p className="hq-empty">No agents assigned.</p>}
+        <ul className="hq-list">
+          {roomAgents.map((a) => (
+            <li key={a.id} onClick={() => useHQ.getState().selectAgent(a.id)} className="clickable">
+              <span className="hq-avatar" style={{ background: a.color }}>{a.name.slice(0, 1)}</span>
+              <div>
+                <b>{a.name}</b>
+                <small>{a.status_message || a.role || '—'}</small>
+              </div>
+              <span className="hq-pill" style={{ color: STATUS_COLOR[a.status] }}>{a.status}</span>
+            </li>
+          ))}
+        </ul>
+        {elsewhere.length > 0 && (
+          <div className="hq-row">
+            <select value={assign} onChange={(e) => setAssign(e.target.value)}>
+              <option value="">Move an agent here…</option>
+              {elsewhere.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name} ({roomById(rooms, a.position?.room_id)?.name ?? 'unplaced'})
+                </option>
+              ))}
+            </select>
+            <button className="hq-btn" disabled={!assign || busy} onClick={() => run(async () => { await hqApi.moveAgent(Number(assign), room.slug); setAssign(''); })}>
+              Assign
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h4>
+          Active tasks <span className="hq-muted">{open.length}</span>
+        </h4>
+        {open.length === 0 && <p className="hq-empty">No active tasks.</p>}
+        <ul className="hq-tasks">
+          {open.map((t) => (
+            <TaskItem key={t.id} task={t} agent={t.agent_id ? agents[t.agent_id] : undefined} />
+          ))}
+          {done.map((t) => (
+            <TaskItem key={t.id} task={t} agent={t.agent_id ? agents[t.agent_id] : undefined} />
+          ))}
+        </ul>
+        <form className="hq-form-inline" onSubmit={createTask}>
+          <input placeholder="New task for this room…" value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} />
+          <select value={taskAgent} onChange={(e) => setTaskAgent(e.target.value)} title="Assign to">
+            <option value="">Queue</option>
+            {roomAgents.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+          <button className="hq-btn" disabled={busy || !taskTitle.trim()}>
+            Add
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h4>Recent events</h4>
+        <EventList events={roomEvents} agents={agents} />
+      </section>
+      {error && <p className="hq-error">{error}</p>}
+    </aside>
+  );
+}
+
+const byUpdated = (a: HQActivity, b: HQActivity) => Date.parse(b.updated_at ?? '') - Date.parse(a.updated_at ?? '');
+
+function TaskItem({ task, agent }: { task: HQActivity; agent?: HQAgent }) {
+  const { run, busy } = useAction();
+  const open = task.status === 'active' || task.status === 'queued';
+  return (
+    <li className={`hq-task s-${task.status}`}>
+      <div className="hq-task-head">
+        <b>{task.title}</b>
+        <span className="hq-pill">{task.status}</span>
+      </div>
+      <small>
+        {agent ? agent.name : 'Unassigned'} · {ago(task.updated_at)}
+      </small>
+      {open && (
+        <>
+          <div className="hq-meter thin">
+            <i style={{ width: `${task.progress}%` }} />
+          </div>
+          <div className="hq-task-actions">
+            {task.status === 'queued' && agent && (
+              <button disabled={busy} onClick={() => run(() => hqApi.updateActivity(task.id, { status: 'active' }))}>Start</button>
+            )}
+            <button disabled={busy} onClick={() => run(() => hqApi.updateActivity(task.id, { status: 'completed' }))}>Complete</button>
+            <button disabled={busy} onClick={() => run(() => hqApi.updateActivity(task.id, { status: 'failed' }))}>Fail</button>
+          </div>
+        </>
+      )}
+    </li>
+  );
+}
+
+function EventList({ events, agents }: { events: HQEvent[]; agents: Record<number, HQAgent> }) {
+  if (!events.length) return <p className="hq-empty">Nothing has happened here yet.</p>;
+  return (
+    <ul className="hq-events">
+      {events.map((e) => (
+        <li key={e.id}>
+          <i style={{ background: e.agent_id ? agents[e.agent_id]?.color ?? '#888' : '#888' }} />
+          <span>{e.message}</span>
+          <time>{ago(e.created_at)}</time>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// --------------------------------------------------------------------------- agent panel
+
+export function AgentPanel() {
+  useNow();
+  const id = useHQ((s) => s.selectedAgent);
+  const agent = useHQ((s) => (id != null ? s.agents[id] : undefined));
+  const rooms = useHQ((s) => s.rooms);
+  const activities = useHQ((s) => s.activities);
+  const { error, busy, run } = useAction();
+  if (!agent) return null;
+  const room = roomById(rooms, agent.position?.room_id);
+  const ws = room?.workstations.find((w) => w.id === agent.position?.workstation_id);
+  const current = Object.values(activities).filter((a) => a.agent_id === agent.id && (a.status === 'active' || a.status === 'queued'));
+
+  return (
+    <aside className="hq-agent-panel hq-panel" style={{ ['--agent' as string]: agent.color }}>
+      <button className="hq-close" onClick={() => useHQ.getState().selectAgent(null)} aria-label="Close">
+        ×
+      </button>
+      <div className="hq-agent-head">
+        <span className="hq-avatar lg" style={{ background: agent.color }}>{agent.name.slice(0, 1)}</span>
+        <div>
+          <h3>{agent.name}</h3>
+          <small>{agent.role || 'Agent'}</small>
+        </div>
+        <span className="hq-pill" style={{ color: STATUS_COLOR[agent.status] }}>{agent.status}</span>
+      </div>
+      <dl>
+        <dt>Location</dt>
+        <dd style={{ color: room?.color }}>{room?.name ?? '—'}{ws ? ` · ${ws.label}` : room ? ' · standing' : ''}</dd>
+        <dt>Doing</dt>
+        <dd>{agent.status_message || (current[0]?.title ?? 'Nothing right now')}</dd>
+        <dt>Open tasks</dt>
+        <dd>{current.length}</dd>
+        <dt>Last seen</dt>
+        <dd>{ago(agent.last_seen_at) || 'never'}</dd>
+      </dl>
+      <label className="hq-field">
+        Move to room
+        <select value={room?.slug ?? ''} disabled={busy} onChange={(e) => run(() => hqApi.moveAgent(agent.id, e.target.value))}>
+          {rooms.map((r) => (
+            <option key={r.id} value={r.slug}>
+              {r.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="hq-row">
+        {agent.status === 'offline' ? (
+          <button className="hq-btn" disabled={busy} onClick={() => run(() => hqApi.updateAgent(agent.id, { status: 'idle' }))}>Bring online</button>
+        ) : (
+          <button className="hq-btn" disabled={busy} onClick={() => run(() => hqApi.updateAgent(agent.id, { status: 'offline' }))}>Set offline</button>
+        )}
+        <button className="hq-btn danger" disabled={busy} onClick={() => confirm(`Remove ${agent.name} from the HQ?`) && run(() => hqApi.deleteAgent(agent.id))}>
+          Remove
+        </button>
+      </div>
+      {error && <p className="hq-error">{error}</p>}
+    </aside>
+  );
+}
+
+// --------------------------------------------------------------------------- new agent
+
+export function NewAgentDialog({ onClose }: { onClose: () => void }) {
+  const rooms = useHQ((s) => s.rooms);
+  const selected = useHQ((s) => s.selectedRoom);
+  const [name, setName] = useState('');
+  const [role, setRole] = useState('');
+  const [room, setRoom] = useState(selected ?? 'open-office');
+  const { error, busy, run } = useAction();
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      const a = await hqApi.createAgent({ name: name.trim(), role: role.trim(), room_slug: room });
+      useHQ.getState().selectAgent(a.id);
+      onClose();
+    });
+  };
+  return (
+    <div className="hq-modal" onClick={onClose}>
+      <form className="hq-panel hq-dialog" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+        <h3>Register agent</h3>
+        <label className="hq-field">
+          Name
+          <input autoFocus required value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+        </label>
+        <label className="hq-field">
+          Role
+          <input value={role} onChange={(e) => setRole(e.target.value)} placeholder="e.g. Research analyst" maxLength={120} />
+        </label>
+        <label className="hq-field">
+          Starting room
+          <select value={room} onChange={(e) => setRoom(e.target.value)}>
+            {rooms.map((r: HQRoom) => (
+              <option key={r.id} value={r.slug}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {error && <p className="hq-error">{error}</p>}
+        <div className="hq-row end">
+          <button type="button" className="hq-btn ghost" onClick={onClose}>
+            Cancel
+          </button>
+          <button className="hq-btn primary" disabled={busy || !name.trim()}>
+            Create
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+// --------------------------------------------------------------------------- global feed
+
+export function EventTicker() {
+  useNow();
+  const events = useHQ((s) => s.events);
+  const agents = useHQ((s) => s.agents);
+  const rooms = useHQ((s) => s.rooms);
+  const last = events.slice(-5).reverse();
+  if (!last.length) return null;
+  return (
+    <div className="hq-ticker">
+      {last.map((e) => {
+        const r = roomById(rooms, e.room_id);
+        return (
+          <div key={e.id} className="hq-tick">
+            <i style={{ background: e.agent_id ? agents[e.agent_id]?.color ?? r?.color : r?.color ?? '#888' }} />
+            {r && <b style={{ color: r.color }}>{r.name}</b>}
+            <span>{e.message}</span>
+            <time>{ago(e.created_at)}</time>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

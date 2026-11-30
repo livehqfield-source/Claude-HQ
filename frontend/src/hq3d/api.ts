@@ -1,0 +1,46 @@
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQSnapshot } from './types';
+
+const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
+
+async function req<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+  });
+  if (!res.ok) {
+    let detail = res.statusText;
+    try {
+      const body = await res.json();
+      detail = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail);
+    } catch {
+      /* ignore */
+    }
+    throw new Error(detail);
+  }
+  return (res.status === 204 ? undefined : await res.json()) as T;
+}
+
+const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
+
+export const hqApi = {
+  snapshot: () => req<HQSnapshot>('/snapshot'),
+  createAgent: (body: { name: string; role?: string; color?: string; room_slug?: string }) =>
+    req<HQAgent>('/agents', json('POST', body)),
+  updateAgent: (id: number, body: Partial<{ name: string; role: string; color: string; status: AgentStatus; status_message: string }>) =>
+    req<HQAgent>(`/agents/${id}`, json('PATCH', body)),
+  moveAgent: (id: number, room_slug: string, workstation_id?: number) =>
+    req<HQAgent>(`/agents/${id}/move`, json('POST', { room_slug, workstation_id })),
+  deleteAgent: (id: number) => req<void>(`/agents/${id}`, { method: 'DELETE' }),
+  createActivity: (body: { title: string; detail?: string; agent_id?: number; room_slug?: string; status?: ActivityStatus }) =>
+    req<HQActivity>('/activities', json('POST', body)),
+  updateActivity: (id: number, body: Partial<{ title: string; detail: string; status: ActivityStatus; progress: number; agent_id: number }>) =>
+    req<HQActivity>(`/activities/${id}`, json('PATCH', body)),
+};
+
+export function socketUrl(): string {
+  const explicit = import.meta.env.VITE_HQ_WS as string | undefined;
+  if (explicit) return explicit;
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const base = BASE.startsWith('http') ? BASE.replace(/^http/, 'ws') : `${proto}//${location.host}${BASE}`;
+  return `${base}/ws`;
+}

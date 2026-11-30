@@ -1,0 +1,170 @@
+"""Building layout: the floor plan, workstations and decor of each room.
+
+This is architectural configuration only. No agents, tasks or events are seeded:
+those come exclusively from real API calls.
+
+Floor plan (camera looks from the south-east, +x/+z):
+
+        x=-11.5        x=0          x=11.5
+ z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
+ z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
+ z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
+
+Corridors run along z=-5 (top) and x=+-6 (sides).
+"""
+from __future__ import annotations
+
+from math import pi
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .models import Room, RoomAsset, Workstation
+
+H = pi / 2  # rotation: 0 = agent faces north (screen faces the camera), H = agent faces west
+
+LAYOUT: list[dict] = [
+    {
+        "slug": "dna-lab", "name": "DNA Lab", "color": "#2bff88", "accent_color": "#b6ff3b",
+        "purpose": "Genetic engineering of agent capabilities: splicing prompts, skills and "
+                   "tools into new agent genomes and testing their mutations.",
+        "x": -11.5, "z": -10, "width": 10, "depth": 9, "door_side": "s",
+        "workstations": [("Sequencer 1", "desk", -2.2, 1.0, 0), ("Sequencer 2", "desk", 2.4, 2.4, 0),
+                         ("Splice Bench", "desk", -2.2, 3.0, 0)],
+        "assets": [
+            ("helix", 2.6, -1.2, 0, 1.0, {}),
+            ("lab_bench", -2.2, -3.6, 0, 1.0, {"length": 4.2}),
+            ("specimen_tank", -4.2, -0.6, 0, 1.0, {}),
+            ("specimen_tank", 4.2, -3.6, 0, 1.0, {}),
+            ("centrifuge", 4.0, 0.9, 0, 1.0, {}),
+            ("wall_screen", 0.6, -4.38, 0, 1.0, {"width": 2.4, "pattern": "dna"}),
+        ],
+    },
+    {
+        "slug": "war-room", "name": "War Room", "color": "#ff2a3d", "accent_color": "#ff7a3b",
+        "purpose": "Strategy and command. Plans campaigns, allocates agents to objectives and "
+                   "tracks competitive threats in real time.",
+        "x": 0, "z": -10, "width": 11, "depth": 9, "door_side": "s",
+        "workstations": [("Tactical W1", "console", -3.6, -1.6, -H), ("Tactical W2", "console", -3.6, 1.4, -H),
+                         ("Tactical E1", "console", 3.6, -1.6, H), ("Tactical E2", "console", 3.6, 1.4, H)],
+        "assets": [
+            ("holo_table", 0, -0.3, 0, 1.0, {}),
+            ("wall_screen", -2.6, -4.38, 0, 1.0, {"width": 3.6, "pattern": "radar"}),
+            ("wall_screen", 2.6, -4.38, 0, 1.0, {"width": 3.6, "pattern": "bars"}),
+        ],
+    },
+    {
+        "slug": "brain-room", "name": "Brain Room", "color": "#00e5ff", "accent_color": "#5cf2ff",
+        "purpose": "Collective intelligence core. Hosts shared memory, knowledge retrieval and "
+                   "the reasoning models every agent draws on.",
+        "x": 11.5, "z": -10, "width": 10, "depth": 9, "door_side": "s",
+        "workstations": [("Neural Link 1", "desk", -2.8, 1.8, 0), ("Neural Link 2", "desk", 2.8, 1.8, 0),
+                         ("Memory Ops", "desk", 3.0, -1.6, H)],
+        "assets": [
+            ("holo_brain", -0.2, -1.3, 0, 1.0, {}),
+            ("server_rack", -4.3, -3.4, 0, 1.0, {}),
+            ("server_rack", -4.3, -2.2, 0, 1.0, {}),
+            ("server_rack", -4.3, -1.0, 0, 1.0, {}),
+            ("server_rack", 3.0, -3.9, H, 1.0, {}),
+            ("server_rack", 4.2, -3.9, H, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "temporal-room", "name": "Temporal Room", "color": "#ff8a00", "accent_color": "#ffc04d",
+        "purpose": "Scheduling and forecasting. Runs timelines, deadlines, recurring jobs and "
+                   "simulates future outcomes.",
+        "x": -11.5, "z": 0, "width": 10, "depth": 9, "door_side": "e",
+        "workstations": [("Chrono 1", "desk", 2.4, -2.4, H), ("Chrono 2", "desk", 2.4, 2.6, H),
+                         ("Forecast", "desk", -2.4, 2.8, 0)],
+        "assets": [
+            ("clock_rings", -1.2, -0.8, 0, 1.0, {}),
+            ("hourglass", -4.0, -3.5, 0, 1.0, {}),
+            ("wall_screen", 0.4, -4.38, 0, 1.0, {"width": 5.0, "pattern": "timeline"}),
+        ],
+    },
+    {
+        "slug": "dream-chamber", "name": "Dream Chamber", "color": "#a64dff", "accent_color": "#d38cff",
+        "purpose": "Creative ideation. Agents brainstorm, imagine new products and generate "
+                   "concepts, copy and designs.",
+        "x": 11.5, "z": 0, "width": 10, "depth": 9, "door_side": "w",
+        "workstations": [("Dreamer 1", "desk", 0.6, 2.8, 0), ("Dreamer 2", "desk", 3.2, 2.8, 0),
+                         ("Lucid Desk", "desk", 3.4, -0.4, H)],
+        "assets": [
+            ("sleep_pod", -2.2, -3.3, 0, 1.0, {}),
+            ("sleep_pod", 0.6, -3.3, 0, 1.0, {}),
+            ("sleep_pod", 3.4, -3.3, 0, 1.0, {}),
+            ("dream_orbs", -1.6, 1.0, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "breeding-arena", "name": "Breeding Arena", "color": "#ff3cac", "accent_color": "#ff8fd1",
+        "purpose": "Evolution and evaluation. New agent variants compete head-to-head; the "
+                   "strongest are promoted into the workforce.",
+        "x": -11.5, "z": 10, "width": 10, "depth": 9, "door_side": "e",
+        "workstations": [("Arbiter 1", "console", 3.2, -2.0, H), ("Arbiter 2", "console", 3.2, 2.6, H)],
+        "assets": [
+            ("arena", -1.0, -0.2, 0, 1.0, {}),
+            ("incubator", -4.1, -3.5, 0, 1.0, {}),
+            ("incubator", -4.1, 3.5, 0, 1.0, {}),
+            ("incubator", 1.6, -3.6, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "open-office", "name": "Open Office", "color": "#18c8ff", "accent_color": "#3a6bff",
+        "purpose": "Day-to-day operations floor. General-purpose agents pick up tasks, write, "
+                   "code, research and report here.",
+        "x": 0, "z": 5, "width": 11, "depth": 19, "door_side": "n",
+        "workstations": [
+            (f"Desk {r * 4 + c + 1}", "desk", x, z, 0)
+            for r, z in enumerate((-3.0, 0.2, 3.4, 6.6))
+            for c, x in enumerate((-3.4, -1.6, 1.6, 3.4))
+        ],
+        "assets": [
+            ("holo_globe", 0, -6.4, 0, 1.0, {}),
+            ("plant", -4.8, -8.9, 0, 1.0, {}),
+            ("plant", 4.8, -8.9, 0, 1.0, {}),
+            ("plant", -4.8, 8.9, 0, 1.0, {}),
+            ("lounge", 3.4, 8.7, 0, 1.0, {}),
+            ("wall_screen", -3.2, -9.38, 0, 1.0, {"width": 3.0, "pattern": "bars"}),
+            ("wall_screen", 3.2, -9.38, 0, 1.0, {"width": 3.0, "pattern": "radar"}),
+            ("entrance", 0, 9.5, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "vault", "name": "Vault", "color": "#8b5cff", "accent_color": "#c3a6ff",
+        "purpose": "Secure storage for credentials, finances, contracts and the HQ's most "
+                   "valuable data. Access is audited.",
+        "x": 11.5, "z": 10, "width": 10, "depth": 9, "door_side": "w",
+        "workstations": [("Custodian 1", "desk", -2.4, 2.8, 0), ("Custodian 2", "desk", 0.4, 2.8, 0),
+                         ("Audit", "desk", 3.4, 2.6, H)],
+        "assets": [
+            ("vault_door", 0.8, -4.25, 0, 1.0, {}),
+            ("data_cubes", 3.8, -1.6, 0, 1.0, {}),
+            ("data_cubes", -3.8, -3.0, 0, 1.0, {}),
+            ("laser_grid", 0.8, -1.6, 0, 1.0, {}),
+        ],
+    },
+]
+
+
+def seed_layout(db: Session) -> bool:
+    """Create rooms/workstations/assets if the building is empty. Returns True if seeded."""
+    if db.scalar(select(Room.id).limit(1)) is not None:
+        return False
+    for order, spec in enumerate(LAYOUT):
+        room = Room(
+            slug=spec["slug"], name=spec["name"], purpose=spec["purpose"], color=spec["color"],
+            accent_color=spec["accent_color"], x=spec["x"], z=spec["z"], width=spec["width"],
+            depth=spec["depth"], door_side=spec["door_side"], sort_order=order,
+        )
+        room.workstations = [
+            Workstation(label=label, kind=kind, x=x, z=z, rotation=rot)
+            for label, kind, x, z, rot in spec["workstations"]
+        ]
+        room.assets = [
+            RoomAsset(kind=kind, x=x, z=z, rotation=rot, scale=scale, props=props)
+            for kind, x, z, rot, scale, props in spec["assets"]
+        ]
+        db.add(room)
+    db.commit()
+    return True

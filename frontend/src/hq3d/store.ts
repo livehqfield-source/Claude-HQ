@@ -1,0 +1,100 @@
+import { create } from 'zustand';
+import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom } from './types';
+
+export type ConnectionState = 'connecting' | 'open' | 'closed';
+
+interface HQState {
+  connection: ConnectionState;
+  loaded: boolean;
+  rooms: HQRoom[];
+  agents: Record<number, HQAgent>;
+  activities: Record<number, HQActivity>;
+  events: HQEvent[];
+
+  hoveredRoom: string | null;
+  selectedRoom: string | null;
+  enteredRoom: string | null;
+  selectedAgent: number | null;
+  showLabels: boolean;
+  /** Incremented whenever the camera should fly somewhere (overview / room). */
+  cameraNonce: number;
+
+  setConnection: (c: ConnectionState) => void;
+  apply: (m: HQMessage) => void;
+  hoverRoom: (slug: string | null) => void;
+  selectRoom: (slug: string | null) => void;
+  enterRoom: (slug: string) => void;
+  overview: () => void;
+  selectAgent: (id: number | null) => void;
+  toggleLabels: () => void;
+}
+
+const MAX_EVENTS = 300;
+
+export const useHQ = create<HQState>((set) => ({
+  connection: 'connecting',
+  loaded: false,
+  rooms: [],
+  agents: {},
+  activities: {},
+  events: [],
+  hoveredRoom: null,
+  selectedRoom: null,
+  enteredRoom: null,
+  selectedAgent: null,
+  showLabels: true,
+  cameraNonce: 0,
+
+  setConnection: (connection) => set({ connection }),
+
+  apply: (m) =>
+    set((s) => {
+      switch (m.type) {
+        case 'snapshot': {
+          const d = m.data;
+          return {
+            loaded: true,
+            rooms: [...d.rooms].sort((a, b) => a.sort_order - b.sort_order),
+            agents: Object.fromEntries(d.agents.map((a) => [a.id, a])),
+            activities: Object.fromEntries(d.activities.map((a) => [a.id, a])),
+            events: d.events.slice(-MAX_EVENTS),
+          };
+        }
+        case 'agent.upsert':
+          return { agents: { ...s.agents, [m.agent.id]: m.agent } };
+        case 'agent.delete': {
+          const agents = { ...s.agents };
+          delete agents[m.agent_id];
+          return { agents, selectedAgent: s.selectedAgent === m.agent_id ? null : s.selectedAgent };
+        }
+        case 'activity.upsert':
+          return { activities: { ...s.activities, [m.activity.id]: m.activity } };
+        case 'event.new':
+          if (s.events.some((e) => e.id === m.event.id)) return {};
+          return { events: [...s.events, m.event].slice(-MAX_EVENTS) };
+        default:
+          return {};
+      }
+    }),
+
+  hoverRoom: (hoveredRoom) => set({ hoveredRoom }),
+  selectRoom: (selectedRoom) => set({ selectedRoom }),
+  enterRoom: (slug) => set((s) => ({ selectedRoom: slug, enteredRoom: slug, cameraNonce: s.cameraNonce + 1 })),
+  overview: () => set((s) => ({ enteredRoom: null, cameraNonce: s.cameraNonce + 1 })),
+  selectAgent: (selectedAgent) => set({ selectedAgent }),
+  toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
+}));
+
+// ---- derived helpers (pure, usable inside selectors / components)
+
+export const roomById = (rooms: HQRoom[], id: number | null | undefined) =>
+  id == null ? undefined : rooms.find((r) => r.id === id);
+
+export const roomBySlug = (rooms: HQRoom[], slug: string | null | undefined) =>
+  slug == null ? undefined : rooms.find((r) => r.slug === slug);
+
+export function activityScore(opts: { agents: number; working: number; openTasks: number; recentEvents: number }) {
+  // 0..1 "how busy is this room right now"
+  const v = opts.working * 0.35 + opts.openTasks * 0.15 + opts.agents * 0.05 + opts.recentEvents * 0.03;
+  return Math.min(1, v);
+}
