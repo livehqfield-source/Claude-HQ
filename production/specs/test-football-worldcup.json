@@ -6,19 +6,105 @@
   "dare": "I DARE YOU",
   "accent": "#4dd8ff",
   "rounds": [
-    { "number": "13", "unit": "GOALS", "context": "at a single World Cup · 1958", "answer": "Just Fontaine", "country": "France", "flag": "FR" },
-    { "number": "3", "unit": "GOALS IN A FINAL", "context": "a hat-trick in the 1966 World Cup final", "answer": "Geoff Hurst", "country": "England", "flag": "GB-ENG" },
-    { "number": "3", "unit": "WORLD CUP TITLES", "context": "1958 · 1962 · 1970 — the only man ever", "answer": "Pelé", "country": "Brazil", "flag": "BR" }
+    {
+      "number": "13",
+      "unit": "GOALS",
+      "context": "at a single World Cup · 1958",
+      "answer": "Just Fontaine",
+      "country": "France",
+      "flag": "FR",
+      "options": [
+        "Gerd Müller",
+        "Just Fontaine",
+        "Sándor Kocsis"
+      ],
+      "say": "Round one. Thirteen goals at one World Cup, in 1958."
+    },
+    {
+      "number": "3",
+      "unit": "GOALS IN A FINAL",
+      "context": "a hat-trick in the 1966 World Cup final",
+      "answer": "Geoff Hurst",
+      "country": "England",
+      "flag": "GB-ENG",
+      "options": [
+        "Bobby Charlton",
+        "Martin Peters",
+        "Geoff Hurst"
+      ],
+      "say": "Round two. A hat-trick in a World Cup final, 1966."
+    },
+    {
+      "number": "3",
+      "unit": "WORLD CUP TITLES",
+      "context": "1958 · 1962 · 1970 — the only man ever",
+      "answer": "Pelé",
+      "country": "Brazil",
+      "flag": "BR",
+      "options": [
+        "Pelé",
+        "Garrincha",
+        "Cafu"
+      ],
+      "say": "Round three. Three World Cup titles."
+    }
   ],
   "outro1": "HOW MANY DID YOU GET?",
   "outro2": "COMMENT YOUR SCORE",
   "outro3": "FOLLOW FOR DAILY QUIZZES",
   "facts": [
-    { "fact": "Most goals scored at a single World Cup: 13, 1958", "answer": "Just Fontaine",
-      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/tables/58full.html"] },
-    { "fact": "Scored a hat-trick in the 1966 World Cup final", "answer": "Geoff Hurst",
-      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/tables/66full.html"] },
-    { "fact": "Only player to win 3 World Cups (1958, 1962, 1970)", "answer": "Pelé",
-      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/miscellaneous/wcwinners.html"] }
+    {
+      "fact": "Most goals scored at a single World Cup: 13, 1958",
+      "answer": "Just Fontaine",
+      "sources": [
+        "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+        "https://www.rsssf.org/tables/58full.html"
+      ]
+    },
+    {
+      "fact": "Scored a hat-trick in the 1966 World Cup final",
+      "answer": "Geoff Hurst",
+      "sources": [
+        "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+        "https://www.rsssf.org/tables/66full.html"
+      ]
+    },
+    {
+      "fact": "Only player to win 3 World Cups (1958, 1962, 1970)",
+      "answer": "Pelé",
+      "sources": [
+        "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+        "https://www.rsssf.org/miscellaneous/wcwinners.html"
+      ]
+    }
+  ],
+  "voice": "am_fenrir",
+  "say_intro": "Guess the football player, from each World Cup record. I dare you!",
+  "say_outro": "How many did you get? Comment your score, and follow for daily quizzes!",
+  "distractors_checked": [
+    {
+      "round": 1,
+      "options": [
+        "Gerd Müller",
+        "Sándor Kocsis"
+      ],
+      "why_wrong": "Only Just Fontaine holds the 13-goal single-tournament record (Wikipedia World Cup records; RSSSF 1958)."
+    },
+    {
+      "round": 2,
+      "options": [
+        "Bobby Charlton",
+        "Martin Peters"
+      ],
+      "why_wrong": "Played the 1966 final but scored 0 and 1 goals (RSSSF 1966 final report)."
+    },
+    {
+      "round": 3,
+      "options": [
+        "Garrincha",
+        "Cafu"
+      ],
+      "why_wrong": "Two World Cup titles each: Garrincha 1958/1962, Cafu 1994/2002 (RSSSF champions' squads)."
+    }
   ]
 }

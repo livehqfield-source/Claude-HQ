@@ -168,13 +168,28 @@ def main(events_path, out_path):
         elif kind == "slam":
             place(sfx, slam(), t)
 
-    # duck the music under reveals / slams
+    # narrator (resampled to 48 kHz) — music ducks underneath it
+    voice = np.zeros_like(music)
+    import soundfile as sf
+    for v in ev.get("voice", []):
+        x, sr = sf.read(v["file"], dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        if sr != SR:
+            x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+        x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
+        place(voice, x, v["t"])
+
+    # duck the music under reveals / slams / narration
     duck = np.ones_like(music)
+    env_v = np.convolve(np.abs(voice), np.ones(int(0.05 * SR)) / int(0.05 * SR), mode="same")
+    duck = np.minimum(duck, np.where(env_v > 0.01, 0.32, 1.0))
     for e in ev["events"]:
         if e["type"] in ("impact", "slam"):
             i = int(e["t"] * SR); n = int(0.9 * SR)
             duck[i:i + n] = np.minimum(duck[i:i + n], 0.35 + 0.65 * np.linspace(0, 1, len(duck[i:i + n])))
-    mix = music * duck * 0.7 + sfx
+    duck = np.convolve(duck, np.ones(int(0.08 * SR)) / int(0.08 * SR), mode="same")  # smooth the ducking
+    mix = music * duck * 0.7 + sfx * 0.85 + voice * 1.15
     mix = mix[int(t0 * SR):int(t1 * SR)]
     # soft limiter + normalise to -1 dBFS
     mix = np.tanh(mix * 1.2)

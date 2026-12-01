@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { createRequire } from 'node:module';
-import { buildTimeline, INTRO, REVEAL, ROUND, CARD_IN } from './shorts/timeline.mjs';
+import { buildTimeline, narrationPlan, INTRO, REVEAL, ROUND, CARD_IN } from './shorts/timeline.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -83,8 +83,21 @@ if (args.stills) {
 await browser.close();
 
 // 5) soundtrack + mux
+let voice = [];
+if (spec.narrator !== false) {
+  const planPath = outPath.replace(/\.mp4$/, '.narration.json');
+  fs.writeFileSync(planPath, JSON.stringify(narrationPlan(spec)));
+  const vdir = outPath.replace(/\.mp4$/, '-voice');
+  const res = await new Promise((resolve, reject) => {
+    const p = spawn('python3', [path.join(here, 'narrate.py'), planPath, vdir, '--voice', spec.voice || 'am_fenrir'], { stdio: ['ignore', 'pipe', 'inherit'] });
+    let out = ''; p.stdout.on('data', (d) => (out += d));
+    p.on('close', (c) => (c ? reject(new Error('narration failed')) : resolve(out)));
+  });
+  voice = JSON.parse(res.trim().split('\n').pop());
+  for (const v of voice) console.log(`voice ${v.t.toFixed(2)}s (${v.dur}s @${v.speed}x): ${v.text}`);
+}
 const eventsPath = outPath.replace(/\.mp4$/, '.events.json');
-fs.writeFileSync(eventsPath, JSON.stringify({ ...tl, from: t0, to: t1 }));
+fs.writeFileSync(eventsPath, JSON.stringify({ ...tl, voice: voice.map((v) => ({ ...v, t: v.t - t0 })), from: t0, to: t1 }));
 const wav = outPath.replace(/\.mp4$/, '.wav');
 await new Promise((res, rej) => spawn('python3', [path.join(here, 'audio.py'), eventsPath, wav], { stdio: 'inherit' }).on('close', (c) => (c ? rej(new Error('audio failed')) : res())));
 await new Promise((res) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath], { stdio: 'inherit' }).on('close', res));

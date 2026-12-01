@@ -17,6 +17,8 @@ export interface Round {
   answer: string; // e.g. "Just Fontaine"
   country: string; // e.g. "France"
   flag: string; // FR | BR | GB-ENG | ...
+  options?: string[]; // three choices shown with the countdown; must include `answer`
+  say?: string; // how the narrator reads this record
 }
 export interface Spec {
   sport: string;
@@ -32,6 +34,7 @@ export interface Spec {
 }
 
 const W = 1080, H = 1920;
+const DARE_AT = 2.2; // "I DARE YOU" stamp lands as the narrator says it
 
 // ---------------------------------------------------------------- helpers
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -245,7 +248,7 @@ class Stadium {
       const rad = lerp(150, 19, k), y = lerp(70, 4.2, k);
       cam.position.set(Math.sin(a) * rad, y, Math.cos(a) * rad);
       target.set(0, lerp(0, 5.2, k), 0);
-      shake = Math.max(0, 1 - Math.abs(t - 1.6) * 4) * 0.6;
+      shake = Math.max(0, 1 - Math.abs(t - DARE_AT) * 4) * 0.6;
     } else if (t < tl.outroStart) {
       const i = Math.min(spec.rounds.length - 1, Math.floor((t - INTRO) / ROUND));
       const lt = t - (INTRO + i * ROUND);
@@ -255,7 +258,7 @@ class Stadium {
       const into = easeInOut(lt / 0.8);
       const rad = lerp(22, 15.5, into) - punch * 3;
       cam.position.set(Math.sin(a) * rad, 4.0 + Math.sin(lt * 0.5) * 0.3, Math.cos(a) * rad);
-      target.set(0, 5.0, 0);
+      target.set(0, 3.9, 0);
       shake = lt > REVEAL ? Math.max(0, 1 - (lt - REVEAL) * 2.2) * 0.9 : 0;
       this.ball.rotation.y = t * (lt > REVEAL ? 6 : 1.6);
       this.ball.rotation.x = t * 0.7;
@@ -379,13 +382,13 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
     goldText(g, spec.title, 0, 0, fitFont(g, spec.title, 'Anton', 168, 980)); g.restore();
     g.globalAlpha = c; g.font = '500 52px Oswald'; g.fillStyle = '#d9ecff'; g.fillText(spec.subtitle, W / 2, 870 + (1 - c) * 30);
     // "I DARE YOU" stamp slam
-    if (t > 1.6) {
-      const s = easeBack((t - 1.6) / 0.28); const sc = lerp(2.6, 1, s);
-      g.save(); g.translate(W / 2, 1080); g.rotate(-0.07); g.scale(sc, sc); g.globalAlpha = clamp((t - 1.6) / 0.12);
+    if (t > DARE_AT) {
+      const s = easeBack((t - DARE_AT) / 0.28); const sc = lerp(2.6, 1, s);
+      g.save(); g.translate(W / 2, 1080); g.rotate(-0.07); g.scale(sc, sc); g.globalAlpha = clamp((t - DARE_AT) / 0.12);
       g.fillStyle = '#e8173c'; g.shadowColor = '#ff2e63'; g.shadowBlur = 50; g.beginPath(); g.roundRect(-300, -95, 600, 150, 18); g.fill(); g.shadowBlur = 0;
       g.strokeStyle = '#fff'; g.lineWidth = 6; g.stroke();
       g.font = '112px Anton'; g.fillStyle = '#ffffff'; g.fillText(spec.dare, 0, 20); g.restore();
-      const fl = clamp(1 - (t - 1.6) / 0.25); if (fl > 0) { g.globalAlpha = fl * 0.6; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
+      const fl = clamp(1 - (t - DARE_AT) / 0.25); if (fl > 0) { g.globalAlpha = fl * 0.6; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
     }
     g.globalAlpha = 1;
     return;
@@ -401,61 +404,87 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
     g.fillText(`${spec.kicker} ${spec.title}`, W / 2, 150);
     // round badge with streak
     const bIn = easeBack(lt / 0.45);
-    g.save(); g.translate(W / 2 + (1 - bIn) * -700, 250 - out * 200);
+    g.save(); g.translate(W / 2 + (1 - bIn) * -700, 250); g.globalAlpha = 1 - out;
     g.fillStyle = spec.accent; g.shadowColor = spec.accent; g.shadowBlur = 30;
     g.beginPath(); g.roundRect(-190, -52, 380, 84, 42); g.fill(); g.shadowBlur = 0;
     g.font = '58px Anton'; g.fillStyle = '#06101f'; g.fillText(`ROUND ${i + 1}/${spec.rounds.length}`, 0, 12); g.restore();
 
-    // record card
+    // record card (kept in YouTube's safe zone: top ~200px and bottom ~420px are covered by its UI)
     const cIn = easeBack((lt - CARD_IN) / 0.5);
     if (lt > CARD_IN) {
-      const cy = 760 - out * 900;
+      const cy = 640 - out * 120;
       g.save(); g.translate(W / 2, cy); g.scale(0.75 + cIn * 0.25, 0.75 + cIn * 0.25); g.globalAlpha = clamp(cIn * 1.4) * (1 - out);
       g.fillStyle = 'rgba(8,14,30,0.62)'; g.strokeStyle = 'rgba(160,220,255,0.55)'; g.lineWidth = 3;
-      g.shadowColor = 'rgba(77,216,255,0.6)'; g.shadowBlur = 40; g.beginPath(); g.roundRect(-450, -280, 900, 560, 40); g.fill(); g.shadowBlur = 0; g.stroke();
-      const shine = g.createLinearGradient(-450, -280, 450, 280); shine.addColorStop(0, 'rgba(255,255,255,0.14)'); shine.addColorStop(0.45, 'rgba(255,255,255,0)'); g.fillStyle = shine; g.fill();
-      // counting number
+      g.shadowColor = 'rgba(77,216,255,0.6)'; g.shadowBlur = 40; g.beginPath(); g.roundRect(-430, -230, 860, 450, 40); g.fill(); g.shadowBlur = 0; g.stroke();
+      const shine = g.createLinearGradient(-430, -230, 430, 220); shine.addColorStop(0, 'rgba(255,255,255,0.14)'); shine.addColorStop(0.45, 'rgba(255,255,255,0)'); g.fillStyle = shine; g.fill();
       const num = parseFloat(rd.number); const k = easeOut((lt - CARD_IN - 0.1) / 0.9);
       const shown = isNaN(num) ? rd.number : String(Math.round(num * k));
-      goldText(g, shown, 0, 40, 290);
-      g.font = '700 74px Oswald'; g.fillStyle = '#ffffff'; g.shadowColor = '#4dd8ff'; g.shadowBlur = 18; g.fillText(rd.unit, 0, 140); g.shadowBlur = 0;
-      g.font = '500 46px Oswald'; g.fillStyle = '#bcd6ff';
-      wrap(g, rd.context, 780).forEach((ln, j) => g.fillText(ln, 0, 215 + j * 54));
+      goldText(g, shown, 0, 30, 240);
+      g.font = '700 64px Oswald'; g.fillStyle = '#ffffff'; g.shadowColor = '#4dd8ff'; g.shadowBlur = 18; g.fillText(rd.unit, 0, 115); g.shadowBlur = 0;
+      g.font = '500 42px Oswald'; g.fillStyle = '#bcd6ff';
+      wrap(g, rd.context, 760).forEach((ln, j) => g.fillText(ln, 0, 178 + j * 48));
       g.restore();
     }
 
-    // countdown ring
+    // countdown ring around the ball
+    const RING_Y = 1075;
     const cs = lt - COUNT_FROM;
     if (cs > 0 && lt < REVEAL) {
       const n = Math.max(1, COUNT_SECS - Math.floor(cs));
       const frac = cs % 1; const pulse = 1 + (1 - easeOut(frac / 0.25)) * 0.18;
-      const urgent = n === 1;
-      const cx = W / 2, cy = 1330, R = 150;
+      const col = n === 1 ? '#ff2e63' : '#4dd8ff';
       g.save(); g.globalAlpha = clamp(cs / 0.2);
-      g.lineWidth = 16; g.strokeStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
-      const col = urgent ? '#ff2e63' : '#4dd8ff';
+      g.lineWidth = 14; g.strokeStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.arc(W / 2, RING_Y, 112, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 30; g.lineCap = 'round';
-      g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - cs / COUNT_SECS)); g.stroke();
-      g.translate(cx, cy); g.scale(pulse, pulse); g.font = '170px Anton'; g.fillStyle = '#fff'; g.shadowBlur = 40; g.fillText(String(n), 0, 60);
+      g.beginPath(); g.arc(W / 2, RING_Y, 112, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - cs / COUNT_SECS)); g.stroke();
+      g.translate(W / 2, RING_Y); g.scale(pulse, pulse); g.font = '130px Anton'; g.fillStyle = '#fff'; g.shadowBlur = 40; g.fillText(String(n), 0, 46);
       g.restore();
-      g.font = '700 48px Oswald'; g.fillStyle = '#ffffff'; g.globalAlpha = clamp(cs / 0.3) * (0.75 + Math.sin(t * 6) * 0.25);
-      g.fillText('WHO IS IT?', W / 2, 1560); g.globalAlpha = 1;
     }
 
-    // reveal
+    // three answer options: appear with the countdown, correct one lights up at the reveal
     const rv = lt - REVEAL;
+    const options = rd.options && rd.options.length ? rd.options : [rd.answer];
+    if (cs > 0) {
+      options.forEach((opt, j) => {
+        const inK = easeBack((cs - j * 0.12) / 0.4);
+        if (inK <= 0) return;
+        const correct = opt === rd.answer;
+        const y = 1250 + j * 102 - out * 120;
+        const dir = j % 2 ? 1 : -1;
+        const pop = rv > 0 && correct ? 1 + Math.sin(Math.min(1, rv / 0.5) * Math.PI) * 0.08 : 1;
+        g.save(); g.translate(W / 2 + (1 - inK) * dir * 800, y); g.scale(pop, pop);
+        g.globalAlpha = clamp(inK * 1.5) * (1 - out) * (rv > 0 && !correct ? lerp(1, 0.38, clamp(rv / 0.3)) : 1);
+        const win = rv > 0 && correct;
+        g.fillStyle = win ? '#16c763' : 'rgba(10,18,36,0.78)';
+        g.strokeStyle = win ? '#b6ffd2' : 'rgba(160,220,255,0.6)'; g.lineWidth = 3;
+        g.shadowColor = win ? '#3dff8f' : 'rgba(77,216,255,0.45)'; g.shadowBlur = win ? 45 : 18;
+        g.beginPath(); g.roundRect(-350, -43, 700, 86, 43); g.fill(); g.shadowBlur = 0; g.stroke();
+        // letter badge
+        g.fillStyle = win ? '#ffffff' : spec.accent; g.beginPath(); g.arc(-300, 0, 30, 0, Math.PI * 2); g.fill();
+        g.font = '40px Anton'; g.fillStyle = win ? '#0b7a3c' : '#06101f'; g.fillText('ABC'[j], -300, 14);
+        g.font = '700 46px Oswald'; g.fillStyle = '#ffffff'; g.textAlign = 'left';
+        g.fillText(opt.toUpperCase(), -250, 16); g.textAlign = 'center';
+        if (rv > 0) {
+          g.font = '52px Anton'; g.globalAlpha *= clamp(rv / 0.2);
+          g.fillStyle = correct ? '#ffffff' : '#ff4d6d'; g.fillText(correct ? '✓' : '✕', 300, 18);
+        }
+        g.restore();
+      });
+    }
+
+    // reveal: the name in gold above the options, country + flag underneath
     if (rv > 0) {
-      const s = easeBack(rv / 0.42); const fade = 1 - out;
-      g.save(); g.translate(W / 2, 1330 - out * 300); g.scale(lerp(1.7, 1, s), lerp(1.7, 1, s)); g.globalAlpha = clamp(rv / 0.15) * fade;
+      const s2 = easeBack(rv / 0.42); const fade = 1 - out;
+      g.save(); g.translate(W / 2, 1050 - out * 120); g.scale(lerp(1.7, 1, s2), lerp(1.7, 1, s2)); g.globalAlpha = clamp(rv / 0.15) * fade;
       const name = rd.answer.toUpperCase();
-      goldText(g, name, 0, 40, fitFont(g, name, 'Anton', 170, 980), 'Anton', '#ffcc33');
+      goldText(g, name, 0, 30, fitFont(g, name, 'Anton', 150, 960), 'Anton', '#ffcc33');
       g.restore();
       const fIn = easeOut((rv - 0.25) / 0.4);
-      g.save(); g.globalAlpha = fIn * fade; g.translate(0, (1 - fIn) * 30 - out * 300);
-      g.font = '700 56px Oswald'; const cw = g.measureText(rd.country.toUpperCase()).width;
-      const fw = 120, fh = 80, total = fw + 24 + cw; const x0 = W / 2 - total / 2;
-      drawFlag(g, rd.flag, x0, 1440, fw, fh);
-      g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.fillText(rd.country.toUpperCase(), x0 + fw + 24, 1500); g.textAlign = 'center';
+      g.save(); g.globalAlpha = fIn * fade; g.translate(0, (1 - fIn) * 20 - out * 120);
+      g.font = '700 46px Oswald'; const cw = g.measureText(rd.country.toUpperCase()).width;
+      const fw = 84, fh = 56, total = fw + 20 + cw; const x0 = W / 2 - total / 2;
+      drawFlag(g, rd.flag, x0, 1106, fw, fh);
+      g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.fillText(rd.country.toUpperCase(), x0 + fw + 20, 1150); g.textAlign = 'center';
       g.restore();
       const fl = clamp(1 - rv / 0.3); if (fl > 0) { g.globalAlpha = fl * 0.85; g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     }
