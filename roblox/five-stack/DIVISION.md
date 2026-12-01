@@ -63,8 +63,8 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
    call on a plain table).
 
 ## Shifts (back to back)
-- Shifts run one after another: each shift ends by firing the next one (scheduled task trig_01XunCD9XGcJEHHHRnFnb45y).
-  A fallback timer (every 6 h) restarts the chain if it ever stops.
+- Shifts start every hour from 23:00 to 08:00 South Africa time (scheduled task trig_01XunCD9XGcJEHHHRnFnb45y);
+  the gap until the next hourly start is the break. Do not start shifts yourself.
 - `.shift-lock` (UTC time) in this folder means a shift is running; a new shift that finds a lock younger than
   3 hours exits at once. Create it at the start, delete it at the end.
 - Owner writes "pause roblox" in the HQ chat to stop the chain, "resume roblox" to allow it again.
