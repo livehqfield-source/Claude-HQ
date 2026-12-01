@@ -251,16 +251,28 @@ function Bots.buy(model: Model)
 	local pick = nil
 	if not pistolRound then
 		if credits >= 3300 then
-			pick = (brain and brain.role == "anchor" and credits >= 4800) and "Longshot" or "Vanguard"
+			if brain and brain.role == "anchor" and credits >= 5100 then
+				pick = "Titan .50"
+			elseif brain and brain.role == "lurker" and credits >= 3300 and math.random() < 0.4 then
+				pick = "Ghost AX"
+			else
+				pick = (math.random() < 0.5) and "M4" or "AUG Phantom"
+			end
 		elseif credits >= 2200 then
-			pick = (brain and brain.role == "entry") and "Breaker" or "Ripper"
+			pick = (brain and brain.role == "entry") and "Vector" or "Viper-7"
 		end -- otherwise: eco round, save for next
 	end
 	if pick then
 		credits -= Weapons.list[pick].cost
 		Combat.give(model, pick)
 	else
-		Combat.give(model, "Sidearm")
+		-- pistol round: some bots grab the Titan 357
+		local pistol = Weapons.DEFAULT_SIDEARM
+		if pistolRound and credits >= 500 + Config.ARMOR_COST and math.random() < 0.35 then
+			pistol = "Titan 357"
+			credits -= 500
+		end
+		Combat.give(model, pistol)
 	end
 	if credits >= Config.ARMOR_COST and (pistolRound or pick) then
 		credits -= Config.ARMOR_COST

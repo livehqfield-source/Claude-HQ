@@ -132,11 +132,11 @@ function Showcase.build()
 	-- the squad in a V, facing the camera (+Z)
 	local face = CFrame.Angles(0, 0, 0)
 	local squad = {
-		{ Vector3.new(0, 3, -2), "Attackers", "Vanguard", "Infernox", 0 },
-		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Ripper", "Frostfang", 0.25 },
-		{ Vector3.new(5.5, 3, -5.5), "Defenders", "Breaker", "Ironclad", -0.25 },
-		{ Vector3.new(-10.5, 3, -9), "Defenders", "Longshot", "Venomcoil", 0.4 },
-		{ Vector3.new(10.5, 3, -9), "Defenders", "Sidearm", "Velocity", -0.4 },
+		{ Vector3.new(0, 3, -2), "Attackers", "M4", "Infernox", 0 },
+		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Vector", "Frostfang", 0.25 },
+		{ Vector3.new(5.5, 3, -5.5), "Defenders", "AUG Phantom", "Ironclad", -0.25 },
+		{ Vector3.new(-10.5, 3, -9), "Defenders", "Titan .50", "Venomcoil", 0.4 },
+		{ Vector3.new(10.5, 3, -9), "Defenders", "Viper-7", "Velocity", -0.4 },
 	}
 	for _, s in ipairs(squad) do
 		soldier(stage, CFrame.new(C + s[1]) * face * CFrame.Angles(0, math.pi + s[5], 0), s[2], s[3], s[4])

@@ -14,7 +14,7 @@ state.Parent = ReplicatedStorage
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
 local r = {}
-for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed", "Play", "XP", "Ability", "SelectOperator", "PickLegend", "HitMarker", "Callout" }) do
+for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed", "Play", "XP", "Ability", "SelectOperator", "PickLegend", "HitMarker", "Callout", "Scope" }) do
 	local ev = Instance.new("RemoteEvent")
 	ev.Name = name
 	ev.Parent = remotes
@@ -42,6 +42,12 @@ Players.PlayerAdded:Connect(joined)
 for _, p in ipairs(Players:GetPlayers()) do
 	task.spawn(joined, p)
 end
+-- sniper scope state (snipers are inaccurate unless scoped)
+r.Scope.OnServerEvent:Connect(function(p, on)
+	if p.Character then
+		p.Character:SetAttribute("Scoped", on == true or nil)
+	end
+end)
 r.Play.OnServerEvent:Connect(function(p)
 	p:SetAttribute("Ready", true)
 end)

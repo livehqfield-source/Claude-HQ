@@ -416,8 +416,9 @@ local function spawnPlayer(p: Player, idx: number, at: CFrame?, health: number?,
 		end
 		-- dead players lose their gear
 		p:SetAttribute("Primary", nil)
+		p:SetAttribute("Secondary", nil)
 	end)
-	Combat.give(char, "Sidearm")
+	Combat.give(char, p:GetAttribute("Secondary") or Weapons.DEFAULT_SIDEARM)
 	local primary = p:GetAttribute("Primary")
 	if primary then
 		Combat.give(char, primary)
@@ -458,17 +459,20 @@ local function takeOverBot(p: Player): boolean
 	end
 	local legend = bot:GetAttribute("Operator")
 	local hum = bot:FindFirstChildOfClass("Humanoid")
-	local primary = nil
+	local primary, secondary = nil, nil
 	for _, t in ipairs(bot:GetChildren()) do
 		local w = t:IsA("Tool") and Weapons.list[t:GetAttribute("Weapon") or ""]
 		if w and w.slot == "primary" then
 			primary = w.name
+		elseif w and w.name ~= Weapons.DEFAULT_SIDEARM then
+			secondary = w.name
 		end
 	end
 	local at, health, hadCore = bot:GetPivot(), hum and hum.Health or 100, bot:GetAttribute("HasCore") == true
 	p:SetAttribute("Credits", bot:GetAttribute("Credits") or Config.START_CREDITS)
 	p:SetAttribute("Armor", bot:GetAttribute("Armor") or 0)
 	p:SetAttribute("Primary", primary)
+	p:SetAttribute("Secondary", secondary)
 	-- the player keeps the bot's legend for the rest of the match
 	local old = p:GetAttribute("Legend")
 	if old and picks[squad][old] == p.Name then
@@ -567,11 +571,15 @@ local function onBuy(player: Player, item: string)
 		return
 	end
 	local w = Weapons.list[item]
-	if not w or w.slot ~= "primary" or credits < w.cost then
+	if not w or credits < w.cost then
 		return
 	end
+	local key = w.slot == "primary" and "Primary" or "Secondary"
+	if player:GetAttribute(key) == item or (key == "Secondary" and item == Weapons.DEFAULT_SIDEARM and not player:GetAttribute(key)) then
+		return -- already holding it
+	end
 	player:SetAttribute("Credits", credits - w.cost)
-	player:SetAttribute("Primary", item)
+	player:SetAttribute(key, item)
 	local tool = Combat.give(char, item)
 	local hum = char:FindFirstChildOfClass("Humanoid")
 	if hum then
@@ -750,6 +758,7 @@ function RM.start(r, builtMap)
 			for _, p in ipairs(readyPlayers()) do
 				p:SetAttribute("Squad", nil)
 				p:SetAttribute("Primary", nil)
+				p:SetAttribute("Secondary", nil)
 				p:SetAttribute("Armor", 0)
 			end
 			resetPicks()
@@ -787,6 +796,7 @@ function RM.start(r, builtMap)
 					announce("HALF TIME: SIDES SWAP", Color3.new(1, 1, 1), 4)
 					for _, p in ipairs(readyPlayers()) do
 						p:SetAttribute("Primary", nil)
+						p:SetAttribute("Secondary", nil)
 						p:SetAttribute("Armor", 0)
 						p:SetAttribute("Credits", Config.START_CREDITS)
 					end
@@ -845,6 +855,7 @@ function RM.start(r, builtMap)
 				for _, p in ipairs(readyPlayers()) do
 					if not (p.Character and Combat.isAlive(p.Character)) then
 						p:SetAttribute("Primary", nil)
+						p:SetAttribute("Secondary", nil)
 						p:SetAttribute("Armor", 0)
 					end
 				end

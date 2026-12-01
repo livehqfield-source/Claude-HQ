@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Debris = game:GetService("Debris")
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Weapons = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Weapons"))
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
@@ -131,21 +132,19 @@ end
 -- ---------------------------------------------------------------- recoil (your own shots)
 -- Each gun has a learnable spray pattern: the aim climbs for the first shots, then sways left/right.
 -- The camera (and so your aim) really moves; pull down to control it. It settles back when you stop.
--- toned down after tester feedback (Discord #improvements): ~40% less kick, faster recovery, lower ceiling
-local PATTERN = {
-	Sidearm = { up = 1.0, side = 0.15, climb = 1, sway = 0.2, recover = 22, punch = 0.8, shake = 0 },
-	Ripper = { up = 0.32, side = 0.2, climb = 6, sway = 0.3, recover = 15, punch = 0.25, shake = 0 },
-	Vanguard = { up = 0.52, side = 0.18, climb = 8, sway = 0.5, recover = 12, punch = 0.45, shake = 0.05 },
-	Longshot = { up = 3.2, side = 0.4, climb = 1, sway = 0, recover = 9, punch = 2.2, shake = 0.7 },
-	Breaker = { up = 2.4, side = 0.5, climb = 1, sway = 0, recover = 10, punch = 1.6, shake = 0.6 },
-}
+-- recoil patterns per gun live in Shared/Weapons.lua (recoil = { up, side, climb, sway, recover, punch, shake })
+local DEFAULT_RECOIL = { up = 0.45, side = 0.18, climb = 8, sway = 0.4, recover = 13, punch = 0.4, shake = 0.04 }
+local function recoilOf(name: string)
+	local w = Weapons.list[name]
+	return w and w.recoil or DEFAULT_RECOIL
+end
 local MAX_CLIMB = 7
 local aim = { pitch = 0, yaw = 0 } -- where recoil pushes the aim (degrees)
 local cur = { pitch = 0, yaw = 0 } -- smoothed, actually applied
-local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "Vanguard"
+local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "M4"
 
 local function onLocalShot(weapon: string)
-	local p = PATTERN[weapon] or PATTERN.Vanguard
+	local p = recoilOf(weapon)
 	weaponNow = weapon
 	if os.clock() - lastShotAt > 0.32 then
 		shotIndex = 0
@@ -169,7 +168,7 @@ if shotEvent then
 end
 
 RunService:BindToRenderStep("FiveStackRecoil", Enum.RenderPriority.Camera.Value + 1, function(dt)
-	local p = PATTERN[weaponNow] or PATTERN.Vanguard
+	local p = recoilOf(weaponNow)
 	-- recovery: once you stop shooting, the aim drifts back down (and to the centre)
 	if os.clock() - lastShotAt > 0.1 then
 		local r = p.recover * dt
@@ -196,10 +195,10 @@ remotes.Tracer.OnClientEvent:Connect(function(origin: Vector3, hits, _color, wea
 	local dir = (aim - origin).Magnitude > 0.1 and (aim - origin).Unit or camera.CFrame.LookVector
 	local near = (origin - camera.CFrame.Position).Magnitude < 250
 	if near then
-		muzzleFlash(origin, dir, weapon == "Longshot" or weapon == "Breaker")
+		muzzleFlash(origin, dir, Weapons.list[weapon] ~= nil and Weapons.list[weapon].heavy == true)
 		if (origin - camera.CFrame.Position).Magnitude < 70 then
 			local right = dir:Cross(Vector3.new(0, 1, 0))
-			shell(origin - dir * 1.2 + Vector3.new(0, 0.2, 0), right.Magnitude > 0 and right.Unit or Vector3.new(1, 0, 0), weapon == "Breaker")
+			shell(origin - dir * 1.2 + Vector3.new(0, 0.2, 0), right.Magnitude > 0 and right.Unit or Vector3.new(1, 0, 0), Weapons.list[weapon] ~= nil and Weapons.list[weapon].heavy == true)
 		end
 	end
 	for _, h in ipairs(hits) do
@@ -300,7 +299,6 @@ end)
 
 -- ---------------------------------------------------------------- dynamic crosshair
 -- four lines that open up while spraying, moving or jumping and close when you're steady
-local BASE_GAP = { Sidearm = 6, Ripper = 7, Vanguard = 5, Longshot = 3, Breaker = 18 }
 local lines = {}
 for i = 1, 4 do
 	local f = Instance.new("Frame")
@@ -328,8 +326,8 @@ RunService.RenderStepped:Connect(function(dt)
 	if not show then
 		return
 	end
-	local weapon = tool:GetAttribute("Weapon") or "Vanguard"
-	local target = BASE_GAP[weapon] or 6
+	local weapon = tool:GetAttribute("Weapon") or "M4"
+	local target = (Weapons.list[weapon] and Weapons.list[weapon].gap) or 6
 	if os.clock() - lastShotAt < 0.3 then
 		target += math.min(shotIndex, 12) * 1.6
 	end

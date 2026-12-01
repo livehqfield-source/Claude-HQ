@@ -27,12 +27,11 @@ local HEAVY = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.
 local BOLD = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
 
 local CATEGORIES = {
-	{ title = "SIDEARM", items = { "Sidearm" } },
-	{ title = "SHOTGUN", items = { "Breaker" } },
-	{ title = "RIFLES", items = { "Ripper", "Vanguard" } },
-	{ title = "SNIPER", items = { "Longshot" } },
+	{ title = "PISTOLS", items = { "Glock 19", "Titan 357" } },
+	{ title = "SMGS", items = { "Viper-7", "Vector" } },
+	{ title = "ASSAULT RIFLES", items = { "M4", "AUG Phantom" } },
+	{ title = "SNIPERS", items = { "Titan .50", "Ghost AX" } },
 }
-local CATEGORY_OF = { Sidearm = "Sidearm", Breaker = "Shotgun", Ripper = "Rifle", Vanguard = "Rifle", Longshot = "Sniper" }
 
 local function new(class, parent, props)
 	local o = Instance.new(class)
@@ -141,13 +140,13 @@ corner(detail)
 local detailArt = new("Frame", detail, { Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(180, 110), BackgroundTransparency = 1 })
 local detailName = text(detail, { Position = UDim2.fromOffset(14, 128), Size = UDim2.fromOffset(172, 26), FontFace = HEAVY, TextSize = 22 })
 local detailKind = text(detail, { Position = UDim2.fromOffset(14, 154), Size = UDim2.fromOffset(172, 16), TextSize = 12, TextColor3 = DIM })
-local detailStats = text(detail, { Position = UDim2.fromOffset(14, 180), Size = UDim2.fromOffset(172, 170), TextSize = 13, TextYAlignment = Enum.TextYAlignment.Top, RichText = true, TextWrapped = true })
+local detailStats = text(detail, { Position = UDim2.fromOffset(14, 176), Size = UDim2.fromOffset(172, 210), TextSize = 13, TextYAlignment = Enum.TextYAlignment.Top, RichText = true, TextWrapped = true })
 local buyBtn = new("TextButton", detail, { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -12), Size = UDim2.fromOffset(176, 44), BackgroundColor3 = TEAL, AutoButtonColor = true, FontFace = HEAVY, TextSize = 18, TextColor3 = Color3.fromRGB(10, 14, 20), Text = "BUY" })
 corner(buyBtn)
 
 -- weapon columns
 local tiles = {}
-local selected = "Vanguard"
+local selected = "M4"
 local function setSelected(item)
 	selected = item
 end
@@ -240,10 +239,10 @@ local function showDetail(item)
 	local w = Weapons.list[item]
 	gunView(detailArt, item, { Size = UDim2.fromScale(1, 1) })
 	detailName.Text = string.upper(item)
-	detailKind.Text = string.upper(CATEGORY_OF[item] or "") .. (w.auto and "  ·  FULL AUTO" or "  ·  SEMI AUTO")
+	detailKind.Text = string.upper(w.category) .. (w.auto and "  ·  FULL AUTO" or "  ·  SEMI AUTO") .. (w.zoom and "  ·  SCOPE" or "")
 	detailStats.Text = string.format(
-		"Damage  <b>%d</b>%s\nHeadshot  <b>x%.1f</b>\nFire rate  <b>%.1f</b>/s\nMagazine  <b>%d</b>\nReload  <b>%.1f s</b>\nRange  <b>%dm</b>\n\nPrice: <font color=\"#FFD25A\">%s</font>",
-		w.damage, w.pellets > 1 and (" x" .. w.pellets) or "", w.headMultiplier, w.fireRate, w.magazine, w.reloadTime, math.floor(w.range / 3.5), w.cost > 0 and money(w.cost) or "FREE")
+		"<i>%s</i>\n\nDamage  <b>%d</b>%s\nHeadshot  <b>x%.1f</b>\nFire rate  <b>%.1f</b>/s\nMagazine  <b>%d</b>\nReload  <b>%.1f s</b>\nRange  <b>%dm</b>\n\nPrice: <font color=\"#FFD25A\">%s</font>",
+		w.blurb, w.damage, w.pellets > 1 and (" x" .. w.pellets) or "", w.headMultiplier, w.fireRate, w.magazine, w.reloadTime, math.floor(w.range / 3.5), w.cost > 0 and money(w.cost) or "FREE")
 end
 
 local function teamList()
@@ -295,9 +294,10 @@ RunService.RenderStepped:Connect(function()
 
 	-- tiles
 	local primary = player:GetAttribute("Primary")
+	local secondary = player:GetAttribute("Secondary") or Weapons.DEFAULT_SIDEARM
 	local armor = player:GetAttribute("Armor") or 0
 	for item, t in pairs(tiles) do
-		local isOwned = (item == "Sidearm") or (item == primary) or (item == "Armor" and armor >= Config.ARMOR_POINTS)
+		local isOwned = (item == secondary) or (item == primary) or (item == "Armor" and armor >= Config.ARMOR_POINTS)
 		local afford = credits >= t.cost
 		t.owned.Visible = isOwned
 		t.stroke.Transparency = (isOwned or item == selected) and 0 or 1
@@ -310,7 +310,7 @@ RunService.RenderStepped:Connect(function()
 		showDetail(selected)
 	end
 	local selCost = tiles[selected] and tiles[selected].cost or 0
-	local selOwned = selected == "Sidearm" or selected == primary or (selected == "Armor" and armor >= Config.ARMOR_POINTS)
+	local selOwned = selected == secondary or selected == primary or (selected == "Armor" and armor >= Config.ARMOR_POINTS)
 	if selOwned then
 		buyBtn.Text, buyBtn.BackgroundColor3 = "OWNED", Color3.fromRGB(60, 70, 84)
 	elseif credits < selCost then
@@ -328,7 +328,7 @@ RunService.RenderStepped:Connect(function()
 			local inst = e.p or e.m
 			local name = e.p and e.p.DisplayName or (e.m and e.m.Name) or "?"
 			local cash = inst:GetAttribute("Credits") or 0
-			local gun = e.p and (e.p:GetAttribute("Primary") or "Sidearm") or (primaryOfBot(e.m) or "Sidearm")
+			local gun = e.p and (e.p:GetAttribute("Primary") or e.p:GetAttribute("Secondary") or Weapons.DEFAULT_SIDEARM) or (primaryOfBot(e.m) or Weapons.DEFAULT_SIDEARM)
 			local op = Operators.list[(e.p and e.p:GetAttribute("Legend")) or inst:GetAttribute("Operator") or ""]
 			r.name.Text = (e.kind == "me" and "YOU" or string.upper(name))
 			r.cash.Text = money(cash)

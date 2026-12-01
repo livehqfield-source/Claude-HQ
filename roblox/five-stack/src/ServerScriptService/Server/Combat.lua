@@ -27,17 +27,19 @@ local lastShot: { [Model]: number } = {}
 local spray: { [Model]: number } = {} -- consecutive shots in the current spray
 
 -- accuracy rules: (degrees) first shot is tight, spread blooms while spraying, moving/jumping costs accuracy
-local BLOOM = { Sidearm = 0.3, Ripper = 0.1, Vanguard = 0.09, Longshot = 0, Breaker = 0 }
-local MOVE_PENALTY = { Sidearm = 1.6, Ripper = 1.2, Vanguard = 2.6, Longshot = 6, Breaker = 0.8 }
 local function accuracyPenalty(model: Model, w, count: number): number
-	local extra = math.min(count, 12) * (BLOOM[w.name] or 0.15)
+	local extra = math.min(count, 12) * (w.bloom or 0.1)
+	-- snipers fired without the scope (players only) are a gamble
+	if w.zoom and Players:GetPlayerFromCharacter(model) and not model:GetAttribute("Scoped") then
+		extra += 5
+	end
 	local root = model:FindFirstChild("HumanoidRootPart")
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	if root then
 		local v = root.AssemblyLinearVelocity
 		local horizontal = Vector3.new(v.X, 0, v.Z).Magnitude
 		if horizontal > 5 then
-			extra += (MOVE_PENALTY[w.name] or 2) * math.clamp(horizontal / 16, 0, 1.4)
+			extra += (w.movePenalty or 2) * math.clamp(horizontal / 16, 0, 1.4)
 		end
 	end
 	if hum then
