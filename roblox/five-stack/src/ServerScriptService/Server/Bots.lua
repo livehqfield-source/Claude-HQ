@@ -211,6 +211,15 @@ function Bots.spawn(side: string, squad: number, at: Vector3, legend: string?, f
 	model:SetAttribute("Credits", Config.START_CREDITS)
 	model:PivotTo(CFrame.new(at) * CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
 	model.Parent = workspace
+	-- the server must simulate bots: if a nearby player's computer takes over their physics,
+	-- the server's MoveTo orders are ignored and bots stand still in spawn
+	for _, part in ipairs(model:GetDescendants()) do
+		if part:IsA("BasePart") and not part.Anchored then
+			pcall(function()
+				part:SetNetworkOwner(nil)
+			end)
+		end
+	end
 	local op = legend or Operators.order[math.random(#Operators.order)]
 	Abilities.setup(model, op)
 	Gear.apply(model, side, op)
@@ -228,6 +237,17 @@ function Bots.spawn(side: string, squad: number, at: Vector3, legend: string?, f
 			elseif speed <= 1 and track.IsPlaying then
 				track:Stop()
 			end
+		end
+	end)
+	model.DescendantAdded:Connect(function(d)
+		if d:IsA("BasePart") then
+			task.defer(function()
+				if d.Parent and not d.Anchored then
+					pcall(function()
+						d:SetNetworkOwner(nil)
+					end)
+				end
+			end)
 		end
 	end)
 	local role, skill = personality(model.Name)
