@@ -5,6 +5,7 @@ import type { HQAsset } from '../../types';
 import { M, glass, holo, holoWire, neon, surface } from '../materials';
 import { screenTexture, textSignTexture } from '../textures';
 import { ChannelWall } from './ChannelWall';
+import { TikTokWall } from './TikTokWall';
 import { ArchiveShelves, MemoryCore, MemoryWall } from './Memory';
 import { HoloTurntable, MocapStage } from './Animation';
 import { ArcadeCabinet, BigTV, DanceFloor, IdeaBoard, NeonNote, PhoneWall, ScheduleBoard, UploadTower } from './Creator';
@@ -725,6 +726,9 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   neon_note: (p) => <NeonNote props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
   channel_wall: ({ asset, color, roomSlug }) => (
     <ChannelWall width={Number(asset.props.width ?? 4)} color={color} roomSlug={roomSlug} />
+  ),
+  tiktok_wall: ({ asset, color, roomSlug }) => (
+    <TikTokWall width={Number(asset.props.width ?? 4)} color={color} roomSlug={roomSlug} />
   ),
 };
 

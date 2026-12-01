@@ -229,6 +229,7 @@ export function RoomPanel() {
       {room.slug === 'youtube-studio' && <YouTubeChannels />}
       {room.slug === 'memory-vault' && <MemoryVaultSection />}
       {room.slug === 'youtube-publisher' && <PublisherSection />}
+      {room.slug.startsWith('tiktok-') && <TikTokAccounts />}
 
       <section>
         <h4>
@@ -708,6 +709,69 @@ function OwnerBox() {
 // --------------------------------------------------------------------------- memory vault
 
 const MEM_ICON: Record<string, string> = { meeting: '🗣', task: '✅', team: '👥', note: '📝', manual: '⭐' };
+
+function TikTokAccounts() {
+  const { accounts, configured } = useHQ((s) => s.tiktok);
+  const unlocked = useHQ((s) => s.admin.unlocked);
+  const { error, busy, run } = useAction();
+  const [value, setValue] = useState('');
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!value.trim()) return;
+    run(async () => {
+      await hqApi.addTikTok(value.trim());
+      setValue('');
+    });
+  };
+  return (
+    <section>
+      <h4>
+        TikTok accounts <span className="hq-muted">{accounts.length}</span>
+      </h4>
+      {accounts.length === 0 && <p className="hq-empty">Link your accounts and they appear on the TikTok Posting wall.</p>}
+      <ul className="hq-yt-list">
+        {accounts.map((a) => (
+          <li key={a.id}>
+            <div className="row">
+              {a.avatar_url ? <img src={a.avatar_url} alt="" referrerPolicy="no-referrer" /> : <span className="ph">{a.handle.replace('@', '').slice(0, 1).toUpperCase()}</span>}
+              <div>
+                <a href={a.url} target="_blank" rel="noreferrer">
+                  {a.display_name} {a.connected && <span className="hq-yt-linked" title="Connected account">●</span>}
+                </a>
+                <small>
+                  {a.followers != null ? `${fmtCount(a.followers)} followers · ${fmtCount(a.likes)} likes · ${fmtCount(a.videos)} videos` : a.sync_error || `${a.handle} · not connected yet`}
+                </small>
+              </div>
+              {unlocked && <button title="Remove" disabled={busy} onClick={() => confirm(`Remove ${a.handle}?`) && run(() => hqApi.removeTikTok(a.id))}>×</button>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {!unlocked ? (
+        <UnlockForm label="Owner only: link TikTok accounts" />
+      ) : (
+        <>
+          {configured ? (
+            <>
+              <a className="hq-btn primary" href={hqApi.connectTikTokUrl()}>Connect TikTok account</a>
+              <p className="hq-yt-hint">Sign in once per account. For the next one, switch accounts on TikTok's sign-in page first.</p>
+            </>
+          ) : (
+            <p className="hq-yt-hint">Add TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET on the server to connect accounts and load live stats. Until then, add them by @handle:</p>
+          )}
+          <form className="hq-form-inline" onSubmit={add}>
+            <input placeholder="@handle or tiktok.com/@name" value={value} onChange={(e) => setValue(e.target.value)} />
+            <button className="hq-btn" disabled={busy || !value.trim()}>Add</button>
+            {accounts.some((a) => a.connected) && (
+              <button type="button" className="hq-btn ghost" disabled={busy} title="Refresh stats" onClick={() => run(() => hqApi.refreshTikTok())}>↻</button>
+            )}
+          </form>
+        </>
+      )}
+      {error && <p className="hq-error">{error}</p>}
+    </section>
+  );
+}
 
 function UnlockForm({ label }: { label: string }) {
   const { error, busy, run } = useAction();

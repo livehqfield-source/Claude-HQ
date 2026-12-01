@@ -87,6 +87,16 @@ python3 publish_draft.py --spec specs/test-football-worldcup.json --video out/sh
 `publish_draft.py` checks the channel rules, uploads the video to YouTube as **private**, and
 adds it to the HQ Content Queue for approval. Stills (4K, text-free) are written for stock use.
 
+### TikTok accounts (TikTok Posting room)
+
+Unlock the TikTok panel and add accounts by @handle; they appear on the **MY TIKTOKS** wall in
+TikTok Posting. For live followers, likes, video counts and latest videos, create a free app at
+https://developers.tiktok.com (add **Login Kit**, scopes `user.info.basic`, `user.info.profile`,
+`user.info.stats`, `video.list`; redirect URI `https://<your-site>/api/hq/tiktok/oauth/callback`).
+In **Sandbox** mode no review is needed: add your accounts as target users. Then set
+`TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET` on the server and press **Connect TikTok account**
+once per account.
+
 ### Memory Vault
 
 The Memory Vault room (behind the War Room) holds the HQ's long-term memory. The **Memory

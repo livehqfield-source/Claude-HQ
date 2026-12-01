@@ -1,4 +1,4 @@
-import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQContent, HQExperiment, HQMemory, HQMemoryStatus, HQPostingPlan, HQSnapshot, HQYouTubePrivate, HQYouTubeState } from './types';
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQContent, HQExperiment, HQMemory, HQMemoryStatus, HQPostingPlan, HQSnapshot, HQYouTubePrivate, HQYouTubeState, HQTikTokState } from './types';
 
 const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
 
@@ -46,6 +46,10 @@ export const hqApi = {
   disconnectYouTube: (accountId: number) => req<HQYouTubePrivate>(`/youtube/accounts/${accountId}`, { method: 'DELETE' }),
   /** full-page navigation to Google sign-in (server redirects back to the HQ) */
   connectYouTubeUrl: () => `${BASE}/youtube/oauth/start`,
+  addTikTok: (account: string) => req<HQTikTokState>('/tiktok/accounts', json('POST', { account })),
+  removeTikTok: (id: number) => req<HQTikTokState>(`/tiktok/accounts/${id}`, { method: 'DELETE' }),
+  refreshTikTok: () => req<HQTikTokState>('/tiktok/refresh', { method: 'POST' }),
+  connectTikTokUrl: () => `${BASE}/tiktok/oauth/start`,
   // memory vault
   memoryStatus: () => req<HQMemoryStatus>('/memories/status'),
   memories: (q = '', kind = '') => req<HQMemory[]>(`/memories?${new URLSearchParams({ q, kind, limit: '200' })}`),

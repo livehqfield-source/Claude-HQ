@@ -249,7 +249,7 @@ LAYOUT: list[dict] = [
         "workstations": [("Caption Desk", "desk", -2.6, 0.6, 0), ("Posting Desk", "edit", 0.4, 0.6, 0),
                          ("Trends", "desk", -2.6, 3.2, 0)],
         "assets": [
-            ("phone_wall", -2.9, -4.38, 0, 1.0, {"width": 3.6}),
+            ("tiktok_wall", -2.4, -4.36, 0, 1.0, {"width": 3.9}),  # live account cards
             ("schedule_board", 3.0, -4.38, 0, 1.0, {"width": 2.6}),
             ("lounge", 2.6, 3.4, 0, 1.0, {}),
         ],
@@ -272,7 +272,7 @@ LAYOUT: list[dict] = [
 
 
 # Assets removed from the floor plan after it shipped (room slug, asset kind).
-RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen")]
+RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen"), ("tiktok-posting", "phone_wall")]
 
 
 def _build_room(spec: dict, order: int) -> Room:

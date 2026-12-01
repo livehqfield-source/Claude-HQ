@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { HQActivity, HQAgent, HQEvent, HQMemory, HQMemoryStatus, HQMessage, HQRoom, HQYouTubePrivate, HQYouTubeState } from './types';
+import type { HQActivity, HQAgent, HQEvent, HQMemory, HQMemoryStatus, HQMessage, HQRoom, HQTikTokState, HQYouTubePrivate, HQYouTubeState } from './types';
 
 export type ConnectionState = 'connecting' | 'open' | 'closed';
 
@@ -11,6 +11,7 @@ interface HQState {
   activities: Record<number, HQActivity>;
   events: HQEvent[];
   youtube: HQYouTubeState;
+  tiktok: HQTikTokState;
   /** owner unlock state (HQ_ADMIN_PASSWORD) and the private YouTube data it reveals */
   admin: { configured: boolean; unlocked: boolean };
   youtubePrivate: HQYouTubePrivate | null;
@@ -56,6 +57,7 @@ export const useHQ = create<HQState>((set) => ({
   activities: {},
   events: [],
   youtube: { api_key_configured: false, channels: [] },
+  tiktok: { configured: false, accounts: [] },
   admin: { configured: false, unlocked: false },
   youtubePrivate: null,
   notice: null,
@@ -83,6 +85,7 @@ export const useHQ = create<HQState>((set) => ({
             activities: Object.fromEntries(d.activities.map((a) => [a.id, a])),
             events: d.events.slice(-MAX_EVENTS),
             ...(d.youtube ? { youtube: d.youtube } : {}),
+            ...(d.tiktok ? { tiktok: d.tiktok } : {}),
           };
         }
         case 'agent.upsert':
@@ -99,6 +102,8 @@ export const useHQ = create<HQState>((set) => ({
           return { events: [...s.events, m.event].slice(-MAX_EVENTS) };
         case 'youtube.state':
           return { youtube: m.youtube };
+        case 'tiktok.state':
+          return { tiktok: m.tiktok };
         default:
           return {};
       }

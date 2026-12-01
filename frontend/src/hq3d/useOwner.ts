@@ -29,6 +29,17 @@ export function useOwner() {
       st.selectRoom('youtube-studio');
       history.replaceState(null, '', location.pathname);
     }
+    const tt = q.get('tiktok');
+    if (tt) {
+      const st = useHQ.getState();
+      st.setNotice(
+        tt === 'connected'
+          ? { kind: 'ok', text: `TikTok connected${q.get('reason') ? `: ${q.get('reason')}` : ''}. It's on the TikTok Posting wall.` }
+          : { kind: 'error', text: `Couldn't connect TikTok: ${q.get('reason') || 'unknown error'}` },
+      );
+      st.selectRoom('tiktok-posting');
+      history.replaceState(null, '', location.pathname);
+    }
   }, []);
 
   // Refetch private stats whenever the public YouTube state changes (e.g. a refresh).

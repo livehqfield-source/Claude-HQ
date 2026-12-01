@@ -131,6 +131,38 @@ export interface HQYouTubePrivate {
   stats: Record<string, HQYouTubePrivateStats>;
 }
 
+export interface HQTikTokVideo {
+  id: string;
+  title: string;
+  cover_url: string;
+  url: string;
+  views: number | null;
+  likes: number | null;
+}
+
+export interface HQTikTokAccount {
+  id: number;
+  handle: string;
+  display_name: string;
+  avatar_url: string;
+  bio: string;
+  verified: boolean;
+  followers: number | null;
+  following: number | null;
+  likes: number | null;
+  videos: number | null;
+  latest_videos: HQTikTokVideo[];
+  connected: boolean;
+  sync_error: string;
+  synced_at: string | null;
+  url: string;
+}
+
+export interface HQTikTokState {
+  configured: boolean;
+  accounts: HQTikTokAccount[];
+}
+
 export interface HQYouTubeState {
   api_key_configured: boolean;
   api_key_problem?: string;
@@ -146,6 +178,7 @@ export interface HQSnapshot {
   activities: HQActivity[];
   events: HQEvent[];
   youtube?: HQYouTubeState;
+  tiktok?: HQTikTokState;
   server_time: string;
 }
 
@@ -156,6 +189,7 @@ export type HQMessage =
   | { type: 'activity.upsert'; activity: HQActivity }
   | { type: 'event.new'; event: HQEvent }
   | { type: 'youtube.state'; youtube: HQYouTubeState }
+  | { type: 'tiktok.state'; tiktok: HQTikTokState }
   | { type: 'pong' };
 
 export interface HQMemory {
