@@ -424,7 +424,13 @@ local function spawnEveryone()
 		local squad = squadOfSide(side)
 		local leftover = botLegends(squad)
 		for i = perSide[side] + 1, Config.TEAM_SIZE do
-			local b = Bots.spawn(side, squad, MapBuilder.spawnPoint(map.spawns[side], i), table.remove(leftover, 1))
+			-- each bot keeps one name per legend for the whole match
+			local legend = table.remove(leftover, 1)
+			RM.botNames = RM.botNames or {}
+			RM.usedBotNames = RM.usedBotNames or {}
+			local nameKey = squad .. ":" .. tostring(legend)
+			RM.botNames[nameKey] = RM.botNames[nameKey] or Bots.newName(RM.usedBotNames)
+			local b = Bots.spawn(side, squad, MapBuilder.spawnPoint(map.spawns[side], i), legend, RM.botNames[nameKey])
 			local key = squad .. ":" .. i
 			b:SetAttribute("Credits", RM.botCredits[key] or Config.START_CREDITS)
 			b:SetAttribute("LedgerKey", key)
@@ -612,6 +618,7 @@ function RM.start(r, builtMap)
 				p:SetAttribute("Armor", 0)
 			end
 			resetPicks()
+			RM.botNames, RM.usedBotNames = {}, {}
 			assignSquads()
 			updateTeamsUi()
 			setPhase("Select", Config.SELECT_TIME)

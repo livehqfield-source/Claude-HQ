@@ -19,7 +19,7 @@ local WALK_ANIM = "rbxassetid://913402848"
 
 local brains: { [Model]: any } = {}
 
-local function rig(side: string): Model
+local function rig(side: string, fixedName: string?): Model
 	local desc = Instance.new("HumanoidDescription")
 	local c = side == "Attackers" and Color3.fromRGB(200, 95, 30) or Color3.fromRGB(30, 150, 190)
 	desc.HeadColor = Color3.fromRGB(230, 200, 170)
@@ -29,16 +29,20 @@ local function rig(side: string): Model
 	desc.LeftLegColor = Color3.fromRGB(40, 42, 50)
 	desc.RightLegColor = Color3.fromRGB(40, 42, 50)
 	local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
-	nameIndex = nameIndex % #NAMES + 1
-	model.Name = "Bot " .. NAMES[nameIndex]
+	if fixedName then
+		model.Name = fixedName
+	else
+		nameIndex = nameIndex % #NAMES + 1
+		model.Name = "Bot " .. NAMES[nameIndex]
+	end
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	hum.DisplayName = model.Name
 	hum.WalkSpeed = 15
 	return model
 end
 
-function Bots.spawn(side: string, squad: number, at: Vector3, legend: string?): Model
-	local model = rig(side)
+function Bots.spawn(side: string, squad: number, at: Vector3, legend: string?, fixedName: string?): Model
+	local model = rig(side, fixedName)
 	model:SetAttribute("Bot", true)
 	model:SetAttribute("Side", side)
 	model:SetAttribute("Squad", squad)
@@ -95,6 +99,19 @@ function Bots.buy(model: Model)
 		model:SetAttribute("Armor", Config.ARMOR_POINTS)
 	end
 	model:SetAttribute("Credits", credits)
+end
+
+-- a fresh, unused bot name (for keeping one name per bot for a whole match)
+function Bots.newName(used: { [string]: boolean }): string
+	for _ = 1, #NAMES do
+		nameIndex = nameIndex % #NAMES + 1
+		local n = "Bot " .. NAMES[nameIndex]
+		if not used[n] then
+			used[n] = true
+			return n
+		end
+	end
+	return "Bot " .. math.random(100, 999)
 end
 
 function Bots.removeAll()
