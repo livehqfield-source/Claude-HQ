@@ -46,6 +46,17 @@ r.Play.OnServerEvent:Connect(function(p)
 	p:SetAttribute("Ready", true)
 end)
 
+-- 3D gun models for the buy menu previews (client clones them into ViewportFrames)
+do
+	local Combat = require(script.Parent.Combat)
+	local Weapons = require(ReplicatedStorage.Shared.Weapons)
+	local previews = Instance.new("Folder")
+	previews.Name = "GunPreviews"
+	for name in pairs(Weapons.list) do
+		Combat.makeTool(name).Parent = previews
+	end
+	previews.Parent = ReplicatedStorage
+end
 require(script.Parent.Showcase).build()
 local map = require(script.Parent.MapBuilder).build()
 require(script.Parent.RoundManager).start(r, map)
