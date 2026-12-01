@@ -14,6 +14,8 @@ interface HQState {
   tiktok: HQTikTokState;
   chat: { open: boolean; version: number; unread: number };
   setChatOpen: (open: boolean) => void;
+  teamOpen: boolean;
+  setTeamOpen: (open: boolean) => void;
   /** owner unlock state (HQ_ADMIN_PASSWORD) and the private YouTube data it reveals */
   admin: { configured: boolean; unlocked: boolean };
   youtubePrivate: HQYouTubePrivate | null;
@@ -61,7 +63,9 @@ export const useHQ = create<HQState>((set) => ({
   youtube: { api_key_configured: false, channels: [] },
   tiktok: { configured: false, accounts: [] },
   chat: { open: false, version: 0, unread: 0 },
-  setChatOpen: (open) => set((s) => ({ chat: { ...s.chat, open, unread: open ? 0 : s.chat.unread } })),
+  setChatOpen: (open) => set((s) => ({ chat: { ...s.chat, open, unread: open ? 0 : s.chat.unread }, ...(open ? { teamOpen: false } : {}) })),
+  teamOpen: false,
+  setTeamOpen: (teamOpen) => set((s) => ({ teamOpen, ...(teamOpen ? { chat: { ...s.chat, open: false } } : {}) })),
   admin: { configured: false, unlocked: false },
   youtubePrivate: null,
   notice: null,

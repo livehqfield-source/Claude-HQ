@@ -71,7 +71,9 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
         )}
       </div>
       <div className="hq-stats">
-        <Stat label="Agents online" value={`${online}/${list.length}`} />
+        <button className="hq-stat-btn" onClick={() => useHQ.getState().setTeamOpen(!useHQ.getState().teamOpen)} title="See all agents">
+          <Stat label="Agents online" value={`${online}/${list.length}`} />
+        </button>
         <Stat label="Working" value={working} color="#3dff8f" />
         <Stat label="Open tasks" value={open} color="#18c8ff" />
         <span className={`hq-conn hq-conn-${connection}`}>
@@ -79,6 +81,7 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
         </span>
       </div>
       <div className="hq-actions">
+        <TeamButton />
         <ChatButton />
         {walkMode ? (
           <button className="hq-btn walk on" onClick={() => useHQ.getState().setWalkMode(false)}>
@@ -783,6 +786,15 @@ function TikTokAccounts() {
       )}
       {error && <p className="hq-error">{error}</p>}
     </section>
+  );
+}
+
+function TeamButton() {
+  const open = useHQ((s) => s.teamOpen);
+  return (
+    <button className={`hq-btn team ${open ? 'on' : ''}`} onClick={() => useHQ.getState().setTeamOpen(!open)} title="All agents">
+      👥 Team
+    </button>
   );
 }
 

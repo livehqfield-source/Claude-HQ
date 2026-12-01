@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Scene } from './scene/Scene';
 import { useHQ } from './store';
 import { ChatPanel } from './ui/Chat';
+import { TeamPanel } from './ui/Team';
 import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar, WalkHint } from './ui/panels';
 import { Joystick } from './ui/Joystick';
 import { useHQSocket } from './useHQSocket';
@@ -47,6 +48,7 @@ export function LiveHQ3D() {
       <EventTicker />
       <WalkHint />
       <ChatPanel />
+      <TeamPanel />
       {notice && (
         <div className={`hq-notice ${notice.kind}`} onClick={() => useHQ.getState().setNotice(null)}>
           {notice.text} <span>×</span>
