@@ -149,7 +149,9 @@ end
 -- callouts to the real players on the same side (shown bottom-left like voice chat)
 function Bots.callout(model: Model, text: string)
 	local side = Combat.sideOf(model)
-	if not side or not Bots.remotes or not Bots.remotes:FindFirstChild("Callout") then
+	-- Bots.remotes is the round manager's plain table of RemoteEvents (not an Instance)
+	local ev = Bots.remotes and Bots.remotes.Callout
+	if not side or not ev then
 		return
 	end
 	if now() - (director.calloutAt[side] or 0) < 1.8 then
@@ -159,7 +161,7 @@ function Bots.callout(model: Model, text: string)
 	local short = model.Name:gsub("^Bot ", "")
 	for _, p in ipairs(Players:GetPlayers()) do
 		if p:GetAttribute("Side") == side then
-			Bots.remotes.Callout:FireClient(p, short, text, Config.SIDE_COLORS[side])
+			ev:FireClient(p, short, text, Config.SIDE_COLORS[side])
 		end
 	end
 end
@@ -879,10 +881,13 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local phase = Bots.game.phase()
 	if phase ~= director.lastPhase then
-		if phase == "Action" then
-			makePlan()
-		end
 		director.lastPhase = phase
+		if phase == "Action" then
+			local ok, err = pcall(makePlan)
+			if not ok then
+				warn("[Bots] round plan failed: " .. tostring(err))
+			end
+		end
 	end
 	acc += dt
 	if acc < 0.1 then
@@ -894,7 +899,12 @@ RunService.Heartbeat:Connect(function(dt)
 		if not model.Parent then
 			brains[model] = nil
 		else
-			task.spawn(step, model, brain, t)
+			task.spawn(function()
+				local ok, err = pcall(step, model, brain, t)
+				if not ok then
+					warn("[Bots] " .. model.Name .. ": " .. tostring(err))
+				end
+			end)
 		end
 	end
 end)
