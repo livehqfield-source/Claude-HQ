@@ -90,7 +90,7 @@ FAQ = {
                     "💨 **SMGs:** Viper-7 (¢1100, accurate) · Vortex (¢1500, fastest fire, empties quickly)\n"
                     "🎯 **Assault rifles:** M4 (¢2900, accurate mid range) · Phantom AR (¢3100, harder hitting, longer range)\n"
                     "🔭 **Snipers:** Titan .50 (¢4700, one-shot kill, 2 zoom levels) · Ghost AX (¢2600, faster, headshot kills)\n"
-                    "**How do I buy?** Press **B** in the buy phase. Hover a gun to see its stats, click to buy. Snipers: hold right mouse (or tap SCOPE) to zoom.\n"
+                    "**How do I buy?** The buy menu opens by itself at the start of every buy phase. Hover a gun to see its stats, click to buy. Closed it? Press **B** (or tap BUY) to open it again. Snipers: hold right mouse (or tap SCOPE) to zoom.\n"
                     "**Found a bug?** Post it in #bug-reports: what happened, where, and your device."),
     "color": CYAN,
 }
