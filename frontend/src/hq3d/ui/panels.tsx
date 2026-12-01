@@ -610,7 +610,7 @@ export function fmtDuration(seconds: number | null | undefined) {
 }
 
 export function fmtMoney(v: number | null | undefined) {
-  return v == null ? 'n/a' : `$${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+  return v == null ? 'n/a' : `R${v.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function PrivateStatsGrid({ p }: { p: import('../types').HQYouTubePrivateStats }) {

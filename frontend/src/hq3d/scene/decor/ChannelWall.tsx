@@ -163,7 +163,7 @@ function ChannelCard({ c }: { c: HQYouTubeChannel }) {
           <b>{fmtCount(p.views)}</b> views
           <b>{p.watch_minutes != null ? fmtCount(Math.round(p.watch_minutes / 60)) : '—'}</b> hrs
           <b>{p.subscribers_gained != null && p.subscribers_lost != null ? `${p.subscribers_gained - p.subscribers_lost >= 0 ? '+' : ''}${fmtCount(p.subscribers_gained - p.subscribers_lost)}` : '—'}</b> subs
-          {p.revenue != null && (<><b>${p.revenue.toFixed(2)}</b> rev</>)}
+          {p.revenue != null && (<><b>R{p.revenue.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> rev</>)}
         </div>
       )}
       {c.latest_videos.length > 0 ? (

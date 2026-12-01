@@ -299,7 +299,7 @@ def sync_private(ch: YouTubeChannel, token: str, fetch: Fetcher = http_fetch, to
     core = "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost"
     revenue: Optional[float] = None
     try:
-        rows = _report(fetch("analytics", {**base, "metrics": core + ",estimatedRevenue"}, token))
+        rows = _report(fetch("analytics", {**base, "metrics": core + ",estimatedRevenue", "currency": "ZAR"}, token))  # Rand
         if rows:
             revenue = rows[0].get("estimatedRevenue")
     except RuntimeError:
