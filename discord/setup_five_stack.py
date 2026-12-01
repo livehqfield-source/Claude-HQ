@@ -82,7 +82,9 @@ FAQ = {
                     "**Is it free?** Yes. Cosmetics only later, never pay-to-win.\n"
                     "**Phone, PC or console?** All three.\n"
                     "**What are legends?** Five characters with two abilities each (Q and F). One of each legend per team.\n"
-                    "**How do I plant?** Carry the bomb to A or B and hold **E** (or tap PLANT on phone).\n"
+                    "**What does the map look like?** Foundry has 3 lanes: **A lane** (left), **B lane** (middle) and **C lane** (right).\n"
+                    "**Where are the bomb sites?** Two sites: **A Bomb** site on A lane and **B Bomb** site on C lane. The middle B lane has no bomb site.\n"
+                    "**How do I plant?** Carry the bomb to site A (A lane) or site B (C lane) and hold **E** (or tap PLANT on phone).\n"
                     "**Found a bug?** Post it in #bug-reports: what happened, where, and your device."),
     "color": CYAN,
 }
