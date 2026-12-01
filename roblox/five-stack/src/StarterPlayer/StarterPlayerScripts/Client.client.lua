@@ -79,7 +79,6 @@ local weaponText = label(ammoPanel, { Position = UDim2.fromOffset(10, 6), Size =
 local ammoText = label(ammoPanel, { Position = UDim2.fromOffset(10, 26), Size = UDim2.fromOffset(200, 32), Text = "" })
 
 -- credits
-local creditsText = label(gui, { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(200, 28), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
 
 -- crosshair
 local localShot = Instance.new("BindableEvent") -- Effects.client.lua listens for recoil
@@ -132,7 +131,9 @@ reloadBtn.Activated:Connect(function()
 end)
 
 -- buy menu
-local buy = panel(gui, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(250, 330), Visible = false })
+local buy = panel(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(250, 330), Visible = false })
+-- your money sits in the buy panel's top-right corner
+local creditsText = label(buy, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 8), Size = UDim2.fromOffset(120, 30), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
 label(buy, { Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(226, 30), Text = "BUY", TextXAlignment = Enum.TextXAlignment.Left })
 local buyButtons = {}
 local items = { "Ripper", "Breaker", "Vanguard", "Longshot", "Armor" }
