@@ -61,6 +61,16 @@ counts plus the latest uploads, set `YOUTUBE_API_KEY` on the server (Render: ser
 API v3**, then **Credentials → Create API key**. Stats refresh every `YOUTUBE_REFRESH_MIN`
 minutes (default 30). Without a key, channels are listed by name only.
 
+### Content queue & publishing scheduler (YouTube Publisher room)
+
+Production runs upload each video to YouTube as a **private draft** and register it with
+`POST /api/hq/content` (facts + sources, sport, athletes, preview). The owner approves or
+rejects in the Publisher room; approval sets YouTube's own `publishAt`, so YouTube
+publishes on time even while the free server sleeps. Each channel has candidate posting
+times; in **test** mode the scheduler rotates them across days, snapshots views 24h/72h
+after publishing and shows the best time. Rules for The Sports Game are enforced on every
+draft: top 15 sports only, max 2 videos per athlete per calendar month.
+
 ### Memory Vault
 
 The Memory Vault room (behind the War Room) holds the HQ's long-term memory. The **Memory

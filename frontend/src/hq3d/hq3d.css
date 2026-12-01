@@ -267,6 +267,43 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
 .hq-memory-wall li time { font-size: 11px; color: #a89a6a; }
 .hq-mw-empty { padding: 18px 4px; text-align: center; color: #c9b779; }
 
+/* ---------------------------------------------------------------- content queue */
+.hq-cq h5 { margin: 14px 2px 6px; font-family: var(--hq-display); font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--hq-muted); display: flex; justify-content: space-between; }
+.hq-cq h5 span { font-family: var(--hq-font); letter-spacing: 0.5px; text-transform: none; color: #ff8c9e; font-size: 12px; }
+.hq-cq-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.hq-cq-tabs button { flex: 1; min-width: 0; padding: 5px 6px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: var(--hq-text); cursor: pointer; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hq-cq-tabs button.on { border-color: #ff2e63; background: rgba(255, 46, 99, 0.16); color: #fff; }
+.hq-cq-tabs.small button { flex: 0 1 auto; }
+.hq-cq-tabs .refresh { margin-left: auto; }
+.hq-cq-list, .hq-cq-planned { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hq-cq-list > li { padding: 8px; border-radius: 9px; background: rgba(255,255,255,0.035); border-left: 3px solid #ffc94d; }
+.hq-cq-item { display: flex; gap: 10px; }
+.hq-cq-item img, .hq-cq-item .ph { width: 54px; height: 96px; object-fit: cover; border-radius: 6px; flex: none; background: #1a1020; display: grid; place-items: center; color: #ff2e63; }
+.hq-cq-item .info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hq-cq-item .info b { font-size: 13.5px; }
+.hq-cq-item .info small { color: var(--hq-muted); text-transform: capitalize; }
+.hq-cq-item label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--hq-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+.hq-cq-item input { font-size: 12.5px; padding: 3px 6px; }
+.hq-cq-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.hq-cq-actions .hq-btn { padding: 4px 9px; font-size: 12.5px; text-decoration: none; }
+.hq-cq-facts { margin: 8px 0 0; padding-left: 20px; font-size: 12.5px; color: #c8d3ea; display: grid; gap: 4px; }
+.hq-cq-facts span { margin-left: 6px; display: inline-flex; gap: 6px; }
+.hq-cq-facts a { color: #7cc8ff; font-size: 11.5px; }
+.hq-cq-planned li { display: grid; grid-template-columns: 8px 1fr auto auto; gap: 8px; align-items: center; font-size: 12.5px; padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.03); }
+.hq-cq-planned i { width: 7px; height: 7px; border-radius: 50%; }
+.hq-cq-planned .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hq-cq-planned .w, .hq-cq-planned .v { color: var(--hq-muted); font-size: 11.5px; white-space: nowrap; }
+.hq-cq-plan { display: flex; gap: 5px; }
+.hq-cq-plan input { flex: 1; min-width: 0; }
+.hq-cq-plan-modes { display: flex; gap: 5px; margin-top: 6px; }
+.hq-cq-plan-modes button { flex: 1; padding: 5px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: var(--hq-text); cursor: pointer; font-size: 12px; }
+.hq-cq-plan-modes button.on { border-color: #3dff8f; background: rgba(61,255,143,0.12); }
+.hq-cq-exp { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.hq-cq-exp th { text-align: left; font-weight: 600; color: var(--hq-muted); font-size: 11px; padding: 3px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.hq-cq-exp td { padding: 4px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.hq-cq-exp tr.best td { color: #3dff8f; font-weight: 700; }
+.hq-btn.small { font-size: 12px; padding: 4px 9px; }
+
 /* ---------------------------------------------------------------- walk mode */
 .hq-btn.walk { border-color: rgba(255, 216, 77, 0.55); background: rgba(255, 216, 77, 0.08); }
 .hq-btn.walk:hover:not(:disabled) { background: rgba(255, 216, 77, 0.2); box-shadow: 0 0 14px rgba(255, 216, 77, 0.35); }

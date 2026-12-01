@@ -3,6 +3,7 @@ import { hqApi } from '../api';
 import { activityScore, roomById, roomBySlug, useHQ } from '../store';
 import { fmtCount } from '../scene/decor/ChannelWall';
 import { useIsTouch } from './Joystick';
+import { ContentQueue } from './ContentQueue';
 import type { HQActivity, HQAgent, HQEvent, HQRoom } from '../types';
 
 const STATUS_COLOR: Record<string, string> = { working: '#3dff8f', idle: '#ffc94d', offline: '#6b7280' };
@@ -227,6 +228,7 @@ export function RoomPanel() {
 
       {room.slug === 'youtube-studio' && <YouTubeChannels />}
       {room.slug === 'memory-vault' && <MemoryVaultSection />}
+      {room.slug === 'youtube-publisher' && <PublisherSection />}
 
       <section>
         <h4>
@@ -809,6 +811,25 @@ function MemoryVaultSection() {
         </>
       )}
       {error && <p className="hq-error">{error}</p>}
+    </section>
+  );
+}
+
+// --------------------------------------------------------------------------- publisher: content queue
+
+function PublisherSection() {
+  const unlocked = useHQ((s) => s.admin.unlocked);
+  const configured = useHQ((s) => s.admin.configured || !!s.youtube.admin_configured);
+  return (
+    <section>
+      <h4>Content queue & scheduler</h4>
+      {!configured ? (
+        <p className="hq-yt-hint">Set HQ_ADMIN_PASSWORD to use the content queue.</p>
+      ) : !unlocked ? (
+        <UnlockForm label="Owner only" />
+      ) : (
+        <ContentQueue />
+      )}
     </section>
   );
 }

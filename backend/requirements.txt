@@ -2,6 +2,7 @@ fastapi>=0.110
 uvicorn[standard]>=0.29
 sqlalchemy>=2.0
 pydantic>=2.6
+tzdata>=2024.1        # time zones for the scheduler (slim Docker images lack them)
 cryptography>=42      # encrypts stored Google sign-in tokens
 psycopg[binary]>=3.1   # Postgres driver (Neon etc.); SQLite needs nothing
 # tests

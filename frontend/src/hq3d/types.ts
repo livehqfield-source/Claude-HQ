@@ -175,3 +175,33 @@ export interface HQMemoryStatus {
   can_read: boolean;
   count: number;
 }
+
+export interface HQContentFact { fact: string; answer?: string; sources?: string[] }
+
+export interface HQContent {
+  id: number;
+  channel_id: number;
+  channel: string;
+  kind: 'short' | 'video';
+  title: string;
+  description: string;
+  tags: string[];
+  sport: string;
+  athletes: string[];
+  facts: HQContentFact[];
+  youtube_video_id: string | null;
+  preview_jpeg: string;
+  status: 'draft' | 'approved' | 'scheduled' | 'published' | 'rejected' | 'failed';
+  publish_at: string | null;
+  publish_local: string;
+  slot: string;
+  error: string;
+  stats: { h24?: { views: number | null }; h72?: { views: number | null } };
+}
+
+export interface HQPostingPlan { channel_id: number; kind: string; times: string[]; per_day: number; mode: 'experiment' | 'fixed'; tz: string; experiment_start: string | null }
+
+export interface HQExperiment {
+  slots: { slot: string; videos: number; avg_views_24h: number | null; avg_views_72h: number | null; measured_24h: number; measured_72h: number }[];
+  best_24h: string | null;
+}

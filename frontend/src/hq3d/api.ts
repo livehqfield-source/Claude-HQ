@@ -1,4 +1,4 @@
-import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQMemory, HQMemoryStatus, HQSnapshot, HQYouTubePrivate, HQYouTubeState } from './types';
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQContent, HQExperiment, HQMemory, HQMemoryStatus, HQPostingPlan, HQSnapshot, HQYouTubePrivate, HQYouTubeState } from './types';
 
 const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
 
@@ -53,6 +53,16 @@ export const hqApi = {
   updateMemory: (id: number, body: Partial<{ title: string; content: string; tags: string[]; pinned: boolean }>) =>
     req<HQMemory>(`/memories/${id}`, json('PATCH', body)),
   deleteMemory: (id: number) => req<void>(`/memories/${id}`, { method: 'DELETE' }),
+  // content queue + scheduler
+  content: (channel: number, kind: string) => req<HQContent[]>(`/content?${new URLSearchParams({ channel: String(channel) })}`).then((r) => r.filter((c) => c.kind === kind)),
+  approveContent: (id: number, publish_at?: string) => req<HQContent>(`/content/${id}/approve`, json('POST', { publish_at })),
+  rejectContent: (id: number) => req<HQContent>(`/content/${id}/reject`, { method: 'POST' }),
+  moveContent: (id: number, publish_at: string) => req<HQContent>(`/content/${id}`, json('PATCH', { publish_at })),
+  plan: (channel: number, kind: string) => req<HQPostingPlan>(`/content/plan?${new URLSearchParams({ channel: String(channel), kind })}`),
+  savePlan: (channel: number, kind: string, body: { times: string[]; per_day: number; mode: string; restart_experiment?: boolean }) =>
+    req<HQPostingPlan>(`/content/plan?${new URLSearchParams({ channel: String(channel), kind })}`, json('PUT', body)),
+  experiment: (channel: number, kind: string) => req<HQExperiment>(`/content/experiment?${new URLSearchParams({ channel: String(channel), kind })}`),
+  collectStats: () => req<{ snapshots: number }>('/content/collect-stats', { method: 'POST' }),
 };
 
 export function socketUrl(): string {
