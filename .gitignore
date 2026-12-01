@@ -10,3 +10,7 @@ backend/data/
 *.tsbuildinfo
 production/out/
 production/dist/
+production/voices/*.onnx
+production/voices/*.bin
+production/voices/*.npz
+production/voices/*.wav
