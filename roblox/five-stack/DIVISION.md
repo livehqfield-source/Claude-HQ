@@ -62,6 +62,15 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
 4. Read through your diff once more for nil errors (the bot freeze in v29 was a `:FindFirstChild`
    call on a plain table).
 
+## Shifts (back to back)
+- Shifts run one after another: each shift ends by firing the next one (scheduled task trig_01XunCD9XGcJEHHHRnFnb45y).
+  A fallback timer (every 6 h) restarts the chain if it ever stops.
+- `.shift-lock` (UTC time) in this folder means a shift is running; a new shift that finds a lock younger than
+  3 hours exits at once. Create it at the start, delete it at the end.
+- Owner writes "pause roblox" in the HQ chat to stop the chain, "resume roblox" to allow it again.
+- Show the team in the HQ while working (agents 25 Manager, 26 Scripter, 27 World Designer, 28 UI Designer,
+  29 Playtester, 30 QA Tester): status "working" with what they're doing, back to "idle" at the end.
+
 ## Publishing (owner said: publish without waiting for approval)
 - When every test passes, publish live with `./publish.sh`, commit and push to `main`, then post a short report
   to the HQ chat: what changed, what you tested, known issues, next step.
