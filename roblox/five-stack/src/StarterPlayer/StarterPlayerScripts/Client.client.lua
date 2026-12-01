@@ -9,6 +9,7 @@ local Debris = game:GetService("Debris")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Weapons = require(ReplicatedStorage.Shared:WaitForChild("Weapons"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local UIKit = require(ReplicatedStorage.Shared:WaitForChild("UIKit"))
 local state = ReplicatedStorage:WaitForChild("GameState")
 
 local player = Players.LocalPlayer
@@ -168,8 +169,33 @@ end)
 -- buy menu
 local buy = panel(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(250, 330), Visible = false })
 -- your money sits in the buy panel's top-right corner
-local creditsText = label(buy, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 8), Size = UDim2.fromOffset(120, 30), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
+local creditsText = label(buy, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -50, 0, 8), Size = UDim2.fromOffset(120, 30), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
 label(buy, { Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(226, 30), Text = "BUY", TextXAlignment = Enum.TextXAlignment.Left })
+-- X closes the buy menu for this round; B (or the BUY button) opens it again
+local buyClosed = false
+UIKit.closeButton(buy, function()
+	buyClosed = true
+end, { size = 30, inset = 8, zIndex = 3 })
+local reopenBuy = Instance.new("TextButton")
+reopenBuy.AnchorPoint = Vector2.new(0.5, 0)
+reopenBuy.Position = UDim2.new(0.5, 0, 0, 160)
+reopenBuy.Size = UDim2.fromOffset(140, 34)
+reopenBuy.BackgroundColor3 = Color3.fromRGB(24, 30, 42)
+reopenBuy.TextColor3 = Color3.fromRGB(255, 210, 90)
+reopenBuy.Font = Enum.Font.GothamBold
+reopenBuy.TextSize = 16
+reopenBuy.Text = "BUY  (B)"
+reopenBuy.Visible = false
+Instance.new("UICorner", reopenBuy).CornerRadius = UDim.new(0, 8)
+reopenBuy.Parent = gui
+reopenBuy.Activated:Connect(function()
+	buyClosed = false
+end)
+UserInputService.InputBegan:Connect(function(input, processed)
+	if not processed and input.KeyCode == Enum.KeyCode.B then
+		buyClosed = not buyClosed
+	end
+end)
 local buyButtons = {}
 local items = { "Ripper", "Breaker", "Vanguard", "Longshot", "Armor" }
 for i, name in ipairs(items) do
@@ -421,7 +447,11 @@ RunService.RenderStepped:Connect(function()
 
 	local credits = player:GetAttribute("Credits") or 0
 	creditsText.Text = "¢ " .. credits
-	buy.Visible = phase == "Buy"
+	if phase ~= "Buy" then
+		buyClosed = false -- next round the buy menu opens again
+	end
+	buy.Visible = phase == "Buy" and not buyClosed
+	reopenBuy.Visible = phase == "Buy" and buyClosed
 	for _, b in pairs(buyButtons) do
 		b.button.TextTransparency = credits >= b.cost and 0 or 0.6
 	end

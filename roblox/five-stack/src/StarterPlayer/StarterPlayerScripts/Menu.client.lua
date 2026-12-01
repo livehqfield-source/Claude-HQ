@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Operators = require(ReplicatedStorage.Shared:WaitForChild("Operators"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local UIKit = require(ReplicatedStorage.Shared:WaitForChild("UIKit"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -117,10 +118,9 @@ text(party, { Position = UDim2.fromOffset(14, 0), Size = UDim2.fromOffset(340, 4
 career = new("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(460, 330), BackgroundColor3 = Color3.fromRGB(10, 13, 18), BackgroundTransparency = 0.08, BorderSizePixel = 0, Visible = false, ZIndex = 5 })
 new("UIStroke", career, { Color = ORANGE, Thickness = 1 })
 text(career, { Position = UDim2.fromOffset(22, 14), Size = UDim2.fromOffset(300, 34), FontFace = HEAVY, TextSize = 30, Text = "CAREER", ZIndex = 6 })
-local careerClose = new("TextButton", career, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(32, 32), BackgroundTransparency = 1, Text = "✕", TextColor3 = WHITE, TextSize = 22, ZIndex = 6 })
-careerClose.Activated:Connect(function()
+UIKit.closeButton(career, function()
 	career.Visible = false
-end)
+end, { size = 32, inset = 14, zIndex = 6 })
 local statLabels = {}
 local STATS = { { "Kills", "ELIMINATIONS" }, { "Deaths", "DEATHS" }, { "Headshots", "HEADSHOTS" }, { "RoundsWon", "ROUNDS WON" }, { "MatchesPlayed", "MATCHES" }, { "MatchesWon", "MATCHES WON" } }
 for i, s in ipairs(STATS) do
@@ -137,10 +137,9 @@ new("UIStroke", opsPanel, { Color = Color3.fromRGB(70, 76, 90), Thickness = 1 })
 new("UISizeConstraint", opsPanel, { MaxSize = Vector2.new(1180, 470) })
 text(opsPanel, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(400, 40), FontFace = HEAVY, TextSize = 34, Text = "LEGENDS", ZIndex = 9 })
 text(opsPanel, { Position = UDim2.fromOffset(28, 52), Size = UDim2.fromOffset(600, 18), TextSize = 14, TextColor3 = DIM, Text = "Choose your favourite legend. You lock in your legend before each match: one of each per team.   Q = ability 1 · F = ability 2", ZIndex = 9 })
-local opsClose = new("TextButton", opsPanel, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 14), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1, Text = "✕", TextColor3 = WHITE, TextSize = 24, ZIndex = 9 })
-opsClose.Activated:Connect(function()
+UIKit.closeButton(opsPanel, function()
 	opsPanel.Visible = false
-end)
+end, { size = 34, inset = 14, zIndex = 9 })
 local cardsFrame = new("ScrollingFrame", opsPanel, { Position = UDim2.fromOffset(20, 84), Size = UDim2.new(1, -40, 1, -100), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.X, CanvasSize = UDim2.fromOffset(5 * 226, 0), ScrollBarThickness = 4, ZIndex = 9 })
 new("UIListLayout", cardsFrame, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder })
 local cards = {}
