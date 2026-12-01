@@ -14,7 +14,7 @@ state.Parent = ReplicatedStorage
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
 local r = {}
-for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed", "Play", "XP" }) do
+for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed", "Play", "XP", "Ability", "SelectOperator" }) do
 	local ev = Instance.new("RemoteEvent")
 	ev.Name = name
 	ev.Parent = remotes

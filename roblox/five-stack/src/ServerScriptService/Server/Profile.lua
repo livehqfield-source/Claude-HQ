@@ -4,6 +4,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 
 local Profile = {}
+local Operators = require(game:GetService("ReplicatedStorage").Shared.Operators)
 
 local STORE_NAME = "FiveStackProfiles_v1"
 local XP_PER_LEVEL = 1000
@@ -29,6 +30,7 @@ local function mirror(player: Player)
 	for _, s in ipairs(STATS) do
 		player:SetAttribute("Stat" .. s, d.stats[s] or 0)
 	end
+	player:SetAttribute("SelectedOperator", d.operator)
 	for _, m in ipairs(Profile.MISSIONS) do
 		player:SetAttribute("Mission_" .. m.id, d.claimed[m.id] and "done" or "open")
 	end
@@ -58,6 +60,7 @@ function Profile.load(player: Player)
 	d.xp = d.xp or 0
 	d.stats = d.stats or {}
 	d.claimed = d.claimed or {}
+	d.operator = d.operator or Operators.default
 	data[player] = d
 	mirror(player)
 end
@@ -88,6 +91,14 @@ function Profile.stat(player: Player, name: string, amount: number?)
 		end
 	end
 	mirror(player)
+end
+
+function Profile.setOperator(player: Player, id: string)
+	local d = data[player]
+	if d and type(id) == "string" and Operators.list[id] then
+		d.operator = id
+		mirror(player)
+	end
 end
 
 Players.PlayerRemoving:Connect(function(p)

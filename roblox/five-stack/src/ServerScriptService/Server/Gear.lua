@@ -1,6 +1,7 @@
 -- Tactical look for every fighter: uniform colours, helmet with a team-coloured visor, plate carrier,
 -- shoulder and knee pads, backpack. Built from parts (no uploaded assets), welded to the R15 body.
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+local Operators = require(game:GetService("ReplicatedStorage").Shared.Operators)
 
 local Gear = {}
 
@@ -58,7 +59,7 @@ local function uniform(model: Model)
 	end
 end
 
-function Gear.apply(model: Model, side: string)
+function Gear.apply(model: Model, side: string, operatorId: string?)
 	local old = model:FindFirstChild("TacticalGear")
 	if old then
 		old:Destroy()
@@ -67,7 +68,9 @@ function Gear.apply(model: Model, side: string)
 	local folder = Instance.new("Model")
 	folder.Name = "TacticalGear"
 	folder.Parent = model
-	local accent = Config.SIDE_COLORS[side] or Config.SIDE_COLORS.Attackers
+	local accent = Config.SIDE_COLORS[side] or Config.SIDE_COLORS.Attackers -- team colour
+	local op = Operators.list[operatorId or ""]
+	local opColor = op and op.color or accent -- operator colour (visor + signature details)
 
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("UpperTorso")
@@ -79,7 +82,8 @@ function Gear.apply(model: Model, side: string)
 	piece(folder, head, "Helmet", Vector3.new(1.45, 1.05, 1.5), CFrame.new(0, 0.32, 0.04), ARMOR,
 		Enum.Material.Metal, Enum.MeshType.Sphere)
 	piece(folder, head, "HelmetRim", Vector3.new(1.5, 0.14, 1.55), CFrame.new(0, 0.06, 0.02), PLATE, Enum.Material.Metal)
-	piece(folder, head, "Visor", Vector3.new(1.12, 0.42, 0.12), CFrame.new(0, 0.02, -0.6), accent, Enum.Material.Neon)
+	piece(folder, head, "Visor", Vector3.new(1.12, 0.42, 0.12), CFrame.new(0, 0.02, -0.6), opColor, Enum.Material.Neon)
+	piece(folder, head, "HelmetStripe", Vector3.new(0.16, 0.06, 1.3), CFrame.new(0, 0.86, 0.04), opColor, Enum.Material.Neon)
 	piece(folder, head, "Mask", Vector3.new(1.0, 0.42, 0.14), CFrame.new(0, -0.36, -0.55), Color3.fromRGB(28, 30, 34), Enum.Material.Fabric)
 	piece(folder, head, "Earpiece", Vector3.new(0.18, 0.4, 0.4), CFrame.new(0.72, 0.0, 0.05), PLATE, Enum.Material.Metal)
 	-- plate carrier
@@ -94,6 +98,40 @@ function Gear.apply(model: Model, side: string)
 	if lower then
 		piece(folder, lower, "Belt", Vector3.new(2.1, 0.32, 1.25), CFrame.new(0, 0.1, 0), Color3.fromRGB(30, 32, 30), Enum.Material.Fabric)
 		piece(folder, lower, "Holster", Vector3.new(0.35, 0.7, 0.45), CFrame.new(0.95, -0.25, 0), Color3.fromRGB(30, 32, 30), Enum.Material.Fabric)
+	end
+	-- operator signature details
+	local id = op and op.id
+	if id == "Frostfang" then
+		for _, n in ipairs({ "LeftUpperArm", "RightUpperArm" }) do
+			local p = model:FindFirstChild(n)
+			if p then
+				for k = -1, 1 do
+					piece(folder, p, "IceShard", Vector3.new(0.18, 0.7, 0.18), CFrame.new(k * 0.3, 0.95, 0) * CFrame.Angles(0, 0, k * 0.4), Color3.fromRGB(200, 240, 255), Enum.Material.Ice)
+				end
+			end
+		end
+	elseif id == "Venomcoil" then
+		piece(folder, head, "FangL", Vector3.new(0.1, 0.3, 0.06), CFrame.new(-0.22, -0.45, -0.64), Color3.fromRGB(235, 255, 225), Enum.Material.Neon)
+		piece(folder, head, "FangR", Vector3.new(0.1, 0.3, 0.06), CFrame.new(0.22, -0.45, -0.64), Color3.fromRGB(235, 255, 225), Enum.Material.Neon)
+		piece(folder, torso, "Scales", Vector3.new(1.5, 0.12, 0.1), CFrame.new(0, -0.2, -0.82), opColor, Enum.Material.Neon)
+	elseif id == "Infernox" then
+		local core = piece(folder, torso, "FlameCore", Vector3.new(0.6, 0.6, 0.3), CFrame.new(0, 0.2, 1.25), opColor, Enum.Material.Neon)
+		local f = Instance.new("Fire")
+		f.Size = 3
+		f.Heat = 6
+		f.Color = Color3.fromRGB(255, 120, 40)
+		f.SecondaryColor = Color3.fromRGB(255, 220, 80)
+		f.Parent = core
+	elseif id == "Ironclad" then
+		piece(folder, torso, "HeavyPlate", Vector3.new(2.0, 1.5, 0.3), CFrame.new(0, 0.05, -0.82), Color3.fromRGB(150, 125, 70), Enum.Material.Metal)
+		piece(folder, torso, "Collar", Vector3.new(2.3, 0.35, 1.5), CFrame.new(0, 0.95, 0), Color3.fromRGB(120, 100, 60), Enum.Material.Metal)
+	elseif id == "Velocity" then
+		for _, n in ipairs({ "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" }) do
+			local p = model:FindFirstChild(n)
+			if p then
+				piece(folder, p, "Bolt", Vector3.new(0.1, 0.9, 0.06), CFrame.new(0, 0, -0.5) * CFrame.Angles(0, 0, 0.35), opColor, Enum.Material.Neon)
+			end
+		end
 	end
 	-- pads
 	for _, n in ipairs({ "LeftUpperArm", "RightUpperArm" }) do

@@ -10,6 +10,7 @@ local Bots = require(script.Parent.Bots)
 local MapBuilder = require(script.Parent.MapBuilder)
 local Gear = require(script.Parent.Gear)
 local Profile = require(script.Parent.Profile)
+local Abilities = require(script.Parent.Abilities)
 
 -- players who pressed PLAY in the menu
 local function readyPlayers()
@@ -305,7 +306,9 @@ local function spawnPlayer(p: Player, idx: number)
 			task.wait(0.1)
 		until p:HasAppearanceLoaded() or os.clock() - t > 3
 	end
-	Gear.apply(char, side)
+	local op = p:GetAttribute("SelectedOperator")
+	Abilities.setup(char, op)
+	Gear.apply(char, side, p:GetAttribute("Operator"))
 	char.ChildAdded:Connect(function(c)
 		if c:IsA("Accessory") then
 			c:Destroy() -- late-loading avatar accessories
@@ -340,6 +343,7 @@ local function spawnEveryone()
 	end
 	plantedSite = nil
 	state:SetAttribute("PlantedSite", nil)
+	Abilities.clear()
 
 	local perSide = { Attackers = 0, Defenders = 0 }
 	for _, p in ipairs(readyPlayers()) do
@@ -371,11 +375,7 @@ end
 
 local function freeze(on: boolean)
 	for _, m in ipairs(fighters()) do
-		local hum = m:FindFirstChildOfClass("Humanoid")
-		if hum then
-			hum.WalkSpeed = on and 0 or 16
-			hum.JumpPower = on and 0 or 50
-		end
+		m:SetAttribute("Frozen", on or nil)
 	end
 end
 
@@ -458,6 +458,22 @@ function RM.start(r, builtMap)
 		end,
 	}
 
+	Abilities.install()
+	Abilities.fighters = fighters
+	Abilities.active = function()
+		return phase == "Action" or phase == "Planted"
+	end
+	Abilities.announce = function(text)
+		announce(text, Color3.fromRGB(255, 140, 60), 2.5)
+	end
+	remotes.Ability.OnServerEvent:Connect(function(player, slot, aim)
+		if player.Character and type(slot) == "number" then
+			Abilities.use(player.Character, slot, typeof(aim) == "Vector3" and aim or nil)
+		end
+	end)
+	remotes.SelectOperator.OnServerEvent:Connect(function(player, id)
+		Profile.setOperator(player, id)
+	end)
 	remotes.Buy.OnServerEvent:Connect(onBuy)
 	remotes.Fire.OnServerEvent:Connect(function(player, target)
 		if typeof(target) == "Vector3" and player.Character then

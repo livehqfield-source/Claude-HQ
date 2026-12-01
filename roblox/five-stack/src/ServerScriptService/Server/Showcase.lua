@@ -46,7 +46,7 @@ local function soldier(stage: Model, at: CFrame, side: string, weapon: string, n
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	model.Parent = stage
-	Gear.apply(model, side)
+	Gear.apply(model, side, name)
 	Combat.makeTool(weapon).Parent = model -- Humanoid welds it into the right hand
 	play(hum, IDLE)
 	play(hum, HOLD)
@@ -132,11 +132,11 @@ function Showcase.build()
 	-- the squad in a V, facing the camera (+Z)
 	local face = CFrame.Angles(0, 0, 0)
 	local squad = {
-		{ Vector3.new(0, 3, -2), "Attackers", "Vanguard", "Leader", 0 },
-		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Ripper", "Left1", 0.25 },
-		{ Vector3.new(5.5, 3, -5.5), "Defenders", "Breaker", "Right1", -0.25 },
-		{ Vector3.new(-10.5, 3, -9), "Defenders", "Longshot", "Left2", 0.4 },
-		{ Vector3.new(10.5, 3, -9), "Defenders", "Sidearm", "Right2", -0.4 },
+		{ Vector3.new(0, 3, -2), "Attackers", "Vanguard", "Infernox", 0 },
+		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Ripper", "Frostfang", 0.25 },
+		{ Vector3.new(5.5, 3, -5.5), "Defenders", "Breaker", "Ironclad", -0.25 },
+		{ Vector3.new(-10.5, 3, -9), "Defenders", "Longshot", "Venomcoil", 0.4 },
+		{ Vector3.new(10.5, 3, -9), "Defenders", "Sidearm", "Velocity", -0.4 },
 	}
 	for _, s in ipairs(squad) do
 		soldier(stage, CFrame.new(C + s[1]) * face * CFrame.Angles(0, math.pi + s[5], 0), s[2], s[3], s[4])

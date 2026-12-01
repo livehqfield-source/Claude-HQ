@@ -12,6 +12,15 @@ Combat.onKill = nil :: any -- function(killerModel, victimModel, weaponName, hea
 Combat.canShoot = function()
 	return true
 end
+-- hooks filled in by Abilities
+Combat.blockFire = function(_model)
+	return false
+end
+Combat.modifyDamage = function(_victim, amount)
+	return amount
+end
+Combat.onHitPart = function(_part, _damage) end
+Combat.onKillHook = function(_killer) end
 
 local lastShot: { [Model]: number } = {}
 
@@ -119,6 +128,10 @@ function Combat.damage(attacker: Model, victim: Model, amount: number, headshot:
 	if not hum or hum.Health <= 0 then
 		return
 	end
+	amount = Combat.modifyDamage(victim, amount)
+	if amount <= 0 then
+		return
+	end
 	local o = owner(victim)
 	local armor = o:GetAttribute("Armor") or 0
 	if armor > 0 then
@@ -130,6 +143,7 @@ function Combat.damage(attacker: Model, victim: Model, amount: number, headshot:
 	hum:TakeDamage(amount)
 	if hum.Health <= 0 and not victim:GetAttribute("Dead") then
 		victim:SetAttribute("Dead", true)
+		Combat.onKillHook(attacker)
 		if Combat.onKill then
 			Combat.onKill(attacker, victim, weaponName, headshot)
 		end
@@ -138,7 +152,7 @@ end
 
 -- Fire the equipped weapon from `model` toward `target` (world point). Returns true if a shot happened.
 function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boolean
-	if not Combat.isAlive(model) or not Combat.canShoot(model) then
+	if not Combat.isAlive(model) or not Combat.canShoot(model) or Combat.blockFire(model) then
 		return false
 	end
 	local tool = Combat.equippedTool(model)
@@ -182,7 +196,9 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 		local result = workspace:Raycast(origin, cf.LookVector * w.range, params)
 		local hitPos = result and result.Position or (origin + cf.LookVector * w.range)
 		table.insert(hits, hitPos)
-		if result then
+		if result and result.Instance:GetAttribute("IceHP") then
+			Combat.onHitPart(result.Instance, w.damage)
+		elseif result then
 			local victim = result.Instance:FindFirstAncestorOfClass("Model")
 			if victim and victim ~= model and victim:FindFirstChildOfClass("Humanoid") then
 				local side = Combat.sideOf(victim)

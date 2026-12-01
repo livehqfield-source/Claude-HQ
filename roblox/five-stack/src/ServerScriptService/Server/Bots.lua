@@ -7,6 +7,8 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Weapons = require(game:GetService("ReplicatedStorage").Shared.Weapons)
 local Combat = require(script.Parent.Combat)
 local Gear = require(script.Parent.Gear)
+local Abilities = require(script.Parent.Abilities)
+local Operators = require(game:GetService("ReplicatedStorage").Shared.Operators)
 
 local Bots = {}
 Bots.game = nil :: any -- set by the round manager: { sites, phase(), corePos(), plantedSite() ... }
@@ -43,7 +45,9 @@ function Bots.spawn(side: string, squad: number, at: Vector3): Model
 	model:SetAttribute("Credits", Config.START_CREDITS)
 	model:PivotTo(CFrame.new(at) * CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
 	model.Parent = workspace
-	Gear.apply(model, side)
+	local op = Operators.order[math.random(#Operators.order)]
+	Abilities.setup(model, op)
+	Gear.apply(model, side, op)
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
 	local anim = Instance.new("Animation")
@@ -175,7 +179,7 @@ local function step(model: Model, brain, now: number)
 	local best, bestD = nil, math.huge
 	for _, e in ipairs(enemies(model)) do
 		local d = (e:GetPivot().Position - root.Position).Magnitude
-		if d < 180 and d < bestD and canSee(model, e) then
+		if d < 180 and d < bestD and canSee(model, e) and not (Abilities.isSlithering(e) and d > 20) then
 			best, bestD = e, d
 		end
 	end
@@ -188,6 +192,17 @@ local function step(model: Model, brain, now: number)
 		root.CFrame = CFrame.lookAt(root.Position, Vector3.new(aim.Position.X, root.Position.Y, aim.Position.Z))
 		if now >= brain.reactAt then
 			Combat.fire(model, aim.Position, 2 + bestD / 60)
+			-- abilities: throw / dash at the target now and then; defensive ability when hurt
+			if now > (brain.nextAbility or 0) then
+				brain.nextAbility = now + 3 + math.random() * 3
+				local hum2 = model:FindFirstChildOfClass("Humanoid")
+				local op = model:GetAttribute("Operator")
+				if math.random() < 0.45 then
+					Abilities.use(model, 1, aim.Position)
+				elseif hum2 and (hum2.Health < 60 or op == "Ironclad" and bestD < 14 or op == "Velocity" or op == "Infernox") then
+					Abilities.use(model, 2, aim.Position)
+				end
+			end
 		end
 		if bestD < 60 then
 			hum:MoveTo(root.Position) -- hold position while fighting up close

@@ -320,6 +320,58 @@ UserInputService.InputEnded:Connect(function(input)
 	end
 end)
 
+-- ---------------------------------------------------------------- operator abilities (Q / F, or tap)
+local Operators = require(ReplicatedStorage.Shared:WaitForChild("Operators"))
+local abilityBtns = {}
+local function aimPoint()
+	if touch then
+		local cam = workspace.CurrentCamera
+		local ray = cam:ViewportPointToRay(cam.ViewportSize.X / 2, cam.ViewportSize.Y / 2)
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { player.Character }
+		local r = workspace:Raycast(ray.Origin, ray.Direction * 300, params)
+		return r and r.Position or (ray.Origin + ray.Direction * 300)
+	end
+	return mouse.Hit.Position
+end
+local function useAbility(slot)
+	remotes.Ability:FireServer(slot, aimPoint())
+end
+for slot = 1, 2 do
+	local b = Instance.new("TextButton")
+	b.AnchorPoint = Vector2.new(1, 1)
+	b.Position = UDim2.new(1, -244 - (2 - slot) * 84, 1, -12)
+	b.Size = UDim2.fromOffset(76, 76)
+	b.BackgroundColor3 = Color3.fromRGB(10, 14, 22)
+	b.BackgroundTransparency = 0.2
+	b.AutoButtonColor = true
+	b.Text = ""
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 10)
+	local stroke = Instance.new("UIStroke", b)
+	stroke.Thickness = 2
+	local icon = label(b, { Position = UDim2.fromOffset(0, 6), Size = UDim2.new(1, 0, 0, 34), Text = "", TextStrokeTransparency = 1 })
+	local key = label(b, { Position = UDim2.fromOffset(6, 4), Size = UDim2.fromOffset(18, 16), Font = Enum.Font.GothamBold, Text = touch and "" or (slot == 1 and "Q" or "F"), TextColor3 = Color3.fromRGB(200, 205, 215) })
+	local charges = label(b, { Position = UDim2.new(1, -24, 0, 4), Size = UDim2.fromOffset(18, 16), Font = Enum.Font.GothamBold, Text = "" })
+	local name = label(b, { Position = UDim2.new(0, 4, 1, -24), Size = UDim2.new(1, -8, 0, 18), Font = Enum.Font.GothamBold, Text = "", TextStrokeTransparency = 0.6 })
+	b.Parent = gui
+	b.Activated:Connect(function()
+		useAbility(slot)
+	end)
+	abilityBtns[slot] = { button = b, icon = icon, key = key, charges = charges, name = name, stroke = stroke }
+end
+local opLabel = label(gui, { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -244, 1, -94), Size = UDim2.fromOffset(160, 20), Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Right, Text = "" })
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.Q then
+		useAbility(1)
+	elseif input.KeyCode == Enum.KeyCode.F then
+		useAbility(2)
+	end
+end)
+
 -- ---------------------------------------------------------------- per-frame HUD
 RunService.RenderStepped:Connect(function()
 	local phase = state:GetAttribute("Phase") or "Waiting"
@@ -363,6 +415,25 @@ RunService.RenderStepped:Connect(function()
 	else
 		weaponText.Text = ""
 		ammoText.Text = ""
+	end
+
+	-- abilities
+	local op = Operators.list[player:GetAttribute("Operator") or ""]
+	opLabel.Text = op and (op.emoji .. "  " .. string.upper(op.id)) or ""
+	opLabel.TextColor3 = op and op.color or Color3.new(1, 1, 1)
+	for slot, ab in pairs(abilityBtns) do
+		local def = op and op.abilities[slot]
+		ab.button.Visible = def ~= nil and hum ~= nil and hum.Health > 0
+		if def then
+			local n = player:GetAttribute(slot == 1 and "A1Charges" or "A2Charges") or 0
+			ab.icon.Text = op.emoji
+			ab.name.Text = string.upper(def.name)
+			ab.name.TextSize = 9
+			ab.name.TextScaled = true
+			ab.charges.Text = tostring(n)
+			ab.stroke.Color = n > 0 and op.color or Color3.fromRGB(60, 64, 72)
+			ab.icon.TextTransparency = n > 0 and 0 or 0.6
+		end
 	end
 
 	-- action button

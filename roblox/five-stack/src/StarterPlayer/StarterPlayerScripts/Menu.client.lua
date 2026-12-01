@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Operators = require(ReplicatedStorage.Shared:WaitForChild("Operators"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 
 local player = Players.LocalPlayer
@@ -51,9 +52,9 @@ local topShade = new("Frame", gui, { Size = UDim2.new(1, 0, 0, 90), BackgroundCo
 new("UIGradient", topShade, { Rotation = 90, Transparency = NumberSequence.new(0.35, 1) })
 
 -- logo
-local logo = text(gui, { Position = UDim2.fromOffset(36, 22), Size = UDim2.fromOffset(420, 46), FontFace = HEAVY, TextSize = 44, RichText = true,
+local logo = text(gui, { Position = UDim2.fromOffset(36, 70), Size = UDim2.fromOffset(420, 46), FontFace = HEAVY, TextSize = 44, RichText = true,
 	Text = string.format('<font color="#%s">FIVE</font> STACK', ORANGE:ToHex()) })
-text(gui, { Position = UDim2.fromOffset(38, 68), Size = UDim2.fromOffset(420, 18), TextSize = 14, TextColor3 = DIM, Text = "SEASON 1   ///   EARLY ACCESS" })
+text(gui, { Position = UDim2.fromOffset(38, 116), Size = UDim2.fromOffset(420, 18), TextSize = 14, TextColor3 = DIM, Text = "SEASON 1   ///   EARLY ACCESS" })
 
 -- top right: level + xp
 local lvlBox = new("Frame", gui, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -30, 0, 22), Size = UDim2.fromOffset(250, 44), BackgroundTransparency = 1 })
@@ -74,6 +75,7 @@ local function showToast(msg)
 end
 
 local career -- forward
+local opsPanel -- forward
 local function item(order, label, size, onClick, color)
 	local holder = new("TextButton", menu, { LayoutOrder = order, Size = UDim2.fromOffset(420, size + 8), BackgroundTransparency = 1, Text = "", AutoButtonColor = false })
 	local bullet = text(holder, { Position = UDim2.fromOffset(0, (size + 8) / 2 - 7), Size = UDim2.fromOffset(14, 14), TextSize = 12, Text = "◆", TextColor3 = DIM })
@@ -129,6 +131,41 @@ for i, s in ipairs(STATS) do
 end
 local kd = text(career, { Position = UDim2.fromOffset(22, 296), Size = UDim2.fromOffset(400, 20), TextSize = 15, TextColor3 = CYAN, Text = "", ZIndex = 6 })
 
+-- ---------------------------------------------------------------- operators screen
+opsPanel = new("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.new(0, 1180, 0, 470), BackgroundColor3 = Color3.fromRGB(8, 10, 15), BackgroundTransparency = 0.06, BorderSizePixel = 0, Visible = false, ZIndex = 8 })
+new("UIStroke", opsPanel, { Color = Color3.fromRGB(70, 76, 90), Thickness = 1 })
+new("UISizeConstraint", opsPanel, { MaxSize = Vector2.new(1180, 470) })
+text(opsPanel, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(400, 40), FontFace = HEAVY, TextSize = 34, Text = "OPERATORS", ZIndex = 9 })
+text(opsPanel, { Position = UDim2.fromOffset(28, 52), Size = UDim2.fromOffset(600, 18), TextSize = 14, TextColor3 = DIM, Text = "Pick who you play. Q = ability 1 (2 per round)   ·   F = ability 2 (1 per round)", ZIndex = 9 })
+local opsClose = new("TextButton", opsPanel, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 14), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1, Text = "✕", TextColor3 = WHITE, TextSize = 24, ZIndex = 9 })
+opsClose.Activated:Connect(function()
+	opsPanel.Visible = false
+end)
+local cardsFrame = new("ScrollingFrame", opsPanel, { Position = UDim2.fromOffset(20, 84), Size = UDim2.new(1, -40, 1, -100), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.X, CanvasSize = UDim2.fromOffset(5 * 226, 0), ScrollBarThickness = 4, ZIndex = 9 })
+new("UIListLayout", cardsFrame, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder })
+local cards = {}
+for i, id in ipairs(Operators.order) do
+	local op = Operators.list[id]
+	local card = new("TextButton", cardsFrame, { LayoutOrder = i, Size = UDim2.fromOffset(212, 360), BackgroundColor3 = Color3.fromRGB(16, 19, 26), BorderSizePixel = 0, AutoButtonColor = false, Text = "", ZIndex = 10 })
+	local stroke = new("UIStroke", card, { Color = Color3.fromRGB(50, 55, 66), Thickness = 2 })
+	new("Frame", card, { Size = UDim2.new(1, 0, 0, 6), BackgroundColor3 = op.color, BorderSizePixel = 0, ZIndex = 11 })
+	text(card, { Position = UDim2.fromOffset(0, 16), Size = UDim2.new(1, 0, 0, 64), TextXAlignment = Enum.TextXAlignment.Center, TextSize = 56, Text = op.emoji, ZIndex = 11 })
+	text(card, { Position = UDim2.fromOffset(14, 86), Size = UDim2.new(1, -28, 0, 34), FontFace = HEAVY, TextSize = 30, Text = string.upper(op.id), TextColor3 = op.color, ZIndex = 11 })
+	text(card, { Position = UDim2.fromOffset(14, 120), Size = UDim2.new(1, -28, 0, 16), TextSize = 13, TextColor3 = DIM, Text = string.upper(op.role), ZIndex = 11 })
+	for k, ab in ipairs(op.abilities) do
+		local y = 148 + (k - 1) * 92
+		text(card, { Position = UDim2.fromOffset(14, y), Size = UDim2.new(1, -28, 0, 18), FontFace = HEAVY, TextSize = 16, Text = (k == 1 and "Q  " or "F  ") .. string.upper(ab.name), ZIndex = 11 })
+		text(card, { Position = UDim2.fromOffset(14, y + 20), Size = UDim2.new(1, -28, 0, 64), TextSize = 13, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Color3.fromRGB(190, 196, 206), Text = ab.desc .. "  (" .. ab.charges .. "/round)", ZIndex = 11 })
+	end
+	local pick = text(card, { Position = UDim2.new(0, 14, 1, -32), Size = UDim2.new(1, -28, 0, 22), FontFace = HEAVY, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Center, Text = "SELECT", ZIndex = 11 })
+	card.Activated:Connect(function()
+		remotes.SelectOperator:FireServer(id)
+		showToast(op.emoji .. "  " .. string.upper(id) .. " SELECTED")
+	end)
+	cards[id] = { stroke = stroke, pick = pick, color = op.color }
+end
+local opChip = text(gui, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 30, 1, -70), Size = UDim2.fromOffset(360, 22), FontFace = HEAVY, TextSize = 18, Text = "" })
+
 -- ---------------------------------------------------------------- live values
 local function refresh()
 	lvl.Text = "LEVEL " .. (player:GetAttribute("Level") or 1)
@@ -148,6 +185,15 @@ local function refresh()
 		r.bar.BackgroundColor3 = done and Color3.fromRGB(120, 255, 170) or ORANGE
 		r.name.TextColor3 = done and DIM or WHITE
 	end
+	local sel = player:GetAttribute("SelectedOperator") or Operators.default
+	for id, c in pairs(cards) do
+		c.stroke.Color = id == sel and c.color or Color3.fromRGB(50, 55, 66)
+		c.pick.Text = id == sel and "✓ SELECTED" or "SELECT"
+		c.pick.TextColor3 = id == sel and c.color or WHITE
+	end
+	local selOp = Operators.list[sel]
+	opChip.Text = selOp and ("OPERATOR   " .. selOp.emoji .. "  " .. string.upper(sel)) or ""
+	opChip.TextColor3 = selOp and selOp.color or WHITE
 	for key, l in pairs(statLabels) do
 		l.Text = tostring(player:GetAttribute("Stat" .. key) or 0)
 	end
@@ -244,7 +290,10 @@ item(2, "CAREER", 40, function()
 end)
 item(3, "SQUAD PASS", 40, soon("SQUAD PASS"))
 item(4, "LOADOUT", 40, soon("LOADOUT"))
-item(5, "OPERATORS", 40, soon("OPERATORS"))
+item(5, "OPERATORS", 40, function()
+	career.Visible = false
+	opsPanel.Visible = true
+end)
 item(6, "STORE", 40, soon("THE STORE"))
 
 -- XP pop-ups during the match
