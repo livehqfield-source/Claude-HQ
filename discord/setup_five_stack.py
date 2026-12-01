@@ -84,6 +84,7 @@ FAQ = {
                     "**What are legends?** Five characters with two abilities each (Q and F). One of each legend per team.\n"
                     "**What does the map look like?** Foundry has 3 lanes: **A lane** (left), **B lane** (middle) and **C lane** (right).\n"
                     "**Where are the bomb sites?** Two sites: **A Bomb** site on A lane and **B Bomb** site on C lane. The middle B lane has no bomb site.\n"
+                    "**Is there a map?** Press **TAB** in a match (or tap **MAP** on phone) for a top-down map: walls, lanes A/B/C, bomb sites, you, your teammates and the bomb. Enemies are never shown.\n"
                     "**How do I plant?** Carry the bomb to site A (A lane) or site B (C lane) and hold **E** (or tap PLANT on phone).\n"
                     "**What weapons are there?** 8 guns, 2 of each type:\n"
                     "🔫 **Pistols:** G-19 (free every round, accurate) · Titan 357 (¢500, hard-hitting revolver)\n"
