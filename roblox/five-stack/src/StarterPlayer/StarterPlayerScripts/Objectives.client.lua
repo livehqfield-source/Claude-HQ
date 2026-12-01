@@ -96,17 +96,17 @@ RunService.RenderStepped:Connect(function()
 	if not inRound or not side then
 		banner.Text = ""
 	elseif phase == "Planted" then
-		banner.Text = side == "Defenders" and ("💣 BOMB PLANTED ON " .. (state:GetAttribute("PlantedSite") or "?") .. ": FIND IT AND DEFUSE IT (HOLD E)") or "💣 BOMB PLANTED: PROTECT IT UNTIL IT EXPLODES"
+		banner.Text = side == "Defenders" and ("💣 BOMB PLANTED ON " .. Config.siteLabel(state:GetAttribute("PlantedSite")) .. ": FIND IT AND DEFUSE IT (HOLD E)") or "💣 BOMB PLANTED: PROTECT IT UNTIL IT EXPLODES"
 		banner.TextColor3 = side == "Defenders" and CYAN or ORANGE
 	elseif side == "Attackers" then
-		banner.Text = "ATTACK  ·  PLANT THE BOMB ON  A  OR  B"
+		banner.Text = "ATTACK  ·  PLANT THE BOMB ON  A  OR  C"
 		banner.TextColor3 = ORANGE
 	else
-		banner.Text = "DEFEND  ·  STOP THE PLANT ON  A  AND  B"
+		banner.Text = "DEFEND  ·  STOP THE PLANT ON  A  AND  C"
 		banner.TextColor3 = CYAN
 	end
 	local iCarry = char and char:GetAttribute("HasCore")
-	carrierBanner.Text = (inRound and iCarry) and "💣 YOU HAVE THE BOMB: GO TO A OR B, THEN HOLD E (OR TAP PLANT)" or ""
+	carrierBanner.Text = (inRound and iCarry) and "💣 YOU HAVE THE BOMB: GO TO A OR C, THEN HOLD E (OR TAP PLANT)" or ""
 
 	-- markers: bomb carrier (my team only), dropped bomb (attackers), planted bomb (everyone)
 	local carrier = nil

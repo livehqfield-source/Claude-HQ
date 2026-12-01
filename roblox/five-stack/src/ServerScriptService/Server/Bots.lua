@@ -49,16 +49,16 @@ local function areaName(p: Vector3): string
 	local g = Bots.game
 	local site = g and g.siteAt(p)
 	if site then
-		return site .. " site"
+		return Config.siteLabel(site) .. " site"
 	end
 	if p.X < -90 then
 		return "attacker spawn"
 	elseif p.X > 80 then
 		return "defender spawn"
 	elseif p.X >= 32 then
-		return p.Z < -22 and "A site" or (p.Z > 22 and "B site" or "courtyard")
+		return p.Z < -22 and "A site" or (p.Z > 22 and "C site" or "courtyard")
 	end
-	return p.Z < -22 and "A main" or (p.Z > 22 and "B main" or "mid")
+	return p.Z < -22 and "A lane" or (p.Z > 22 and "C lane" or "B lane (mid)")
 end
 
 -- ---------------------------------------------------------------- team director + adaptive difficulty
@@ -510,7 +510,7 @@ local function makePlan()
 	if g then
 		local any = attackers[1]
 		if any then
-			local word = kind == "rush" and ("Rush " .. site .. ", go go go!") or (kind == "split" and ("Split " .. site .. ": main and courtyard.") or ("Default, then we hit " .. site .. "."))
+			local word = kind == "rush" and ("Rush " .. Config.siteLabel(site) .. ", go go go!") or (kind == "split" and ("Split " .. Config.siteLabel(site) .. ": lane and courtyard.") or ("Default, then we hit " .. Config.siteLabel(site) .. "."))
 			Bots.callout(any.m, word)
 		end
 	end
@@ -663,7 +663,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 		if model:GetAttribute("HasCore") and g.siteAt(root.Position) then
 			if not brain.calledPlant then
 				brain.calledPlant = true
-				Bots.callout(model, "Planting " .. site .. ", cover me!")
+				Bots.callout(model, "Planting " .. Config.siteLabel(site) .. ", cover me!")
 			end
 			hum:MoveTo(root.Position)
 			g.botAction(model, "plant")
@@ -696,11 +696,11 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 						if plan.site ~= zone then
 							plan.site = zone
 							plan.executeAt = nil
-							Bots.callout(model, "Following " .. pl.DisplayName .. " to " .. zone .. "!")
+							Bots.callout(model, "Following " .. pl.DisplayName .. " to " .. Config.siteLabel(zone) .. "!")
 						end
 						if nearSite and not plan.executeAt then
 							plan.executeAt = now()
-							Bots.callout(model, "Go " .. zone .. " with " .. pl.DisplayName .. "!")
+							Bots.callout(model, "Go " .. Config.siteLabel(zone) .. " with " .. pl.DisplayName .. "!")
 						end
 					end
 				end
@@ -725,7 +725,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 			end
 			if plan.kind == "rush" or staged >= 2 or left < 75 or now() - plan.started > 15 then
 				plan.executeAt = now()
-				Bots.callout(model, "Go " .. site .. ", execute!")
+				Bots.callout(model, "Go " .. Config.siteLabel(site) .. ", execute!")
 			end
 		end
 		if plan and plan.executeAt then
@@ -767,7 +767,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 			end
 		else
 			moveTo(model, brain, stage, t)
-			Bots.callout(model, "Bomb on " .. planted .. ", group up for the retake.")
+			Bots.callout(model, "Bomb on " .. Config.siteLabel(planted) .. ", group up for the retake.")
 		end
 		return
 	end
@@ -777,7 +777,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 	for _, k in ipairs(seen) do
 		if k.area:find("^A") then
 			count.A += 1
-		elseif k.area:find("^B") then
+		elseif k.area:find("^C") then
 			count.B += 1
 		end
 	end
@@ -789,7 +789,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 				brain.holdArea = s
 				local spot = INTEL.hold[s][math.random(#INTEL.hold[s])]
 				brain.holdSpot, brain.lookAt = spot[1], spot[2]
-				Bots.callout(model, "Rotating to " .. s .. "!")
+				Bots.callout(model, "Rotating to " .. Config.siteLabel(s) .. "!")
 			end
 		end
 	end

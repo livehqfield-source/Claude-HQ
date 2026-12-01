@@ -268,7 +268,7 @@ local function giveCore(model: Model)
 	end
 	local player = Players:GetPlayerFromCharacter(model)
 	if player then
-		remotes.Announce:FireClient(player, "💣 YOU HAVE THE BOMB: PLANT IT ON A OR B", Config.SIDE_COLORS.Attackers, 4)
+		remotes.Announce:FireClient(player, "💣 YOU HAVE THE BOMB: PLANT IT ON A OR C", Config.SIDE_COLORS.Attackers, 4)
 	end
 end
 
@@ -370,7 +370,7 @@ local function completeAction(model: Model, a)
 		coreModel.Name = "PlantedCore"
 		credit(holderOf(model), Config.PLANT_CREDITS)
 		state:SetAttribute("PlantedSite", plantedSite)
-		announce("💣 BOMB PLANTED ON " .. plantedSite, Config.SIDE_COLORS.Attackers, 3)
+		announce("💣 BOMB PLANTED ON " .. Config.siteLabel(plantedSite), Config.SIDE_COLORS.Attackers, 3)
 		setPhase("Planted", Config.DETONATE_TIME)
 	else
 		announce("BOMB DEFUSED", Config.SIDE_COLORS.Defenders, 3)
