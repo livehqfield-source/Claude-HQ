@@ -112,6 +112,71 @@ local function assignSquads()
 	return counts
 end
 
+-- ---------------------------------------------------------------- legend picks (one per legend per team)
+local Operators = require(ReplicatedStorage.Shared.Operators)
+local HttpService = game:GetService("HttpService")
+local picks = { {}, {} } -- picks[squad][legendId] = player name
+local function publishPicks()
+	state:SetAttribute("Picks", HttpService:JSONEncode({ ["1"] = picks[1], ["2"] = picks[2] }))
+end
+local function legendFree(squad: number, id: string): boolean
+	return picks[squad][id] == nil
+end
+local function lockLegend(p: Player, id: string): boolean
+	local squad = p:GetAttribute("Squad")
+	if not squad or not Operators.list[id] or p:GetAttribute("Legend") or not legendFree(squad, id) then
+		return false
+	end
+	picks[squad][id] = p.Name
+	p:SetAttribute("Legend", id)
+	p:SetAttribute("Hover", nil)
+	publishPicks()
+	return true
+end
+local function autoLock(p: Player)
+	if p:GetAttribute("Legend") or not p:GetAttribute("Squad") then
+		return
+	end
+	local squad = p:GetAttribute("Squad")
+	for _, id in ipairs({ p:GetAttribute("Hover"), p:GetAttribute("SelectedOperator") }) do
+		if id and lockLegend(p, id) then
+			return
+		end
+	end
+	for _, id in ipairs(Operators.order) do
+		if legendFree(squad, id) then
+			lockLegend(p, id)
+			return
+		end
+	end
+end
+local function resetPicks()
+	picks = { {}, {} }
+	for _, p in ipairs(Players:GetPlayers()) do
+		p:SetAttribute("Legend", nil)
+		p:SetAttribute("Hover", nil)
+	end
+	publishPicks()
+end
+-- legends no player on this squad has: the bots get these
+local function botLegends(squad: number)
+	local out = {}
+	for _, id in ipairs(Operators.order) do
+		if legendFree(squad, id) then
+			table.insert(out, id)
+		end
+	end
+	return out
+end
+
+Players.PlayerRemoving:Connect(function(p)
+	local squad, id = p:GetAttribute("Squad"), p:GetAttribute("Legend")
+	if squad and id and picks[squad][id] == p.Name then
+		picks[squad][id] = nil -- a bot takes the legend over from the next round
+		publishPicks()
+	end
+end)
+
 local function updateTeamsUi()
 	for _, p in ipairs(readyPlayers()) do
 		local s = p:GetAttribute("Squad")
@@ -306,8 +371,8 @@ local function spawnPlayer(p: Player, idx: number)
 			task.wait(0.1)
 		until p:HasAppearanceLoaded() or os.clock() - t > 3
 	end
-	local op = p:GetAttribute("SelectedOperator")
-	Abilities.setup(char, op)
+	autoLock(p) -- late joiners get a free legend
+	Abilities.setup(char, p:GetAttribute("Legend"))
 	Gear.apply(char, side, p:GetAttribute("Operator"))
 	char.ChildAdded:Connect(function(c)
 		if c:IsA("Accessory") then
@@ -357,8 +422,9 @@ local function spawnEveryone()
 	RM.botCredits = RM.botCredits or {}
 	for _, side in ipairs(Config.SIDES) do
 		local squad = squadOfSide(side)
+		local leftover = botLegends(squad)
 		for i = perSide[side] + 1, Config.TEAM_SIZE do
-			local b = Bots.spawn(side, squad, MapBuilder.spawnPoint(map.spawns[side], i))
+			local b = Bots.spawn(side, squad, MapBuilder.spawnPoint(map.spawns[side], i), table.remove(leftover, 1))
 			local key = squad .. ":" .. i
 			b:SetAttribute("Credits", RM.botCredits[key] or Config.START_CREDITS)
 			b:SetAttribute("LedgerKey", key)
@@ -474,6 +540,16 @@ function RM.start(r, builtMap)
 	remotes.SelectOperator.OnServerEvent:Connect(function(player, id)
 		Profile.setOperator(player, id)
 	end)
+	remotes.PickLegend.OnServerEvent:Connect(function(player, id, lock)
+		if phase ~= "Select" or type(id) ~= "string" or not Operators.list[id] then
+			return
+		end
+		if lock then
+			lockLegend(player, id)
+		elseif not player:GetAttribute("Legend") then
+			player:SetAttribute("Hover", id)
+		end
+	end)
 	remotes.Buy.OnServerEvent:Connect(onBuy)
 	remotes.Fire.OnServerEvent:Connect(function(player, target)
 		if typeof(target) == "Vector3" and player.Character then
@@ -535,7 +611,29 @@ function RM.start(r, builtMap)
 				p:SetAttribute("Primary", nil)
 				p:SetAttribute("Armor", 0)
 			end
+			resetPicks()
+			assignSquads()
+			updateTeamsUi()
+			setPhase("Select", Config.SELECT_TIME)
+			announce("SELECT YOUR LEGEND", Color3.new(1, 1, 1), 3)
+			local selectEnds = os.clock() + Config.SELECT_TIME
+			while os.clock() < selectEnds do
+				local waiting = false
+				for _, p in ipairs(readyPlayers()) do
+					if not p:GetAttribute("Legend") then
+						waiting = true
+					end
+				end
+				if not waiting then
+					break -- everyone locked in
+				end
+				task.wait(0.25)
+			end
+			for _, p in ipairs(readyPlayers()) do
+				autoLock(p)
+			end
 			announce("MATCH STARTING", Color3.new(1, 1, 1), 3)
+			task.wait(2)
 
 			while score[1] < Config.ROUNDS_TO_WIN and score[2] < Config.ROUNDS_TO_WIN do
 				if #readyPlayers() == 0 then

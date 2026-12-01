@@ -37,7 +37,7 @@ local function rig(side: string): Model
 	return model
 end
 
-function Bots.spawn(side: string, squad: number, at: Vector3): Model
+function Bots.spawn(side: string, squad: number, at: Vector3, legend: string?): Model
 	local model = rig(side)
 	model:SetAttribute("Bot", true)
 	model:SetAttribute("Side", side)
@@ -45,7 +45,7 @@ function Bots.spawn(side: string, squad: number, at: Vector3): Model
 	model:SetAttribute("Credits", Config.START_CREDITS)
 	model:PivotTo(CFrame.new(at) * CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
 	model.Parent = workspace
-	local op = Operators.order[math.random(#Operators.order)]
+	local op = legend or Operators.order[math.random(#Operators.order)]
 	Abilities.setup(model, op)
 	Gear.apply(model, side, op)
 	local hum = model:FindFirstChildOfClass("Humanoid")

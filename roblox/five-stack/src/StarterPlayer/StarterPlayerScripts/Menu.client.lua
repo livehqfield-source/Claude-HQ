@@ -135,8 +135,8 @@ local kd = text(career, { Position = UDim2.fromOffset(22, 296), Size = UDim2.fro
 opsPanel = new("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.new(0, 1180, 0, 470), BackgroundColor3 = Color3.fromRGB(8, 10, 15), BackgroundTransparency = 0.06, BorderSizePixel = 0, Visible = false, ZIndex = 8 })
 new("UIStroke", opsPanel, { Color = Color3.fromRGB(70, 76, 90), Thickness = 1 })
 new("UISizeConstraint", opsPanel, { MaxSize = Vector2.new(1180, 470) })
-text(opsPanel, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(400, 40), FontFace = HEAVY, TextSize = 34, Text = "OPERATORS", ZIndex = 9 })
-text(opsPanel, { Position = UDim2.fromOffset(28, 52), Size = UDim2.fromOffset(600, 18), TextSize = 14, TextColor3 = DIM, Text = "Pick who you play. Q = ability 1 (2 per round)   ·   F = ability 2 (1 per round)", ZIndex = 9 })
+text(opsPanel, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(400, 40), FontFace = HEAVY, TextSize = 34, Text = "LEGENDS", ZIndex = 9 })
+text(opsPanel, { Position = UDim2.fromOffset(28, 52), Size = UDim2.fromOffset(600, 18), TextSize = 14, TextColor3 = DIM, Text = "Choose your favourite legend. You lock in your legend before each match: one of each per team.   Q = ability 1 · F = ability 2", ZIndex = 9 })
 local opsClose = new("TextButton", opsPanel, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 14), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1, Text = "✕", TextColor3 = WHITE, TextSize = 24, ZIndex = 9 })
 opsClose.Activated:Connect(function()
 	opsPanel.Visible = false
@@ -160,7 +160,7 @@ for i, id in ipairs(Operators.order) do
 	local pick = text(card, { Position = UDim2.new(0, 14, 1, -32), Size = UDim2.new(1, -28, 0, 22), FontFace = HEAVY, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Center, Text = "SELECT", ZIndex = 11 })
 	card.Activated:Connect(function()
 		remotes.SelectOperator:FireServer(id)
-		showToast(op.emoji .. "  " .. string.upper(id) .. " SELECTED")
+		showToast(op.emoji .. "  " .. string.upper(id) .. " IS YOUR FAVOURITE")
 	end)
 	cards[id] = { stroke = stroke, pick = pick, color = op.color }
 end
@@ -188,11 +188,11 @@ local function refresh()
 	local sel = player:GetAttribute("SelectedOperator") or Operators.default
 	for id, c in pairs(cards) do
 		c.stroke.Color = id == sel and c.color or Color3.fromRGB(50, 55, 66)
-		c.pick.Text = id == sel and "✓ SELECTED" or "SELECT"
+		c.pick.Text = id == sel and "★ FAVOURITE" or "SET FAVOURITE"
 		c.pick.TextColor3 = id == sel and c.color or WHITE
 	end
 	local selOp = Operators.list[sel]
-	opChip.Text = selOp and ("OPERATOR   " .. selOp.emoji .. "  " .. string.upper(sel)) or ""
+	opChip.Text = selOp and ("FAVOURITE LEGEND   " .. selOp.emoji .. "  " .. string.upper(sel)) or ""
 	opChip.TextColor3 = selOp and selOp.color or WHITE
 	for key, l in pairs(statLabels) do
 		l.Text = tostring(player:GetAttribute("Stat" .. key) or 0)
@@ -290,7 +290,7 @@ item(2, "CAREER", 40, function()
 end)
 item(3, "SQUAD PASS", 40, soon("SQUAD PASS"))
 item(4, "LOADOUT", 40, soon("LOADOUT"))
-item(5, "OPERATORS", 40, function()
+item(5, "LEGENDS", 40, function()
 	career.Visible = false
 	opsPanel.Visible = true
 end)

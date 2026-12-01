@@ -6,6 +6,7 @@ Config.TEAM_SIZE = 5
 Config.ROUNDS_TO_WIN = 7
 Config.HALF_TIME_AFTER = 6 -- sides swap after this many rounds
 
+Config.SELECT_TIME = 25
 Config.BUY_TIME = 15
 Config.ROUND_TIME = 100
 Config.DETONATE_TIME = 40
