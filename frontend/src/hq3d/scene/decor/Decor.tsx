@@ -5,6 +5,7 @@ import type { HQAsset } from '../../types';
 import { M, glass, holo, holoWire, neon, surface } from '../materials';
 import { screenTexture, textSignTexture } from '../textures';
 import { ChannelWall } from './ChannelWall';
+import { ArchiveShelves, MemoryCore, MemoryWall } from './Memory';
 import { ArcadeCabinet, BigTV, DanceFloor, IdeaBoard, NeonNote, PhoneWall, ScheduleBoard, UploadTower } from './Creator';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -708,6 +709,9 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   softbox: Softbox,
   podcast_table: PodcastTable,
   play_awards: PlayAwards,
+  memory_core: (p) => <MemoryCore props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  archive_shelves: (p) => <ArchiveShelves props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  memory_wall: (p) => <MemoryWall props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} roomSlug={p.roomSlug} />,
   idea_board: (p) => <IdeaBoard props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
   schedule_board: (p) => <ScheduleBoard props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
   upload_tower: (p) => <UploadTower props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,

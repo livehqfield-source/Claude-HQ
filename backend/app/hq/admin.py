@@ -44,6 +44,10 @@ def valid_token(token: str | None) -> bool:
     return hmac.compare_digest(good, sig)
 
 
+def valid_password(candidate: str) -> bool:
+    return bool(password()) and hmac.compare_digest(candidate.encode(), password().encode())
+
+
 def is_admin(request: Request) -> bool:
     return valid_token(request.cookies.get(COOKIE))
 

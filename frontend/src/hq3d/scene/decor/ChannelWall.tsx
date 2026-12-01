@@ -55,7 +55,7 @@ function surfaceScreen() {
  * Keep the pinned display inside the free part of the screen (below the top bar, clear of
  * the room list and side panel) by nudging it, while it stays anchored to the wall.
  */
-function useKeepOnScreen() {
+export function useKeepOnScreen() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let raf = 0;

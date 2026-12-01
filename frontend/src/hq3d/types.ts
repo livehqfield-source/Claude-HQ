@@ -157,3 +157,21 @@ export type HQMessage =
   | { type: 'event.new'; event: HQEvent }
   | { type: 'youtube.state'; youtube: HQYouTubeState }
   | { type: 'pong' };
+
+export interface HQMemory {
+  id: number;
+  title: string;
+  content: string;
+  kind: 'meeting' | 'task' | 'team' | 'note' | 'manual' | string;
+  tags: string[];
+  room_id: number | null;
+  agent_id: number | null;
+  pinned: boolean;
+  created_at: string | null;
+}
+
+export interface HQMemoryStatus {
+  private: boolean;
+  can_read: boolean;
+  count: number;
+}

@@ -222,6 +222,9 @@ async def update_activity(activity_id: int, body: ActivityUpdate, db: Session = 
             act.progress = 100
     if act.status in ("completed", "failed") and act.completed_at is None:
         act.completed_at = utcnow()
+    if act.status == "completed" and old_status != "completed":
+        from . import memory
+        memory.capture_activity(db, act)
     act.updated_at = utcnow()
 
     msgs: list[dict] = []

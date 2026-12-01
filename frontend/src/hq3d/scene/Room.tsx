@@ -26,6 +26,12 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
   const selected = useHQ((s) => s.selectedRoom === room.slug);
   const entered = useHQ((s) => s.enteredRoom === room.slug);
   const someoneEntered = useHQ((s) => s.enteredRoom !== null);
+  // Rooms right next to the one you're inside drop their walls so they can't block the view.
+  const neighbourOfEntered = useHQ((s) => {
+    if (!s.enteredRoom || s.enteredRoom === room.slug) return false;
+    const e = s.rooms.find((r) => r.slug === s.enteredRoom);
+    return !!e && Math.abs((e.y ?? 0) - (room.y ?? 0)) < 2.5 && Math.hypot(e.x - room.x, e.z - room.z) < 16;
+  });
   const { hoverRoom, selectRoom, enterRoom } = useHQ.getState();
 
   const glow = selected ? 3.4 : hovered ? 2.9 : 2.2;
@@ -78,7 +84,7 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
       {/* interior floor-level neon perimeter */}
       <FloorStrip w={w - WALL_T * 2 - 0.12} d={d - WALL_T * 2 - 0.12} color={color} glow={glow * 0.8} />
 
-      <Walls room={room} glow={glow} forceLow={entered} />
+      <Walls room={room} glow={glow} forceLow={entered || neighbourOfEntered} />
 
       {/* selection highlight (not needed once you're inside the room) */}
       {(selected || hovered) && !entered && <SelectionPulse w={w} d={d} color={color} strong={selected} />}
@@ -102,8 +108,8 @@ function RoomImpl({ room, agents, activity, fontsLoaded }: Props) {
         decay={1.6}
       />
 
-      {/* floating name sign (hidden while you're inside: the top bar names the room) */}
-      {!entered && (
+      {/* floating name signs are hidden while you're inside any room (the top bar names it) */}
+      {!someoneEntered && (
         <Billboard position={[0, WALL_H + 0.95, -d / 2 + 0.6]}>
           <mesh geometry={plane} material={signMat} scale={[signW, signW * (192 / 1024), 1]} />
         </Billboard>

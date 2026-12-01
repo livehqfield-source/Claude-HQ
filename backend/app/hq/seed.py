@@ -6,6 +6,7 @@ those come exclusively from real API calls.
 Floor plan (camera looks from the south-east, +x/+z):
 
         x=-11.5        x=0          x=11.5
+ z=-20              [MEMORY VAULT]   (behind the War Room, via the side corridors)
  z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
  z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
  z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
@@ -166,6 +167,21 @@ LAYOUT: list[dict] = [
             ("channel_wall", -3.15, -4.36, 0, 1.0, {"width": 4.1}),  # live channel cards
             ("play_awards", 3.3, -4.4, 0, 1.0, {}),
             ("plant", 5.0, -4.0, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "memory-vault", "name": "Memory Vault", "color": "#f5c542", "accent_color": "#7cf9ff",
+        "purpose": "Long-term memory of the HQ. The Memory Keeper captures meetings, decisions, completed "
+                   "work and team changes, plus anything you ask it to remember.",
+        "x": 0, "z": -20, "width": 11, "depth": 9, "door_side": "s",
+        "workstations": [("Memory Keeper Desk", "desk", -2.4, 2.4, 0), ("Archive Console", "console", 2.6, 2.2, 0)],
+        "assets": [
+            ("memory_core", 0, -0.9, 0, 1.0, {}),
+            ("memory_wall", 0, -4.36, 0, 1.0, {"width": 5.0}),
+            ("archive_shelves", -4.55, -2.2, H, 1.0, {}),
+            ("archive_shelves", -4.55, 0.6, H, 1.0, {}),
+            ("archive_shelves", 4.55, -2.2, -H, 1.0, {}),
+            ("archive_shelves", 4.55, 0.6, -H, 1.0, {}),
         ],
     },
     {

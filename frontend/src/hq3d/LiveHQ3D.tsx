@@ -4,6 +4,7 @@ import { useHQ } from './store';
 import { AgentPanel, EventTicker, NewAgentDialog, RoomDirectory, RoomPanel, TopBar, WalkHint } from './ui/panels';
 import { Joystick } from './ui/Joystick';
 import { useHQSocket } from './useHQSocket';
+import { useMemories } from './useMemories';
 import { useOwner } from './useOwner';
 import './hq3d.css';
 
@@ -14,6 +15,7 @@ import './hq3d.css';
 export function LiveHQ3D() {
   useHQSocket();
   useOwner();
+  useMemories();
   const notice = useHQ((s) => s.notice);
   const loaded = useHQ((s) => s.loaded);
   const connection = useHQ((s) => s.connection);

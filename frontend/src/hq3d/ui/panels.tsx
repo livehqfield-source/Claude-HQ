@@ -226,6 +226,7 @@ export function RoomPanel() {
       </div>
 
       {room.slug === 'youtube-studio' && <YouTubeChannels />}
+      {room.slug === 'memory-vault' && <MemoryVaultSection />}
 
       <section>
         <h4>
@@ -699,5 +700,115 @@ function OwnerBox() {
       ))}
       {error && <p className="hq-error">{error}</p>}
     </div>
+  );
+}
+
+// --------------------------------------------------------------------------- memory vault
+
+const MEM_ICON: Record<string, string> = { meeting: '🗣', task: '✅', team: '👥', note: '📝', manual: '⭐' };
+
+function UnlockForm({ label }: { label: string }) {
+  const { error, busy, run } = useAction();
+  const [pw, setPw] = useState('');
+  return (
+    <form
+      className="hq-owner"
+      onSubmit={(e) => {
+        e.preventDefault();
+        run(async () => {
+          const r = await hqApi.adminLogin(pw);
+          setPw('');
+          useHQ.getState().setAdmin({ configured: r.configured, unlocked: r.admin });
+        });
+      }}
+    >
+      <span>🔒 {label}</span>
+      <input type="password" placeholder="HQ password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" />
+      <button className="hq-btn" disabled={busy || !pw}>Unlock</button>
+      {error && <p className="hq-error">{error}</p>}
+    </form>
+  );
+}
+
+function MemoryVaultSection() {
+  const mem = useHQ((s) => s.memory);
+  const agents = useHQ((s) => s.agents);
+  const { error, busy, run } = useAction();
+  const [text, setText] = useState('');
+  const [tags, setTags] = useState('');
+  const [open, setOpen] = useState<number | null>(null);
+  const status = mem.status;
+  const keeper = Object.values(agents).find((a) => a.name === 'Memory Keeper');
+  const refresh = () => useHQ.getState().refreshMemory();
+
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    run(async () => {
+      await hqApi.addMemory({ content: text.trim(), tags: tags.split(',').map((t) => t.trim()).filter(Boolean) });
+      setText('');
+      setTags('');
+      refresh();
+    });
+  };
+
+  return (
+    <section className="hq-memory">
+      <h4>
+        Memories <span className="hq-muted">{status?.count ?? '…'}</span>
+      </h4>
+      <p className="hq-muted">
+        {keeper ? `${keeper.name} saves meetings, decisions, finished tasks and team changes automatically.` : 'Add a "Memory Keeper" agent to sign the memories it saves.'}
+      </p>
+      {status && !status.private && (
+        <p className="hq-yt-hint">Anyone with the link can read the vault. Set HQ_ADMIN_PASSWORD in Render to make it private.</p>
+      )}
+      {status && !status.can_read ? (
+        <UnlockForm label="Private vault" />
+      ) : (
+        <>
+          <form className="hq-mem-add" onSubmit={add}>
+            <textarea placeholder="Remember something…" value={text} onChange={(e) => setText(e.target.value)} rows={2} />
+            <div className="hq-row">
+              <input placeholder="tags, comma separated" value={tags} onChange={(e) => setTags(e.target.value)} />
+              <button className="hq-btn primary" disabled={busy || !text.trim()}>Remember</button>
+            </div>
+          </form>
+          <input
+            className="hq-mem-search"
+            placeholder="🔎 Search memories"
+            value={mem.query}
+            onChange={(e) => useHQ.getState().setMemory({ query: e.target.value })}
+          />
+          {mem.items.length === 0 && <p className="hq-empty">{mem.query ? 'No memories match.' : 'Nothing remembered yet.'}</p>}
+          <ul className="hq-mem-list">
+            {mem.items.map((m) => (
+              <li key={m.id} className={m.pinned ? 'pinned' : ''}>
+                <div className="hq-mem-head" onClick={() => setOpen(open === m.id ? null : m.id)}>
+                  <i>{MEM_ICON[m.kind] ?? '•'}</i>
+                  <b>{m.title}</b>
+                  <time>{ago(m.created_at)}</time>
+                </div>
+                {open === m.id && (
+                  <div className="hq-mem-body">
+                    {m.content !== m.title && <p>{m.content}</p>}
+                    <div className="hq-mem-meta">
+                      {m.tags.map((t) => <span key={t} className="hq-pill">{t}</span>)}
+                      <button disabled={busy} onClick={() => run(async () => { await hqApi.updateMemory(m.id, { pinned: !m.pinned }); refresh(); })}>
+                        {m.pinned ? 'Unpin' : '📌 Pin'}
+                      </button>
+                      <button disabled={busy} onClick={() => confirm('Forget this memory?') && run(async () => { await hqApi.deleteMemory(m.id); refresh(); })}>
+                        Forget
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {error && <p className="hq-error">{error}</p>}
+    </section>
   );
 }

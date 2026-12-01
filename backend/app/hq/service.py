@@ -166,6 +166,8 @@ def log_event(db: Session, kind: str, message: str, room_id: Optional[int] = Non
     ev = RoomEvent(kind=kind, message=message, room_id=room_id, agent_id=agent_id)
     db.add(ev)
     db.flush()
+    from . import memory  # local import: memory depends on models only
+    memory.capture_event(db, ev)
     return ev
 
 

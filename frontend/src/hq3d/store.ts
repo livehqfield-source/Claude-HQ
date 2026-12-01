@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { HQActivity, HQAgent, HQEvent, HQMessage, HQRoom, HQYouTubePrivate, HQYouTubeState } from './types';
+import type { HQActivity, HQAgent, HQEvent, HQMemory, HQMemoryStatus, HQMessage, HQRoom, HQYouTubePrivate, HQYouTubeState } from './types';
 
 export type ConnectionState = 'connecting' | 'open' | 'closed';
 
@@ -15,6 +15,7 @@ interface HQState {
   admin: { configured: boolean; unlocked: boolean };
   youtubePrivate: HQYouTubePrivate | null;
   notice: { kind: 'ok' | 'error'; text: string } | null;
+  memory: { status: HQMemoryStatus | null; items: HQMemory[]; query: string; version: number };
 
   hoveredRoom: string | null;
   selectedRoom: string | null;
@@ -39,6 +40,8 @@ interface HQState {
   setAdmin: (a: { configured: boolean; unlocked: boolean }) => void;
   setYouTubePrivate: (p: HQYouTubePrivate | null) => void;
   setNotice: (n: { kind: 'ok' | 'error'; text: string } | null) => void;
+  setMemory: (m: Partial<HQState['memory']>) => void;
+  refreshMemory: () => void;
   /** openPanel=false keeps the room panel closed (compact/phone walk UI). */
   setPlayerRoom: (slug: string | null, openPanel?: boolean) => void;
 }
@@ -56,6 +59,7 @@ export const useHQ = create<HQState>((set) => ({
   admin: { configured: false, unlocked: false },
   youtubePrivate: null,
   notice: null,
+  memory: { status: null, items: [], query: '', version: 0 },
   hoveredRoom: null,
   selectedRoom: null,
   enteredRoom: null,
@@ -110,6 +114,8 @@ export const useHQ = create<HQState>((set) => ({
   setAdmin: (admin) => set(admin.unlocked ? { admin } : { admin, youtubePrivate: null }),
   setYouTubePrivate: (youtubePrivate) => set({ youtubePrivate }),
   setNotice: (notice) => set({ notice }),
+  setMemory: (m) => set((s) => ({ memory: { ...s.memory, ...m } })),
+  refreshMemory: () => set((s) => ({ memory: { ...s.memory, version: s.memory.version + 1 } })),
   setWalkMode: (on) =>
     set((s) =>
       on

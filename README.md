@@ -61,6 +61,18 @@ counts plus the latest uploads, set `YOUTUBE_API_KEY` on the server (Render: ser
 API v3**, then **Credentials → Create API key**. Stats refresh every `YOUTUBE_REFRESH_MIN`
 minutes (default 30). Without a key, channels are listed by name only.
 
+### Memory Vault
+
+The Memory Vault room (behind the War Room) holds the HQ's long-term memory. The **Memory
+Keeper** agent (any agent named exactly `Memory Keeper`) signs what is saved. Saved
+automatically: meetings, notes and decisions (events of kind `meeting`, `note`, `decision`,
+`memory`), agents joining/leaving, and completed tasks with their result. On first start it
+backfills anything important that happened before. Add your own in the room's panel
+("Remember something"), or from an agent: `POST /api/hq/memories {"content": "...", "tags": []}`.
+
+With `HQ_ADMIN_PASSWORD` set the vault is private: unlock in the panel, or send the
+`X-HQ-Password` header from agents. Without it, anyone with the link can read it.
+
 ### Private YouTube stats ("Connect YouTube account")
 
 The owner can sign in with Google so the studio shows private 28-day analytics (views,
