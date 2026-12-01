@@ -233,6 +233,19 @@ LAYOUT: list[dict] = [
         ],
     },
     {
+        "slug": "discord", "name": "Discord", "color": "#5865f2", "accent_color": "#57f287",
+        "purpose": "Our Discord community: server, channels, events, announcements, moderation and fan feedback.",
+        "x": -23, "z": 20, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Community Desk", "desk", -2.6, 0.8, 0), ("Moderator Desk", "desk", 0.4, 0.8, 0),
+                         ("Events Desk", "edit", -2.6, 3.4, 0)],
+        "assets": [
+            ("wall_screen", -2.8, -4.38, 0, 1.0, {"width": 3.2, "pattern": "code"}),
+            ("neon_note", 2.6, -4.38, 0, 1.0, {"text": "#general"}),
+            ("lounge", 2.6, 3.4, 0, 1.0, {}),
+            ("plant", 4.4, -3.4, 0, 1.0, {}),
+        ],
+    },
+    {
         "slug": "tiktok-studio", "name": "TikTok Studio", "color": "#25f4ee", "accent_color": "#fe2c55",
         "purpose": "Short-form filming: vertical videos, trends, dances and live streams.",
         "x": 0, "y": -1.8, "z": 39, "width": 11, "depth": 9, "door_side": "n",
