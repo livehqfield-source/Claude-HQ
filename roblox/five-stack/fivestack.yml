@@ -56,3 +56,5 @@ globals:
     any: true
   DataStoreService:
     any: true
+  Random:
+    any: true
