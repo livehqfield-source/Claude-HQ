@@ -142,6 +142,7 @@ local MAX_CLIMB = 7
 local aim = { pitch = 0, yaw = 0 } -- where recoil pushes the aim (degrees)
 local cur = { pitch = 0, yaw = 0 } -- smoothed, actually applied
 local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "M4"
+local applied = { pitch = 0, yaw = 0 } -- recoil currently baked into the camera (degrees)
 
 local function onLocalShot(weapon: string)
 	local p = recoilOf(weapon)
@@ -181,11 +182,33 @@ RunService:BindToRenderStep("FiveStackRecoil", Enum.RenderPriority.Camera.Value 
 	cur.yaw += (aim.yaw - cur.yaw) * k
 	punch *= math.exp(-16 * dt)
 	shake *= math.exp(-10 * dt)
-	if cur.pitch > 0.001 or math.abs(cur.yaw) > 0.001 or punch > 0.01 or shake > 0.01 then
-		local roll = shake > 0.01 and math.rad((math.random() - 0.5) * shake * 2) or 0
-		local jitter = shake > 0.01 and math.rad((math.random() - 0.5) * shake) or 0
-		camera.CFrame = camera.CFrame * CFrame.Angles(math.rad(cur.pitch + punch) + jitter, math.rad(-cur.yaw), roll)
+	-- Roblox's camera keeps whatever angle we leave it at, so only the CHANGE since last frame is applied
+	-- (applying the full offset every frame made the view spin away / dive into the ground).
+	local jitter = shake > 0.01 and (math.random() - 0.5) * shake or 0
+	local wantPitch = math.clamp(cur.pitch + punch + jitter, -2, MAX_CLIMB + 4)
+	local wantYaw = -cur.yaw
+	local dPitch, dYaw = wantPitch - applied.pitch, wantYaw - applied.yaw
+	applied.pitch, applied.yaw = wantPitch, wantYaw
+	if math.abs(dPitch) > 1e-4 or math.abs(dYaw) > 1e-4 then
+		local cf = camera.CFrame
+		-- yaw around the world's up axis, pitch around the camera's own sideways axis (no roll creeps in)
+		local rotated = CFrame.Angles(0, math.rad(dYaw), 0) * (cf - cf.Position) * CFrame.Angles(math.rad(dPitch), 0, 0)
+		-- never tip past straight up/down
+		if math.abs(rotated.LookVector.Y) < 0.98 then
+			camera.CFrame = CFrame.new(cf.Position) * rotated
+		end
 	end
+end)
+-- dying / respawning / switching camera: forget what was applied so nothing carries over
+local function resetRecoil()
+	aim.pitch, aim.yaw, cur.pitch, cur.yaw = 0, 0, 0, 0
+	punch, shake = 0, 0
+	applied.pitch, applied.yaw = 0, 0
+end
+player.CharacterAdded:Connect(resetRecoil)
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+	camera = workspace.CurrentCamera
+	resetRecoil()
 end)
 
 remotes.Tracer.OnClientEvent:Connect(function(origin: Vector3, hits, _color, weapon, shooter)
