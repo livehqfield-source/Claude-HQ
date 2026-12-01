@@ -40,4 +40,41 @@ Config.MISSIONS = {
 	{ id = "match", text = "Win a match", stat = "MatchesWon", goal = 1, xp = 2500 },
 }
 
+-- level-up rewards (free, no Robux): titles show over your head, gun glows recolour your weapons
+Config.REWARDS = {
+	{ level = 2, kind = "title", name = "Recruit" },
+	{ level = 3, kind = "glow", name = "Ember Glow", color = Color3.fromRGB(255, 120, 40) },
+	{ level = 5, kind = "title", name = "Sharpshooter" },
+	{ level = 7, kind = "glow", name = "Toxic Glow", color = Color3.fromRGB(120, 255, 90) },
+	{ level = 10, kind = "title", name = "Veteran" },
+	{ level = 12, kind = "glow", name = "Ice Glow", color = Color3.fromRGB(150, 225, 255) },
+	{ level = 15, kind = "title", name = "Elite" },
+	{ level = 18, kind = "glow", name = "Royal Glow", color = Color3.fromRGB(190, 110, 255) },
+	{ level = 20, kind = "title", name = "Commander" },
+	{ level = 25, kind = "glow", name = "Gold Glow", color = Color3.fromRGB(255, 205, 70) },
+	{ level = 30, kind = "title", name = "Legend" },
+}
+-- best title and gun glow unlocked at a level (the newest one is used automatically)
+function Config.rewardsAt(level: number)
+	local title, glow = nil, nil
+	for _, r in ipairs(Config.REWARDS) do
+		if level >= r.level then
+			if r.kind == "title" then
+				title = r
+			else
+				glow = r
+			end
+		end
+	end
+	return title, glow
+end
+function Config.rewardFor(level: number)
+	for _, r in ipairs(Config.REWARDS) do
+		if r.level == level then
+			return r
+		end
+	end
+	return nil
+end
+
 return Config

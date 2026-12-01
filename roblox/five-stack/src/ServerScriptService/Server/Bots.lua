@@ -373,7 +373,15 @@ local function moveTo(model: Model, brain, goal: Vector3, t: number)
 	if not hum or not root then
 		return
 	end
-	if not brain.path or not brain.goal or (brain.goal - goal).Magnitude > 4 or t > brain.repath then
+	-- each bot aims at its own spot near the goal so a group doesn't jam in one doorway
+	local h = 0
+	for i = 1, #model.Name do
+		h += string.byte(model.Name, i) * i
+	end
+	goal += Vector3.new((h % 5) - 2, 0, ((h // 5) % 5) - 2)
+	-- while a path is still being worked out, keep walking the old one
+	if not brain.computing and (not brain.path or not brain.goal or (brain.goal - goal).Magnitude > 4 or t > brain.repath) then
+		brain.computing = true
 		brain.goal = goal
 		local path = PathfindingService:CreatePath({ AgentRadius = 2.2, AgentHeight = 5, AgentCanJump = true })
 		local ok = pcall(function()
@@ -387,6 +395,25 @@ local function moveTo(model: Model, brain, goal: Vector3, t: number)
 			brain.wp = 1
 		end
 		brain.repath = t + 2.5 + math.random()
+		brain.computing = false
+	end
+	if not brain.path then
+		return
+	end
+	-- stuck (blocked by a teammate or a prop): sidestep and re-plan
+	local moved = brain.lastPos and (root.Position - brain.lastPos).Magnitude or 1
+	brain.lastPos = root.Position
+	if moved < 0.05 and brain.path[brain.wp] then
+		brain.stuck = (brain.stuck or 0) + 1
+		if brain.stuck > 8 then
+			brain.stuck = 0
+			hum.Jump = true
+			hum:MoveTo(root.Position + root.CFrame.RightVector * (math.random() < 0.5 and -6 or 6))
+			brain.repath = 0
+			return
+		end
+	else
+		brain.stuck = 0
 	end
 	local wp = brain.path[brain.wp]
 	if wp then
@@ -649,14 +676,37 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 		end
 		-- stage, then execute together (or when time is short)
 		local route = brain.route or "main"
-		if route == "lurk" and left > 45 then
+		if route == "lurk" and left > 70 and not plan.executeAt then
 			moveTo(model, brain, INTEL.lurk[site == "A" and "B" or "A"], t)
 			return
-		elseif route == "mid" and left > 50 then
+		elseif route == "mid" and left > 80 and not plan.executeAt then
 			moveTo(model, brain, INTEL.mid, t)
 			return
 		end
 		local via = (route == "link" or route == "mid") and "link" or "main"
+		-- a real attacker carrying the bomb or pushing a site leads: the bots follow them there
+		if plan and side == "Attackers" then
+			for _, pl in ipairs(Players:GetPlayers()) do
+				local c = pl.Character
+				local r = c and c:FindFirstChild("HumanoidRootPart")
+				if r and Combat.isAlive(c) and pl:GetAttribute("Side") == "Attackers" then
+					local zone = math.abs(r.Position.Z) > 22 and (r.Position.Z < 0 and "A" or "B") or nil
+					local nearSite = zone and (r.Position - INTEL.site[zone]).Magnitude < 60
+					if zone and (c:GetAttribute("HasCore") or nearSite) then
+						if plan.site ~= zone then
+							plan.site = zone
+							plan.executeAt = nil
+							Bots.callout(model, "Following " .. pl.DisplayName .. " to " .. zone .. "!")
+						end
+						if nearSite and not plan.executeAt then
+							plan.executeAt = now()
+							Bots.callout(model, "Go " .. zone .. " with " .. pl.DisplayName .. "!")
+						end
+					end
+				end
+			end
+			site = plan.site
+		end
 		if plan and not plan.executeAt then
 			local staged = 0
 			for m, b in pairs(brains) do
@@ -667,7 +717,13 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 					end
 				end
 			end
-			if plan.kind == "rush" or staged >= 3 or left < 55 or now() - plan.started > 40 then
+			for _, pl in ipairs(Players:GetPlayers()) do
+				local c = pl.Character
+				if c and Combat.isAlive(c) and pl:GetAttribute("Side") == "Attackers" and arrived(c, INTEL.stage[site].main, 14) then
+					staged += 1 -- real players at the stage count too
+				end
+			end
+			if plan.kind == "rush" or staged >= 2 or left < 75 or now() - plan.started > 15 then
 				plan.executeAt = now()
 				Bots.callout(model, "Go " .. site .. ", execute!")
 			end
@@ -738,6 +794,12 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 		end
 	end
 	local spot = brain.holdSpot or INTEL.site.A
+	-- people don't stand still on one pixel: every so often re-peek from a slightly different spot
+	if t > (brain.shiftAt or 0) then
+		brain.shiftAt = t + 6 + math.random() * 8
+		brain.holdOffset = Vector3.new(math.random(-5, 5), 0, math.random(-5, 5))
+	end
+	spot += brain.holdOffset or Vector3.zero
 	if arrived(model, spot, 3) then
 		hum:MoveTo(root.Position)
 		hum.AutoRotate = false

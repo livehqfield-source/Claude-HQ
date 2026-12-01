@@ -131,14 +131,15 @@ end
 -- ---------------------------------------------------------------- recoil (your own shots)
 -- Each gun has a learnable spray pattern: the aim climbs for the first shots, then sways left/right.
 -- The camera (and so your aim) really moves; pull down to control it. It settles back when you stop.
+-- toned down after tester feedback (Discord #improvements): ~40% less kick, faster recovery, lower ceiling
 local PATTERN = {
-	Sidearm = { up = 1.7, side = 0.25, climb = 1, sway = 0.3, recover = 14, punch = 1.4, shake = 0 },
-	Ripper = { up = 0.55, side = 0.35, climb = 7, sway = 0.55, recover = 9, punch = 0.45, shake = 0 },
-	Vanguard = { up = 0.9, side = 0.3, climb = 10, sway = 0.9, recover = 7, punch = 0.8, shake = 0.1 },
-	Longshot = { up = 5.5, side = 0.8, climb = 1, sway = 0, recover = 5, punch = 4, shake = 1.4 },
-	Breaker = { up = 4.2, side = 1.0, climb = 1, sway = 0, recover = 6, punch = 3, shake = 1.1 },
+	Sidearm = { up = 1.0, side = 0.15, climb = 1, sway = 0.2, recover = 22, punch = 0.8, shake = 0 },
+	Ripper = { up = 0.32, side = 0.2, climb = 6, sway = 0.3, recover = 15, punch = 0.25, shake = 0 },
+	Vanguard = { up = 0.52, side = 0.18, climb = 8, sway = 0.5, recover = 12, punch = 0.45, shake = 0.05 },
+	Longshot = { up = 3.2, side = 0.4, climb = 1, sway = 0, recover = 9, punch = 2.2, shake = 0.7 },
+	Breaker = { up = 2.4, side = 0.5, climb = 1, sway = 0, recover = 10, punch = 1.6, shake = 0.6 },
 }
-local MAX_CLIMB = 13
+local MAX_CLIMB = 7
 local aim = { pitch = 0, yaw = 0 } -- where recoil pushes the aim (degrees)
 local cur = { pitch = 0, yaw = 0 } -- smoothed, actually applied
 local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "Vanguard"
@@ -158,7 +159,7 @@ local function onLocalShot(weapon: string)
 		-- after the climb the pattern sways: right, right, left, left ... (same every spray, so it can be learnt)
 		aim.yaw += math.sin((shotIndex - p.climb) * 0.75) * p.sway
 	end
-	punch = math.min(punch + p.punch, 6)
+	punch = math.min(punch + p.punch, 3.5)
 	shake = math.max(shake, p.shake)
 	lastShotAt = os.clock()
 end

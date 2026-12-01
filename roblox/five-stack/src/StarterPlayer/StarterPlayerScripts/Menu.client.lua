@@ -61,6 +61,7 @@ text(gui, { Position = UDim2.fromOffset(38, 116), Size = UDim2.fromOffset(420, 1
 local lvlBox = new("Frame", gui, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -30, 0, 22), Size = UDim2.fromOffset(250, 44), BackgroundTransparency = 1 })
 local lvl = text(lvlBox, { Size = UDim2.fromOffset(110, 26), FontFace = HEAVY, TextSize = 24, Text = "LEVEL 1" })
 local xpText = text(lvlBox, { Position = UDim2.fromOffset(110, 4), Size = UDim2.fromOffset(140, 20), TextSize = 14, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Right, Text = "0 / 1000 XP" })
+local rewardText = text(lvlBox, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 42), Size = UDim2.fromOffset(420, 18), TextSize = 13, TextColor3 = Color3.fromRGB(255, 210, 90), TextXAlignment = Enum.TextXAlignment.Right, Text = "" })
 local xpBg = new("Frame", lvlBox, { Position = UDim2.fromOffset(0, 32), Size = UDim2.fromOffset(250, 4), BackgroundColor3 = Color3.fromRGB(50, 54, 62), BorderSizePixel = 0 })
 local xpBar = new("Frame", xpBg, { Size = UDim2.fromScale(0, 1), BackgroundColor3 = CYAN, BorderSizePixel = 0 })
 
@@ -168,6 +169,17 @@ local opChip = text(gui, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new
 -- ---------------------------------------------------------------- live values
 local function refresh()
 	lvl.Text = "LEVEL " .. (player:GetAttribute("Level") or 1)
+	local title, glow = Config.rewardsAt(player:GetAttribute("Level") or 1)
+	local nextR = nil
+	for _, r in ipairs(Config.REWARDS) do
+		if r.level > (player:GetAttribute("Level") or 1) then
+			nextR = r
+			break
+		end
+	end
+	rewardText.Text = (title and string.upper(title.name) or "NO TITLE YET")
+		.. (glow and ("  ·  " .. string.upper(glow.name)) or "")
+		.. (nextR and ("   NEXT: " .. string.upper(nextR.name) .. " AT LV " .. nextR.level) or "")
 	local per = player:GetAttribute("XPPerLevel") or 1000
 	local cur = player:GetAttribute("LevelXP") or 0
 	xpText.Text = cur .. " / " .. per .. " XP"
@@ -299,7 +311,13 @@ item(6, "STORE", 40, soon("THE STORE"))
 local xpPop = text(gui, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 130), Size = UDim2.fromOffset(500, 26), TextXAlignment = Enum.TextXAlignment.Center, FontFace = HEAVY, TextSize = 22, TextColor3 = Color3.fromRGB(120, 255, 170), Text = "", TextTransparency = 1 })
 remotes.XP.OnClientEvent:Connect(function(amount, reason, levelUp)
 	xpPop.Visible = true
-	xpPop.Text = levelUp and ("LEVEL UP!  +" .. amount .. " XP") or ("+" .. amount .. " XP   " .. string.upper(reason or ""))
+	local unlocked = nil
+	if levelUp then
+		-- the Level attribute may land a moment after the event
+		task.wait(0.2)
+		unlocked = Config.rewardFor(player:GetAttribute("Level") or 1)
+	end
+	xpPop.Text = levelUp and ("LEVEL UP!  +" .. amount .. " XP" .. (unlocked and ("   🎁 UNLOCKED: " .. string.upper(unlocked.name)) or "")) or ("+" .. amount .. " XP   " .. string.upper(reason or ""))
 	xpPop.TextTransparency = 0
 	TweenService:Create(xpPop, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 1.2), { TextTransparency = 1 }):Play()
 end)

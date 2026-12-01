@@ -408,7 +408,8 @@ local function spawnPlayer(p: Player, idx: number, at: CFrame?, health: number?,
 		end
 	end)
 	local hum = char:FindFirstChildOfClass("Humanoid")
-	hum.DisplayName = p.DisplayName
+	local title = Config.rewardsAt(p:GetAttribute("Level") or 1)
+	hum.DisplayName = title and ("[" .. title.name .. "] " .. p.DisplayName) or p.DisplayName
 	hum.Died:Connect(function()
 		if char:GetAttribute("HasCore") then
 			dropCore(char:GetPivot().Position)

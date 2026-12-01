@@ -27,7 +27,7 @@ local lastShot: { [Model]: number } = {}
 local spray: { [Model]: number } = {} -- consecutive shots in the current spray
 
 -- accuracy rules: (degrees) first shot is tight, spread blooms while spraying, moving/jumping costs accuracy
-local BLOOM = { Sidearm = 0.45, Ripper = 0.16, Vanguard = 0.14, Longshot = 0, Breaker = 0 }
+local BLOOM = { Sidearm = 0.3, Ripper = 0.1, Vanguard = 0.09, Longshot = 0, Breaker = 0 }
 local MOVE_PENALTY = { Sidearm = 1.6, Ripper = 1.2, Vanguard = 2.6, Longshot = 6, Breaker = 0.8 }
 local function accuracyPenalty(model: Model, w, count: number): number
 	local extra = math.min(count, 12) * (BLOOM[w.name] or 0.15)
@@ -121,6 +121,15 @@ function Combat.give(model: Model, name: string)
 		end
 	end
 	local tool = Combat.makeTool(name)
+	-- level reward: the player's unlocked gun glow recolours the neon parts
+	local _, glow = Config.rewardsAt(player and player:GetAttribute("Level") or 0)
+	if glow then
+		for _, d in ipairs(tool:GetDescendants()) do
+			if d:IsA("BasePart") and d.Material == Enum.Material.Neon then
+				d.Color = glow.color
+			end
+		end
+	end
 	if player then
 		tool.Parent = player:FindFirstChildOfClass("Backpack")
 	else
