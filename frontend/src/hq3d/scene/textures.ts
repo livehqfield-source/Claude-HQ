@@ -251,6 +251,30 @@ export function screenTexture(pattern: string, color: string): THREE.CanvasTextu
       g.stroke();
       break;
     }
+    case 'storyboard': {
+      // 3x2 storyboard frames with simple sketched shots and arrows between them
+      g.shadowBlur = 0;
+      g.fillStyle = '#f1f0ea';
+      g.fillRect(0, 0, W, H);
+      const fw = (W - 40) / 3, fh = (H - 30) / 2;
+      g.strokeStyle = '#222';
+      g.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        const x = 10 + (i % 3) * (fw + 10), y = 10 + Math.floor(i / 3) * (fh + 10);
+        g.strokeRect(x, y, fw, fh - 14);
+        g.beginPath();
+        g.arc(x + fw * (0.3 + rnd() * 0.4), y + fh * 0.45, 10 + rnd() * 8, 0, Math.PI * 2);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(x + 8, y + fh - 30);
+        g.lineTo(x + fw * 0.5, y + fh * (0.35 + rnd() * 0.3));
+        g.lineTo(x + fw - 8, y + fh - 30);
+        g.stroke();
+        g.fillStyle = color;
+        g.fillRect(x, y + fh - 10, fw * (0.4 + rnd() * 0.5), 6);
+      }
+      break;
+    }
     case 'game': {
       // side-scrolling game scene: sky, hills, platforms, player, coins, HUD bar
       g.shadowBlur = 0;

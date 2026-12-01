@@ -10,7 +10,7 @@ Floor plan (camera looks from the south-east, +x/+z):
  z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
  z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
  z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
- z=20   [YT CREATE]  [YT STUDIO]  [YT PUBLISH]
+ z=20   [YT CREATE]  [YT STUDIO]  [YT PUBLISH]  [3D ANIMATION]
                  ~~~ grand staircase down to the lower level (y=-1.8) ~~~
  z=39   [TT POSTING] [TT STUDIO]  [TT GAMES]   (open plaza between the stairs and this row)
 
@@ -209,6 +209,22 @@ LAYOUT: list[dict] = [
             ("wall_screen", 2.9, -4.38, 0, 1.0, {"width": 2.6, "pattern": "analytics"}),
             ("upload_tower", 3.4, -2.2, 0, 1.0, {}),
             ("plant", 4.5, 3.8, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "animation-studio", "name": "3D Animation Studio", "color": "#7c5cff", "accent_color": "#ff7ad9",
+        "purpose": "3D production for Story Me Bro: characters, scenes, motion capture, animation and rendering.",
+        "x": 23, "z": 20, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Director Desk", "desk", 2.0, 1.4, 0), ("Animation Desk 1", "edit", -3.0, 3.3, 0),
+                         ("Animation Desk 2", "edit", -0.2, 3.3, 0)],
+        "assets": [
+            ("mocap_stage", -1.7, 0.6, 0, 1.0, {}),
+            ("holo_turntable", 2.0, -1.7, 0, 1.0, {}),
+            ("wall_screen", -2.9, -4.38, 0, 1.0, {"width": 3.0, "pattern": "storyboard"}),
+            ("wall_screen", 2.9, -4.38, 0, 1.0, {"width": 2.6, "pattern": "edit"}),
+            ("server_rack", 4.3, 0.6, -H, 1.0, {}),
+            ("server_rack", 4.3, 1.8, -H, 1.0, {}),
+            ("server_rack", 4.3, 3.0, -H, 1.0, {}),
         ],
     },
     {
