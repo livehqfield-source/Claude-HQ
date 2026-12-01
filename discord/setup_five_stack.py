@@ -133,9 +133,16 @@ def main(guild):
             if not any(x.get("parent_id") == c["id"] for x in call("GET", f"/guilds/{guild}/channels")):
                 call("DELETE", f"/channels/{c['id']}")
                 print("removed empty default category", c["name"])
-        if c["type"] == 2 and c["name"] == "General" and c.get("parent_id") is None:
+        default_cats = [x["id"] for x in call("GET", f"/guilds/{guild}/channels") if x["type"] == 4 and x["name"].lower() in ("text channels", "voice channels")]
+        if c["type"] == 2 and c["name"] == "General" and (c.get("parent_id") is None or c.get("parent_id") in default_cats):
             call("DELETE", f"/channels/{c['id']}")
             print("removed default voice 'General' (replaced by Lobby)")
+
+    for c in call("GET", f"/guilds/{guild}/channels"):
+        if c["type"] == 4 and c["name"].lower() in ("text channels", "voice channels"):
+            if not any(x.get("parent_id") == c["id"] for x in call("GET", f"/guilds/{guild}/channels")):
+                call("DELETE", f"/channels/{c['id']}")
+                print("removed empty default category", c["name"])
 
     # server settings: medium verification, scan all media, notifications only for mentions, joins in #general
     call("PATCH", f"/guilds/{guild}", {"verification_level": 2, "explicit_content_filter": 2, "default_message_notifications": 1,
