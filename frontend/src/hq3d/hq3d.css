@@ -379,3 +379,12 @@ html, body, #root { margin: 0; height: 100%; background: var(--hq-bg); }
   .hq-agent-panel { right: 12px; width: auto; }
   .hq-ticker { display: none; }
 }
+
+.hq-tt-link { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 2px 44px; font-size: 12px; color: var(--hq-muted); }
+.hq-tt-link select { background: rgba(255,255,255,0.06); color: inherit; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 3px 6px; font-size: 12px; }
+.hq-cq-tt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #9ff7f4; font-size: 11.5px; }
+.hq-cq-tt.bad { color: #ff7a90; }
+.hq-cq-tt b { color: #fe2c55; text-shadow: -1px -1px 0 #25f4ee; }
+.hq-cq-tt button { background: none; border: 1px solid rgba(37,244,238,0.4); color: #9ff7f4; border-radius: 5px; padding: 1px 6px; font-size: 11px; cursor: pointer; }
+.hq-cq-planned li { flex-wrap: wrap; }
+.hq-cq-planned .hq-cq-tt { flex-basis: 100%; padding-left: 50px; }

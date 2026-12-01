@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import urllib.error
 import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
@@ -95,6 +96,8 @@ class ContentItem(Base):
     stats: Mapped[dict] = mapped_column(JSON, default=dict)  # {"h24": {...}, "h72": {...}}
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     approved_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    tiktok_status: Mapped[str] = mapped_column(String(30), default="")  # "" | sent_to_inbox | failed: ...
+    tiktok_publish_id: Mapped[Optional[str]] = mapped_column(String(80), nullable=True)
 
     channel = relationship(youtube.YouTubeChannel)
 
@@ -255,6 +258,12 @@ def _channel(db: Session, ref: str) -> youtube.YouTubeChannel:
     return ch
 
 
+def tiktok_caption(c: ContentItem) -> str:
+    sport = re.sub(r"[^a-z0-9]", "", (c.sport or "sports").lower())
+    tags = ["#sportsquiz", "#guesstheplayer", f"#{sport}", "#trivia", "#fyp"]
+    return f"{c.title} 🔥 Comment your score! " + " ".join(dict.fromkeys(tags))
+
+
 def item_dict(c: ContentItem, tzname: str = "Africa/Johannesburg") -> dict[str, Any]:
     tz = ZoneInfo(tzname)
     return {
@@ -265,6 +274,7 @@ def item_dict(c: ContentItem, tzname: str = "Africa/Johannesburg") -> dict[str, 
         "publish_at": _aware(c.publish_at).isoformat() if c.publish_at else None,
         "publish_local": _aware(c.publish_at).astimezone(tz).strftime("%a %d %b %H:%M") if c.publish_at else "",
         "slot": c.slot, "error": c.error, "stats": c.stats or {},
+        "tiktok_status": c.tiktok_status or "", "tiktok_caption": tiktok_caption(c),
         "created_at": c.created_at.isoformat() if c.created_at else None,
     }
 
@@ -292,6 +302,11 @@ class ContentPatch(BaseModel):
     description: Optional[str] = Field(default=None, max_length=5000)
     tags: Optional[list[str]] = None
     publish_at: Optional[datetime] = None
+
+
+class TikTokResult(BaseModel):
+    status: str = Field(max_length=300)
+    publish_id: Optional[str] = Field(default=None, max_length=80)
 
 
 class PlanIn(BaseModel):
@@ -508,6 +523,36 @@ async def collect_stats(db: Session, app) -> int:
 @router.post("/collect-stats", dependencies=[Depends(memory.require_access)])
 async def collect(request: Request, db: Session = Depends(_db)):
     return {"snapshots": await collect_stats(db, request.app)}
+
+
+@router.post("/{item_id}/tiktok", dependencies=[Depends(memory.require_access)])
+def record_tiktok(item_id: int, body: TikTokResult, db: Session = Depends(_db)):
+    """Production reports what happened when the video was sent to the linked TikTok account."""
+    c = db.get(ContentItem, item_id)
+    if c is None:
+        raise HTTPException(404, "not found")
+    c.tiktok_status, c.tiktok_publish_id = body.status[:30] if not body.status.startswith("failed") else "failed", body.publish_id
+    if body.status.startswith("failed"):
+        c.error = ("TikTok: " + body.status[7:].strip(": "))[:300]
+    db.commit()
+    return item_dict(c)
+
+
+@router.get("/tiktok-token", dependencies=[Depends(memory.require_access)])
+async def tiktok_token(channel: str, request: Request, db: Session = Depends(_db)):
+    """Token for the TikTok account linked to this YouTube channel (for production uploads)."""
+    from . import tiktok
+    ch = _channel(db, channel)
+    a = tiktok.linked_account(db, ch.id)
+    if a is None:
+        raise HTTPException(404, f"No TikTok account is linked to {ch.title}")
+    if not a.refresh_token_enc:
+        raise HTTPException(409, f"{a.handle} isn't connected. Press Connect TikTok first.")
+    if "video.upload" not in (a.scope or "").split(","):
+        raise HTTPException(409, f"{a.handle} hasn't allowed video uploads yet. Reconnect it in TikTok Posting.")
+    tok = await asyncio.to_thread(tiktok.access_token, a, tiktok._call(request.app))
+    db.commit()
+    return {"access_token": tok, "handle": a.handle}
 
 
 @router.get("/upload-token", dependencies=[Depends(memory.require_access)])

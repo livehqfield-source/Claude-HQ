@@ -43,7 +43,8 @@ AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/"
 API = "https://open.tiktokapis.com/v2"
 TOKEN_URL = f"{API}/oauth/token/"
 REVOKE_URL = f"{API}/oauth/revoke/"
-SCOPES = ["user.info.basic", "user.info.profile", "user.info.stats", "video.list"]
+# video.upload: send finished Shorts to the account's TikTok inbox (drafts) for posting.
+SCOPES = ["user.info.basic", "user.info.profile", "user.info.stats", "video.list", "video.upload"]
 USER_FIELDS = ("open_id,union_id,avatar_url,display_name,username,bio_description,"
                "is_verified,follower_count,following_count,likes_count,video_count")
 VIDEO_FIELDS = "id,title,cover_image_url,share_url,view_count,like_count,create_time"
@@ -69,6 +70,9 @@ class TikTokAccount(Base):
     refresh_token_enc: Mapped[str] = mapped_column(Text, default="")
     access_expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     sync_error: Mapped[str] = mapped_column(Text, default="")
+    scope: Mapped[str] = mapped_column(Text, default="")  # scopes granted at sign-in
+    # Cross-posting: Shorts made for this YouTube channel also go to this TikTok account.
+    youtube_channel_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     synced_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -177,6 +181,8 @@ def _store_tokens(a: TikTokAccount, tok: dict) -> None:
     a.access_expires_at = utcnow() + timedelta(seconds=int(tok.get("expires_in", 86400)))
     if tok.get("open_id"):
         a.open_id = tok["open_id"]
+    if tok.get("scope"):
+        a.scope = tok["scope"]
 
 
 def apply_user(a: TikTokAccount, u: dict) -> None:
@@ -220,6 +226,8 @@ def account_dict(a: TikTokAccount) -> dict[str, Any]:
         "latest_videos": a.latest_videos or [], "connected": bool(a.refresh_token_enc),
         "sync_error": a.sync_error, "synced_at": a.synced_at.isoformat() if a.synced_at else None,
         "url": f"https://www.tiktok.com/{a.handle}" if a.handle else "",
+        "can_upload": "video.upload" in (a.scope or "").split(","),
+        "youtube_channel_id": a.youtube_channel_id,
     }
 
 
@@ -310,6 +318,28 @@ async def refresh(request: Request, db: Session = Depends(_db)):
 
 def _redirect_uri(request: Request) -> str:
     return os.environ.get("TIKTOK_REDIRECT_URI") or str(request.url_for("tiktok_oauth_callback"))
+
+
+class LinkIn(BaseModel):
+    youtube_channel_id: Optional[int] = None  # None unlinks
+
+
+@router.put("/accounts/{account_id}/link", dependencies=[Depends(admin.require_admin)])
+async def link_account(account_id: int, body: LinkIn, request: Request, db: Session = Depends(_db)):
+    from .youtube import YouTubeChannel
+    a = db.get(TikTokAccount, account_id)
+    if a is None:
+        raise HTTPException(404, "account not found")
+    if body.youtube_channel_id is not None and db.get(YouTubeChannel, body.youtube_channel_id) is None:
+        raise HTTPException(404, "YouTube channel not found")
+    a.youtube_channel_id = body.youtube_channel_id
+    db.commit()
+    return await _push(request.app, db)
+
+
+def linked_account(db: Session, youtube_channel_id: int) -> Optional[TikTokAccount]:
+    return db.scalar(select(TikTokAccount).where(TikTokAccount.youtube_channel_id == youtube_channel_id)
+                     .order_by(TikTokAccount.id).limit(1))
 
 
 @router.get("/oauth/start", dependencies=[Depends(admin.require_admin)])

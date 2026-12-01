@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--channel", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--hq", default="https://live-hq.onrender.com")
+    ap.add_argument("--no-tiktok", action="store_true", help="don't cross-post to the linked TikTok")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
     base = a.hq.rstrip("/") + "/api/hq"
@@ -93,6 +94,13 @@ def main():
         "facts": spec.get("facts", []), "youtube_video_id": vid, "preview_jpeg": preview})
     print("in the Content Queue as #%s, planned %s" % (item["id"], item["publish_local"]))
     print(json.dumps({"video_id": vid, "content_id": item["id"], "publish_local": item["publish_local"]}))
+
+    # Cross-post: if a TikTok account is linked to this channel, send the Short there too.
+    if not a.no_tiktok:
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        subprocess.run([sys.executable, os.path.join(here, "tiktok_post.py"), "--video", a.video,
+                        "--channel", a.channel, "--content-id", str(item["id"]), "--hq", a.hq])
 
 
 if __name__ == "__main__":

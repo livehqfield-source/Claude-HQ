@@ -50,6 +50,7 @@ export const hqApi = {
   removeTikTok: (id: number) => req<HQTikTokState>(`/tiktok/accounts/${id}`, { method: 'DELETE' }),
   refreshTikTok: () => req<HQTikTokState>('/tiktok/refresh', { method: 'POST' }),
   connectTikTokUrl: () => `${BASE}/tiktok/oauth/start`,
+  linkTikTok: (id: number, youtube_channel_id: number | null) => req<HQTikTokState>(`/tiktok/accounts/${id}/link`, json('PUT', { youtube_channel_id })),
   // memory vault
   memoryStatus: () => req<HQMemoryStatus>('/memories/status'),
   memories: (q = '', kind = '') => req<HQMemory[]>(`/memories?${new URLSearchParams({ q, kind, limit: '200' })}`),

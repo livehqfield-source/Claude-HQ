@@ -99,6 +99,7 @@ export function ContentQueue() {
                     onBlur={(e) => e.target.value && new Date(e.target.value).toISOString() !== c.publish_at &&
                       act(() => hqApi.moveContent(c.id, new Date(e.target.value).toISOString()))} />
                 </label>
+                {c.tiktok_status && <TikTokLine c={c} />}
                 {c.error && <small className="hq-error">{c.error}</small>}
               </div>
             </div>
@@ -133,6 +134,7 @@ export function ContentQueue() {
               : <span className="t">{c.title}</span>}
             <span className="w">{c.publish_local}</span>
             <span className="v">{c.stats.h24?.views != null ? `${c.stats.h24.views} views/24h` : c.status}</span>
+            {c.tiktok_status && <TikTokLine c={c} />}
           </li>
         ))}
       </ul>
@@ -166,5 +168,21 @@ export function ContentQueue() {
       <button className="hq-btn ghost small" disabled={busy} onClick={() => act(() => hqApi.collectStats())}>Update view counts now</button>
       {error && <p className="hq-error">{error}</p>}
     </div>
+  );
+}
+
+function TikTokLine({ c }: { c: HQContent }) {
+  const [copied, setCopied] = useState(false);
+  const label = c.tiktok_status === 'sent_to_inbox' ? 'in your TikTok inbox: post it at the same time'
+    : c.tiktok_status === 'failed' ? 'TikTok upload failed' : `TikTok: ${c.tiktok_status}`;
+  return (
+    <small className={`hq-cq-tt ${c.tiktok_status === 'failed' ? 'bad' : ''}`}>
+      <b>♪</b> {label}
+      {c.tiktok_status !== 'failed' && (
+        <button type="button" onClick={() => navigator.clipboard?.writeText(c.tiktok_caption).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
+          {copied ? 'copied ✓' : 'copy caption'}
+        </button>
+      )}
+    </small>
   );
 }

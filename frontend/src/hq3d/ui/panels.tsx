@@ -712,6 +712,7 @@ const MEM_ICON: Record<string, string> = { meeting: '🗣', task: '✅', team: '
 
 function TikTokAccounts() {
   const { accounts, configured } = useHQ((s) => s.tiktok);
+  const ytChannels = useHQ((s) => s.youtube.channels);
   const unlocked = useHQ((s) => s.admin.unlocked);
   const { error, busy, run } = useAction();
   const [value, setValue] = useState('');
@@ -744,6 +745,17 @@ function TikTokAccounts() {
               </div>
               {unlocked && <button title="Remove" disabled={busy} onClick={() => confirm(`Remove ${a.handle}?`) && run(() => hqApi.removeTikTok(a.id))}>×</button>}
             </div>
+            {unlocked && a.connected && (
+              <label className="hq-tt-link">
+                Shorts from
+                <select value={a.youtube_channel_id ?? ''} disabled={busy}
+                  onChange={(e) => run(() => hqApi.linkTikTok(a.id, e.target.value ? Number(e.target.value) : null))}>
+                  <option value="">not linked</option>
+                  {ytChannels.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                </select>
+                {a.youtube_channel_id != null && !a.can_upload && <small className="hq-error">Reconnect this account to allow uploads</small>}
+              </label>
+            )}
           </li>
         ))}
       </ul>

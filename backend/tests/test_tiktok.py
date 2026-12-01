@@ -103,3 +103,25 @@ def test_remove_revokes(client):
     aid = client.get("/api/hq/tiktok").json()["accounts"][0]["id"]
     assert client.delete(f"/api/hq/tiktok/accounts/{aid}").json()["accounts"] == []
     assert any(c[1] == tiktok.REVOKE_URL for c in CALLS)
+
+
+def test_cross_post_link_and_token(client):
+    from app.hq.youtube import YouTubeChannel
+    with client.app.state.Session() as db:
+        db.add(YouTubeChannel(query="@thesportsgame-0", channel_id="UC" + "s" * 22, title="The Sports Game", handle="@thesportsgame-0"))
+        db.commit()
+        yt_id = db.query(YouTubeChannel).one().id
+    login(client)
+    assert client.get("/api/hq/content/tiktok-token", params={"channel": "@thesportsgame-0"}).status_code == 404
+    connect(client)
+    aid = client.get("/api/hq/tiktok").json()["accounts"][0]["id"]
+    st = client.put(f"/api/hq/tiktok/accounts/{aid}/link", json={"youtube_channel_id": yt_id}).json()
+    assert st["accounts"][0]["youtube_channel_id"] == yt_id
+    # signed in before upload permission was granted -> asks to reconnect
+    assert client.get("/api/hq/content/tiktok-token", params={"channel": "@thesportsgame-0"}).status_code == 409
+    from app.hq.tiktok import TikTokAccount
+    with client.app.state.Session() as db:
+        db.query(TikTokAccount).one().scope = "user.info.basic,video.upload"
+        db.commit()
+    t = client.get("/api/hq/content/tiktok-token", params={"channel": "@thesportsgame-0"}).json()
+    assert t["handle"] == "@thesportsgame" and t["access_token"].startswith("act.")

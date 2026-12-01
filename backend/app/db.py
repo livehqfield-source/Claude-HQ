@@ -98,6 +98,10 @@ ADDED_COLUMNS = [
     ("hq_youtube_channels", "account_id", "INTEGER"),
     ("hq_youtube_channels", "private_stats", "JSON"),
     ("hq_rooms", "y", "FLOAT DEFAULT 0"),
+    ("hq_tiktok_accounts", "scope", "TEXT DEFAULT ''"),
+    ("hq_tiktok_accounts", "youtube_channel_id", "INTEGER"),
+    ("hq_content", "tiktok_status", "VARCHAR(30) DEFAULT ''"),
+    ("hq_content", "tiktok_publish_id", "VARCHAR(80)"),
 ]
 
 

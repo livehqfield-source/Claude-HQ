@@ -156,6 +156,8 @@ export interface HQTikTokAccount {
   sync_error: string;
   synced_at: string | null;
   url: string;
+  can_upload: boolean;
+  youtube_channel_id: number | null;
 }
 
 export interface HQTikTokState {
@@ -231,6 +233,8 @@ export interface HQContent {
   slot: string;
   error: string;
   stats: { h24?: { views: number | null }; h72?: { views: number | null } };
+  tiktok_status: string;
+  tiktok_caption: string;
 }
 
 export interface HQPostingPlan { channel_id: number; kind: string; times: string[]; per_day: number; mode: 'experiment' | 'fixed'; tz: string; experiment_start: string | null }
