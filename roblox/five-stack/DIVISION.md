@@ -13,7 +13,7 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
 
 ## Rules (never break these)
 - Everything stays **free**: no Robux spending, no paid assets, no paid plugins, no monetisation changes.
-- The owner approves every live release (see Publishing). Never make the game public, never change
+- Publish updates to the (private) game yourself once tests pass (see Publishing). Never make the game public, never change
   experience settings, audience, age rating or permissions.
 - Original work only: no copied names, characters, art, maps or UI from other games (Valorant, CS, etc.).
   No real gun brand names (we renamed Glock/Vector/AUG for this reason).
@@ -62,11 +62,10 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
 4. Read through your diff once more for nil errors (the bot freeze in v29 was a `:FindFirstChild`
    call on a plain table).
 
-## Publishing (owner approval)
-- After tests pass, publish a **Saved** version (`./publish.sh Saved`), commit and push to `main`,
-  then post a short report to the HQ chat (what changed, what you tested, known issues) ending with:
-  "Reply **publish five stack** to put it live."
-- If the owner has replied "publish five stack" (check `GET /api/hq/chat` for owner messages since your
-  last report), run `./publish.sh` to make the newest tested build live and say so in the chat.
+## Publishing (owner said: publish without waiting for approval)
+- When every test passes, publish live with `./publish.sh`, commit and push to `main`, then post a short report
+  to the HQ chat: what changed, what you tested, known issues, next step.
+- If any test fails or you're unsure a change is solid, do NOT publish live: fix it, or upload with
+  `./publish.sh Saved` and explain in the report. A broken live game is worse than no update.
 - Post reports: `POST https://live-hq.onrender.com/api/hq/chat` with `{"text": ..., "kind": "report"}`
   and header `Authorization: Bearer x` (the proxy injects the real password).
