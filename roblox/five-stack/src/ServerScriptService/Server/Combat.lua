@@ -24,6 +24,30 @@ Combat.onKillHook = function(_killer) end
 Combat.onShot = function(_model, _pos) end -- bots "hear" gunshots
 
 local lastShot: { [Model]: number } = {}
+local spray: { [Model]: number } = {} -- consecutive shots in the current spray
+
+-- accuracy rules: (degrees) first shot is tight, spread blooms while spraying, moving/jumping costs accuracy
+local BLOOM = { Sidearm = 0.45, Ripper = 0.16, Vanguard = 0.14, Longshot = 0, Breaker = 0 }
+local MOVE_PENALTY = { Sidearm = 1.6, Ripper = 1.2, Vanguard = 2.6, Longshot = 6, Breaker = 0.8 }
+local function accuracyPenalty(model: Model, w, count: number): number
+	local extra = math.min(count, 12) * (BLOOM[w.name] or 0.15)
+	local root = model:FindFirstChild("HumanoidRootPart")
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	if root then
+		local v = root.AssemblyLinearVelocity
+		local horizontal = Vector3.new(v.X, 0, v.Z).Magnitude
+		if horizontal > 5 then
+			extra += (MOVE_PENALTY[w.name] or 2) * math.clamp(horizontal / 16, 0, 1.4)
+		end
+	end
+	if hum then
+		local st = hum:GetState()
+		if st == Enum.HumanoidStateType.Freefall or st == Enum.HumanoidStateType.Jumping then
+			extra += 5 -- shooting mid-air is a gamble
+		end
+	end
+	return extra
+end
 
 -- the side ("Attackers"/"Defenders") a character model fights for
 function Combat.sideOf(model: Model?): string?
@@ -177,6 +201,12 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 		reload(tool)
 		return false
 	end
+	-- a pause longer than ~2 shots resets the spray
+	if now - (lastShot[model] or 0) > (2.2 / w.fireRate) + 0.12 then
+		spray[model] = 0
+	end
+	local count = spray[model] or 0
+	spray[model] = count + 1
 	lastShot[model] = now
 	Combat.onShot(model, model:GetPivot().Position)
 	tool:SetAttribute("Ammo", ammo - 1)
@@ -193,7 +223,9 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 	local hits = {}
 	for _ = 1, w.pellets do
 		local dir = (target - origin).Unit
-		local spread = math.rad(w.spread + (extraSpread or 0))
+		-- first-shot accuracy for rifles/pistols, then normal spread + bloom
+		local base = (count == 0 and w.pellets == 1) and w.spread * 0.35 or w.spread
+		local spread = math.rad(base + accuracyPenalty(model, w, count) + (extraSpread or 0))
 		local cf = CFrame.lookAt(Vector3.zero, dir)
 			* CFrame.Angles((math.random() - 0.5) * spread * 2, (math.random() - 0.5) * spread * 2, 0)
 		local result = workspace:Raycast(origin, cf.LookVector * w.range, params)

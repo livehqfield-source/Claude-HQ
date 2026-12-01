@@ -15,7 +15,6 @@ fx.Parent = workspace -- created by the client, so only this player sees it (nev
 
 local SPARK = "rbxasset://textures/particles/sparkles_main.dds"
 local SMOKE = "rbxasset://textures/particles/smoke_main.dds"
-local RECOIL = { Sidearm = 1.4, Ripper = 0.8, Vanguard = 1.2, Longshot = 4.5, Breaker = 4.0 } -- degrees per shot
 local SOFT = { Grass = true, Sand = true, Fabric = true, Ground = true, Mud = true, WoodPlanks = true, Wood = true }
 
 local function part(props)
@@ -130,11 +129,62 @@ local function shell(from: Vector3, right: Vector3, big: boolean)
 end
 
 -- ---------------------------------------------------------------- recoil (your own shots)
-local kick = 0
+-- Each gun has a learnable spray pattern: the aim climbs for the first shots, then sways left/right.
+-- The camera (and so your aim) really moves; pull down to control it. It settles back when you stop.
+local PATTERN = {
+	Sidearm = { up = 1.7, side = 0.25, climb = 1, sway = 0.3, recover = 14, punch = 1.4, shake = 0 },
+	Ripper = { up = 0.55, side = 0.35, climb = 7, sway = 0.55, recover = 9, punch = 0.45, shake = 0 },
+	Vanguard = { up = 0.9, side = 0.3, climb = 10, sway = 0.9, recover = 7, punch = 0.8, shake = 0.1 },
+	Longshot = { up = 5.5, side = 0.8, climb = 1, sway = 0, recover = 5, punch = 4, shake = 1.4 },
+	Breaker = { up = 4.2, side = 1.0, climb = 1, sway = 0, recover = 6, punch = 3, shake = 1.1 },
+}
+local MAX_CLIMB = 13
+local aim = { pitch = 0, yaw = 0 } -- where recoil pushes the aim (degrees)
+local cur = { pitch = 0, yaw = 0 } -- smoothed, actually applied
+local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "Vanguard"
+
+local function onLocalShot(weapon: string)
+	local p = PATTERN[weapon] or PATTERN.Vanguard
+	weaponNow = weapon
+	if os.clock() - lastShotAt > 0.32 then
+		shotIndex = 0
+	end
+	shotIndex += 1
+	local climbing = shotIndex <= p.climb
+	aim.pitch = math.min(MAX_CLIMB, aim.pitch + (climbing and p.up or p.up * 0.18))
+	if climbing then
+		aim.yaw += (math.random() - 0.5) * p.side -- small jitter while climbing
+	else
+		-- after the climb the pattern sways: right, right, left, left ... (same every spray, so it can be learnt)
+		aim.yaw += math.sin((shotIndex - p.climb) * 0.75) * p.sway
+	end
+	punch = math.min(punch + p.punch, 6)
+	shake = math.max(shake, p.shake)
+	lastShotAt = os.clock()
+end
+local shotEvent = player:WaitForChild("FiveStackLocalShot", 30)
+if shotEvent then
+	shotEvent.Event:Connect(onLocalShot)
+end
+
 RunService:BindToRenderStep("FiveStackRecoil", Enum.RenderPriority.Camera.Value + 1, function(dt)
-	if kick > 0.001 then
-		camera.CFrame = camera.CFrame * CFrame.Angles(math.rad(kick), 0, 0)
-		kick = kick * math.exp(-14 * dt)
+	local p = PATTERN[weaponNow] or PATTERN.Vanguard
+	-- recovery: once you stop shooting, the aim drifts back down (and to the centre)
+	if os.clock() - lastShotAt > 0.1 then
+		local r = p.recover * dt
+		aim.pitch = aim.pitch > 0 and math.max(0, aim.pitch - r) or 0
+		aim.yaw = aim.yaw > 0 and math.max(0, aim.yaw - r * 0.8) or math.min(0, aim.yaw + r * 0.8)
+	end
+	-- smooth spring toward the recoil target
+	local k = math.min(1, dt * 22)
+	cur.pitch += (aim.pitch - cur.pitch) * k
+	cur.yaw += (aim.yaw - cur.yaw) * k
+	punch *= math.exp(-16 * dt)
+	shake *= math.exp(-10 * dt)
+	if cur.pitch > 0.001 or math.abs(cur.yaw) > 0.001 or punch > 0.01 or shake > 0.01 then
+		local roll = shake > 0.01 and math.rad((math.random() - 0.5) * shake * 2) or 0
+		local jitter = shake > 0.01 and math.rad((math.random() - 0.5) * shake) or 0
+		camera.CFrame = camera.CFrame * CFrame.Angles(math.rad(cur.pitch + punch) + jitter, math.rad(-cur.yaw), roll)
 	end
 end)
 
@@ -166,9 +216,7 @@ remotes.Tracer.OnClientEvent:Connect(function(origin: Vector3, hits, _color, wea
 			end
 		end
 	end
-	if mine then
-		kick = math.min(kick + (RECOIL[weapon or ""] or 1), 9)
-	end
+	local _ = mine -- your own recoil is applied instantly from FiveStackLocalShot
 end)
 
 -- ---------------------------------------------------------------- hit marker
@@ -247,4 +295,54 @@ RunService.RenderStepped:Connect(function(dt)
 	for _, f in ipairs(edges) do
 		f.BackgroundTransparency = 1 - flash * 0.65
 	end
+end)
+
+-- ---------------------------------------------------------------- dynamic crosshair
+-- four lines that open up while spraying, moving or jumping and close when you're steady
+local BASE_GAP = { Sidearm = 6, Ripper = 7, Vanguard = 5, Longshot = 3, Breaker = 18 }
+local lines = {}
+for i = 1, 4 do
+	local f = Instance.new("Frame")
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.BackgroundColor3 = Color3.new(1, 1, 1)
+	f.BorderSizePixel = 0
+	f.Size = (i <= 2) and UDim2.fromOffset(2, 9) or UDim2.fromOffset(9, 2)
+	f.Visible = false
+	local st = Instance.new("UIStroke")
+	st.Color = Color3.new(0, 0, 0)
+	st.Transparency = 0.5
+	st.Parent = f
+	f.Parent = gui
+	lines[i] = f
+end
+local gapNow = 6
+RunService.RenderStepped:Connect(function(dt)
+	local char = player.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local show = tool ~= nil and hum ~= nil and hum.Health > 0
+	for _, l in ipairs(lines) do
+		l.Visible = show
+	end
+	if not show then
+		return
+	end
+	local weapon = tool:GetAttribute("Weapon") or "Vanguard"
+	local target = BASE_GAP[weapon] or 6
+	if os.clock() - lastShotAt < 0.3 then
+		target += math.min(shotIndex, 12) * 1.6
+	end
+	if hum.MoveDirection.Magnitude > 0.1 then
+		target += 7
+	end
+	local st = hum:GetState()
+	if st == Enum.HumanoidStateType.Freefall or st == Enum.HumanoidStateType.Jumping then
+		target += 14
+	end
+	gapNow += (target - gapNow) * math.min(1, dt * 14)
+	local g = gapNow
+	lines[1].Position = UDim2.new(0.5, 0, 0.5, -g - 4)
+	lines[2].Position = UDim2.new(0.5, 0, 0.5, g + 4)
+	lines[3].Position = UDim2.new(0.5, -g - 4, 0.5, 0)
+	lines[4].Position = UDim2.new(0.5, g + 4, 0.5, 0)
 end)

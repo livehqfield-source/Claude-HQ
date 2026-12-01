@@ -82,7 +82,10 @@ local ammoText = label(ammoPanel, { Position = UDim2.fromOffset(10, 26), Size = 
 local creditsText = label(gui, { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(200, 28), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
 
 -- crosshair
-local cross = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(24, 24), Text = "+", Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.2, Visible = false })
+local localShot = Instance.new("BindableEvent") -- Effects.client.lua listens for recoil
+localShot.Name = "FiveStackLocalShot"
+localShot.Parent = player
+local cross = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(8, 8), Text = "·", Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.2, Visible = false })
 
 -- kill feed
 local feed = Instance.new("Frame")
@@ -210,6 +213,9 @@ local function fireLoop()
 		return
 	end
 	repeat
+		if (tool:GetAttribute("Ammo") or 0) > 0 and not tool:GetAttribute("Reloading") then
+			localShot:Fire(w.name)
+		end
 		remotes.Fire:FireServer(mouse.Hit.Position)
 		task.wait(1 / w.fireRate)
 	until not firing or not w.auto or currentTool() ~= tool
