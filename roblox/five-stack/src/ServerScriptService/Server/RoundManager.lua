@@ -298,6 +298,7 @@ local function endRound(winnerSide: string, reason: string)
 	local squad = squadOfSide(winnerSide)
 
 	score[squad] += 1
+	Bots.roundEnded(winnerSide)
 	actions = {}
 	announce(string.upper(winnerSide) .. " WIN: " .. reason, Config.SIDE_COLORS[winnerSide], Config.ROUND_END_TIME)
 	-- economy + career
@@ -514,6 +515,7 @@ function RM.start(r, builtMap)
 		return phase == "Action" or phase == "Planted"
 	end
 	Combat.onKill = function(killer: Model, victim: Model, weapon: string, headshot: boolean)
+		Bots.noteKill(killer, victim)
 		remotes.KillFeed:FireAllClients(killer.Name, victim.Name, weapon, headshot,
 			Config.SIDE_COLORS[Combat.sideOf(killer) or "Attackers"], Config.SIDE_COLORS[Combat.sideOf(victim) or "Defenders"])
 		credit(holderOf(killer), Config.KILL_CREDITS)
@@ -532,6 +534,7 @@ function RM.start(r, builtMap)
 		end
 	end
 
+	Bots.remotes = remotes
 	Bots.game = {
 		sites = map.sites,
 		phase = function()
@@ -551,6 +554,12 @@ function RM.start(r, builtMap)
 		end,
 		botAction = function(model, kind)
 			tryAction(model, kind)
+		end,
+		pickupCore = function(model)
+			if droppedCore and Combat.isAlive(model) and Combat.sideOf(model) == "Attackers" and phase == "Action"
+				and (droppedCore.Position - model:GetPivot().Position).Magnitude < 8 then
+				giveCore(model)
+			end
 		end,
 	}
 
@@ -643,6 +652,7 @@ function RM.start(r, builtMap)
 			end
 			resetPicks()
 			RM.botNames, RM.usedBotNames = {}, {}
+			Bots.newMatch()
 			assignSquads()
 			updateTeamsUi()
 			setPhase("Select", Config.SELECT_TIME)

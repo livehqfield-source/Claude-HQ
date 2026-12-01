@@ -167,3 +167,51 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 end)
+
+-- ---------------------------------------------------------------- team callouts (bot teammates "talking")
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local feed = Instance.new("Frame")
+feed.AnchorPoint = Vector2.new(0, 1)
+feed.Position = UDim2.new(0, 12, 1, -84)
+feed.Size = UDim2.fromOffset(380, 150)
+feed.BackgroundTransparency = 1
+feed.Parent = gui
+local layout = Instance.new("UIListLayout")
+layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Padding = UDim.new(0, 3)
+layout.Parent = feed
+local order = 0
+remotes:WaitForChild("Callout").OnClientEvent:Connect(function(who, text, color)
+	order += 1
+	local row = Instance.new("TextLabel")
+	row.LayoutOrder = order
+	row.Size = UDim2.fromOffset(380, 24)
+	row.BackgroundColor3 = Color3.fromRGB(8, 12, 20)
+	row.BackgroundTransparency = 0.35
+	row.Font = Enum.Font.GothamBold
+	row.TextSize = 15
+	row.RichText = true
+	row.TextXAlignment = Enum.TextXAlignment.Left
+	row.TextColor3 = Color3.new(1, 1, 1)
+	row.Text = string.format('  🎙 <font color="#%s">%s</font>: %s', color:ToHex(), who, text)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = row
+	row.Parent = feed
+	task.delay(5, function()
+		row:Destroy()
+	end)
+	local rows = {}
+	for _, r in ipairs(feed:GetChildren()) do
+		if r:IsA("TextLabel") then
+			table.insert(rows, r)
+		end
+	end
+	if #rows > 5 then
+		table.sort(rows, function(a, b)
+			return a.LayoutOrder < b.LayoutOrder
+		end)
+		rows[1]:Destroy()
+	end
+end)

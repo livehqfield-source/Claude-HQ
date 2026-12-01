@@ -21,6 +21,7 @@ Combat.modifyDamage = function(_victim, amount)
 end
 Combat.onHitPart = function(_part, _damage) end
 Combat.onKillHook = function(_killer) end
+Combat.onShot = function(_model, _pos) end -- bots "hear" gunshots
 
 local lastShot: { [Model]: number } = {}
 
@@ -177,6 +178,7 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 		return false
 	end
 	lastShot[model] = now
+	Combat.onShot(model, model:GetPivot().Position)
 	tool:SetAttribute("Ammo", ammo - 1)
 
 	local head = model:FindFirstChild("Head")
