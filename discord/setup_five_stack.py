@@ -48,6 +48,7 @@ LAYOUT = [
                       ("legends-strategy", 0, "Frostfang, Venomcoil, Infernox, Ironclad, Velocity: tips and combos."),
                       ("bug-reports", 0, "Found a bug? What happened, where on the map, phone or PC."),
                       ("test-nights", 0, "Testers: test night plans and feedback.")]),
+    ("💡 IMPROVEMENTS", [("improvements", 0, "Ideas to make FIVE STACK better: what to add, change or fix. One idea per message.")]),
     ("🏆 EVENTS", [("events", 0, "Upcoming community events."), ("giveaways", 0, "Giveaways (free prizes only).")]),
     ("🔊 VOICE", [("Lobby", 2, None), ("Squad 1", 2, 5), ("Squad 2", 2, 5), ("Squad 3", 2, 5), ("Squad 4", 2, 5), ("Test Night", 2, None)]),
     ("🛠 STAFF", [("mod-chat", 0, "Staff only."), ("mod-log", 0, "Staff only: moderation notes.")]),
