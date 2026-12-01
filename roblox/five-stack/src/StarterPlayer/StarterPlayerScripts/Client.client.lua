@@ -69,7 +69,42 @@ local announceText = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position 
 -- bottom-left: health + armour
 local hp = panel(gui, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 12, 1, -12), Size = UDim2.fromOffset(220, 62) })
 local hpText = label(hp, { Position = UDim2.fromOffset(10, 4), Size = UDim2.fromOffset(110, 34), Text = "100" })
-local armorText = label(hp, { Position = UDim2.fromOffset(120, 10), Size = UDim2.fromOffset(90, 24), TextColor3 = CYAN, Text = "" })
+local armorText = label(hp, { Position = UDim2.fromOffset(146, 10), Size = UDim2.fromOffset(66, 24), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = CYAN, Text = "" })
+-- shield icon drawn from UI shapes (fonts have no shield symbol, it showed as a square)
+local shieldIcon = Instance.new("Frame")
+shieldIcon.Name = "ShieldIcon"
+shieldIcon.BackgroundTransparency = 1
+shieldIcon.Position = UDim2.fromOffset(122, 11)
+shieldIcon.Size = UDim2.fromOffset(18, 22)
+shieldIcon.Visible = false
+shieldIcon.Parent = hp
+do
+	local top = Instance.new("Frame")
+	top.BorderSizePixel = 0
+	top.BackgroundColor3 = CYAN
+	top.Size = UDim2.fromOffset(18, 12)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 3)
+	corner.Parent = top
+	top.Parent = shieldIcon
+	local point = Instance.new("Frame")
+	point.BorderSizePixel = 0
+	point.BackgroundColor3 = CYAN
+	point.AnchorPoint = Vector2.new(0.5, 0.5)
+	point.Position = UDim2.fromOffset(9, 12)
+	point.Size = UDim2.fromOffset(12.7, 12.7)
+	point.Rotation = 45
+	point.Parent = shieldIcon
+	local shine = Instance.new("Frame")
+	shine.BorderSizePixel = 0
+	shine.BackgroundColor3 = Color3.new(1, 1, 1)
+	shine.BackgroundTransparency = 0.45
+	shine.AnchorPoint = Vector2.new(0.5, 0)
+	shine.Position = UDim2.fromOffset(9, 3)
+	shine.Size = UDim2.fromOffset(2, 15)
+	shine.ZIndex = 2
+	shine.Parent = shieldIcon
+end
 local hpBarBg = panel(hp, { Position = UDim2.fromOffset(10, 44), Size = UDim2.new(1, -20, 0, 8), BackgroundColor3 = Color3.fromRGB(40, 44, 54), BackgroundTransparency = 0 })
 local hpBar = panel(hpBarBg, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(120, 255, 160), BackgroundTransparency = 0 })
 
@@ -398,7 +433,8 @@ RunService.RenderStepped:Connect(function()
 		hpBar.Size = UDim2.fromScale(math.clamp(hum.Health / hum.MaxHealth, 0, 1), 1)
 	end
 	local armor = player:GetAttribute("Armor") or 0
-	armorText.Text = armor > 0 and ("⛨ " .. math.ceil(armor)) or ""
+	armorText.Text = armor > 0 and tostring(math.ceil(armor)) or ""
+	shieldIcon.Visible = armor > 0
 
 	local tool = currentTool()
 	cross.Visible = tool ~= nil
