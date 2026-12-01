@@ -273,6 +273,44 @@ LAYOUT: list[dict] = [
             ("neon_note", -3.6, -4.38, 0, 0.8, {"text": "GG"}),
         ],
     },
+    # ---- Roblox floor (one level below TikTok)
+    {
+        "slug": "roblox-studio", "name": "Roblox Studio", "color": "#00a2ff", "accent_color": "#00e676",
+        "purpose": "Building our Roblox games: worlds, Luau scripting, UI and game design.",
+        "x": 0, "y": -3.6, "z": 55, "width": 11, "depth": 9, "door_side": "n",
+        "workstations": [("Lead Builder", "desk", -3.4, 0.4, 0), ("Scripter", "desk", -1.4, 0.4, 0),
+                         ("World Designer", "edit", 2.6, 0.4, 0), ("UI Designer", "desk", -3.4, 3.0, 0)],
+        "assets": [
+            ("voxel_build", 2.2, 3.2, 0, 1.0, {}),
+            ("wall_screen", 3.4, -4.38, 0, 1.0, {"width": 2.8, "pattern": "code"}),
+            ("neon_note", -3.4, -4.38, 0, 0.9, {"text": "BUILD"}),
+            ("plant", 5.0, 3.9, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "roblox-game-lab", "name": "Roblox Game Lab", "color": "#00e676", "accent_color": "#00a2ff",
+        "purpose": "Playtesting, bug hunting, player analytics and live events for our Roblox games.",
+        "x": -11.5, "y": -3.6, "z": 55, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Playtest Rig 1", "gaming", -2.8, 1.0, 0), ("Playtest Rig 2", "gaming", 0.2, 1.0, 0),
+                         ("Analytics Desk", "desk", -2.8, 3.4, 0)],
+        "assets": [
+            ("obby_course", 2.4, 2.4, -0.6, 1.0, {}),
+            ("big_tv", -2.4, -4.38, 0, 1.0, {}),
+            ("neon_note", 3.0, -4.38, 0, 0.9, {"text": "OBBY"}),
+        ],
+    },
+    {
+        "slug": "roblox-marketplace", "name": "Roblox Marketplace", "color": "#ffd400", "accent_color": "#00e676",
+        "purpose": "Making money on Roblox: game passes, developer products, UGC items, Robux and DevEx payouts.",
+        "x": 11.5, "y": -3.6, "z": 55, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Monetisation Desk", "desk", -2.6, 0.6, 0), ("UGC Design", "edit", 0.4, 0.6, 0),
+                         ("Community Desk", "desk", -2.6, 3.2, 0)],
+        "assets": [
+            ("block_shop", 2.6, -4.2, 0, 1.0, {}),
+            ("schedule_board", -2.6, -4.38, 0, 1.0, {"width": 2.6}),
+            ("lounge", 2.6, 3.4, 0, 1.0, {}),
+        ],
+    },
 ]
 
 

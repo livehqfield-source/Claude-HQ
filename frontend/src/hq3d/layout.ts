@@ -58,7 +58,8 @@ export function corridorRoute(from: HQRoom, to: HQRoom, rooms: HQRoom[]): P2[] {
     // different horizontal corridors: link them via the nearest side (vertical) corridor
     const side = rooms.filter((r) => !isHorizontal(r)).map((r) => doorOutside(r)[0]);
     const mid = (a[0] + b[0]) / 2;
-    const x = side.length ? side.reduce((best, v) => (Math.abs(v - mid) < Math.abs(best - mid) ? v : best)) : mid;
+    const x = side.length ? side.reduce((best, v) => (Math.abs(v - mid) < Math.abs(best - mid) ? v : best))
+      : clearLane(mid, a[1], b[1], rooms);
     return [a, [x, a[1]], [x, b[1]], b];
   }
   if (!ha && !hb) {
@@ -71,6 +72,23 @@ export function corridorRoute(from: HQRoom, to: HQRoom, rooms: HQRoom[]): P2[] {
   // one vertical, one horizontal: meet at the junction
   const junction: P2 = ha ? [b[0], a[1]] : [a[0], b[1]];
   return [a, junction, b];
+}
+
+/**
+ * An x where a straight walk from z0 to z1 hits no room: the preferred x if it is already
+ * clear, else the nearest gap between rooms (or the outside edge of the row).
+ */
+function clearLane(prefer: number, z0: number, z1: number, rooms: HQRoom[]): number {
+  const lo = Math.min(z0, z1), hi = Math.max(z0, z1);
+  const blockers = rooms.filter((r) => r.z + r.depth / 2 > lo && r.z - r.depth / 2 < hi)
+    .map((r) => [r.x - r.width / 2, r.x + r.width / 2] as const).sort((p, q) => p[0] - q[0]);
+  const clear = (x: number) => blockers.every(([x0, x1]) => x <= x0 - 0.4 || x >= x1 + 0.4);
+  if (clear(prefer)) return prefer;
+  const options: number[] = [];
+  if (blockers.length) options.push(blockers[0][0] - 0.8, Math.max(...blockers.map((b) => b[1])) + 0.8);
+  for (let i = 0; i + 1 < blockers.length; i++) options.push((blockers[i][1] + blockers[i + 1][0]) / 2);
+  const ok = options.filter(clear);
+  return ok.length ? ok.reduce((best, v) => (Math.abs(v - prefer) < Math.abs(best - prefer) ? v : best)) : prefer;
 }
 
 /** Facing doorways of two rooms across a corridor, if any (e.g. office front door -> studio). */
@@ -115,22 +133,36 @@ export function fullRoute(from: P2, fromRoom: HQRoom | undefined, to: P2, toRoom
     return [from, doorInside(fromRoom, 1.1, sa), doorInside(toRoom, 1.1, sb), to];
   }
   const t = terrain(rooms);
-  const st = t.stairs[0];
-  if (levelOf(fromRoom) !== levelOf(toRoom) && st) {
-    // Between levels: walk to the landing, down/up the grand staircase, then on.
-    const upperFirst = levelOf(fromRoom) > levelOf(toRoom);
-    const [U, L] = upperFirst ? [fromRoom, toRoom] : [toRoom, fromRoom];
-    const sx = (st.x0 + st.x1) / 2;
-    const top = pseudo(sx, st.landingZ, st.yTop);
-    const bottom = pseudo(sx, st.lowerCorridorZ, st.yBottom);
-    const Ud = withBestDoor(U, [sx, st.landingZ]);
-    const Ld = withBestDoor(L, [sx, st.lowerCorridorZ]);
-    const upper = corridorRoute(Ud, top, rooms.filter((r) => levelOf(r) === levelOf(U)));
-    const lower = corridorRoute(bottom, Ld, rooms.filter((r) => levelOf(r) === levelOf(L)));
-    const mid: P2[] = [...upper, [sx, st.zTop], [sx, st.zBottom], ...lower];
-    const between = upperFirst ? mid : [...mid].reverse();
-    return [from, doorInside(fromRoom, 1.1, (upperFirst ? Ud : Ld).door_side), ...between,
-      doorInside(toRoom, 1.1, (upperFirst ? Ld : Ud).door_side), to];
+  if (levelOf(fromRoom) !== levelOf(toRoom) && t.stairs.length) {
+    // Between levels: walk to the landing, take each grand staircase in turn, then on.
+    const idx = (r: HQRoom) => t.levels.findIndex((l) => l.y === levelOf(r));
+    const a = idx(fromRoom), b = idx(toRoom);
+    const down = a < b; // levels are sorted highest first
+    const flights = down ? t.stairs.slice(a, b) : t.stairs.slice(b, a).reverse();
+    const pts: P2[] = [from];
+    let cur: HQRoom = fromRoom;
+    let atRoom = true;
+    for (const st of flights) {
+      const sx = (st.x0 + st.x1) / 2;
+      const [inZ, inY, outZ, outY, zA, zB] = down
+        ? [st.landingZ, st.yTop, st.lowerCorridorZ, st.yBottom, st.zTop, st.zBottom]
+        : [st.lowerCorridorZ, st.yBottom, st.landingZ, st.yTop, st.zBottom, st.zTop];
+      const entry = pseudo(sx, inZ, inY);
+      const here = rooms.filter((r) => levelOf(r) === levelOf(cur));
+      if (atRoom) {
+        const d = withBestDoor(cur, [sx, inZ]);
+        pts.push(doorInside(cur, 1.1, d.door_side), ...corridorRoute(d, entry, here));
+      } else {
+        pts.push(...corridorRoute(cur, entry, here));
+      }
+      pts.push([sx, zA], [sx, zB]);
+      cur = pseudo(sx, outZ, outY);
+      atRoom = false;
+    }
+    const there = rooms.filter((r) => levelOf(r) === levelOf(toRoom));
+    const d = withBestDoor(toRoom, doorOutside(cur));
+    pts.push(...corridorRoute(cur, d, there), doorInside(toRoom, 1.1, d.door_side), to);
+    return pts;
   }
   // Same level: leave by the doorway facing the destination, arrive by the nearest one.
   const same = rooms.filter((r) => levelOf(r) === levelOf(fromRoom));

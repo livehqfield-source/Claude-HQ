@@ -8,6 +8,7 @@ import { ChannelWall } from './ChannelWall';
 import { TikTokWall } from './TikTokWall';
 import { ArchiveShelves, MemoryCore, MemoryWall } from './Memory';
 import { HoloTurntable, MocapStage } from './Animation';
+import { BlockShop, ObbyCourse, VoxelBuild } from './Roblox';
 import { ArcadeCabinet, BigTV, DanceFloor, IdeaBoard, NeonNote, PhoneWall, ScheduleBoard, UploadTower } from './Creator';
 
 const box = new THREE.BoxGeometry(1, 1, 1);
@@ -723,6 +724,9 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   incubator: Incubator,
   holo_globe: HoloGlobe,
   board_table: BoardTable,
+  voxel_build: (p) => <VoxelBuild props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  obby_course: (p) => <ObbyCourse props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
+  block_shop: (p) => <BlockShop props={p.asset.props} color={p.color} accent={p.accent} activity={p.activity} />,
   plant: Plant,
   lounge: Lounge,
   entrance: Entrance,
