@@ -2,30 +2,33 @@
   "name": "FIVE STACK",
   "tree": {
     "$className": "DataModel",
-    "ReplicatedStorage": {
-      "Shared": {
-        "$path": "src/ReplicatedStorage/Shared"
-      }
-    },
-    "ServerScriptService": {
-      "Server": {
-        "$path": "src/ServerScriptService/Server"
-      }
-    },
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "$path": "src/StarterPlayer/StarterPlayerScripts"
-      },
-      "StarterCharacterScripts": {
-        "$path": "src/StarterPlayer/StarterCharacterScripts"
-      }
-    },
-    "Players": {
+    "Workspace": {
+      "$className": "Workspace",
       "$properties": {
-        "CharacterAutoLoads": false
+        "StreamingEnabled": false,
+        "FilteringEnabled": true
+      },
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            60,
+            1,
+            60
+          ],
+          "Position": [
+            0,
+            -60,
+            0
+          ],
+          "Transparency": 1,
+          "CanCollide": false
+        }
       }
     },
     "Lighting": {
+      "$className": "Lighting",
       "$properties": {
         "ClockTime": 18.4,
         "Brightness": 2,
@@ -44,6 +47,62 @@
         "EnvironmentDiffuseScale": 1,
         "EnvironmentSpecularScale": 1,
         "ShadowSoftness": 0.2
+      }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": {
+        "$path": "src/ReplicatedStorage/Shared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Server": {
+        "$path": "src/ServerScriptService/Server"
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage"
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui"
+    },
+    "StarterPack": {
+      "$className": "StarterPack"
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayer/StarterPlayerScripts",
+        "$className": "StarterPlayerScripts"
+      },
+      "StarterCharacterScripts": {
+        "$path": "src/StarterPlayer/StarterCharacterScripts",
+        "$className": "StarterCharacterScripts"
+      }
+    },
+    "Teams": {
+      "$className": "Teams"
+    },
+    "TextChatService": {
+      "$className": "TextChatService"
+    },
+    "HttpService": {
+      "$className": "HttpService",
+      "$properties": {
+        "HttpEnabled": false
       }
     }
   }
