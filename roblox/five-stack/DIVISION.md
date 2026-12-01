@@ -1,0 +1,72 @@
+# FIVE STACK: Roblox Division handbook
+
+FIVE STACK is the owner's original 5v5 round-based tactical shooter (search & destroy) on Roblox.
+The **Roblox Division** (Roblox Manager + team on the Roblox floor of Live HQ) now owns building it.
+Every work session starts by reading this file and `git log --oneline -20 -- roblox/five-stack`.
+
+## Owner's goals (current)
+1. **Two maps**, both fully playable with bots, both bug-free. Map 1 is *Foundry* (harbour foundry at sunset).
+   Map 2 is yours to imagine: original theme, three lanes, two bomb sites, clear callout names.
+   Matches pick a map (rotation or a quick vote) and the TAB map, bots and site markers must work on both.
+2. **No bugs.** Fix anything broken before adding anything new. Test every change (see Testing).
+3. Keep improving the game with imagination: feel, visuals, bots, UI polish, while respecting the rules below.
+
+## Rules (never break these)
+- Everything stays **free**: no Robux spending, no paid assets, no paid plugins, no monetisation changes.
+- The owner approves every live release (see Publishing). Never make the game public, never change
+  experience settings, audience, age rating or permissions.
+- Original work only: no copied names, characters, art, maps or UI from other games (Valorant, CS, etc.).
+  No real gun brand names (we renamed Glock/Vector/AUG for this reason).
+- Never print, log or ask for keys. The Roblox key is injected by the network proxy for apis.roblox.com.
+- Money talk is in South African Rand (R); in-game currency is credits (¢).
+
+## Game design (keep consistent)
+- Lanes: **A lane** (left from the attackers' side), **B lane** (middle, no site), **C lane** (right).
+  Bomb sites: **A** (on A lane) and **B** (on C lane). Internally the right site is keyed `B` (part `SiteB`);
+  labels go through `Config.siteLabel` / `Config.SITE_LANE`.
+- 5 legends, one of each per team, picked at match start and kept all match: Frostfang, Venomcoil,
+  Infernox (Phoenix = 6 s last stand: a kill revives at 50 %), Ironclad, Velocity. Q = ability 1, F = ability 2.
+- Weapons (all in `Shared/Weapons.lua`): pistols G-19 (free) / Titan 357, SMGs Viper-7 / Vortex,
+  rifles M4 / Phantom AR, snipers Titan .50 (2 zoom levels) / Ghost AX.
+- First to 7 rounds, half time swap, buy phase with the full-screen buy menu, TAB tactical map,
+  mouse-aim (cursor locked over the shoulder), level rewards (titles, gun glows).
+- Players joining mid-match replace a living bot. Max 10 players per server (5 per team).
+
+## Code map (`src/`)
+- `ServerScriptService/Server/` : `Main.server.lua` (entry), `RoundManager` (phases, economy, bomb, spawns,
+  late-join takeover), `Combat` (server hitscan, accuracy), `Bots` (AI: director, plans, senses, aim),
+  `Abilities`, `MapBuilder` (Foundry), `GunModel`, `Gear`, `Showcase`, `Profile` (DataStore).
+- `StarterPlayer/StarterPlayerScripts/` : `Client` (HUD, shooting), `BuyMenu`, `TacticalMap`, `Scope`,
+  `MouseAim`, `Effects` (tracers, recoil, crosshair), `Objectives`, `Menu`, `LegendSelect`.
+- `ReplicatedStorage/Shared/` : `Config`, `Weapons`, `Operators`, `UIKit` (drawn X close button).
+- Bots use hard-coded map knowledge (`INTEL` in `Bots.lua`). A second map needs its own INTEL table.
+- Every screen you can close must have the drawn X (`UIKit.closeButton`). Never use symbol glyphs
+  like ✕ ⛨ ▲ in TextLabels: Roblox fonts show them as empty squares. Emoji are fine.
+
+## Tools
+- Build + publish: `./publish.sh Saved` (uploads a **Saved** version, not live) or `./publish.sh` (live).
+  Rojo 7.7.1 and Selene are installed via cargo (`~/.cargo/bin`). If missing: `cargo install rojo selene`.
+- Lint: `selene src` must show **0 errors** (7 known style warnings in MapBuilder are fine).
+- Test on real Roblox servers: `python3 tools/run_luau.py <script.luau> [timeout]` runs Luau against the
+  latest published or saved place version. Server scripts do NOT auto-run there and **physics does not
+  run**, so tests set things up themselves (see `tools/test_bots.luau`) and check logic, not movement.
+- Map preview outside Roblox: `tools/preview` (Lune + three.js renders).
+- Player feedback: `python3 discord/read_feedback.py 24` (read-only) and the HQ chat reports.
+
+## Testing (before every publish)
+1. `selene src` with 0 errors.
+2. Rojo build succeeds.
+3. Run the relevant Luau tests on Roblox (write new ones for new systems, keep them in `tools/`).
+   At minimum: the map builds without errors, bots get a plan and walk orders (WalkToPoint) toward
+   their goals on every map, the buy menu items exist in `Weapons.list`, no warnings from `[Bots]`.
+4. Read through your diff once more for nil errors (the bot freeze in v29 was a `:FindFirstChild`
+   call on a plain table).
+
+## Publishing (owner approval)
+- After tests pass, publish a **Saved** version (`./publish.sh Saved`), commit and push to `main`,
+  then post a short report to the HQ chat (what changed, what you tested, known issues) ending with:
+  "Reply **publish five stack** to put it live."
+- If the owner has replied "publish five stack" (check `GET /api/hq/chat` for owner messages since your
+  last report), run `./publish.sh` to make the newest tested build live and say so in the chat.
+- Post reports: `POST https://live-hq.onrender.com/api/hq/chat` with `{"text": ..., "kind": "report"}`
+  and header `Authorization: Bearer x` (the proxy injects the real password).
