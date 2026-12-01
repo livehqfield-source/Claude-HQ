@@ -251,7 +251,7 @@ local function puddle(pos: Vector3, s: number)
 end
 
 local function paintText(pos: Vector3, size: number, txt: string, color: Color3, yaw: number?)
-	local p = deco("Paint", Vector3.new(size, 0.05, size), CFrame.new(pos + Vector3.new(0, 0.03, 0)) * CFrame.Angles(0, yaw or 0, 0), Color3.new(0, 0, 0), Enum.Material.SmoothPlastic, { Transparency = 1 })
+	local p = deco("Paint", Vector3.new(size, 0.05, size), CFrame.new(Vector3.new(pos.X, 0.24, pos.Z)) * CFrame.Angles(0, yaw or 0, 0), Color3.new(0, 0, 0), Enum.Material.SmoothPlastic, { Transparency = 1 })
 	local g = Instance.new("SurfaceGui")
 	g.Face = Enum.NormalId.Top
 	g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -296,7 +296,7 @@ end
 -- hatched site border painted on the ground
 local function siteBorder(center: Vector3, sx: number, sz: number)
 	for _, e in ipairs({ { 0, -sz / 2, sx, 0.6 }, { 0, sz / 2, sx, 0.6 }, { -sx / 2, 0, 0.6, sz }, { sx / 2, 0, 0.6, sz } }) do
-		deco("SiteLine", Vector3.new(e[3], 0.06, e[4]), center + Vector3.new(e[1], 0.04, e[2]), YELLOW, Enum.Material.SmoothPlastic)
+		deco("SiteLine", Vector3.new(e[3], 0.06, e[4]), Vector3.new(center.X + e[1], 0.24, center.Z + e[2]), YELLOW, Enum.Material.Neon, { Transparency = 0.15 })
 	end
 end
 
@@ -467,6 +467,49 @@ function MapBuilder.build()
 			{ Transparency = 1, CanCollide = false, CanQuery = false })
 		pad:SetAttribute("Site", name)
 		sites[name] = pad
+		-- big floating site letter, visible across the map
+		local bb = Instance.new("BillboardGui")
+		bb.Name = "SiteMarker"
+		bb.Size = UDim2.fromOffset(90, 90)
+		bb.StudsOffset = Vector3.new(0, 18, 0)
+		bb.AlwaysOnTop = true
+		bb.MaxDistance = 1000
+		bb.LightInfluence = 0
+		local ring = Instance.new("Frame")
+		ring.AnchorPoint = Vector2.new(0.5, 0.5)
+		ring.Position = UDim2.fromScale(0.5, 0.42)
+		ring.Size = UDim2.fromOffset(52, 52)
+		ring.Rotation = 45
+		ring.BackgroundColor3 = Color3.fromRGB(20, 18, 14)
+		ring.BackgroundTransparency = 0.25
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = YELLOW
+		stroke.Thickness = 3
+		stroke.Parent = ring
+		ring.Parent = bb
+		local letter = Instance.new("TextLabel")
+		letter.Name = "Letter"
+		letter.AnchorPoint = Vector2.new(0.5, 0.5)
+		letter.Position = UDim2.fromScale(0.5, 0.42)
+		letter.Size = UDim2.fromOffset(52, 52)
+		letter.BackgroundTransparency = 1
+		letter.Text = name
+		letter.TextScaled = true
+		letter.Font = Enum.Font.GothamBlack
+		letter.TextColor3 = YELLOW
+		letter.Parent = bb
+		local dist = Instance.new("TextLabel")
+		dist.Name = "Distance"
+		dist.Position = UDim2.new(0, 0, 1, -18)
+		dist.Size = UDim2.new(1, 0, 0, 18)
+		dist.BackgroundTransparency = 1
+		dist.Text = ""
+		dist.TextScaled = true
+		dist.Font = Enum.Font.GothamBold
+		dist.TextColor3 = Color3.new(1, 1, 1)
+		dist.TextStrokeTransparency = 0.4
+		dist.Parent = bb
+		bb.Parent = pad
 	end
 	local spawns = {
 		Attackers = part("AttackerSpawn", Vector3.new(20, 0.2, 60), Vector3.new(-112, 0.15, 0), Config.SIDE_COLORS.Attackers, Enum.Material.SmoothPlastic,

@@ -379,7 +379,7 @@ RunService.RenderStepped:Connect(function()
 	local ends = state:GetAttribute("PhaseEnds") or 0
 	local left = math.max(0, ends - workspace:GetServerTimeNow())
 	timer.Text = ends > 0 and string.format("%d:%02d", left // 60, left % 60) or "--:--"
-	phaseText.Text = ({ Waiting = "WAITING FOR PLAYERS", Buy = "BUY PHASE", Action = "ROUND " .. (state:GetAttribute("Round") or 0), Planted = "CORE PLANTED", RoundEnd = "ROUND OVER", MatchEnd = "MATCH OVER" })[phase] or phase
+	phaseText.Text = ({ Waiting = "WAITING FOR PLAYERS", Buy = "BUY PHASE", Action = "ROUND " .. (state:GetAttribute("Round") or 0), Planted = "BOMB PLANTED", RoundEnd = "ROUND OVER", MatchEnd = "MATCH OVER" })[phase] or phase
 	timer.TextColor3 = phase == "Planted" and ORANGE or Color3.new(1, 1, 1)
 
 	local mySquad = player:GetAttribute("Squad") or 1

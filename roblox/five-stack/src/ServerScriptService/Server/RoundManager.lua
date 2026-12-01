@@ -193,21 +193,45 @@ end
 
 -- ---------------------------------------------------------------- the core
 local function coreVisual(parent: Instance, cf: CFrame, size: number): BasePart
-	local core = Instance.new("Part")
-	core.Name = "Core"
-	core.Shape = Enum.PartType.Cylinder
-	core.Size = Vector3.new(size * 1.4, size, size)
-	core.Color = Config.SIDE_COLORS.Attackers
-	core.Material = Enum.Material.Neon
-	core.CanCollide = false
-	core.CFrame = cf
+	-- the bomb: a dark case with a glowing timer display and a blinking red light
+	local s = size
+	local case = Instance.new("Part")
+	case.Name = "Core"
+	case.Size = Vector3.new(1.4 * s, 0.7 * s, 1.0 * s)
+	case.Color = Color3.fromRGB(34, 36, 40)
+	case.Material = Enum.Material.DiamondPlate
+	case.CanCollide = false
+	case.CFrame = cf
+	local function bit(name, size3, offset, color, material)
+		local b = Instance.new("Part")
+		b.Name = name
+		b.Size = size3
+		b.Color = color
+		b.Material = material
+		b.CanCollide = false
+		b.CanQuery = false
+		b.Massless = true
+		b.CFrame = cf * offset
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = case
+		w.Part1 = b
+		w.Parent = b
+		b.Parent = case
+		return b
+	end
+	bit("Display", Vector3.new(0.7 * s, 0.06, 0.4 * s), CFrame.new(-0.2 * s, 0.36 * s, 0), Config.SIDE_COLORS.Attackers, Enum.Material.Neon)
+	bit("Canister", Vector3.new(0.35 * s, 0.5 * s, 0.35 * s), CFrame.new(0.42 * s, 0.5 * s, 0.2 * s), Color3.fromRGB(70, 74, 80), Enum.Material.Metal)
+	bit("Canister2", Vector3.new(0.35 * s, 0.5 * s, 0.35 * s), CFrame.new(0.42 * s, 0.5 * s, -0.2 * s), Color3.fromRGB(70, 74, 80), Enum.Material.Metal)
+	bit("Wire", Vector3.new(0.9 * s, 0.05, 0.05), CFrame.new(0, 0.38 * s, 0.32 * s), Color3.fromRGB(200, 40, 40), Enum.Material.SmoothPlastic)
+	local led = bit("BlinkLight", Vector3.new(0.18 * s, 0.18 * s, 0.18 * s), CFrame.new(0.3 * s, 0.42 * s, -0.32 * s), Color3.fromRGB(255, 40, 30), Enum.Material.Neon)
+	led:SetAttribute("Blink", true)
 	local light = Instance.new("PointLight")
-	light.Color = core.Color
-	light.Range = 14
-	light.Brightness = 3
-	light.Parent = core
-	core.Parent = parent
-	return core
+	light.Color = Color3.fromRGB(255, 80, 50)
+	light.Range = 10
+	light.Brightness = 2
+	light.Parent = led
+	case.Parent = parent
+	return case
 end
 
 local function clearCoreCarrier()
@@ -234,7 +258,7 @@ local function giveCore(model: Model)
 	model:SetAttribute("HasCore", true)
 	local torso = model:FindFirstChild("UpperTorso") or model:FindFirstChild("Torso")
 	if torso then
-		local c = coreVisual(model, torso.CFrame * CFrame.new(0, 0, 0.9) * CFrame.Angles(0, 0, math.pi / 2), 0.9)
+		local c = coreVisual(model, torso.CFrame * CFrame.new(0, -0.2, 1.35) * CFrame.Angles(math.pi / 2, 0, 0), 1.0)
 		c.Name = "CarriedCore"
 		c.Massless = true
 		local w = Instance.new("WeldConstraint")
@@ -244,18 +268,18 @@ local function giveCore(model: Model)
 	end
 	local player = Players:GetPlayerFromCharacter(model)
 	if player then
-		remotes.Announce:FireClient(player, "YOU HAVE THE CORE: PLANT IT ON A OR B", Config.SIDE_COLORS.Attackers, 4)
+		remotes.Announce:FireClient(player, "💣 YOU HAVE THE BOMB: PLANT IT ON A OR B", Config.SIDE_COLORS.Attackers, 4)
 	end
 end
 
 local function dropCore(at: Vector3)
 	clearCoreCarrier()
-	droppedCore = coreVisual(map.model, CFrame.new(at.X, 1, at.Z) * CFrame.Angles(0, 0, math.pi / 2), 1.2)
+	droppedCore = coreVisual(map.model, CFrame.new(at.X, 0.6, at.Z), 1.3)
 	droppedCore.Anchored = true
 	droppedCore.Name = "DroppedCore"
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Pick up core"
-	prompt.ObjectText = "Core"
+	prompt.ActionText = "Pick up bomb"
+	prompt.ObjectText = "Bomb"
 	prompt.RequiresLineOfSight = false
 	prompt.MaxActivationDistance = 9
 	prompt.Parent = droppedCore
@@ -340,16 +364,16 @@ local function completeAction(model: Model, a)
 	if a.kind == "plant" then
 		plantedSite = MapBuilder.siteAt(map.sites, root.Position)
 		clearCoreCarrier()
-		coreModel = coreVisual(map.model, CFrame.new(root.Position.X, 0.8, root.Position.Z) * CFrame.Angles(0, 0, math.pi / 2), 1.6)
+		coreModel = coreVisual(map.model, CFrame.new(root.Position.X, 0.75, root.Position.Z), 1.8)
 		coreModel.Anchored = true
 		coreModel.Name = "PlantedCore"
 		credit(holderOf(model), Config.PLANT_CREDITS)
 		state:SetAttribute("PlantedSite", plantedSite)
-		announce("CORE PLANTED ON " .. plantedSite, Config.SIDE_COLORS.Attackers, 3)
+		announce("💣 BOMB PLANTED ON " .. plantedSite, Config.SIDE_COLORS.Attackers, 3)
 		setPhase("Planted", Config.DETONATE_TIME)
 	else
-		announce("CORE DEFUSED", Config.SIDE_COLORS.Defenders, 3)
-		endRound("Defenders", "core defused")
+		announce("BOMB DEFUSED", Config.SIDE_COLORS.Defenders, 3)
+		endRound("Defenders", "bomb defused")
 	end
 end
 
@@ -684,8 +708,16 @@ function RM.start(r, builtMap)
 						if phase == "Action" then
 							endRound("Defenders", "time ran out")
 						else
-							announce("THE CORE DETONATED", Config.SIDE_COLORS.Attackers, 3)
-							endRound("Attackers", "core detonated")
+							announce("💥 THE BOMB EXPLODED", Config.SIDE_COLORS.Attackers, 3)
+							if coreModel then
+								local boom = Instance.new("Explosion")
+								boom.Position = coreModel.Position
+								boom.BlastRadius = 30
+								boom.BlastPressure = 0
+								boom.DestroyJointRadiusPercent = 0
+								boom.Parent = workspace
+							end
+							endRound("Attackers", "bomb exploded")
 						end
 					end
 					task.wait(0.1)
