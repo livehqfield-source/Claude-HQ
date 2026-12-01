@@ -127,7 +127,10 @@ export function ContentQueue() {
         {planned.map((c) => (
           <li key={c.id}>
             <i style={{ background: STATUS_COLOR[c.status] }} />
-            <span className="t">{c.title}</span>
+            {c.preview_jpeg && <img src={c.preview_jpeg} alt="" />}
+            {c.youtube_video_id
+              ? <a className="t" href={c.status === 'published' ? `https://youtube.com/shorts/${c.youtube_video_id}` : `https://studio.youtube.com/video/${c.youtube_video_id}/edit`} target="_blank" rel="noreferrer" title="Open on YouTube">{c.title} ↗</a>
+              : <span className="t">{c.title}</span>}
             <span className="w">{c.publish_local}</span>
             <span className="v">{c.stats.h24?.views != null ? `${c.stats.h24.views} views/24h` : c.status}</span>
           </li>
