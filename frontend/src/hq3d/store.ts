@@ -12,6 +12,8 @@ interface HQState {
   events: HQEvent[];
   youtube: HQYouTubeState;
   tiktok: HQTikTokState;
+  chat: { open: boolean; version: number; unread: number };
+  setChatOpen: (open: boolean) => void;
   /** owner unlock state (HQ_ADMIN_PASSWORD) and the private YouTube data it reveals */
   admin: { configured: boolean; unlocked: boolean };
   youtubePrivate: HQYouTubePrivate | null;
@@ -58,6 +60,8 @@ export const useHQ = create<HQState>((set) => ({
   events: [],
   youtube: { api_key_configured: false, channels: [] },
   tiktok: { configured: false, accounts: [] },
+  chat: { open: false, version: 0, unread: 0 },
+  setChatOpen: (open) => set((s) => ({ chat: { ...s.chat, open, unread: open ? 0 : s.chat.unread } })),
   admin: { configured: false, unlocked: false },
   youtubePrivate: null,
   notice: null,
@@ -104,6 +108,8 @@ export const useHQ = create<HQState>((set) => ({
           return { youtube: m.youtube };
         case 'tiktok.state':
           return { tiktok: m.tiktok };
+        case 'chat.ping':
+          return { chat: { ...s.chat, version: s.chat.version + 1, unread: !s.chat.open && m.author === 'cody' ? s.chat.unread + 1 : s.chat.unread } };
         default:
           return {};
       }

@@ -115,18 +115,23 @@ LAYOUT: list[dict] = [
         ],
     },
     {
-        "slug": "open-office", "name": "Open Office", "color": "#18c8ff", "accent_color": "#3a6bff",
-        "purpose": "Day-to-day operations floor. General-purpose agents pick up tasks, write, "
-                   "code, research and report here.",
+        # slug kept as "open-office" so existing seats, agents and links keep working
+        "slug": "open-office", "name": "The Boardroom", "color": "#18c8ff", "accent_color": "#3a6bff",
+        "purpose": "Cody's boardroom: manager meetings, strategy and money decisions at the board "
+                   "table, with team desks for day-to-day work.",
         "x": 0, "z": 5, "width": 11, "depth": 19, "door_side": "n",
         "extra_doors": ["s"],  # front door, straight across the corridor into the YouTube Studio
         "workstations": [
             (f"Desk {r * 4 + c + 1}", "desk", x, z, 0)
             for r, z in enumerate((-3.0, 0.2, 3.4, 6.6))
             for c, x in enumerate((-3.4, -1.6, 1.6, 3.4))
-        ],
+        ] + [
+            # board table at (0, -6.4): CEO at the west end, four seats on each long side
+            ("CEO Chair", "seat", -3.12, -6.4, -1.5708),
+        ] + [(f"Board Seat {i + 1}", "seat", x, -5.78, 0) for i, x in enumerate((-2.25, -0.75, 0.75, 2.25))]
+          + [(f"Board Seat {i + 5}", "seat", x, -7.02, 3.14159) for i, x in enumerate((-2.25, -0.75, 0.75, 2.25))],
         "assets": [
-            ("holo_globe", 0, -6.4, 0, 1.0, {}),
+            ("board_table", 0, -6.4, 0, 1.0, {}),
             ("plant", -4.8, -8.9, 0, 1.0, {}),
             ("plant", 4.8, -8.9, 0, 1.0, {}),
             ("plant", -4.8, 8.9, 0, 1.0, {}),
@@ -272,7 +277,7 @@ LAYOUT: list[dict] = [
 
 
 # Assets removed from the floor plan after it shipped (room slug, asset kind).
-RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen"), ("tiktok-posting", "phone_wall")]
+RETIRED_ASSETS = [("open-office", "entrance"), ("youtube-studio", "wall_screen"), ("tiktok-posting", "phone_wall"), ("open-office", "holo_globe")]
 
 
 def _build_room(spec: dict, order: int) -> Room:
@@ -307,6 +312,16 @@ def seed_layout(db: Session) -> bool:
             db.add(_build_room(spec, order))
             changed = True
         else:
+            for f in ("name", "purpose"):  # names are layout-owned
+                if getattr(room, f) != spec[f]:
+                    setattr(room, f, spec[f])
+                    changed = True
+            # seats added to a room after it was created
+            labels = {w.label for w in room.workstations}
+            for label, kind, x, z, rot in spec["workstations"]:
+                if label not in labels:
+                    room.workstations.append(Workstation(label=label, kind=kind, x=x, z=z, rotation=rot))
+                    changed = True
             if (room.y or 0.0) != spec.get("y", 0.0):
                 room.y = spec.get("y", 0.0)  # floor level is layout-owned
                 changed = True

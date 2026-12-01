@@ -382,6 +382,29 @@ function HoloGlobe({ color, accent, activity }: DecorProps) {
   );
 }
 
+/** Long glass board table with a hologram of the business in the middle. */
+function BoardTable({ color, accent, activity }: DecorProps) {
+  return (
+    <group>
+      <mesh geometry={box} material={M.deskTop()} position={[0, 0.76, 0]} scale={[6.2, 0.07, 1.7]} />
+      <mesh geometry={box} material={neon(color, 1.8)} position={[0, 0.73, 0.86]} scale={[6.2, 0.03, 0.03]} />
+      <mesh geometry={box} material={neon(color, 1.8)} position={[0, 0.73, -0.86]} scale={[6.2, 0.03, 0.03]} />
+      <mesh geometry={box} material={M.desk()} position={[-2.2, 0.37, 0]} scale={[0.5, 0.74, 1.1]} />
+      <mesh geometry={box} material={M.desk()} position={[2.2, 0.37, 0]} scale={[0.5, 0.74, 1.1]} />
+      <mesh geometry={cyl} material={M.dark()} position={[0, 0.82, 0]} scale={[0.5, 0.05, 0.5]} />
+      <Bob amp={0.05} freq={0.8} position={[0, 1.55, 0]}>
+        <Spin speed={0.3 + activity * 0.8}>
+          <mesh geometry={sphere} material={holoWire(accent, 0.5)} scale={0.45} />
+          <mesh geometry={sphere} material={holo(color, 0.14)} scale={0.43} />
+        </Spin>
+        <Spin speed={-0.7}>
+          <mesh geometry={torus} material={neon(accent, 2)} rotation={[Math.PI / 2.4, 0, 0]} scale={0.6} />
+        </Spin>
+      </Bob>
+    </group>
+  );
+}
+
 function Plant() {
   return (
     <group>
@@ -699,6 +722,7 @@ const REGISTRY: Record<string, (p: DecorProps) => JSX.Element> = {
   arena: Arena,
   incubator: Incubator,
   holo_globe: HoloGlobe,
+  board_table: BoardTable,
   plant: Plant,
   lounge: Lounge,
   entrance: Entrance,

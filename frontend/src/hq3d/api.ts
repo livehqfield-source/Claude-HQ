@@ -1,4 +1,4 @@
-import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQContent, HQExperiment, HQMemory, HQMemoryStatus, HQPostingPlan, HQSnapshot, HQYouTubePrivate, HQYouTubeState, HQTikTokState } from './types';
+import type { ActivityStatus, AgentStatus, HQActivity, HQAgent, HQContent, HQExperiment, HQMemory, HQMemoryStatus, HQPostingPlan, HQSnapshot, HQYouTubePrivate, HQYouTubeState, HQTikTokState, HQChatMessage } from './types';
 
 const BASE = (import.meta.env.VITE_HQ_API as string | undefined) ?? '/api/hq';
 
@@ -50,6 +50,8 @@ export const hqApi = {
   removeTikTok: (id: number) => req<HQTikTokState>(`/tiktok/accounts/${id}`, { method: 'DELETE' }),
   refreshTikTok: () => req<HQTikTokState>('/tiktok/refresh', { method: 'POST' }),
   connectTikTokUrl: () => `${BASE}/tiktok/oauth/start`,
+  chat: () => req<HQChatMessage[]>('/chat'),
+  sendChat: (text: string) => req<HQChatMessage>('/chat', json('POST', { text })),
   linkTikTok: (id: number, youtube_channel_id: number | null) => req<HQTikTokState>(`/tiktok/accounts/${id}/link`, json('PUT', { youtube_channel_id })),
   // memory vault
   memoryStatus: () => req<HQMemoryStatus>('/memories/status'),

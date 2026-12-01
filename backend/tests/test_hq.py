@@ -18,7 +18,7 @@ def test_layout_is_seeded_with_all_rooms(client):
                      "breeding-arena", "open-office", "vault", "youtube-studio", "memory-vault",
                      "youtube-creation", "youtube-publisher", "animation-studio", "tiktok-studio", "tiktok-posting", "tiktok-games"]
     office = next(r for r in rooms if r["slug"] == "open-office")
-    assert len(office["workstations"]) == 16
+    assert len(office["workstations"]) == 16 + 9  # desks + board table seats
     assert all(r["assets"] for r in rooms)
 
 

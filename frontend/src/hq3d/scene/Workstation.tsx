@@ -53,7 +53,7 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
           <mesh geometry={plane} material={screen} position={[0, 1.05, 0.05]} rotation={[-0.65, 0, 0]} scale={[1.05, 0.5, 1]} />
           <mesh geometry={box} material={M.dark()} position={[0, 1.04, 0.03]} rotation={[-0.65, 0, 0]} scale={[1.15, 0.58, 0.03]} />
         </group>
-      ) : isSpot ? null : ws.kind === 'gaming' ? (
+      ) : isSpot || ws.kind === 'seat' ? null : ws.kind === 'gaming' ? (
         <GamingDesk color={color} screen={screenMat('game', occupantColor ?? color, level)} />
       ) : ws.kind === 'host' ? (
         <HostDesk color={color} screen={screenMat('video', color, level)} />
@@ -92,7 +92,7 @@ export function Workstation({ ws, color, occupantStatus, occupantColor }: Props)
           </group>
         )}
       </group>
-      {level === 2 && !isSpot && <HoloReadout color={occupantColor ?? color} y={isConsole ? 1.75 : 1.75} />}
+      {level === 2 && !isSpot && ws.kind !== 'seat' && <HoloReadout color={occupantColor ?? color} y={isConsole ? 1.75 : 1.75} />}
     </group>
   );
 }

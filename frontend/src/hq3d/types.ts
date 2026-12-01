@@ -192,6 +192,7 @@ export type HQMessage =
   | { type: 'event.new'; event: HQEvent }
   | { type: 'youtube.state'; youtube: HQYouTubeState }
   | { type: 'tiktok.state'; tiktok: HQTikTokState }
+  | { type: 'chat.ping'; author: string; kind: string }
   | { type: 'pong' };
 
 export interface HQMemory {
@@ -242,4 +243,14 @@ export interface HQPostingPlan { channel_id: number; kind: string; times: string
 export interface HQExperiment {
   slots: { slot: string; videos: number; avg_views_24h: number | null; avg_views_72h: number | null; measured_24h: number; measured_72h: number }[];
   best_24h: string | null;
+}
+
+export interface HQChatMessage {
+  id: number;
+  author: 'owner' | 'cody';
+  kind: 'message' | 'report';
+  text: string;
+  handled: boolean;
+  reply_to: number | null;
+  created_at: string | null;
 }

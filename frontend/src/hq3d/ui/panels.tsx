@@ -79,6 +79,7 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
         </span>
       </div>
       <div className="hq-actions">
+        <ChatButton />
         {walkMode ? (
           <button className="hq-btn walk on" onClick={() => useHQ.getState().setWalkMode(false)}>
             ■ Stop walking
@@ -785,7 +786,16 @@ function TikTokAccounts() {
   );
 }
 
-function UnlockForm({ label }: { label: string }) {
+function ChatButton() {
+  const { open, unread } = useHQ((s) => s.chat);
+  return (
+    <button className={`hq-btn chat ${open ? 'on' : ''}`} onClick={() => useHQ.getState().setChatOpen(!open)} title="Chat with Cody, our CEO">
+      💬 Chat{unread > 0 && <i className="hq-badge">{unread}</i>}
+    </button>
+  );
+}
+
+export function UnlockForm({ label }: { label: string }) {
   const { error, busy, run } = useAction();
   const [pw, setPw] = useState('');
   return (
