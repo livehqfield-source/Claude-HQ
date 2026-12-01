@@ -14,7 +14,7 @@ state.Parent = ReplicatedStorage
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
 local r = {}
-for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed" }) do
+for _, name in ipairs({ "Fire", "Reload", "Buy", "Action", "Tracer", "Announce", "KillFeed", "Play", "XP" }) do
 	local ev = Instance.new("RemoteEvent")
 	ev.Name = name
 	ev.Parent = remotes
@@ -30,5 +30,22 @@ for _, side in ipairs(Config.SIDES) do
 	t.Parent = Teams
 end
 
+local Profile = require(script.Parent.Profile)
+Profile.onXP = function(player, amount, reason, levelUp)
+	r.XP:FireClient(player, amount, reason, levelUp)
+end
+local function joined(p)
+	p:SetAttribute("Ready", false)
+	Profile.load(p)
+end
+Players.PlayerAdded:Connect(joined)
+for _, p in ipairs(Players:GetPlayers()) do
+	task.spawn(joined, p)
+end
+r.Play.OnServerEvent:Connect(function(p)
+	p:SetAttribute("Ready", true)
+end)
+
+require(script.Parent.Showcase).build()
 local map = require(script.Parent.MapBuilder).build()
 require(script.Parent.RoundManager).start(r, map)

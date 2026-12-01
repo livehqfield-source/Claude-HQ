@@ -2,20 +2,48 @@
   "name": "FIVE STACK",
   "tree": {
     "$className": "DataModel",
-    "ReplicatedStorage": { "Shared": { "$path": "src/ReplicatedStorage/Shared" } },
-    "ServerScriptService": { "Server": { "$path": "src/ServerScriptService/Server" } },
-    "StarterPlayer": {
-      "StarterPlayerScripts": { "$path": "src/StarterPlayer/StarterPlayerScripts" },
-      "StarterCharacterScripts": { "$path": "src/StarterPlayer/StarterCharacterScripts" }
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/ReplicatedStorage/Shared"
+      }
     },
-    "Players": { "$properties": { "CharacterAutoLoads": false } },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/ServerScriptService/Server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayer/StarterPlayerScripts"
+      },
+      "StarterCharacterScripts": {
+        "$path": "src/StarterPlayer/StarterCharacterScripts"
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
     "Lighting": {
       "$properties": {
         "ClockTime": 18.4,
         "Brightness": 2,
-        "Ambient": [0.27, 0.29, 0.34],
-        "OutdoorAmbient": [0.35, 0.36, 0.42],
-        "GlobalShadows": true
+        "Ambient": [
+          0.27,
+          0.29,
+          0.34
+        ],
+        "OutdoorAmbient": [
+          0.35,
+          0.36,
+          0.42
+        ],
+        "GlobalShadows": true,
+        "Technology": "Future",
+        "EnvironmentDiffuseScale": 1,
+        "EnvironmentSpecularScale": 1,
+        "ShadowSoftness": 0.2
       }
     }
   }

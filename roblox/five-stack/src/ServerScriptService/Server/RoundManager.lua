@@ -8,6 +8,19 @@ local Weapons = require(ReplicatedStorage.Shared.Weapons)
 local Combat = require(script.Parent.Combat)
 local Bots = require(script.Parent.Bots)
 local MapBuilder = require(script.Parent.MapBuilder)
+local Gear = require(script.Parent.Gear)
+local Profile = require(script.Parent.Profile)
+
+-- players who pressed PLAY in the menu
+local function readyPlayers()
+	local out = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p:GetAttribute("Ready") then
+			table.insert(out, p)
+		end
+	end
+	return out
+end
 
 local RM = {}
 
@@ -47,7 +60,7 @@ end
 -- every fighter this round: real players' characters + bots
 local function fighters()
 	local out = {}
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		if p.Character and Combat.isAlive(p.Character) then
 			table.insert(out, p.Character)
 		end
@@ -81,13 +94,13 @@ end
 -- squads: real players are split evenly; bots top both squads up to TEAM_SIZE
 local function assignSquads()
 	local counts = { 0, 0 }
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		local s = p:GetAttribute("Squad")
 		if s then
 			counts[s] += 1
 		end
 	end
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		if not p:GetAttribute("Squad") then
 			local s = counts[1] <= counts[2] and 1 or 2
 			p:SetAttribute("Squad", s)
@@ -99,7 +112,7 @@ local function assignSquads()
 end
 
 local function updateTeamsUi()
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		local s = p:GetAttribute("Squad")
 		if s then
 			p:SetAttribute("Side", sideOfSquad(s))
@@ -139,7 +152,7 @@ local function clearCoreCarrier()
 			c:Destroy()
 		end
 	end
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		if p.Character then
 			p.Character:SetAttribute("HasCore", nil)
 		end
@@ -197,9 +210,14 @@ local function endRound(winnerSide: string, reason: string)
 	score[squad] += 1
 	actions = {}
 	announce(string.upper(winnerSide) .. " WIN: " .. reason, Config.SIDE_COLORS[winnerSide], Config.ROUND_END_TIME)
-	-- economy
-	for _, p in ipairs(Players:GetPlayers()) do
+	-- economy + career
+	for _, p in ipairs(readyPlayers()) do
 		if p:GetAttribute("Squad") then
+			Profile.stat(p, "RoundsPlayed")
+			if p:GetAttribute("Squad") == squad then
+				Profile.stat(p, "RoundsWon")
+				Profile.addXP(p, Config.XP.ROUND_WIN, "Round won")
+			end
 			credit(p, p:GetAttribute("Squad") == squad and Config.WIN_CREDITS or Config.LOSS_CREDITS)
 		end
 	end
@@ -248,6 +266,11 @@ end
 local function completeAction(model: Model, a)
 	cancelAction(model)
 	local root = model:FindFirstChild("HumanoidRootPart")
+	local actor = Players:GetPlayerFromCharacter(model)
+	if actor then
+		Profile.stat(actor, "Objectives")
+		Profile.addXP(actor, Config.XP.OBJECTIVE, a.kind == "plant" and "Core planted" or "Core defused")
+	end
 	if a.kind == "plant" then
 		plantedSite = MapBuilder.siteAt(map.sites, root.Position)
 		clearCoreCarrier()
@@ -276,6 +299,18 @@ local function spawnPlayer(p: Player, idx: number)
 	char:PivotTo(CFrame.new(MapBuilder.spawnPoint(map.spawns[side], idx))
 		* CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
 	char:SetAttribute("Side", side)
+	if not p:HasAppearanceLoaded() then
+		local t = os.clock()
+		repeat
+			task.wait(0.1)
+		until p:HasAppearanceLoaded() or os.clock() - t > 3
+	end
+	Gear.apply(char, side)
+	char.ChildAdded:Connect(function(c)
+		if c:IsA("Accessory") then
+			c:Destroy() -- late-loading avatar accessories
+		end
+	end)
 	local hum = char:FindFirstChildOfClass("Humanoid")
 	hum.DisplayName = p.DisplayName
 	hum.Died:Connect(function()
@@ -307,7 +342,7 @@ local function spawnEveryone()
 	state:SetAttribute("PlantedSite", nil)
 
 	local perSide = { Attackers = 0, Defenders = 0 }
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in ipairs(readyPlayers()) do
 		local side = p:GetAttribute("Side")
 		if side then
 			perSide[side] += 1
@@ -387,6 +422,18 @@ function RM.start(r, builtMap)
 			Config.SIDE_COLORS[Combat.sideOf(killer) or "Attackers"], Config.SIDE_COLORS[Combat.sideOf(victim) or "Defenders"])
 		credit(holderOf(killer), Config.KILL_CREDITS)
 		cancelAction(victim)
+		local kp = Players:GetPlayerFromCharacter(killer)
+		if kp then
+			Profile.stat(kp, "Kills")
+			if headshot then
+				Profile.stat(kp, "Headshots")
+			end
+			Profile.addXP(kp, Config.XP.KILL + (headshot and Config.XP.HEADSHOT_BONUS or 0), headshot and "Headshot" or "Elimination")
+		end
+		local vp = Players:GetPlayerFromCharacter(victim)
+		if vp then
+			Profile.stat(vp, "Deaths")
+		end
 	end
 
 	Bots.game = {
@@ -460,14 +507,14 @@ function RM.start(r, builtMap)
 		while true do
 			-- wait for at least one real player
 			setPhase("Waiting")
-			while #Players:GetPlayers() == 0 do
+			while #readyPlayers() == 0 do
 				task.wait(1)
 			end
 			task.wait(2)
 			score = { 0, 0 }
 			round = 0
 			RM.botCredits = {}
-			for _, p in ipairs(Players:GetPlayers()) do
+			for _, p in ipairs(readyPlayers()) do
 				p:SetAttribute("Squad", nil)
 				p:SetAttribute("Primary", nil)
 				p:SetAttribute("Armor", 0)
@@ -475,13 +522,13 @@ function RM.start(r, builtMap)
 			announce("MATCH STARTING", Color3.new(1, 1, 1), 3)
 
 			while score[1] < Config.ROUNDS_TO_WIN and score[2] < Config.ROUNDS_TO_WIN do
-				if #Players:GetPlayers() == 0 then
+				if #readyPlayers() == 0 then
 					break
 				end
 				round += 1
 				if round == Config.HALF_TIME_AFTER + 1 then
 					announce("HALF TIME: SIDES SWAP", Color3.new(1, 1, 1), 4)
-					for _, p in ipairs(Players:GetPlayers()) do
+					for _, p in ipairs(readyPlayers()) do
 						p:SetAttribute("Primary", nil)
 						p:SetAttribute("Armor", 0)
 						p:SetAttribute("Credits", Config.START_CREDITS)
@@ -530,7 +577,7 @@ function RM.start(r, builtMap)
 					end
 				end
 				-- survivors keep their primary weapon
-				for _, p in ipairs(Players:GetPlayers()) do
+				for _, p in ipairs(readyPlayers()) do
 					if not (p.Character and Combat.isAlive(p.Character)) then
 						p:SetAttribute("Primary", nil)
 						p:SetAttribute("Armor", 0)
@@ -542,6 +589,16 @@ function RM.start(r, builtMap)
 			local winner = score[1] >= Config.ROUNDS_TO_WIN and 1 or 2
 			setPhase("MatchEnd", Config.MATCH_END_TIME)
 			state:SetAttribute("Winner", winner)
+			for _, p in ipairs(readyPlayers()) do
+				if p:GetAttribute("Squad") then
+					Profile.stat(p, "MatchesPlayed")
+					Profile.addXP(p, Config.XP.MATCH_PLAYED, "Match played")
+					if p:GetAttribute("Squad") == winner then
+						Profile.stat(p, "MatchesWon")
+						Profile.addXP(p, Config.XP.MATCH_WIN, "Match won")
+					end
+				end
+			end
 			announce("SQUAD " .. winner .. " WINS THE MATCH " .. score[winner] .. "–" .. score[3 - winner], Color3.fromRGB(255, 210, 90), Config.MATCH_END_TIME)
 			task.wait(Config.MATCH_END_TIME)
 			Bots.removeAll()

@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Weapons = require(ReplicatedStorage.Shared.Weapons)
+local GunModel = require(script.Parent.GunModel)
 
 local Combat = {}
 Combat.remotes = nil :: any
@@ -49,29 +50,21 @@ function Combat.makeTool(name: string): Tool
 	tool:SetAttribute("Ammo", w.magazine)
 	tool:SetAttribute("Reloading", false)
 	tool.ToolTip = name
-	local length = w.slot == "sidearm" and 1.4 or (name == "Longshot" and 3.6 or 2.6)
 	local handle = Instance.new("Part")
 	handle.Name = "Handle"
-	handle.Size = Vector3.new(0.35, 0.55, length)
-	handle.Color = Color3.fromRGB(28, 31, 38)
-	handle.Material = Enum.Material.Metal
+	handle.Size = Vector3.new(0.28, 0.6, 0.38) -- the pistol grip; the rest of the gun is built around it
+	handle.Color = Color3.fromRGB(34, 36, 40)
+	handle.Material = Enum.Material.SmoothPlastic
 	handle.CanCollide = false
+	handle.CanQuery = false
 	handle.Massless = true
+	handle.CFrame = CFrame.new()
 	handle.Parent = tool
-	local strip = Instance.new("Part")
-	strip.Name = "Glow"
-	strip.Size = Vector3.new(0.38, 0.08, length * 0.7)
-	strip.Color = w.color
-	strip.Material = Enum.Material.Neon
-	strip.CanCollide = false
-	strip.Massless = true
-	strip.CFrame = handle.CFrame * CFrame.new(0, 0.2, 0)
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = handle
-	weld.Part1 = strip
-	weld.Parent = strip
-	strip.Parent = tool
-	tool.GripPos = Vector3.new(0, -0.1, length * 0.25)
+	GunModel.build(tool, handle, name)
+	tool.GripPos = Vector3.new(0, -0.05, 0)
+	tool.GripForward = Vector3.new(0, 0, -1)
+	tool.GripUp = Vector3.new(0, 1, 0)
+	tool.GripRight = Vector3.new(1, 0, 0)
 	return tool
 end
 

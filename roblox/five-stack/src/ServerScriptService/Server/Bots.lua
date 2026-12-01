@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Weapons = require(game:GetService("ReplicatedStorage").Shared.Weapons)
 local Combat = require(script.Parent.Combat)
+local Gear = require(script.Parent.Gear)
 
 local Bots = {}
 Bots.game = nil :: any -- set by the round manager: { sites, phase(), corePos(), plantedSite() ... }
@@ -42,6 +43,7 @@ function Bots.spawn(side: string, squad: number, at: Vector3): Model
 	model:SetAttribute("Credits", Config.START_CREDITS)
 	model:PivotTo(CFrame.new(at) * CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
 	model.Parent = workspace
+	Gear.apply(model, side)
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
 	local anim = Instance.new("Animation")

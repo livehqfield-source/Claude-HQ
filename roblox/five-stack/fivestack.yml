@@ -48,3 +48,11 @@ globals:
     any: true
   elapsed:
     any: true
+  NumberSequenceKeypoint:
+    any: true
+  NumberRange:
+    any: true
+  Font:
+    any: true
+  DataStoreService:
+    any: true

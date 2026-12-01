@@ -30,4 +30,13 @@ Config.SIDE_COLORS = {
 	Defenders = Color3.fromRGB(31, 224, 255),
 }
 
+-- starter missions (progress is saved; XP is awarded once)
+Config.XP = { KILL = 100, HEADSHOT_BONUS = 25, ROUND_WIN = 200, OBJECTIVE = 150, MATCH_WIN = 500, MATCH_PLAYED = 250 }
+Config.MISSIONS = {
+	{ id = "kills", text = "Get 10 eliminations", stat = "Kills", goal = 10, xp = 1000 },
+	{ id = "rounds", text = "Win 5 rounds", stat = "RoundsWon", goal = 5, xp = 1000 },
+	{ id = "objectives", text = "Plant or defuse the core 3 times", stat = "Objectives", goal = 3, xp = 1500 },
+	{ id = "match", text = "Win a match", stat = "MatchesWon", goal = 1, xp = 2500 },
+}
+
 return Config
