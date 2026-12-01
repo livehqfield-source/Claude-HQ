@@ -385,7 +385,7 @@ async def approve(item_id: int, body: Approve, request: Request, db: Session = D
     c = db.get(ContentItem, item_id)
     if c is None:
         raise HTTPException(404, "not found")
-    if c.status not in ("draft", "approved"):
+    if c.status not in ("draft", "approved", "scheduled"):  # scheduled -> reschedule
         raise HTTPException(409, f"already {c.status}")
     c.publish_at = _aware(body.publish_at) if body.publish_at is not None else _aware(c.publish_at)
     if c.publish_at is None:

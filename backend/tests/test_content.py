@@ -91,6 +91,11 @@ def test_approve_schedules_on_youtube(client):
     method, url, body, token = CALLS[-1]
     assert method == "PUT" and "videos?part=status" in url and token == "tok"
     assert body["status"]["privacyStatus"] == "private" and body["status"]["publishAt"].endswith("Z")
+    # a scheduled item can be moved to a new time (re-approve)
+    later = (datetime.now(timezone.utc) + timedelta(hours=5)).replace(microsecond=0)
+    again = client.post(f"/api/hq/content/{d['id']}/approve", json={"publish_at": later.isoformat()}).json()
+    assert again["status"] == "scheduled"
+    assert CALLS[-1][2]["status"]["publishAt"] == later.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def test_plan_and_experiment_stats(client):
