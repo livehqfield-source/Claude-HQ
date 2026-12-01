@@ -191,21 +191,7 @@ remotes.KillFeed.OnClientEvent:Connect(function(killer, victim, weapon, headshot
 	Debris:AddItem(row, 6)
 end)
 
-remotes.Tracer.OnClientEvent:Connect(function(origin, hits, color)
-	for _, hit in ipairs(hits) do
-		local d = (hit - origin).Magnitude
-		local p = Instance.new("Part")
-		p.Anchored = true
-		p.CanCollide = false
-		p.CanQuery = false
-		p.Material = Enum.Material.Neon
-		p.Color = color
-		p.Size = Vector3.new(0.08, 0.08, d)
-		p.CFrame = CFrame.lookAt(origin, hit) * CFrame.new(0, 0, -d / 2)
-		p.Parent = workspace
-		Debris:AddItem(p, 0.06)
-	end
-end)
+-- bullet effects live in Effects.client.lua
 
 -- ---------------------------------------------------------------- shooting
 local firing = false

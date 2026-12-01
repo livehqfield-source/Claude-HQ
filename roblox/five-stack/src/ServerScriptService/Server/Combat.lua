@@ -196,7 +196,8 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 			* CFrame.Angles((math.random() - 0.5) * spread * 2, (math.random() - 0.5) * spread * 2, 0)
 		local result = workspace:Raycast(origin, cf.LookVector * w.range, params)
 		local hitPos = result and result.Position or (origin + cf.LookVector * w.range)
-		table.insert(hits, hitPos)
+		local hitInfo = { p = hitPos, n = result and result.Normal or nil, m = result and result.Material.Name or nil, body = false }
+		table.insert(hits, hitInfo)
 		if result and result.Instance:GetAttribute("IceHP") then
 			Combat.onHitPart(result.Instance, w.damage)
 		elseif result then
@@ -208,12 +209,20 @@ function Combat.fire(model: Model, target: Vector3, extraSpread: number?): boole
 					local falloff = math.clamp(1 - (result.Distance / w.range) * 0.35, 0.65, 1)
 					local dmg = w.damage * falloff * (headshot and w.headMultiplier or 1)
 					Combat.damage(model, victim, dmg, headshot, w.name)
+					hitInfo.body = true
+					local shooter = Players:GetPlayerFromCharacter(model)
+					if shooter and Combat.remotes then
+						Combat.remotes.HitMarker:FireClient(shooter, headshot, victim:GetAttribute("Dead") == true)
+					end
 				end
 			end
 		end
 	end
 	if Combat.remotes then
-		Combat.remotes.Tracer:FireAllClients(origin, hits, Config.SIDE_COLORS[mySide or "Attackers"])
+		-- effects start at the real muzzle of the gun model
+		local muzzle = tool:FindFirstChild("Muzzle")
+		local from = muzzle and muzzle.Position or origin
+		Combat.remotes.Tracer:FireAllClients(from, hits, Config.SIDE_COLORS[mySide or "Attackers"], w.name, model)
 	end
 	if (tool:GetAttribute("Ammo") or 0) <= 0 then
 		reload(tool)
