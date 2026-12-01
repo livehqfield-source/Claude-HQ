@@ -102,7 +102,7 @@ local function assignSquads()
 		end
 	end
 	for _, p in ipairs(readyPlayers()) do
-		if not p:GetAttribute("Squad") then
+		if not p:GetAttribute("Squad") and (counts[1] < Config.TEAM_SIZE or counts[2] < Config.TEAM_SIZE) then
 			local s = counts[1] <= counts[2] and 1 or 2
 			p:SetAttribute("Squad", s)
 			p:SetAttribute("Credits", Config.START_CREDITS)
@@ -379,7 +379,7 @@ local function completeAction(model: Model, a)
 end
 
 -- ---------------------------------------------------------------- spawning
-local function spawnPlayer(p: Player, idx: number)
+local function spawnPlayer(p: Player, idx: number, at: CFrame?, health: number?, withCore: boolean?)
 	local side = p:GetAttribute("Side")
 	if not side then
 		return
@@ -389,6 +389,9 @@ local function spawnPlayer(p: Player, idx: number)
 	char:WaitForChild("HumanoidRootPart")
 	char:PivotTo(CFrame.new(MapBuilder.spawnPoint(map.spawns[side], idx))
 		* CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
+	if at then
+		char:PivotTo(at) -- taking over a bot: start exactly where it stood
+	end
 	char:SetAttribute("Side", side)
 	if not p:HasAppearanceLoaded() then
 		local t = os.clock()
@@ -418,9 +421,78 @@ local function spawnPlayer(p: Player, idx: number)
 	if primary then
 		Combat.give(char, primary)
 	end
+	if health then
+		hum.Health = math.clamp(health, 1, hum.MaxHealth)
+	end
+	if phase == "Buy" then
+		char:SetAttribute("Frozen", true)
+	end
+	if withCore then
+		giveCore(char)
+	end
 end
 
+-- ---------------------------------------------------------------- joining mid-match: take over a bot
+-- A player who presses PLAY while a round is running replaces a living bot on their team straight away:
+-- same spot, health, armour, gun, money and legend (and the bomb, if the bot had it).
+local lateJoiners: { [Player]: boolean } = {}
+local function takeOverBot(p: Player): boolean
+	local side, squad = p:GetAttribute("Side"), p:GetAttribute("Squad")
+	if not side or not squad or not (phase == "Buy" or phase == "Action" or phase == "Planted") then
+		return false
+	end
+	-- never swap out the team's last fighter: the round would count them as wiped while the player loads in
+	if aliveOn(side) < 2 then
+		return false
+	end
+	local bot = nil
+	for _, b in ipairs(Bots.all()) do
+		if b:GetAttribute("Side") == side and Combat.isAlive(b) and not b:GetAttribute("PhoenixEnds") then
+			bot = b
+			break
+		end
+	end
+	if not bot then
+		return false
+	end
+	local legend = bot:GetAttribute("Operator")
+	local hum = bot:FindFirstChildOfClass("Humanoid")
+	local primary = nil
+	for _, t in ipairs(bot:GetChildren()) do
+		local w = t:IsA("Tool") and Weapons.list[t:GetAttribute("Weapon") or ""]
+		if w and w.slot == "primary" then
+			primary = w.name
+		end
+	end
+	local at, health, hadCore = bot:GetPivot(), hum and hum.Health or 100, bot:GetAttribute("HasCore") == true
+	p:SetAttribute("Credits", bot:GetAttribute("Credits") or Config.START_CREDITS)
+	p:SetAttribute("Armor", bot:GetAttribute("Armor") or 0)
+	p:SetAttribute("Primary", primary)
+	-- the player keeps the bot's legend for the rest of the match
+	local old = p:GetAttribute("Legend")
+	if old and picks[squad][old] == p.Name then
+		picks[squad][old] = nil
+	end
+	p:SetAttribute("Legend", nil)
+	if legend then
+		lockLegend(p, legend)
+	end
+	if hadCore then
+		clearCoreCarrier()
+	end
+	bot:Destroy()
+	lateJoiners[p] = nil
+	task.spawn(spawnPlayer, p, Config.TEAM_SIZE, at, health, hadCore)
+	remotes.Announce:FireClient(p, "YOU REPLACED A BOT", Color3.new(1, 1, 1), 2.5)
+	return true
+end
+
+Players.PlayerRemoving:Connect(function(p)
+	lateJoiners[p] = nil
+end)
+
 local function spawnEveryone()
+	lateJoiners = {}
 	Bots.removeAll()
 	clearCoreCarrier()
 	if droppedCore then
@@ -631,6 +703,35 @@ function RM.start(r, builtMap)
 			end
 		elseif phase == "Planted" and aliveOn("Defenders") == 0 then
 			endRound("Attackers", "defenders eliminated")
+		end
+	end)
+
+	-- players who press PLAY during a match join a team and take a bot's place
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			if phase ~= "Waiting" and phase ~= "MatchEnd" then
+				local newcomers = {}
+				for _, p in ipairs(readyPlayers()) do
+					if not p:GetAttribute("Squad") then
+						table.insert(newcomers, p)
+					end
+				end
+				if #newcomers > 0 then
+					assignSquads()
+					updateTeamsUi()
+					for _, p in ipairs(newcomers) do
+						if p:GetAttribute("Squad") and phase ~= "Select" then
+							lateJoiners[p] = true
+						end
+					end
+				end
+				for p in pairs(lateJoiners) do
+					if p.Parent and not (p.Character and Combat.isAlive(p.Character)) then
+						takeOverBot(p) -- retried until a bot is free or the next round starts
+					end
+				end
+			end
 		end
 	end)
 
