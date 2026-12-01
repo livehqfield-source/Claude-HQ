@@ -545,11 +545,20 @@ async def oauth_callback(request: Request, code: str = "", state: str = "", erro
     if not items:
         return _back("error", "That Google account has no YouTube channel. Pick the account (or brand account) that owns it.")
 
-    acct = YouTubeAccount(label=", ".join(i.get("snippet", {}).get("title", "") for i in items)[:200],
-                          refresh_token_enc=encrypt(tok.get("refresh_token", "")),
-                          access_token_enc=encrypt(access),
-                          access_expires_at=utcnow() + timedelta(seconds=int(tok.get("expires_in", 3600))))
-    db.add(acct)
+    # Reconnecting a channel (e.g. to grant new permissions) updates its existing connection
+    # instead of creating a second one, so the old record can't later revoke the new grant.
+    ids = [i.get("id") for i in items]
+    acct = db.scalar(select(YouTubeAccount).join(YouTubeChannel, YouTubeChannel.account_id == YouTubeAccount.id)
+                     .where(YouTubeChannel.channel_id.in_(ids)).limit(1))
+    if acct is None:
+        acct = YouTubeAccount()
+        db.add(acct)
+    acct.label = ", ".join(i.get("snippet", {}).get("title", "") for i in items)[:200]
+    if tok.get("refresh_token"):
+        acct.refresh_token_enc = encrypt(tok["refresh_token"])
+    acct.access_token_enc = encrypt(access)
+    acct.access_expires_at = utcnow() + timedelta(seconds=int(tok.get("expires_in", 3600)))
+    acct.last_error = ""
     order = db.scalar(select(func.max(YouTubeChannel.sort_order))) or 0
     for it in items:
         cid = it.get("id")

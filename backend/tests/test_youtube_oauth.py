@@ -137,3 +137,12 @@ def test_disconnect_revokes_and_clears_private_data(client):
 def test_oauth_secret_in_api_key_slot_is_explained(client, monkeypatch):
     monkeypatch.setenv("YOUTUBE_API_KEY", "GOCSPX-oops")
     assert "GOOGLE_CLIENT_SECRET" in client.get("/api/hq/youtube").json()["api_key_problem"]
+
+
+def test_reconnecting_updates_the_same_connection(client):
+    unlock(client)
+    connect(client)
+    connect(client)  # e.g. to grant new permissions
+    priv = client.get("/api/hq/youtube/private").json()
+    assert len(priv["accounts"]) == 1
+    assert client.get("/api/hq/youtube").json()["connected_accounts"] == 1
