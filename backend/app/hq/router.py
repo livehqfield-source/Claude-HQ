@@ -99,10 +99,14 @@ async def update_agent(agent_id: int, body: AgentUpdate, db: Session = Depends(g
                        bus: Broadcaster = Depends(get_bus)):
     agent = _agent_or_404(db, agent_id)
     old_status = agent.status
-    for field in ("name", "role", "color", "status", "status_message"):
+    for field in ("name", "role", "color", "status", "status_message", "always_on"):
         val = getattr(body, field)
         if val is not None:
             setattr(agent, field, val)
+    if agent.always_on and agent.status == "idle":  # always-on agents go back on duty
+        agent.status = "working"
+        if not body.status_message:
+            agent.status_message = ON_DUTY
     svc.touch(agent)
     messages = []
     if body.status is not None and body.status != old_status:
@@ -113,6 +117,9 @@ async def update_agent(agent_id: int, body: AgentUpdate, db: Session = Depends(g
     data = svc.agent_dict(agent)
     await bus.broadcast({"type": "agent.upsert", "agent": data}, *messages)
     return data
+
+
+ON_DUTY = "On duty · reads your chat every hour"
 
 
 @router.post("/agents/{agent_id}/heartbeat")

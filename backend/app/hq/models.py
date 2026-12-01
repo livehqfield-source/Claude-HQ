@@ -90,6 +90,8 @@ class Agent(Base):
     color: Mapped[str] = mapped_column(String(9))
     status: Mapped[str] = mapped_column(String(20), default="idle")  # idle | working | offline
     status_message: Mapped[str] = mapped_column(Text, default="")
+    # Always on duty (e.g. Cody): never shown idle; "idle" means back on duty.
+    always_on: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
     last_seen_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

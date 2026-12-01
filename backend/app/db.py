@@ -102,6 +102,7 @@ ADDED_COLUMNS = [
     ("hq_tiktok_accounts", "youtube_channel_id", "INTEGER"),
     ("hq_content", "tiktok_status", "VARCHAR(30) DEFAULT ''"),
     ("hq_content", "tiktok_publish_id", "VARCHAR(80)"),
+    ("hq_agents", "always_on", "BOOLEAN DEFAULT FALSE"),
 ]
 
 

@@ -22,6 +22,7 @@ class AgentUpdate(BaseModel):
     color: Optional[str] = Field(default=None, pattern=HEX)
     status: Optional[AgentStatus] = None
     status_message: Optional[str] = None
+    always_on: Optional[bool] = None
 
 
 class AgentMove(BaseModel):

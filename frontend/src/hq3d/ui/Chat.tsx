@@ -4,7 +4,7 @@ import { useHQ } from '../store';
 import type { HQChatMessage } from '../types';
 import { UnlockForm } from './panels';
 
-const CHECK_INS = '08:00, 12:00, 15:00 and 17:00';
+const CHECK_INS = 'every hour, 07:00–22:00';
 
 function when(iso: string | null) {
   if (!iso) return '';
@@ -56,7 +56,7 @@ export function ChatPanel() {
         <div className="hq-chat-avatar">C</div>
         <div>
           <b>Cody</b>
-          <span>CEO · replies at check-ins {CHECK_INS}</span>
+          <span>CEO · on duty · reads your chat {CHECK_INS}</span>
         </div>
         <button className="hq-close" onClick={() => useHQ.getState().setChatOpen(false)}>×</button>
       </div>
@@ -65,7 +65,7 @@ export function ChatPanel() {
       ) : (
         <>
           <div className="hq-chat-list" ref={list}>
-            {msgs.length === 0 && <p className="hq-empty">Tell Cody what you want done. He reads everything at his next check-in and reports back here.</p>}
+            {msgs.length === 0 && <p className="hq-empty">Tell Cody what you want done. He reads your messages every hour and reports back here.</p>}
             {msgs.map((m) => (
               <div key={m.id} className={`hq-msg ${m.author} ${m.kind}`}>
                 {m.kind === 'report' && <div className="tag">📋 Report</div>}
@@ -74,7 +74,7 @@ export function ChatPanel() {
               </div>
             ))}
           </div>
-          {waiting > 0 && <div className="hq-chat-wait">Cody will pick up {waiting === 1 ? 'your message' : `${waiting} messages`} at his next check-in.</div>}
+          {waiting > 0 && <div className="hq-chat-wait">Cody reads {waiting === 1 ? 'your message' : `${waiting} messages`} at the top of the next hour.</div>}
           <form className="hq-chat-form" onSubmit={send}>
             <textarea rows={2} placeholder="Message Cody…" value={text} onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); (e.currentTarget.form as HTMLFormElement).requestSubmit(); } }} />

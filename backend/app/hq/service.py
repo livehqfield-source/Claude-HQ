@@ -52,7 +52,7 @@ def agent_dict(agent: Agent) -> dict[str, Any]:
     pos = agent.position
     return {
         "id": agent.id, "name": agent.name, "role": agent.role, "color": agent.color,
-        "status": agent.status, "status_message": agent.status_message,
+        "status": agent.status, "status_message": agent.status_message, "always_on": bool(agent.always_on),
         "created_at": _iso(agent.created_at), "updated_at": _iso(agent.updated_at),
         "last_seen_at": _iso(agent.last_seen_at),
         "position": None if pos is None else {

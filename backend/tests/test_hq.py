@@ -160,3 +160,13 @@ def test_tiktok_level_is_lower(client):
     assert rooms["tiktok-studio"]["y"] < 0 == rooms["youtube-studio"]["y"]
     a = client.post("/api/hq/agents", json={"name": "Tok", "room_slug": "tiktok-games"}).json()
     assert a["position"]["room_id"] == rooms["tiktok-games"]["id"] and a["position"]["workstation_id"]
+
+
+def test_always_on_agent_never_idles(client):
+    a = client.post("/api/hq/agents", json={"name": "Cody"}).json()
+    on = client.patch(f"/api/hq/agents/{a['id']}", json={"always_on": True, "status": "idle"}).json()
+    assert on["status"] == "working" and on["status_message"].startswith("On duty") and on["always_on"]
+    busy = client.patch(f"/api/hq/agents/{a['id']}", json={"status": "working", "status_message": "Boardroom money meeting"}).json()
+    assert busy["status_message"] == "Boardroom money meeting"
+    back = client.patch(f"/api/hq/agents/{a['id']}", json={"status": "idle", "status_message": ""}).json()
+    assert back["status"] == "working" and back["status_message"].startswith("On duty")
