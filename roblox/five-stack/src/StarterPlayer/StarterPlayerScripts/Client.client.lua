@@ -360,6 +360,7 @@ for slot = 1, 2 do
 	end)
 	abilityBtns[slot] = { button = b, icon = icon, key = key, charges = charges, name = name, stroke = stroke }
 end
+local phoenixText = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(620, 46), Text = "", TextColor3 = Color3.fromRGB(255, 140, 50), Visible = false })
 local opLabel = label(gui, { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -244, 1, -94), Size = UDim2.fromOffset(160, 20), Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Right, Text = "" })
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
@@ -415,6 +416,16 @@ RunService.RenderStepped:Connect(function()
 	else
 		weaponText.Text = ""
 		ammoText.Text = ""
+	end
+
+	-- Phoenix last stand countdown
+	local pEnds = char and char:GetAttribute("PhoenixEnds")
+	if pEnds then
+		local leftP = math.max(0, pEnds - workspace:GetServerTimeNow())
+		phoenixText.Visible = true
+		phoenixText.Text = string.format("🔥 GET A KILL TO RISE  %.1f", leftP)
+	else
+		phoenixText.Visible = false
 	end
 
 	-- abilities

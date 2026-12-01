@@ -21,7 +21,7 @@ Operators.list = {
 		id = "Infernox", emoji = "🔥", role = "Duelist · Fire", color = Color3.fromRGB(255, 90, 40),
 		abilities = {
 			{ id = "Flame", name = "Flame Burst", desc = "Throw a fire spot that burns enemies who cross it.", charges = 2, thrown = true },
-			{ id = "Phoenix", name = "Phoenix Revival", desc = "Arm it: after each kill you have 10 s where, if you die, you rise again with half health.", charges = 1 },
+			{ id = "Phoenix", name = "Phoenix Revival", desc = "Arm it for the round. When you are shot dead you burn for 6 s: get a kill in that time to rise again with half health.", charges = 1 },
 		},
 	},
 	Ironclad = {

@@ -424,31 +424,71 @@ function Abilities.install()
 			return 0
 		end
 		local hum = victim:FindFirstChildOfClass("Humanoid")
-		if hum and amount >= hum.Health and s.phoenixArmed and not s.phoenixUsed and now() < s.phoenixUntil then
+		-- Phoenix last stand: a lethal hit puts Infernox in flames for 6 s; a kill in that time revives him
+		if hum and amount >= hum.Health and s.phoenixArmed and not s.phoenixUsed then
 			s.phoenixUsed = true
-			s.invulUntil = now() + 2
+			s.downed = true
+			local window = 6
+			s.invulUntil = now() + window
 			victim:SetAttribute("PhoenixArmed", nil)
+			victim:SetAttribute("PhoenixEnds", workspace:GetServerTimeNow() + window)
+			local attacker = victim:GetAttribute("LastAttacker")
 			local root = victim:FindFirstChild("HumanoidRootPart")
-			if root then
-				local flames = emitter(root, FIRE, Color3.fromRGB(255, 120, 40), 80, 3, 1, 6)
-				task.delay(2, function()
-					flames:Destroy()
-					if hum.Parent and hum.Health > 0 then
-						hum.Health = hum.MaxHealth * 0.5
-					end
-				end)
-			end
+			local flames = root and emitter(root, FIRE, Color3.fromRGB(255, 120, 40), 80, 3, 1, 6)
+			s.flames = flames
 			if Abilities.announce then
-				Abilities.announce(victim.Name .. " RISES FROM THE ASHES")
+				Abilities.announce(victim.Name .. " IS BURNING: 6 SECONDS TO GET A KILL")
 			end
+			task.delay(window, function()
+				if s.downed and hum.Parent and hum.Health > 0 then
+					s.downed = false
+					s.invulUntil = 0
+					victim:SetAttribute("PhoenixEnds", nil)
+					if s.flames then
+						s.flames:Destroy()
+					end
+					victim:SetAttribute("Dead", true)
+					hum.Health = 0
+					local killerModel = nil
+					for _, m in ipairs(Abilities.fighters()) do
+						if m.Name == attacker then
+							killerModel = m
+						end
+					end
+					if Combat.onKill and killerModel then
+						Combat.onKill(killerModel, victim, "Phoenix burned out", false)
+					end
+				end
+			end)
 			return math.max(0, hum.Health - 1)
 		end
 		return amount
 	end
 	Combat.onKillHook = function(killer: Model)
 		local s = st(killer)
-		if s.phoenixArmed and not s.phoenixUsed then
-			s.phoenixUntil = now() + 10
+		if s.downed then
+			-- got the kill in time: rise again with half health
+			s.downed = false
+			s.invulUntil = now() + 1
+			killer:SetAttribute("PhoenixEnds", nil)
+			if s.flames then
+				s.flames:Destroy()
+				s.flames = nil
+			end
+			local hum = killer:FindFirstChildOfClass("Humanoid")
+			if hum and hum.Health > 0 then
+				hum.Health = hum.MaxHealth * 0.5
+			end
+			local root = killer:FindFirstChild("HumanoidRootPart")
+			if root then
+				local burst = emitter(root, FIRE, Color3.fromRGB(255, 200, 80), 200, 4, 0.8, 14)
+				task.delay(0.6, function()
+					burst:Destroy()
+				end)
+			end
+			if Abilities.announce then
+				Abilities.announce(killer.Name .. " RISES FROM THE ASHES")
+			end
 		end
 	end
 

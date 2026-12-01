@@ -128,6 +128,7 @@ function Combat.damage(attacker: Model, victim: Model, amount: number, headshot:
 	if not hum or hum.Health <= 0 then
 		return
 	end
+	victim:SetAttribute("LastAttacker", attacker.Name)
 	amount = Combat.modifyDamage(victim, amount)
 	if amount <= 0 then
 		return
