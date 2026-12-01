@@ -268,7 +268,7 @@ local function giveCore(model: Model)
 	end
 	local player = Players:GetPlayerFromCharacter(model)
 	if player then
-		remotes.Announce:FireClient(player, "💣 YOU HAVE THE BOMB: PLANT IT ON A OR C", Config.SIDE_COLORS.Attackers, 4)
+		remotes.Announce:FireClient(player, "💣 YOU HAVE THE BOMB: PLANT IT ON A (A LANE) OR B (C LANE)", Config.SIDE_COLORS.Attackers, 4)
 	end
 end
 

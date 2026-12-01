@@ -56,7 +56,7 @@ local function areaName(p: Vector3): string
 	elseif p.X > 80 then
 		return "defender spawn"
 	elseif p.X >= 32 then
-		return p.Z < -22 and "A site" or (p.Z > 22 and "C site" or "courtyard")
+		return p.Z < -22 and "A site" or (p.Z > 22 and "B site" or "courtyard")
 	end
 	return p.Z < -22 and "A lane" or (p.Z > 22 and "C lane" or "B lane (mid)")
 end
@@ -777,7 +777,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 	for _, k in ipairs(seen) do
 		if k.area:find("^A") then
 			count.A += 1
-		elseif k.area:find("^C") then
+		elseif k.area:find("^B site") or k.area:find("^C") then
 			count.B += 1
 		end
 	end

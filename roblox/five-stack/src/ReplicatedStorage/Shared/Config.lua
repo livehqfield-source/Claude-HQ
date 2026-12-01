@@ -77,9 +77,10 @@ function Config.rewardFor(level: number)
 	return nil
 end
 
--- What players see: A = left lane site, B = the mid lane (no site), C = right lane site.
--- Internally the right site is still keyed "B" (part SiteB), only the label changes.
-Config.SITE_LABEL = { A = "A", B = "C" }
+-- Lanes: A = left, B = middle (no bomb site), C = right.
+-- Bomb sites: "A" sits on lane A, "B" sits on lane C.
+Config.SITE_LABEL = { A = "A", B = "B" }
+Config.SITE_LANE = { A = "A lane", B = "C lane" }
 function Config.siteLabel(key: string?): string
 	return key and (Config.SITE_LABEL[key] or key) or "?"
 end

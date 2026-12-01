@@ -439,7 +439,7 @@ function MapBuilder.build()
 	barrels(Vector3.new(46, 0, -42), { Color3.fromRGB(200, 120, 40), Color3.fromRGB(200, 120, 40), Color3.fromRGB(40, 90, 140) })
 	siteBorder(Vector3.new(60, 0, -52), 34, 30)
 	paintText(Vector3.new(60, 0.1, -52), 14, "A", YELLOW, math.pi / 2)
-	sign(Vector3.new(38.3, 11, -60), Vector3.new(1, 0, 0), "SITE A", YELLOW)
+	sign(Vector3.new(38.3, 11, -60), Vector3.new(1, 0, 0), "A SITE · A LANE", YELLOW)
 
 	-- site B: loading dock under a canopy
 	for _, p in ipairs({ Vector3.new(44, 0, 70), Vector3.new(76, 0, 70), Vector3.new(44, 0, 46), Vector3.new(76, 0, 46) }) do
@@ -452,8 +452,8 @@ function MapBuilder.build()
 	crate(Vector3.new(70, 0, 45), 6) crate(Vector3.new(48, 0, 40), 6, 0.15)
 	sandbags(Vector3.new(68, 0, 58), 0, 7)
 	siteBorder(Vector3.new(60, 0, 52), 34, 30)
-	paintText(Vector3.new(60, 0.1, 52), 14, "C", YELLOW, math.pi / 2)
-	sign(Vector3.new(38.3, 11, 60), Vector3.new(1, 0, 0), "SITE C", YELLOW)
+	paintText(Vector3.new(60, 0.1, 52), 14, "B", YELLOW, math.pi / 2)
+	sign(Vector3.new(38.3, 11, 60), Vector3.new(1, 0, 0), "B SITE · C LANE", YELLOW)
 
 	-- lamp posts along the lanes
 	for _, p in ipairs({ { -95, -78, 0 }, { -50, -78, 0 }, { 0, -78, 0 }, { -95, 78, math.pi }, { -50, 78, math.pi }, { 0, 78, math.pi }, { -60, -18, math.pi }, { 10, 18, 0 }, { 88, -26, 0 }, { 88, 26, math.pi } }) do
