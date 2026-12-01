@@ -1,0 +1,4 @@
+std = "fivestack"
+
+[rules]
+shadowing = "allow"

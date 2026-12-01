@@ -1,0 +1,1 @@
+-- Replaces Roblox's default health regeneration: in FIVE STACK health only resets each round.

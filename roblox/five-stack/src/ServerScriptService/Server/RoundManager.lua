@@ -1,0 +1,552 @@
+-- FIVE STACK match flow: Waiting -> (Buy -> Action -> [Planted] -> RoundEnd) x N -> MatchEnd.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Weapons = require(ReplicatedStorage.Shared.Weapons)
+local Combat = require(script.Parent.Combat)
+local Bots = require(script.Parent.Bots)
+local MapBuilder = require(script.Parent.MapBuilder)
+
+local RM = {}
+
+local state = ReplicatedStorage:WaitForChild("GameState")
+local remotes
+local map
+local score = { 0, 0 } -- by squad (squad 1 starts on attack)
+local round = 0
+local phase = "Waiting"
+local phaseEnds = 0
+local plantedSite: string? = nil
+local coreModel: BasePart? = nil
+local droppedCore: BasePart? = nil
+
+local actions: { [Model]: { kind: string, started: number, pos: Vector3 } } = {}
+
+local function setPhase(p: string, seconds: number?)
+	phase = p
+	phaseEnds = seconds and (os.clock() + seconds) or 0
+	state:SetAttribute("Phase", p)
+	state:SetAttribute("PhaseEnds", seconds and (workspace:GetServerTimeNow() + seconds) or 0)
+end
+
+local function announce(text: string, color: Color3?, seconds: number?)
+	remotes.Announce:FireAllClients(text, color or Color3.new(1, 1, 1), seconds or 3)
+end
+
+local function sideOfSquad(squad: number): string
+	local attacking = (round <= Config.HALF_TIME_AFTER) and 1 or 2
+	return squad == attacking and "Attackers" or "Defenders"
+end
+
+local function squadOfSide(side: string): number
+	return sideOfSquad(1) == side and 1 or 2
+end
+
+-- every fighter this round: real players' characters + bots
+local function fighters()
+	local out = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Character and Combat.isAlive(p.Character) then
+			table.insert(out, p.Character)
+		end
+	end
+	for _, b in ipairs(Bots.all()) do
+		if Combat.isAlive(b) then
+			table.insert(out, b)
+		end
+	end
+	return out
+end
+
+local function aliveOn(side: string): number
+	local n = 0
+	for _, m in ipairs(fighters()) do
+		if Combat.sideOf(m) == side then
+			n += 1
+		end
+	end
+	return n
+end
+
+local function credit(entity: Instance, amount: number)
+	entity:SetAttribute("Credits", math.clamp((entity:GetAttribute("Credits") or 0) + amount, 0, Config.MAX_CREDITS))
+end
+
+local function holderOf(model: Model): Instance
+	return Players:GetPlayerFromCharacter(model) or model
+end
+
+-- squads: real players are split evenly; bots top both squads up to TEAM_SIZE
+local function assignSquads()
+	local counts = { 0, 0 }
+	for _, p in ipairs(Players:GetPlayers()) do
+		local s = p:GetAttribute("Squad")
+		if s then
+			counts[s] += 1
+		end
+	end
+	for _, p in ipairs(Players:GetPlayers()) do
+		if not p:GetAttribute("Squad") then
+			local s = counts[1] <= counts[2] and 1 or 2
+			p:SetAttribute("Squad", s)
+			p:SetAttribute("Credits", Config.START_CREDITS)
+			counts[s] += 1
+		end
+	end
+	return counts
+end
+
+local function updateTeamsUi()
+	for _, p in ipairs(Players:GetPlayers()) do
+		local s = p:GetAttribute("Squad")
+		if s then
+			p:SetAttribute("Side", sideOfSquad(s))
+			p.Team = game:GetService("Teams"):FindFirstChild(sideOfSquad(s))
+		end
+	end
+	state:SetAttribute("Round", round)
+	state:SetAttribute("Score1", score[1])
+	state:SetAttribute("Score2", score[2])
+	state:SetAttribute("AttackingSquad", squadOfSide("Attackers"))
+end
+
+-- ---------------------------------------------------------------- the core
+local function coreVisual(parent: Instance, cf: CFrame, size: number): BasePart
+	local core = Instance.new("Part")
+	core.Name = "Core"
+	core.Shape = Enum.PartType.Cylinder
+	core.Size = Vector3.new(size * 1.4, size, size)
+	core.Color = Config.SIDE_COLORS.Attackers
+	core.Material = Enum.Material.Neon
+	core.CanCollide = false
+	core.CFrame = cf
+	local light = Instance.new("PointLight")
+	light.Color = core.Color
+	light.Range = 14
+	light.Brightness = 3
+	light.Parent = core
+	core.Parent = parent
+	return core
+end
+
+local function clearCoreCarrier()
+	for _, m in ipairs(fighters()) do
+		m:SetAttribute("HasCore", nil)
+		local c = m:FindFirstChild("CarriedCore")
+		if c then
+			c:Destroy()
+		end
+	end
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Character then
+			p.Character:SetAttribute("HasCore", nil)
+		end
+	end
+end
+
+local function giveCore(model: Model)
+	clearCoreCarrier()
+	if droppedCore then
+		droppedCore:Destroy()
+		droppedCore = nil
+	end
+	model:SetAttribute("HasCore", true)
+	local torso = model:FindFirstChild("UpperTorso") or model:FindFirstChild("Torso")
+	if torso then
+		local c = coreVisual(model, torso.CFrame * CFrame.new(0, 0, 0.9) * CFrame.Angles(0, 0, math.pi / 2), 0.9)
+		c.Name = "CarriedCore"
+		c.Massless = true
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = torso
+		w.Part1 = c
+		w.Parent = c
+	end
+	local player = Players:GetPlayerFromCharacter(model)
+	if player then
+		remotes.Announce:FireClient(player, "YOU HAVE THE CORE: PLANT IT ON A OR B", Config.SIDE_COLORS.Attackers, 4)
+	end
+end
+
+local function dropCore(at: Vector3)
+	clearCoreCarrier()
+	droppedCore = coreVisual(map.model, CFrame.new(at.X, 1, at.Z) * CFrame.Angles(0, 0, math.pi / 2), 1.2)
+	droppedCore.Anchored = true
+	droppedCore.Name = "DroppedCore"
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Pick up core"
+	prompt.ObjectText = "Core"
+	prompt.RequiresLineOfSight = false
+	prompt.MaxActivationDistance = 9
+	prompt.Parent = droppedCore
+	prompt.Triggered:Connect(function(player)
+		local c = player.Character
+		if c and Combat.isAlive(c) and Combat.sideOf(c) == "Attackers" and phase == "Action" then
+			giveCore(c)
+		end
+	end)
+end
+
+local function endRound(winnerSide: string, reason: string)
+	if phase == "RoundEnd" or phase == "MatchEnd" then
+		return
+	end
+	local squad = squadOfSide(winnerSide)
+
+	score[squad] += 1
+	actions = {}
+	announce(string.upper(winnerSide) .. " WIN: " .. reason, Config.SIDE_COLORS[winnerSide], Config.ROUND_END_TIME)
+	-- economy
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p:GetAttribute("Squad") then
+			credit(p, p:GetAttribute("Squad") == squad and Config.WIN_CREDITS or Config.LOSS_CREDITS)
+		end
+	end
+	for _, b in ipairs(Bots.all()) do
+		credit(b, b:GetAttribute("Squad") == squad and Config.WIN_CREDITS or Config.LOSS_CREDITS)
+	end
+	updateTeamsUi()
+	setPhase("RoundEnd", Config.ROUND_END_TIME)
+end
+
+-- ---------------------------------------------------------------- plant / defuse
+local function tryAction(model: Model, kind: string)
+	if not Combat.isAlive(model) then
+		return
+	end
+	local root = model:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	if kind == "plant" then
+		if phase ~= "Action" or not model:GetAttribute("HasCore") or not MapBuilder.siteAt(map.sites, root.Position) then
+			return
+		end
+	elseif kind == "defuse" then
+		if phase ~= "Planted" or Combat.sideOf(model) ~= "Defenders" or not coreModel then
+			return
+		end
+		if (coreModel.Position - root.Position).Magnitude > 9 then
+			return
+		end
+	else
+		return
+	end
+	if not actions[model] then
+		actions[model] = { kind = kind, started = os.clock(), pos = root.Position }
+		model:SetAttribute("Action", kind)
+		model:SetAttribute("ActionEnds", workspace:GetServerTimeNow() + (kind == "plant" and Config.PLANT_TIME or Config.DEFUSE_TIME))
+	end
+end
+
+local function cancelAction(model: Model)
+	actions[model] = nil
+	model:SetAttribute("Action", nil)
+end
+
+local function completeAction(model: Model, a)
+	cancelAction(model)
+	local root = model:FindFirstChild("HumanoidRootPart")
+	if a.kind == "plant" then
+		plantedSite = MapBuilder.siteAt(map.sites, root.Position)
+		clearCoreCarrier()
+		coreModel = coreVisual(map.model, CFrame.new(root.Position.X, 0.8, root.Position.Z) * CFrame.Angles(0, 0, math.pi / 2), 1.6)
+		coreModel.Anchored = true
+		coreModel.Name = "PlantedCore"
+		credit(holderOf(model), Config.PLANT_CREDITS)
+		state:SetAttribute("PlantedSite", plantedSite)
+		announce("CORE PLANTED ON " .. plantedSite, Config.SIDE_COLORS.Attackers, 3)
+		setPhase("Planted", Config.DETONATE_TIME)
+	else
+		announce("CORE DEFUSED", Config.SIDE_COLORS.Defenders, 3)
+		endRound("Defenders", "core defused")
+	end
+end
+
+-- ---------------------------------------------------------------- spawning
+local function spawnPlayer(p: Player, idx: number)
+	local side = p:GetAttribute("Side")
+	if not side then
+		return
+	end
+	p:LoadCharacter()
+	local char = p.Character or p.CharacterAdded:Wait()
+	char:WaitForChild("HumanoidRootPart")
+	char:PivotTo(CFrame.new(MapBuilder.spawnPoint(map.spawns[side], idx))
+		* CFrame.Angles(0, side == "Attackers" and -math.pi / 2 or math.pi / 2, 0))
+	char:SetAttribute("Side", side)
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	hum.DisplayName = p.DisplayName
+	hum.Died:Connect(function()
+		if char:GetAttribute("HasCore") then
+			dropCore(char:GetPivot().Position)
+		end
+		-- dead players lose their gear
+		p:SetAttribute("Primary", nil)
+	end)
+	Combat.give(char, "Sidearm")
+	local primary = p:GetAttribute("Primary")
+	if primary then
+		Combat.give(char, primary)
+	end
+end
+
+local function spawnEveryone()
+	Bots.removeAll()
+	clearCoreCarrier()
+	if droppedCore then
+		droppedCore:Destroy()
+		droppedCore = nil
+	end
+	if coreModel then
+		coreModel:Destroy()
+		coreModel = nil
+	end
+	plantedSite = nil
+	state:SetAttribute("PlantedSite", nil)
+
+	local perSide = { Attackers = 0, Defenders = 0 }
+	for _, p in ipairs(Players:GetPlayers()) do
+		local side = p:GetAttribute("Side")
+		if side then
+			perSide[side] += 1
+			task.spawn(spawnPlayer, p, perSide[side])
+		end
+	end
+	-- bots keep their credits between rounds via a small ledger
+	RM.botCredits = RM.botCredits or {}
+	for _, side in ipairs(Config.SIDES) do
+		local squad = squadOfSide(side)
+		for i = perSide[side] + 1, Config.TEAM_SIZE do
+			local b = Bots.spawn(side, squad, MapBuilder.spawnPoint(map.spawns[side], i))
+			local key = squad .. ":" .. i
+			b:SetAttribute("Credits", RM.botCredits[key] or Config.START_CREDITS)
+			b:SetAttribute("LedgerKey", key)
+			Bots.buy(b)
+			RM.botCredits[key] = b:GetAttribute("Credits")
+			b:FindFirstChildOfClass("Humanoid").Died:Connect(function()
+				if b:GetAttribute("HasCore") then
+					dropCore(b:GetPivot().Position)
+				end
+			end)
+		end
+	end
+end
+
+local function freeze(on: boolean)
+	for _, m in ipairs(fighters()) do
+		local hum = m:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.WalkSpeed = on and 0 or 16
+			hum.JumpPower = on and 0 or 50
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- buy menu
+local function onBuy(player: Player, item: string)
+	if phase ~= "Buy" or type(item) ~= "string" then
+		return
+	end
+	local char = player.Character
+	if not char or not Combat.isAlive(char) then
+		return
+	end
+	local credits = player:GetAttribute("Credits") or 0
+	if item == "Armor" then
+		if credits >= Config.ARMOR_COST and (player:GetAttribute("Armor") or 0) < Config.ARMOR_POINTS then
+			player:SetAttribute("Credits", credits - Config.ARMOR_COST)
+			player:SetAttribute("Armor", Config.ARMOR_POINTS)
+		end
+		return
+	end
+	local w = Weapons.list[item]
+	if not w or w.slot ~= "primary" or credits < w.cost then
+		return
+	end
+	player:SetAttribute("Credits", credits - w.cost)
+	player:SetAttribute("Primary", item)
+	local tool = Combat.give(char, item)
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum:EquipTool(tool)
+	end
+end
+
+-- ---------------------------------------------------------------- main loop
+function RM.start(r, builtMap)
+	remotes = r
+	map = builtMap
+	Combat.remotes = remotes
+	Combat.canShoot = function()
+		return phase == "Action" or phase == "Planted"
+	end
+	Combat.onKill = function(killer: Model, victim: Model, weapon: string, headshot: boolean)
+		remotes.KillFeed:FireAllClients(killer.Name, victim.Name, weapon, headshot,
+			Config.SIDE_COLORS[Combat.sideOf(killer) or "Attackers"], Config.SIDE_COLORS[Combat.sideOf(victim) or "Defenders"])
+		credit(holderOf(killer), Config.KILL_CREDITS)
+		cancelAction(victim)
+	end
+
+	Bots.game = {
+		sites = map.sites,
+		phase = function()
+			return phase
+		end,
+		plantedSite = function()
+			return plantedSite
+		end,
+		corePos = function()
+			return coreModel and coreModel.Position or Vector3.zero
+		end,
+		droppedCorePos = function()
+			return droppedCore and droppedCore.Position or nil
+		end,
+		siteAt = function(pos)
+			return MapBuilder.siteAt(map.sites, pos)
+		end,
+		botAction = function(model, kind)
+			tryAction(model, kind)
+		end,
+	}
+
+	remotes.Buy.OnServerEvent:Connect(onBuy)
+	remotes.Fire.OnServerEvent:Connect(function(player, target)
+		if typeof(target) == "Vector3" and player.Character then
+			Combat.fire(player.Character, target)
+		end
+	end)
+	remotes.Reload.OnServerEvent:Connect(function(player)
+		local t = player.Character and Combat.equippedTool(player.Character)
+		if t then
+			Combat.reload(t)
+		end
+	end)
+	remotes.Action.OnServerEvent:Connect(function(player, kind, begin)
+		local c = player.Character
+		if not c then
+			return
+		end
+		if begin then
+			tryAction(c, kind)
+		else
+			cancelAction(c)
+		end
+	end)
+
+	-- plant/defuse progress + round-ending checks
+	RunService.Heartbeat:Connect(function()
+		for model, a in pairs(actions) do
+			local root = model:FindFirstChild("HumanoidRootPart")
+			if not Combat.isAlive(model) or not root or (root.Position - a.pos).Magnitude > 3 then
+				cancelAction(model)
+			elseif os.clock() - a.started >= (a.kind == "plant" and Config.PLANT_TIME or Config.DEFUSE_TIME) then
+				completeAction(model, a)
+			end
+		end
+		if phase == "Action" then
+			if aliveOn("Defenders") == 0 then
+				endRound("Attackers", "defenders eliminated")
+			elseif aliveOn("Attackers") == 0 then
+				endRound("Defenders", "attackers eliminated")
+			end
+		elseif phase == "Planted" and aliveOn("Defenders") == 0 then
+			endRound("Attackers", "defenders eliminated")
+		end
+	end)
+
+	task.spawn(function()
+		while true do
+			-- wait for at least one real player
+			setPhase("Waiting")
+			while #Players:GetPlayers() == 0 do
+				task.wait(1)
+			end
+			task.wait(2)
+			score = { 0, 0 }
+			round = 0
+			RM.botCredits = {}
+			for _, p in ipairs(Players:GetPlayers()) do
+				p:SetAttribute("Squad", nil)
+				p:SetAttribute("Primary", nil)
+				p:SetAttribute("Armor", 0)
+			end
+			announce("MATCH STARTING", Color3.new(1, 1, 1), 3)
+
+			while score[1] < Config.ROUNDS_TO_WIN and score[2] < Config.ROUNDS_TO_WIN do
+				if #Players:GetPlayers() == 0 then
+					break
+				end
+				round += 1
+				if round == Config.HALF_TIME_AFTER + 1 then
+					announce("HALF TIME: SIDES SWAP", Color3.new(1, 1, 1), 4)
+					for _, p in ipairs(Players:GetPlayers()) do
+						p:SetAttribute("Primary", nil)
+						p:SetAttribute("Armor", 0)
+						p:SetAttribute("Credits", Config.START_CREDITS)
+					end
+					RM.botCredits = {}
+				end
+				assignSquads()
+				updateTeamsUi()
+				spawnEveryone()
+				task.wait(1)
+				-- core goes to a random attacker (bots included)
+				local attackers = {}
+				for _, m in ipairs(fighters()) do
+					if Combat.sideOf(m) == "Attackers" then
+						table.insert(attackers, m)
+					end
+				end
+				if #attackers > 0 then
+					giveCore(attackers[math.random(#attackers)])
+				end
+
+				setPhase("Buy", Config.BUY_TIME)
+				freeze(true)
+				announce("ROUND " .. round .. " · BUY PHASE", Color3.new(1, 1, 1), 2.5)
+				task.wait(Config.BUY_TIME)
+				freeze(false)
+
+				setPhase("Action", Config.ROUND_TIME)
+				announce("GO!", Config.SIDE_COLORS.Attackers, 1.5)
+				while phase == "Action" or phase == "Planted" do
+					if os.clock() >= phaseEnds then
+						if phase == "Action" then
+							endRound("Defenders", "time ran out")
+						else
+							announce("THE CORE DETONATED", Config.SIDE_COLORS.Attackers, 3)
+							endRound("Attackers", "core detonated")
+						end
+					end
+					task.wait(0.1)
+				end
+				-- save bot credits for next round
+				for _, b in ipairs(Bots.all()) do
+					local key = b:GetAttribute("LedgerKey")
+					if key then
+						RM.botCredits[key] = b:GetAttribute("Credits")
+					end
+				end
+				-- survivors keep their primary weapon
+				for _, p in ipairs(Players:GetPlayers()) do
+					if not (p.Character and Combat.isAlive(p.Character)) then
+						p:SetAttribute("Primary", nil)
+						p:SetAttribute("Armor", 0)
+					end
+				end
+				task.wait(Config.ROUND_END_TIME)
+			end
+
+			local winner = score[1] >= Config.ROUNDS_TO_WIN and 1 or 2
+			setPhase("MatchEnd", Config.MATCH_END_TIME)
+			state:SetAttribute("Winner", winner)
+			announce("SQUAD " .. winner .. " WINS THE MATCH " .. score[winner] .. "–" .. score[3 - winner], Color3.fromRGB(255, 210, 90), Config.MATCH_END_TIME)
+			task.wait(Config.MATCH_END_TIME)
+			Bots.removeAll()
+		end
+	end)
+end
+
+return RM

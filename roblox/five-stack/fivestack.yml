@@ -1,0 +1,50 @@
+---
+base: luau
+name: fivestack
+globals:
+  game:
+    any: true
+  workspace:
+    any: true
+  script:
+    any: true
+  Instance:
+    any: true
+  Vector3:
+    any: true
+  Vector2:
+    any: true
+  CFrame:
+    any: true
+  Color3:
+    any: true
+  UDim2:
+    any: true
+  UDim:
+    any: true
+  Enum:
+    any: true
+  task:
+    any: true
+  typeof:
+    any: true
+  RaycastParams:
+    any: true
+  BrickColor:
+    any: true
+  Ray:
+    any: true
+  TweenInfo:
+    any: true
+  NumberSequence:
+    any: true
+  ColorSequence:
+    any: true
+  warn:
+    any: true
+  tick:
+    any: true
+  time:
+    any: true
+  elapsed:
+    any: true

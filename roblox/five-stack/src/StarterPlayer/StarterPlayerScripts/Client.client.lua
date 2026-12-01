@@ -1,0 +1,392 @@
+-- FIVE STACK client: HUD, buy menu, shooting input (mouse + touch), plant/defuse button,
+-- kill feed and bullet tracers.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Debris = game:GetService("Debris")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Weapons = require(ReplicatedStorage.Shared:WaitForChild("Weapons"))
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local state = ReplicatedStorage:WaitForChild("GameState")
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+player.CameraMaxZoomDistance = 14
+player.CameraMinZoomDistance = 0.5
+
+local ORANGE, CYAN = Config.SIDE_COLORS.Attackers, Config.SIDE_COLORS.Defenders
+local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+
+-- ---------------------------------------------------------------- UI helpers
+local gui = Instance.new("ScreenGui")
+gui.Name = "FiveStackHUD"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function label(parent, props)
+	local t = Instance.new("TextLabel")
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.GothamBlack
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.5
+	t.TextScaled = true
+	for k, v in pairs(props) do
+		t[k] = v
+	end
+	t.Parent = parent
+	return t
+end
+
+local function panel(parent, props)
+	local f = Instance.new("Frame")
+	f.BackgroundColor3 = Color3.fromRGB(8, 12, 20)
+	f.BackgroundTransparency = 0.25
+	f.BorderSizePixel = 0
+	for k, v in pairs(props) do
+		f[k] = v
+	end
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 8)
+	c.Parent = f
+	f.Parent = parent
+	return f
+end
+
+-- top: score + round timer
+local top = panel(gui, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 8), Size = UDim2.fromOffset(300, 64) })
+local myScore = label(top, { Position = UDim2.fromOffset(8, 6), Size = UDim2.fromOffset(70, 40), TextColor3 = CYAN, Text = "0" })
+local theirScore = label(top, { Position = UDim2.new(1, -78, 0, 6), Size = UDim2.fromOffset(70, 40), TextColor3 = ORANGE, Text = "0" })
+local timer = label(top, { Position = UDim2.new(0.5, -60, 0, 4), Size = UDim2.fromOffset(120, 34), Text = "0:00" })
+local phaseText = label(top, { Position = UDim2.new(0.5, -90, 0, 38), Size = UDim2.fromOffset(180, 20), Font = Enum.Font.GothamBold, Text = "WAITING" })
+local sideText = label(gui, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 76), Size = UDim2.fromOffset(300, 20), Font = Enum.Font.GothamBold, Text = "" })
+
+-- centre announcements
+local announceText = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromOffset(700, 54), Text = "", TextTransparency = 1, TextStrokeTransparency = 1 })
+
+-- bottom-left: health + armour
+local hp = panel(gui, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 12, 1, -12), Size = UDim2.fromOffset(220, 62) })
+local hpText = label(hp, { Position = UDim2.fromOffset(10, 4), Size = UDim2.fromOffset(110, 34), Text = "100" })
+local armorText = label(hp, { Position = UDim2.fromOffset(120, 10), Size = UDim2.fromOffset(90, 24), TextColor3 = CYAN, Text = "" })
+local hpBarBg = panel(hp, { Position = UDim2.fromOffset(10, 44), Size = UDim2.new(1, -20, 0, 8), BackgroundColor3 = Color3.fromRGB(40, 44, 54), BackgroundTransparency = 0 })
+local hpBar = panel(hpBarBg, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(120, 255, 160), BackgroundTransparency = 0 })
+
+-- bottom-right: weapon + ammo
+local ammoPanel = panel(gui, { AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12), Size = UDim2.fromOffset(220, 62) })
+local weaponText = label(ammoPanel, { Position = UDim2.fromOffset(10, 6), Size = UDim2.fromOffset(200, 20), Font = Enum.Font.GothamBold, Text = "" })
+local ammoText = label(ammoPanel, { Position = UDim2.fromOffset(10, 26), Size = UDim2.fromOffset(200, 32), Text = "" })
+
+-- credits
+local creditsText = label(gui, { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(200, 28), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 210, 90), Text = "" })
+
+-- crosshair
+local cross = label(gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(24, 24), Text = "+", Font = Enum.Font.GothamBold, TextStrokeTransparency = 0.2, Visible = false })
+
+-- kill feed
+local feed = Instance.new("Frame")
+feed.BackgroundTransparency = 1
+feed.AnchorPoint = Vector2.new(1, 0)
+feed.Position = UDim2.new(1, -12, 0, 12)
+feed.Size = UDim2.fromOffset(340, 200)
+feed.Parent = gui
+local feedLayout = Instance.new("UIListLayout")
+feedLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+feedLayout.Padding = UDim.new(0, 4)
+feedLayout.Parent = feed
+
+-- action (plant / defuse) button
+local actionBtn = Instance.new("TextButton")
+actionBtn.AnchorPoint = Vector2.new(0.5, 1)
+actionBtn.Position = UDim2.new(0.5, 0, 1, -24)
+actionBtn.Size = UDim2.fromOffset(220, 56)
+actionBtn.BackgroundColor3 = ORANGE
+actionBtn.Font = Enum.Font.GothamBlack
+actionBtn.TextScaled = true
+actionBtn.TextColor3 = Color3.fromRGB(10, 14, 20)
+actionBtn.Visible = false
+Instance.new("UICorner", actionBtn).CornerRadius = UDim.new(0, 10)
+actionBtn.Parent = gui
+local progressBg = panel(gui, { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -88), Size = UDim2.fromOffset(260, 10), Visible = false, BackgroundTransparency = 0 })
+local progress = panel(progressBg, { Size = UDim2.fromScale(0, 1), BackgroundColor3 = ORANGE, BackgroundTransparency = 0 })
+
+-- reload button (touch)
+local reloadBtn = Instance.new("TextButton")
+reloadBtn.AnchorPoint = Vector2.new(1, 1)
+reloadBtn.Position = UDim2.new(1, -24, 1, -170)
+reloadBtn.Size = UDim2.fromOffset(70, 70)
+reloadBtn.BackgroundColor3 = Color3.fromRGB(20, 26, 36)
+reloadBtn.TextColor3 = Color3.new(1, 1, 1)
+reloadBtn.Font = Enum.Font.GothamBlack
+reloadBtn.Text = "R"
+reloadBtn.TextScaled = true
+reloadBtn.Visible = touch
+Instance.new("UICorner", reloadBtn).CornerRadius = UDim.new(1, 0)
+reloadBtn.Parent = gui
+reloadBtn.Activated:Connect(function()
+	remotes.Reload:FireServer()
+end)
+
+-- buy menu
+local buy = panel(gui, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(250, 330), Visible = false })
+label(buy, { Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(226, 30), Text = "BUY", TextXAlignment = Enum.TextXAlignment.Left })
+local buyButtons = {}
+local items = { "Ripper", "Breaker", "Vanguard", "Longshot", "Armor" }
+for i, name in ipairs(items) do
+	local cost = name == "Armor" and Config.ARMOR_COST or Weapons.list[name].cost
+	local b = Instance.new("TextButton")
+	b.Position = UDim2.fromOffset(12, 40 + (i - 1) * 56)
+	b.Size = UDim2.fromOffset(226, 48)
+	b.BackgroundColor3 = Color3.fromRGB(24, 30, 42)
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 18
+	b.TextXAlignment = Enum.TextXAlignment.Left
+	b.Text = "   " .. string.upper(name) .. "   ¢" .. cost
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+	local stroke = Instance.new("UIStroke", b)
+	stroke.Color = name == "Armor" and CYAN or Weapons.list[name].color
+	stroke.Thickness = 1.5
+	b.Parent = buy
+	b.Activated:Connect(function()
+		remotes.Buy:FireServer(name)
+	end)
+	buyButtons[name] = { button = b, cost = cost }
+end
+
+-- ---------------------------------------------------------------- announcements, kill feed, tracers
+local announceToken = 0
+remotes.Announce.OnClientEvent:Connect(function(text, color, seconds)
+	announceToken += 1
+	local my = announceToken
+	announceText.Text = text
+	announceText.TextColor3 = color
+	announceText.TextTransparency = 0
+	announceText.TextStrokeTransparency = 0.3
+	task.delay(seconds or 3, function()
+		if my == announceToken then
+			announceText.TextTransparency = 1
+			announceText.TextStrokeTransparency = 1
+		end
+	end)
+end)
+
+remotes.KillFeed.OnClientEvent:Connect(function(killer, victim, weapon, headshot, kc, vc)
+	local row = Instance.new("TextLabel")
+	row.BackgroundColor3 = Color3.fromRGB(8, 12, 20)
+	row.BackgroundTransparency = 0.3
+	row.Size = UDim2.fromOffset(340, 26)
+	row.Font = Enum.Font.GothamBold
+	row.TextSize = 15
+	row.RichText = true
+	local function hex(c)
+		return string.format("#%02x%02x%02x", c.R * 255, c.G * 255, c.B * 255)
+	end
+	row.Text = string.format('<font color="%s">%s</font>  [%s%s]  <font color="%s">%s</font>  ', hex(kc), killer, weapon, headshot and " ◎" or "", hex(vc), victim)
+	row.TextColor3 = Color3.new(1, 1, 1)
+	row.TextXAlignment = Enum.TextXAlignment.Right
+	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
+	row.Parent = feed
+	Debris:AddItem(row, 6)
+end)
+
+remotes.Tracer.OnClientEvent:Connect(function(origin, hits, color)
+	for _, hit in ipairs(hits) do
+		local d = (hit - origin).Magnitude
+		local p = Instance.new("Part")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.Material = Enum.Material.Neon
+		p.Color = color
+		p.Size = Vector3.new(0.08, 0.08, d)
+		p.CFrame = CFrame.lookAt(origin, hit) * CFrame.new(0, 0, -d / 2)
+		p.Parent = workspace
+		Debris:AddItem(p, 0.06)
+	end
+end)
+
+-- ---------------------------------------------------------------- shooting
+local firing = false
+local function currentTool(): Tool?
+	local c = player.Character
+	return c and c:FindFirstChildOfClass("Tool")
+end
+
+local function fireLoop()
+	local tool = currentTool()
+	if not tool then
+		return
+	end
+	local w = Weapons.list[tool:GetAttribute("Weapon") or ""]
+	if not w then
+		return
+	end
+	repeat
+		remotes.Fire:FireServer(mouse.Hit.Position)
+		task.wait(1 / w.fireRate)
+	until not firing or not w.auto or currentTool() ~= tool
+end
+
+local function hookTool(tool: Instance)
+	if not tool:IsA("Tool") or tool:GetAttribute("Hooked") then
+		return
+	end
+	tool:SetAttribute("Hooked", true)
+	tool.Activated:Connect(function()
+		if firing then
+			return
+		end
+		firing = true
+		task.spawn(fireLoop)
+	end)
+	tool.Deactivated:Connect(function()
+		firing = false
+	end)
+	tool.Equipped:Connect(function()
+		mouse.Icon = "rbxasset://textures/GunCursor.png"
+	end)
+	tool.Unequipped:Connect(function()
+		firing = false
+		mouse.Icon = ""
+	end)
+end
+
+local function hookContainer(c: Instance)
+	for _, t in ipairs(c:GetChildren()) do
+		hookTool(t)
+	end
+	c.ChildAdded:Connect(hookTool)
+end
+player.CharacterAdded:Connect(function(char)
+	hookContainer(char)
+	hookContainer(player:WaitForChild("Backpack"))
+end)
+if player.Character then
+	hookContainer(player.Character)
+	hookContainer(player:WaitForChild("Backpack"))
+end
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.R then
+		remotes.Reload:FireServer()
+	end
+end)
+
+-- ---------------------------------------------------------------- plant / defuse
+local actionKind = nil
+local function siteAt(pos: Vector3)
+	local map = workspace:FindFirstChild("Foundry")
+	if not map then
+		return nil
+	end
+	for _, name in ipairs({ "A", "B" }) do
+		local pad = map:FindFirstChild("Site" .. name)
+		if pad then
+			local d = pad.CFrame:PointToObjectSpace(pos)
+			if math.abs(d.X) <= pad.Size.X / 2 and math.abs(d.Z) <= pad.Size.Z / 2 then
+				return name
+			end
+		end
+	end
+	return nil
+end
+
+local function beginAction()
+	if actionKind then
+		remotes.Action:FireServer(actionKind, true)
+	end
+end
+local function endAction()
+	if actionKind then
+		remotes.Action:FireServer(actionKind, false)
+	end
+end
+actionBtn.MouseButton1Down:Connect(beginAction)
+actionBtn.MouseButton1Up:Connect(endAction)
+actionBtn.MouseLeave:Connect(endAction)
+UserInputService.InputBegan:Connect(function(input, processed)
+	if not processed and input.KeyCode == Enum.KeyCode.E then
+		beginAction()
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.KeyCode == Enum.KeyCode.E then
+		endAction()
+	end
+end)
+
+-- ---------------------------------------------------------------- per-frame HUD
+RunService.RenderStepped:Connect(function()
+	local phase = state:GetAttribute("Phase") or "Waiting"
+	local ends = state:GetAttribute("PhaseEnds") or 0
+	local left = math.max(0, ends - workspace:GetServerTimeNow())
+	timer.Text = ends > 0 and string.format("%d:%02d", left // 60, left % 60) or "--:--"
+	phaseText.Text = ({ Waiting = "WAITING FOR PLAYERS", Buy = "BUY PHASE", Action = "ROUND " .. (state:GetAttribute("Round") or 0), Planted = "CORE PLANTED", RoundEnd = "ROUND OVER", MatchEnd = "MATCH OVER" })[phase] or phase
+	timer.TextColor3 = phase == "Planted" and ORANGE or Color3.new(1, 1, 1)
+
+	local mySquad = player:GetAttribute("Squad") or 1
+	myScore.Text = tostring(state:GetAttribute("Score" .. mySquad) or 0)
+	theirScore.Text = tostring(state:GetAttribute("Score" .. (3 - mySquad)) or 0)
+	local side = player:GetAttribute("Side")
+	sideText.Text = side and ("YOU ARE " .. string.upper(side)) or ""
+	sideText.TextColor3 = side == "Attackers" and ORANGE or CYAN
+	myScore.TextColor3 = side == "Attackers" and ORANGE or CYAN
+	theirScore.TextColor3 = side == "Attackers" and CYAN or ORANGE
+
+	local credits = player:GetAttribute("Credits") or 0
+	creditsText.Text = "¢ " .. credits
+	buy.Visible = phase == "Buy"
+	for _, b in pairs(buyButtons) do
+		b.button.TextTransparency = credits >= b.cost and 0 or 0.6
+	end
+
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hpText.Text = tostring(math.ceil(hum.Health))
+		hpBar.Size = UDim2.fromScale(math.clamp(hum.Health / hum.MaxHealth, 0, 1), 1)
+	end
+	local armor = player:GetAttribute("Armor") or 0
+	armorText.Text = armor > 0 and ("⛨ " .. math.ceil(armor)) or ""
+
+	local tool = currentTool()
+	cross.Visible = tool ~= nil
+	if tool then
+		local w = Weapons.list[tool:GetAttribute("Weapon") or ""]
+		weaponText.Text = string.upper(tool.Name)
+		ammoText.Text = tool:GetAttribute("Reloading") and "RELOADING" or ((tool:GetAttribute("Ammo") or 0) .. " / " .. (w and w.magazine or 0))
+	else
+		weaponText.Text = ""
+		ammoText.Text = ""
+	end
+
+	-- action button
+	actionKind = nil
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if root and hum and hum.Health > 0 then
+		if phase == "Action" and char:GetAttribute("HasCore") and siteAt(root.Position) then
+			actionKind = "plant"
+		elseif phase == "Planted" and side == "Defenders" then
+			local core = workspace:FindFirstChild("Foundry") and workspace.Foundry:FindFirstChild("PlantedCore")
+			if core and (core.Position - root.Position).Magnitude < 9 then
+				actionKind = "defuse"
+			end
+		end
+	end
+	actionBtn.Visible = actionKind ~= nil
+	actionBtn.Text = actionKind == "plant" and (touch and "HOLD: PLANT" or "HOLD E: PLANT") or (touch and "HOLD: DEFUSE" or "HOLD E: DEFUSE")
+	actionBtn.BackgroundColor3 = actionKind == "defuse" and CYAN or ORANGE
+	local doing = char and char:GetAttribute("Action")
+	progressBg.Visible = doing ~= nil
+	if doing then
+		local total = doing == "plant" and Config.PLANT_TIME or Config.DEFUSE_TIME
+		local remaining = (char:GetAttribute("ActionEnds") or 0) - workspace:GetServerTimeNow()
+		progress.Size = UDim2.fromScale(math.clamp(1 - remaining / total, 0, 1), 1)
+		progress.BackgroundColor3 = doing == "defuse" and CYAN or ORANGE
+	end
+end)
