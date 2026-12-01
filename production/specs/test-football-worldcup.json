@@ -1,0 +1,24 @@
+{
+  "sport": "football",
+  "kicker": "GUESS THE",
+  "title": "FOOTBALL PLAYER",
+  "subtitle": "FROM EACH WORLD CUP RECORD",
+  "dare": "I DARE YOU",
+  "accent": "#4dd8ff",
+  "rounds": [
+    { "number": "13", "unit": "GOALS", "context": "at a single World Cup · 1958", "answer": "Just Fontaine", "country": "France", "flag": "FR" },
+    { "number": "3", "unit": "GOALS IN A FINAL", "context": "a hat-trick in the 1966 World Cup final", "answer": "Geoff Hurst", "country": "England", "flag": "GB-ENG" },
+    { "number": "3", "unit": "WORLD CUP TITLES", "context": "1958 · 1962 · 1970 — the only man ever", "answer": "Pelé", "country": "Brazil", "flag": "BR" }
+  ],
+  "outro1": "HOW MANY DID YOU GET?",
+  "outro2": "COMMENT YOUR SCORE",
+  "outro3": "FOLLOW FOR DAILY QUIZZES",
+  "facts": [
+    { "fact": "Most goals scored at a single World Cup: 13, 1958", "answer": "Just Fontaine",
+      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/tables/58full.html"] },
+    { "fact": "Scored a hat-trick in the 1966 World Cup final", "answer": "Geoff Hurst",
+      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/tables/66full.html"] },
+    { "fact": "Only player to win 3 World Cups (1958, 1962, 1970)", "answer": "Pelé",
+      "sources": ["https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics", "https://www.rsssf.org/miscellaneous/wcwinners.html"] }
+  ]
+}

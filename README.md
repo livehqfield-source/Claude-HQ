@@ -71,6 +71,22 @@ times; in **test** mode the scheduler rotates them across days, snapshots views 
 after publishing and shows the best time. Rules for The Sports Game are enforced on every
 draft: top 15 sports only, max 2 videos per athlete per calendar month.
 
+### Video production (`production/`)
+
+Free, self-generated quiz Shorts: a three.js stadium scene rendered frame by frame in headless
+Chromium, piped into FFmpeg, with a soundtrack synthesized by `audio.py` (no samples, stock or
+photos). Facts in each spec must be confirmed by two sources before rendering.
+
+```bash
+cd production && npm install
+node render.mjs --spec specs/test-football-worldcup.json --out out/short.mp4 --stills out/stills
+python3 publish_draft.py --spec specs/test-football-worldcup.json --video out/short.mp4 \
+  --preview out/stills/preview.txt --channel @thesportsgame-0 --title "Guess the ..."
+```
+
+`publish_draft.py` checks the channel rules, uploads the video to YouTube as **private**, and
+adds it to the HQ Content Queue for approval. Stills (4K, text-free) are written for stock use.
+
 ### Memory Vault
 
 The Memory Vault room (behind the War Room) holds the HQ's long-term memory. The **Memory

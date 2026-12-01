@@ -8,3 +8,5 @@ backend/data/
 .env
 .venv/
 *.tsbuildinfo
+production/out/
+production/dist/

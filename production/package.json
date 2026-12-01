@@ -1,0 +1,15 @@
+{
+  "name": "live-hq-production",
+  "private": true,
+  "type": "module",
+  "description": "Free cinematic video production for Live HQ (three.js + headless Chromium + FFmpeg).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "esbuild": "^0.24.2",
+    "three": "^0.169.0"
+  }
+}
