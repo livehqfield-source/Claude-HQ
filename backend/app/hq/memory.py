@@ -134,6 +134,10 @@ def can_access(request: Request) -> bool:
     if admin.is_admin(request):
         return True
     header = request.headers.get("x-hq-password", "")
+    if not header:
+        # Production runs send the HQ password as a standard bearer token.
+        auth = request.headers.get("authorization", "")
+        header = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
     return bool(header) and admin.valid_password(header)
 
 

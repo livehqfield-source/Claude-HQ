@@ -66,3 +66,9 @@ def test_private_vault_needs_unlock(client, monkeypatch):
     client.post("/api/hq/memories", json={"content": "another secret"})
     msgs = [e["message"] for e in client.get("/api/hq/rooms/memory-vault").json()["events"]]
     assert not any("another secret" in x for x in msgs)
+
+
+def test_bearer_password_for_production_runs(client, monkeypatch):
+    monkeypatch.setenv("HQ_ADMIN_PASSWORD", "pw")
+    assert client.get("/api/hq/memories", headers={"Authorization": "Bearer pw"}).status_code == 200
+    assert client.get("/api/hq/memories", headers={"Authorization": "Bearer nope"}).status_code == 401
