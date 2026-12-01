@@ -133,8 +133,8 @@ function Showcase.build()
 	local face = CFrame.Angles(0, 0, 0)
 	local squad = {
 		{ Vector3.new(0, 3, -2), "Attackers", "M4", "Infernox", 0 },
-		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Vector", "Frostfang", 0.25 },
-		{ Vector3.new(5.5, 3, -5.5), "Defenders", "AUG Phantom", "Ironclad", -0.25 },
+		{ Vector3.new(-5.5, 3, -5.5), "Defenders", "Vortex", "Frostfang", 0.25 },
+		{ Vector3.new(5.5, 3, -5.5), "Defenders", "Phantom AR", "Ironclad", -0.25 },
 		{ Vector3.new(-10.5, 3, -9), "Defenders", "Titan .50", "Venomcoil", 0.4 },
 		{ Vector3.new(10.5, 3, -9), "Defenders", "Viper-7", "Velocity", -0.4 },
 	}

@@ -256,10 +256,10 @@ function Bots.buy(model: Model)
 			elseif brain and brain.role == "lurker" and credits >= 3300 and math.random() < 0.4 then
 				pick = "Ghost AX"
 			else
-				pick = (math.random() < 0.5) and "M4" or "AUG Phantom"
+				pick = (math.random() < 0.5) and "M4" or "Phantom AR"
 			end
 		elseif credits >= 2200 then
-			pick = (brain and brain.role == "entry") and "Vector" or "Viper-7"
+			pick = (brain and brain.role == "entry") and "Vortex" or "Viper-7"
 		end -- otherwise: eco round, save for next
 	end
 	if pick then

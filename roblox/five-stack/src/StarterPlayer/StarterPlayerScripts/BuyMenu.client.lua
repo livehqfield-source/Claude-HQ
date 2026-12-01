@@ -27,9 +27,9 @@ local HEAVY = Font.new("rbxasset://fonts/families/Oswald.json", Enum.FontWeight.
 local BOLD = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
 
 local CATEGORIES = {
-	{ title = "PISTOLS", items = { "Glock 19", "Titan 357" } },
-	{ title = "SMGS", items = { "Viper-7", "Vector" } },
-	{ title = "ASSAULT RIFLES", items = { "M4", "AUG Phantom" } },
+	{ title = "PISTOLS", items = { "G-19", "Titan 357" } },
+	{ title = "SMGS", items = { "Viper-7", "Vortex" } },
+	{ title = "ASSAULT RIFLES", items = { "M4", "Phantom AR" } },
 	{ title = "SNIPERS", items = { "Titan .50", "Ghost AX" } },
 }
 

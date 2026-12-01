@@ -28,8 +28,8 @@ export type Weapon = {
 
 local W: { [string]: Weapon } = {
 	-- pistols (sidearm slot)
-	["Glock 19"] = {
-		name = "Glock 19", slot = "sidearm", category = "Pistol", blurb = "Less damage, more accurate. Free every round.",
+	["G-19"] = {
+		name = "G-19", slot = "sidearm", category = "Pistol", blurb = "Less damage, more accurate. Free every round.",
 		cost = 0, damage = 24, headMultiplier = 3, fireRate = 5, magazine = 17, reloadTime = 1.4, range = 160, spread = 0.8, pellets = 1, auto = false,
 		color = Color3.fromRGB(180, 190, 200), bloom = 0.25, movePenalty = 1.2,
 		recoil = { up = 0.8, side = 0.12, climb = 1, sway = 0.15, recover = 24, punch = 0.6, shake = 0 }, gap = 5,
@@ -50,8 +50,8 @@ local W: { [string]: Weapon } = {
 		recoil = { up = 0.24, side = 0.15, climb = 6, sway = 0.22, recover = 16, punch = 0.2, shake = 0 }, gap = 6,
 		shape = { recv = 1.3, barrel = 0.45, mag = 0.8, stock = 0.5, optic = "dot", h = 0.46 },
 	},
-	["Vector"] = {
-		name = "Vector", slot = "primary", category = "SMG", blurb = "Fastest gun in the game, but the magazine empties fast.",
+	["Vortex"] = {
+		name = "Vortex", slot = "primary", category = "SMG", blurb = "Fastest gun in the game, but the magazine empties fast.",
 		cost = 1500, damage = 19, headMultiplier = 2.5, fireRate = 17, magazine = 25, reloadTime = 1.8, range = 100, spread = 2.2, pellets = 1, auto = true,
 		color = Color3.fromRGB(31, 224, 255), bloom = 0.11, movePenalty = 0.8,
 		recoil = { up = 0.2, side = 0.25, climb = 8, sway = 0.35, recover = 16, punch = 0.15, shake = 0 }, gap = 8,
@@ -65,8 +65,8 @@ local W: { [string]: Weapon } = {
 		recoil = { up = 0.42, side = 0.15, climb = 8, sway = 0.4, recover = 13, punch = 0.4, shake = 0.04 }, gap = 5,
 		shape = { recv = 1.9, barrel = 1.1, mag = 0.85, stock = 0.9, optic = "dot", h = 0.48 },
 	},
-	["AUG Phantom"] = {
-		name = "AUG Phantom", slot = "primary", category = "Rifle", blurb = "Hits harder and reaches further, slower to fire.",
+	["Phantom AR"] = {
+		name = "Phantom AR", slot = "primary", category = "Rifle", blurb = "Hits harder and reaches further, slower to fire.",
 		cost = 3100, damage = 38, headMultiplier = 3.5, fireRate = 8.5, magazine = 30, reloadTime = 2.6, range = 280, spread = 1.0, pellets = 1, auto = true,
 		color = Color3.fromRGB(255, 205, 70), bloom = 0.1, movePenalty = 2.8,
 		recoil = { up = 0.55, side = 0.2, climb = 7, sway = 0.5, recover = 12, punch = 0.5, shake = 0.06 }, gap = 6,
@@ -89,6 +89,6 @@ local W: { [string]: Weapon } = {
 	},
 }
 
-local ORDER = { "Glock 19", "Titan 357", "Viper-7", "Vector", "M4", "AUG Phantom", "Titan .50", "Ghost AX" }
+local ORDER = { "G-19", "Titan 357", "Viper-7", "Vortex", "M4", "Phantom AR", "Titan .50", "Ghost AX" }
 
-return { list = W, order = ORDER, DEFAULT_SIDEARM = "Glock 19" }
+return { list = W, order = ORDER, DEFAULT_SIDEARM = "G-19" }
