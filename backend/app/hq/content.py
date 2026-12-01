@@ -223,7 +223,8 @@ async def schedule_on_youtube(item: ContentItem, app) -> None:
     when = _aware(item.publish_at).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     await asyncio.to_thread(_caller(app), "PUT", f"{youtube.DATA_API}/videos?part=status", {
         "id": item.youtube_video_id,
-        "status": {"privacyStatus": "private", "publishAt": when, "selfDeclaredMadeForKids": False},
+        "status": {"privacyStatus": "private", "publishAt": when, "selfDeclaredMadeForKids": False,
+                   "embeddable": True, "publicStatsViewable": True},
     }, tok)
 
 
