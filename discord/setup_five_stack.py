@@ -85,6 +85,12 @@ FAQ = {
                     "**What does the map look like?** Foundry has 3 lanes: **A lane** (left), **B lane** (middle) and **C lane** (right).\n"
                     "**Where are the bomb sites?** Two sites: **A Bomb** site on A lane and **B Bomb** site on C lane. The middle B lane has no bomb site.\n"
                     "**How do I plant?** Carry the bomb to site A (A lane) or site B (C lane) and hold **E** (or tap PLANT on phone).\n"
+                    "**What weapons are there?** 8 guns, 2 of each type:\n"
+                    "🔫 **Pistols:** G-19 (free every round, accurate) · Titan 357 (¢500, hard-hitting revolver)\n"
+                    "💨 **SMGs:** Viper-7 (¢1100, accurate) · Vortex (¢1500, fastest fire, empties quickly)\n"
+                    "🎯 **Assault rifles:** M4 (¢2900, accurate mid range) · Phantom AR (¢3100, harder hitting, longer range)\n"
+                    "🔭 **Snipers:** Titan .50 (¢4700, one-shot kill, 2 zoom levels) · Ghost AX (¢2600, faster, headshot kills)\n"
+                    "**How do I buy?** Press **B** in the buy phase. Hover a gun to see its stats, click to buy. Snipers: hold right mouse (or tap SCOPE) to zoom.\n"
                     "**Found a bug?** Post it in #bug-reports: what happened, where, and your device."),
     "color": CYAN,
 }
