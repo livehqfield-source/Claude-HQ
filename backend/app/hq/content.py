@@ -324,6 +324,14 @@ def _aware(dt: Optional[datetime]) -> Optional[datetime]:
 
 @router.get("", dependencies=[Depends(memory.require_access)])
 def list_content(channel: str = "", status: str = "", db: Session = Depends(_db)):
+    # YouTube publishes scheduled videos itself at publishAt; show them as published once due.
+    now = utcnow()
+    due = [c for c in db.scalars(select(ContentItem).where(ContentItem.status == "scheduled"))
+           if c.publish_at is not None and _aware(c.publish_at) <= now]
+    for c in due:
+        c.status = "published"
+    if due:
+        db.commit()
     q = select(ContentItem)
     if channel:
         q = q.where(ContentItem.channel_id == _channel(db, channel).id)

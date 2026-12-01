@@ -117,3 +117,13 @@ def test_plan_and_experiment_stats(client):
 def test_upload_token_for_production(client):
     t = client.get("/api/hq/content/upload-token", params={"channel": "@thesportsgame-0"}).json()
     assert t["access_token"] == "tok" and t["channel_id"] == UC
+
+
+def test_scheduled_items_show_published_once_due(client):
+    d = draft(client).json()
+    client.post(f"/api/hq/content/{d['id']}/approve", json={})
+    from app.hq.content import ContentItem
+    with client.app.state.Session() as db:
+        db.get(ContentItem, d["id"]).publish_at = datetime.now(timezone.utc) - timedelta(minutes=1)
+        db.commit()
+    assert [c["status"] for c in client.get("/api/hq/content").json() if c["id"] == d["id"]] == ["published"]
