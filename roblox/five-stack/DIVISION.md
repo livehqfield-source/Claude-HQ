@@ -30,6 +30,9 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
   rifles M4 / Phantom AR, snipers Titan .50 (2 zoom levels) / Ghost AX.
 - First to 7 rounds, half time swap, buy phase with the full-screen buy menu, TAB tactical map,
   mouse-aim (cursor locked over the shoulder), level rewards (titles, gun glows).
+- Maps rotate per match (Foundry -> Dunehold); at legend select players vote on the map (right panel, remote
+  `VoteMap`, player attribute `MapVote`): most votes wins, a tie keeps the rotation's pick (`RM.mapVoteWinner`).
+  Note: select ends early once everyone has locked a legend, so the UI says "vote before you lock in".
 - Players joining mid-match replace a living bot. Max 10 players per server (5 per team).
 
 ## Code map (`src/`)
@@ -57,6 +60,12 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
 1. `selene src` with 0 errors.
 2. Rojo build succeeds.
 3. Run the relevant Luau tests on Roblox (write new ones for new systems, keep them in `tools/`).
+   Standing tests: `tools/test_maps.luau` (both maps: build, every bot intel point on floor and clear of walls,
+   plant spots in their site, zone/area names, spawn points clear, pathfinding routes spawn -> sites / intel
+   points, 5v5 bots get a goal + walk order, no [Bots] warnings; must print `RESULT: 0 failure(s)`),
+   `tools/test_mapvote.luau` (vote winner rules, rotation, switching maps) and `tools/test_bots.luau`
+   (diagnostic; bots show 0 movement there because physics doesn't run). Upload `./publish.sh Saved`
+   first to test new code (tests run on the latest version), then publish live.
    At minimum: the map builds without errors, bots get a plan and walk orders (WalkToPoint) toward
    their goals on every map, the buy menu items exist in `Weapons.list`, no warnings from `[Bots]`.
 4. Read through your diff once more for nil errors (the bot freeze in v29 was a `:FindFirstChild`

@@ -105,6 +105,32 @@ for i = 1, Config.TEAM_SIZE do
 	teamRows[i] = text(teamFrame, { Position = UDim2.fromOffset(0, 32 + (i - 1) * 54), Size = UDim2.fromOffset(260, 48), TextSize = 17, RichText = true, Text = "" })
 end
 
+-- map vote (right): one vote per player, the most votes picks the map; a tie keeps the rotation's pick
+local voteFrame = new("Frame", gui, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -40, 0, 170), Size = UDim2.fromOffset(260, 330), BackgroundTransparency = 1 })
+text(voteFrame, { Size = UDim2.fromOffset(260, 24), FontFace = HEAVY, TextSize = 20, Text = "MAP VOTE" })
+text(voteFrame, { Position = UDim2.fromOffset(0, 24), Size = UDim2.fromOffset(260, 18), TextSize = 13, TextColor3 = DIM, Text = "Vote before you lock in. Tie keeps the current map." })
+local voteRows = {}
+local voteOptionsKey = nil
+local function buildVoteRows(key: string)
+	for _, r in pairs(voteRows) do
+		r.button:Destroy()
+	end
+	voteRows = {}
+	local i = 0
+	for name in string.gmatch(key, "[^,]+") do
+		i += 1
+		local b = new("TextButton", voteFrame, { Position = UDim2.fromOffset(0, 52 + (i - 1) * 74), Size = UDim2.fromOffset(260, 66), BackgroundColor3 = Color3.fromRGB(16, 19, 26), BorderSizePixel = 0, AutoButtonColor = true, Text = "" })
+		local stroke = new("UIStroke", b, { Color = Color3.fromRGB(50, 55, 66), Thickness = 2 })
+		text(b, { Position = UDim2.fromOffset(12, 6), Size = UDim2.fromOffset(170, 28), FontFace = HEAVY, TextSize = 24, Text = string.upper(name) })
+		local blurb = text(b, { Position = UDim2.fromOffset(12, 36), Size = UDim2.fromOffset(236, 22), TextSize = 13, TextColor3 = DIM, Text = state:GetAttribute("MapBlurb_" .. name) or "" })
+		local count = text(b, { Position = UDim2.fromOffset(150, 8), Size = UDim2.fromOffset(98, 24), TextXAlignment = Enum.TextXAlignment.Right, FontFace = HEAVY, TextSize = 18, Text = "" })
+		b.Activated:Connect(function()
+			remotes:WaitForChild("VoteMap"):FireServer(name)
+		end)
+		voteRows[name] = { button = b, stroke = stroke, count = count, blurb = blurb }
+	end
+end
+
 local function picksFor(squad)
 	local raw = state:GetAttribute("Picks")
 	local ok, t = pcall(function()
@@ -166,6 +192,31 @@ RunService.RenderStepped:Connect(function()
 	local hoveredTaken = hovered and mine[hovered] and mine[hovered] ~= player.Name
 	lockBtn.Text = locked and ("LOCKED: " .. string.upper(locked)) or (hoveredTaken and "TAKEN" or "LOCK IN")
 	lockBtn.BackgroundColor3 = locked and Color3.fromRGB(70, 200, 120) or (hoveredTaken and Color3.fromRGB(70, 74, 84) or Config.SIDE_COLORS.Attackers)
+
+	-- map vote
+	local optKey = state:GetAttribute("MapOptions")
+	if type(optKey) == "string" and optKey ~= voteOptionsKey then
+		voteOptionsKey = optKey
+		buildVoteRows(optKey)
+	end
+	local tally = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		local v = p:GetAttribute("MapVote")
+		if type(v) == "string" and p:GetAttribute("Ready") then
+			tally[v] = (tally[v] or 0) + 1
+		end
+	end
+	local myVote = player:GetAttribute("MapVote")
+	local current = state:GetAttribute("Map")
+	for name, r in pairs(voteRows) do
+		local n = tally[name] or 0
+		r.count.Text = n == 1 and "1 VOTE" or (n .. " VOTES")
+		r.count.TextColor3 = n > 0 and Color3.fromRGB(255, 214, 90) or DIM
+		r.stroke.Color = name == myVote and Color3.fromRGB(255, 214, 90) or Color3.fromRGB(50, 55, 66)
+		r.stroke.Thickness = name == myVote and 3 or 2
+		local blurb = state:GetAttribute("MapBlurb_" .. name) or ""
+		r.blurb.Text = name == current and (blurb .. "  ·  current") or blurb
+	end
 
 	-- teammates: players first (their hover or lock), then bots for the remaining slots
 	local mates = {}

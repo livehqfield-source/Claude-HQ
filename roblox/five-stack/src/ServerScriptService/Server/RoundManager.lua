@@ -607,8 +607,28 @@ function RM.nextMapName(current: string): string
 	return order[i % #order + 1]
 end
 
-local function rotateMap()
-	local name = RM.nextMapName(map.name)
+-- map vote at legend select: the map with the most votes wins; a tie that includes the current map
+-- (the rotation's pick) keeps it, otherwise the tie goes to the earlier map in MapBuilder.order.
+-- votes: a list of map names (one per player who voted; unknown names are ignored)
+function RM.mapVoteWinner(votes: { string }, current: string): string
+	local count = {}
+	for _, v in ipairs(votes) do
+		if MapBuilder.maps[v] then
+			count[v] = (count[v] or 0) + 1
+		end
+	end
+	local best, bestN = current, count[current] or 0
+	for _, name in ipairs(MapBuilder.order) do
+		local n = count[name] or 0
+		if n > bestN then
+			best, bestN = name, n
+		end
+	end
+	return best
+end
+
+-- build a map and put anyone still standing on the middle of their spawn pad (always open ground)
+local function switchMap(name: string)
 	useMap(MapBuilder.build(name))
 	-- players still standing from the last match go to the middle of their old spawn pad (always open ground)
 	for _, p in ipairs(Players:GetPlayers()) do
@@ -618,6 +638,10 @@ local function rotateMap()
 			c:PivotTo(CFrame.new(pad.Position + Vector3.new(0, 4, 0)))
 		end
 	end
+end
+
+local function rotateMap()
+	switchMap(RM.nextMapName(map.name))
 end
 RM.rotateMap = rotateMap
 
@@ -702,6 +726,11 @@ function RM.start(r, builtMap)
 			lockLegend(player, id)
 		elseif not player:GetAttribute("Legend") then
 			player:SetAttribute("Hover", id)
+		end
+	end)
+	remotes.VoteMap.OnServerEvent:Connect(function(player, name)
+		if phase == "Select" and type(name) == "string" and MapBuilder.maps[name] and player:GetAttribute("Ready") then
+			player:SetAttribute("MapVote", name)
 		end
 	end)
 	remotes.Buy.OnServerEvent:Connect(onBuy)
@@ -811,6 +840,13 @@ function RM.start(r, builtMap)
 			Bots.newMatch()
 			assignSquads()
 			updateTeamsUi()
+			for _, p in ipairs(Players:GetPlayers()) do
+				p:SetAttribute("MapVote", nil)
+			end
+			state:SetAttribute("MapOptions", table.concat(MapBuilder.order, ","))
+			for name, def in pairs(MapBuilder.maps) do
+				state:SetAttribute("MapBlurb_" .. name, def.blurb)
+			end
 			setPhase("Select", Config.SELECT_TIME)
 			announce("MAP: " .. tostring(map.model:GetAttribute("DisplayName")) .. "  ·  SELECT YOUR LEGEND", Color3.new(1, 1, 1), 3)
 			local selectEnds = os.clock() + Config.SELECT_TIME
@@ -828,6 +864,27 @@ function RM.start(r, builtMap)
 			end
 			for _, p in ipairs(readyPlayers()) do
 				autoLock(p)
+			end
+			-- map vote result
+			local votes = {}
+			for _, p in ipairs(readyPlayers()) do
+				local v = p:GetAttribute("MapVote")
+				if type(v) == "string" then
+					table.insert(votes, v)
+				end
+			end
+			local voted = RM.mapVoteWinner(votes, map.name)
+			if voted ~= map.name then
+				local ok, err = pcall(switchMap, voted)
+				if ok then
+					announce("MAP VOTE: " .. tostring(map.model:GetAttribute("DisplayName")), Color3.fromRGB(255, 214, 90), 3)
+					task.wait(1.5)
+				else
+					warn("[RoundManager] map vote switch failed, staying on " .. tostring(map and map.name) .. ": " .. tostring(err))
+					if not (map and map.model and map.model.Parent) then
+						useMap(MapBuilder.build(MapBuilder.order[1]))
+					end
+				end
 			end
 			announce("MATCH STARTING", Color3.new(1, 1, 1), 3)
 			task.wait(2)
