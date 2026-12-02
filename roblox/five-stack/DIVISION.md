@@ -60,6 +60,10 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
   latest published or saved place version. Server scripts do NOT auto-run there and **physics does not
   run**, so tests set things up themselves (see `tools/test_bots.luau`) and check logic, not movement.
 - Map preview outside Roblox: `tools/preview` (Lune + three.js renders).
+- Bot flight recorder (`Diag.lua`): real servers save bot samples (pos, moved, WalkSpeed, WalkToPoint, state,
+  Frozen, anchored, physics owner, goal) + server warnings/errors to DataStore "FiveStackDiag". After someone plays,
+  read it with `python3 tools/run_luau.py tools/read_diag.luau 60`. It also shows the place version the server ran.
+  `tools/test_speed.luau` checks walk speeds recover after the buy phase and ability zones.
 - Player feedback: `python3 discord/read_feedback.py 24` (read-only) and the HQ chat reports.
 
 ## Testing (before every publish)

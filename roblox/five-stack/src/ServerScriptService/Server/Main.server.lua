@@ -65,4 +65,8 @@ do
 end
 require(script.Parent.Showcase).build()
 local map = require(script.Parent.MapBuilder).build()
+-- flight recorder for bot movement on real servers (see Diag.lua, read with tools/read_diag.luau)
+pcall(function()
+	require(script.Parent.Diag).start(require(script.Parent.Bots))
+end)
 require(script.Parent.RoundManager).start(r, map)
