@@ -14,7 +14,7 @@ const DAILY_CHANNELS = [{ match: 'sport', name: 'Sports Game' }];
 export const ROUTINE: { icon: string; when: string; what: string }[] = [
   { icon: '🌙', when: '19:00', what: 'Daily meeting: today\'s work + today\'s Rand (Cody reports on Discord)' },
   { icon: '📈', when: '08:21 · 13:37', what: 'Cody: morning plan + approvals check' },
-  { icon: '💬', when: '07:02 – 22:02, hourly', what: 'Cody reads your chat' },
+  { icon: '💬', when: '08:21 · 13:37 · 19:00', what: 'Cody reads your chat (instantly once the wake-up link is set up)' },
   { icon: '🎮', when: '08:33 · 17:33', what: 'FIVE STACK Discord feedback' },
   { icon: '🛠️', when: '08:48 · 12:48 · 16:48', what: 'HQ work shifts' },
   { icon: '🔎', when: '10:20 · 15:20', what: 'Research desk' },

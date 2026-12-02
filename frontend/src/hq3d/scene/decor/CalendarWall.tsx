@@ -17,7 +17,7 @@ const DAYS = 7;
 const ROUTINE: [string, string][] = [
   ['19:00', 'Daily meeting + Discord report'],
   ['08:21 · 13:37', 'Cody: plan + approvals'],
-  ['07:02 – 22:02, hourly', 'Cody reads your chat'],
+  ['08:21 · 13:37 · 19:00', 'Cody reads your chat'],
   ['08:33 · 17:33', 'FIVE STACK Discord feedback'],
   ['08:48 · 12:48 · 16:48', 'HQ work shifts'],
   ['10:20 · 15:20', 'Research desk'],
