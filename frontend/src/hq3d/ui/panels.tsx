@@ -83,6 +83,7 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
       <div className="hq-actions">
         <TeamButton />
         <ChatButton />
+        <CalendarButton />
         {walkMode ? (
           <button className="hq-btn walk on" onClick={() => useHQ.getState().setWalkMode(false)}>
             ■ Stop walking
@@ -230,6 +231,11 @@ export function RoomPanel() {
         </span>
       </div>
 
+      {room.slug === 'calendar' && (
+        <div className="hq-row">
+          <button className="hq-btn primary" onClick={() => useHQ.getState().setCalendarOpen(true)}>📅 Open the 30-day calendar</button>
+        </div>
+      )}
       {room.slug === 'youtube-studio' && <YouTubeChannels />}
       {room.slug === 'memory-vault' && <MemoryVaultSection />}
       {room.slug === 'youtube-publisher' && <PublisherSection />}
@@ -794,6 +800,15 @@ function TeamButton() {
   return (
     <button className={`hq-btn team ${open ? 'on' : ''}`} onClick={() => useHQ.getState().setTeamOpen(!open)} title="All agents">
       👥 Team
+    </button>
+  );
+}
+
+function CalendarButton() {
+  const open = useHQ((s) => s.calendarOpen);
+  return (
+    <button className={`hq-btn calendar ${open ? 'on' : ''}`} onClick={() => useHQ.getState().setCalendarOpen(!open)} title="30-day calendar of everything going on">
+      📅 Calendar
     </button>
   );
 }
