@@ -70,6 +70,34 @@ def pending(db: Session = Depends(_db)):
     return [msg_dict(m) for m in rows]
 
 
+# ---------------------------------------------------------------- wake Cody when the owner writes
+# Set CODY_FIRE_URL + CODY_FIRE_TOKEN (Render env vars) from the Cody routine's API trigger in claude.ai/code/routines.
+_last_fire = {"t": 0.0}
+
+
+def _fire_cody(text: str) -> None:
+    import json as _json
+    import os
+    import time
+    import urllib.request
+    url, token = os.environ.get("CODY_FIRE_URL", ""), os.environ.get("CODY_FIRE_TOKEN", "")
+    if not url or not token:
+        return
+    now = time.time()
+    if now - _last_fire["t"] < 180:  # several quick messages wake Cody once; he reads all pending messages
+        return
+    _last_fire["t"] = now
+    req = urllib.request.Request(url, method="POST", data=_json.dumps({"text": "The owner wrote in the HQ chat: " + text[:2000]}).encode(),
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                          "anthropic-beta": os.environ.get("CODY_FIRE_BETA", "experimental-cc-routine-2026-04-01"),
+                                          "anthropic-version": "2023-06-01"})
+    try:
+        urllib.request.urlopen(req, timeout=20).read()
+    except Exception as e:  # never break the chat because the wake-up failed
+        _last_fire["t"] = 0.0
+        print(f"[chat] could not wake Cody: {e}")
+
+
 @router.post("", status_code=201)
 async def post(body: ChatIn, request: Request, db: Session = Depends(_db)):
     # An unlocked browser is the owner; password-bearing automation is Cody.
@@ -92,6 +120,9 @@ async def post(body: ChatIn, request: Request, db: Session = Depends(_db)):
     db.commit()
     bus: Broadcaster = request.app.state.hq_bus
     await bus.broadcast({"type": "chat.ping", "author": author, "kind": m.kind})  # no content: chat is private
+    if author == "owner":
+        import asyncio
+        asyncio.get_running_loop().run_in_executor(None, _fire_cody, m.text)
     return msg_dict(m)
 
 
