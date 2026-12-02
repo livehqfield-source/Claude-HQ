@@ -77,7 +77,7 @@ def main():
     k = Kokoro(model, npz)
     out = []
     for i, line in enumerate(json.load(open(plan_path))):
-        speed = 1.08
+        speed = float(line.get("speed", 1.08))
         for _ in range(4):
             audio, sr = k.create(say_years(line["text"]), voice=voice, speed=speed, lang="en-us")
             audio = trim(np.asarray(audio, dtype=np.float32), sr)
