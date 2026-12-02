@@ -14,7 +14,7 @@ Floor plan (camera looks from the south-east, +x/+z):
                  ~~~ grand staircase down to the lower level (y=-1.8) ~~~
  z=39   [TT POSTING] [TT STUDIO]  [TT GAMES]   (open plaza between the stairs and this row)
  z=55   [RBX LAB]    [RBX STUDIO] [RBX MARKET]  (y=-3.6)
- z=71   [GMAIL OUT]  [OUTREACH MGR]             (y=-5.4)
+ z=71   [GMAIL OUT]  [OUTREACH MGR] [WEB STUDIO] (y=-5.4)
 
 Corridors run along z=-5 (top), z=15 (front), z=25 (landing), z=34 (lower level)
 and x=+-6 (sides, main level).
@@ -366,6 +366,20 @@ LAYOUT: list[dict] = [
             ("wall_screen", -2.2, -4.38, 0, 1.0, {"width": 3.6, "pattern": "inbox"}),
             ("neon_note", 2.9, -4.38, 0, 0.9, {"text": "INBOX"}),
             ("wall_screen", 4.88, 1.2, -1.5708, 1.0, {"width": 2.4, "pattern": "inbox"}),
+            ("plant", 4.4, 3.8, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "web-studio", "name": "Web Studio", "color": "#2ee59d", "accent_color": "#22d3ee",
+        "purpose": "Builds websites, WhatsApp booking/quote tools and small automations and apps for South African "
+                   "businesses (no audience needed). Portfolio at /studio/. Works with the Outreach team.",
+        "x": 11.5, "y": -5.4, "z": 71, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Web Designer", "edit", -2.6, 0.8, 0), ("Automation Builder", "desk", 0.6, 0.8, 0),
+                         ("App Builder", "desk", -2.6, 3.4, 0)],
+        "assets": [
+            ("wall_screen", -2.2, -4.38, 0, 1.0, {"width": 3.6, "pattern": "edit"}),
+            ("neon_note", 2.9, -4.38, 0, 0.9, {"text": "WEB STUDIO"}),
+            ("wall_screen", 4.88, 1.2, -1.5708, 1.0, {"width": 2.4, "pattern": "analytics"}),
             ("plant", 4.4, 3.8, 0, 1.0, {}),
         ],
     },
