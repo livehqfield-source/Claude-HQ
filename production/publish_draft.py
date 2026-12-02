@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--title", required=True)
     ap.add_argument("--hq", default="https://live-hq.onrender.com")
     ap.add_argument("--no-tiktok", action="store_true", help="don't cross-post to the linked TikTok")
+    ap.add_argument("--publish-at", default="", help="proposed post time, ISO UTC (e.g. 2026-12-07T14:00:00Z); default: next free slot")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
     base = a.hq.rstrip("/") + "/api/hq"
@@ -91,7 +92,8 @@ def main():
     item = hq("POST", base, "/content", {
         "channel": a.channel, "kind": "short", "title": a.title[:100], "description": describe(spec),
         "tags": meta["snippet"]["tags"], "sport": spec["sport"], "athletes": athletes,
-        "facts": spec.get("facts", []), "youtube_video_id": vid, "preview_jpeg": preview})
+        "facts": spec.get("facts", []), "youtube_video_id": vid, "preview_jpeg": preview,
+        **({"publish_at": a.publish_at} if a.publish_at else {})})
     print("in the Content Queue as #%s, planned %s" % (item["id"], item["publish_local"]))
     print(json.dumps({"video_id": vid, "content_id": item["id"], "publish_local": item["publish_local"]}))
 
