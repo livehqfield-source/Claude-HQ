@@ -13,7 +13,17 @@ import wave
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from audio import SR, env, lowpass_fast, highpass, saw, kick, clap, hat, whoosh, impact, riser, tick, place  # noqa: E402
+from audio import SR, env, lowpass_fast, highpass, saw, kick, clap, hat, whoosh, impact, riser, tick  # noqa: E402
+
+
+def place(buf, clip, t, gain=1.0):
+    i = int(t * SR)
+    if i < 0:
+        clip, i = clip[-i:], 0
+    if i >= len(buf) or len(clip) == 0:
+        return
+    j = min(len(buf), i + len(clip))
+    buf[i:j] += clip[: j - i] * gain
 
 rng = np.random.default_rng(5)
 NOTE = lambda m: 440.0 * 2 ** ((m - 69) / 12)  # noqa: E731
@@ -92,7 +102,7 @@ def alarm():
     for i in range(3):
         n = int(0.16 * SR); t = np.arange(n) / SR
         place(out, np.sign(np.sin(2 * np.pi * 880 * t)) * env(n, 0.002, 0.1) * 0.12, i * 0.2)
-    return out + sting() * 0.5
+    return fit(out, int(1.8 * SR)) + sting() * 0.5
 
 
 def sting():
