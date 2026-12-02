@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluegum Plumbing · Demo website</title>
+<meta name="description" content="Demo website for a fictional plumbing business: burst pipes, geysers, drains. Free quote calculator and WhatsApp booking.">
+<style>
+  :root{--blue:#0b5cad;--blue2:#0a3f78;--sun:#ffb703;--ink:#13202e;--muted:#5b6b7c;--bg:#f4f7fb;--card:#fff;--line:#dbe3ec}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  .demo{background:#13202e;color:#cfe3ff;font-size:13px;text-align:center;padding:7px 12px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;text-decoration:none}
+  .logo svg{width:34px;height:34px}
+  nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+  @media(max-width:640px){nav a:not(.cta){display:none}}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+  .btn.wa{background:#1fa855;color:#fff}.btn.sun{background:var(--sun);color:#13202e}.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+  nav .cta{background:#1fa855;color:#fff;padding:9px 14px;border-radius:10px}
+  .hero{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:64px 0 72px}
+  .hero h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:0 0 14px}
+  .hero p{font-size:19px;max-width:560px;opacity:.92;margin:0 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .badges span{background:rgba(255,255,255,.13);padding:7px 12px;border-radius:999px;font-size:14px}
+  section{padding:56px 0}h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .ic{font-size:30px}.card h3{margin:8px 0 6px}.card p{margin:0;color:var(--muted)}
+  .price{font-weight:800;color:var(--blue);margin-top:10px}
+  .calc{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:760px){.calc{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;margin:14px 0 6px}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font-size:16px;background:#fff}
+  .total{background:var(--blue2);color:#fff;border-radius:16px;padding:24px}
+  .total .big{font-size:40px;font-weight:800}.total small{opacity:.8}
+  .reviews .card p{color:var(--ink)}.stars{color:var(--sun)}
+  .area{display:flex;flex-wrap:wrap;gap:8px}.area span{background:#e6eef8;border-radius:999px;padding:6px 12px;font-size:14px}
+  footer{background:#0d1824;color:#aebdd0;padding:34px 0;font-size:14px}
+  .float{position:fixed;right:16px;bottom:16px;background:#1fa855;color:#fff;border-radius:999px;padding:14px 18px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;z-index:9}
+  dialog{border:0;border-radius:16px;max-width:420px;width:92vw;padding:22px}dialog::backdrop{background:rgba(0,0,0,.5)}
+  .bubble{background:#dcf8c6;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:15px}
+</style>
+</head>
+<body>
+<div class="demo">Demo website for a fictional business, made by Live HQ Web Studio. Names, prices and reviews are examples.</div>
+<header><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0b5cad"/><path d="M20 8c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#fff"/></svg>Bluegum Plumbing</a>
+  <nav><a href="#services">Services</a><a href="#quote">Quote</a><a href="#reviews">Reviews</a><a class="cta" href="#" data-wa="Hi Bluegum Plumbing, I need a plumber.">WhatsApp us</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Burst pipe? Geyser gone cold?<br>We're on our way.</h1>
+  <p>Licensed plumbers in the east of the city. 24/7 emergencies, fixed call-out fee, no surprises on the invoice.</p>
+  <a class="btn wa" href="#" data-wa="Hi Bluegum Plumbing, I have an EMERGENCY: ">🚨 Emergency on WhatsApp</a>
+  <a class="btn ghost" href="#quote" style="margin-left:8px">Get a price in 30 s</a>
+  <div class="badges"><span>✅ PIRB-registered (example)</span><span>⏱ Avg. arrival 45 min</span><span>🧾 COC certificates</span><span>⭐ 4.9 from 212 reviews (example)</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>What we fix</h2><p class="sub">Clear prices. The call-out fee is deducted if we do the job.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🔥</div><h3>Geysers</h3><p>Repairs, element & thermostat, full replacement, solar & heat-pump installs.</p><div class="price">from R650</div></div>
+    <div class="card"><div class="ic">💧</div><h3>Burst pipes & leaks</h3><p>Leak detection, burst pipes, dripping taps, water-meter running when everything is off.</p><div class="price">from R450</div></div>
+    <div class="card"><div class="ic">🚽</div><h3>Blocked drains</h3><p>Toilets, kitchen sinks, outside drains. High-pressure jetting.</p><div class="price">from R550</div></div>
+    <div class="card"><div class="ic">🛁</div><h3>Bathroom & kitchen</h3><p>New taps, mixers, showers and basins, renovations from plan to finish.</p><div class="price">quote on site</div></div>
+  </div>
+</div></section>
+
+<section id="quote" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>Instant price estimate</h2><p class="sub">Pick the job, get an estimate, send it to us on WhatsApp with one tap.</p>
+  <div class="calc">
+    <div>
+      <label for="job">What's the problem?</label>
+      <select id="job">
+        <option value="650">Geyser not heating (repair)</option>
+        <option value="9800">Replace 150 L geyser (supply & fit)</option>
+        <option value="450">Leaking / burst pipe</option>
+        <option value="550">Blocked drain or toilet</option>
+        <option value="380">New tap or mixer (fit only)</option>
+      </select>
+      <label for="when">When?</label>
+      <select id="when"><option value="0">Normal hours (Mon-Fri 07:00-17:00)</option><option value="450">After hours / weekend (+R450)</option></select>
+      <label for="sub">Suburb</label><input id="sub" placeholder="e.g. Lynnwood">
+    </div>
+    <div class="total">
+      <small>Estimated price, VAT incl.</small><div class="big" id="amt">R650</div>
+      <small>Call-out R350 is included in this estimate. Final price after inspection.</small><br><br>
+      <a class="btn sun" href="#" id="sendq">Send this to us on WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="reviews" class="reviews"><div class="wrap">
+  <h2>What clients say</h2><p class="sub">Example reviews for this demo.</p>
+  <div class="grid">
+    <div class="card"><div class="stars">★★★★★</div><p>"Geyser burst at 22:00, they were here by 23:00. Fair price, cleaned up after."</p><small>Example review</small></div>
+    <div class="card"><div class="stars">★★★★★</div><p>"Got a WhatsApp quote in minutes and they stuck to it."</p><small>Example review</small></div>
+    <div class="card"><div class="stars">★★★★☆</div><p>"Friendly guys, fixed the drain and showed me what caused it."</p><small>Example review</small></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Areas we cover</h2><p class="sub">East of the city, within about 25 km of our workshop.</p>
+  <div class="area"><span>Example Park</span><span>Hillside</span><span>Riverside</span><span>Bluegum Estate</span><span>Oak Valley</span><span>Station Road</span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff">Bluegum Plumbing</b> (fictional) · Open 24/7 for emergencies · Office Mon-Fri 07:00-17:00<br>
+  Demo made by Live HQ Web Studio: one-page site, WhatsApp booking button and quote calculator. Want one for your business? Ask us.
+</div></footer>
+
+<a class="float" href="#" data-wa="Hi Bluegum Plumbing, I'd like a plumber please.">💬 WhatsApp</a>
+
+<dialog id="dlg"><b>On the real site this opens WhatsApp</b> with this message ready to send:<br><br><div class="bubble" id="msg"></div><br><button class="btn wa" onclick="dlg.close()">OK</button></dialog>
+<script>
+  const dlg=document.getElementById('dlg');
+  function wa(text){document.getElementById('msg').textContent=text;dlg.showModal();}
+  document.querySelectorAll('[data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();wa(a.dataset.wa)}));
+  const job=document.getElementById('job'),when=document.getElementById('when'),amt=document.getElementById('amt'),sub=document.getElementById('sub');
+  const fmt=n=>'R'+n.toLocaleString('en-ZA').replace(/,/g,' ');
+  function calc(){amt.textContent=fmt(+job.value + +when.value)}
+  job.onchange=when.onchange=calc;calc();
+  document.getElementById('sendq').onclick=e=>{e.preventDefault();
+    wa(`Hi Bluegum Plumbing,\nJob: ${job.options[job.selectedIndex].text}\nWhen: ${when.options[when.selectedIndex].text}\nSuburb: ${sub.value||'(not given)'}\nWebsite estimate: ${amt.textContent}\nCan you come out?`)};
+</script>
+</body>
+</html>

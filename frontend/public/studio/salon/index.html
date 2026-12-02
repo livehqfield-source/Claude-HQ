@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marula & Mink Hair Studio · Demo website</title>
+<meta name="description" content="Demo website for a fictional hair salon: braids, cuts, colour, with WhatsApp booking.">
+<style>
+  :root{--plum:#5b2a4e;--rose:#e8a5b8;--cream:#fff8f3;--ink:#2a1a24;--muted:#7a6470;--line:#f0dde4;--gold:#c8963e}
+  *{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .demo{background:var(--plum);color:#fbe7ef;font:13px system-ui,sans-serif;text-align:center;padding:7px 12px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+  .logo{font-size:22px;letter-spacing:.5px}.logo b{color:var(--plum)}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .btn.p{background:var(--plum);color:#fff}.btn.wa{background:#1fa855;color:#fff}
+  .hero{padding:40px 18px 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 16px;font-weight:400}
+  .hero h1 i{color:var(--plum)}.hero p{font:18px system-ui,sans-serif;color:var(--muted);margin:0 0 24px}
+  .art{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#f7c9d6,transparent 45%),linear-gradient(160deg,var(--rose),var(--plum));position:relative;overflow:hidden}
+  .art svg{position:absolute;inset:0;width:100%;height:100%}
+  section{padding:54px 0}h2{font-weight:400;font-size:34px;margin:0 0 6px}.sub{font:16px system-ui,sans-serif;color:var(--muted);margin:0 0 24px}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 40px;font-family:system-ui,sans-serif}
+  .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:12px 0}.row b{font-weight:600}.row span{color:var(--plum);font-weight:700}
+  .book{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;font-family:system-ui,sans-serif}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;margin:12px 0 6px}select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:16px;background:var(--cream)}
+  .slots{display:flex;flex-wrap:wrap;gap:8px}.slots button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer}
+  .slots button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-family:system-ui,sans-serif}
+  .member{background:#fff;border-radius:20px;padding:20px;border:1px solid var(--line);text-align:center}
+  .av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:30px;color:#fff}
+  footer{background:var(--plum);color:#f7dbe5;padding:34px 0;font:14px system-ui,sans-serif}
+  dialog{border:0;border-radius:18px;max-width:420px;width:92vw;padding:22px;font-family:system-ui,sans-serif}dialog::backdrop{background:rgba(0,0,0,.5)}
+  .bubble{background:#dcf8c6;border-radius:12px;padding:12px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="demo">Demo website for a fictional business, made by Live HQ Web Studio. Names, prices and people are examples.</div>
+<header><div class="wrap"><div class="logo"><b>Marula</b> &amp; Mink</div><a class="btn p" href="#book">Book now</a></div></header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Hair that feels like <i>you</i>, only better.</h1>
+    <p>Braids, cuts, colour and treatments in a calm little studio. Book your slot in 30 seconds, we confirm on WhatsApp.</p>
+    <a class="btn p" href="#book">Book a slot</a> <a class="btn wa" href="#" data-wa="Hi Marula & Mink, I have a question:">WhatsApp us</a>
+  </div>
+  <div class="art"><svg viewBox="0 0 200 250"><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M100 40c-40 0-60 30-60 70 0 30 10 60 10 100M100 40c40 0 60 30 60 70 0 30-10 60-10 100"/><path d="M70 60c-10 40-6 110 2 170M130 60c10 40 6 110-2 170"/><circle cx="100" cy="105" r="34"/></g></svg></div>
+</div>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Price list</h2><p class="sub">Example prices. Hair for braids not included unless stated.</p>
+  <div class="menu">
+    <div><div class="row"><b>Knotless braids (medium)</b><span>R650</span></div><div class="row"><b>Box braids (small)</b><span>R850</span></div><div class="row"><b>Cornrows / straight-backs</b><span>R300</span></div><div class="row"><b>Kids' braids (under 12)</b><span>R350</span></div></div>
+    <div><div class="row"><b>Wash, cut & blow-dry</b><span>R380</span></div><div class="row"><b>Silk press</b><span>R450</span></div><div class="row"><b>Full colour</b><span>from R750</span></div><div class="row"><b>Treatment & steam</b><span>R250</span></div></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2>Book your slot</h2><p class="sub">Choose a service, day and time. Your request goes to us on WhatsApp and we confirm within the hour.</p>
+  <div class="book">
+    <div class="two">
+      <div><label for="svc">Service</label><select id="svc"><option>Knotless braids (medium) · R650</option><option>Box braids (small) · R850</option><option>Cornrows / straight-backs · R300</option><option>Wash, cut & blow-dry · R380</option><option>Silk press · R450</option><option>Full colour · from R750</option></select></div>
+      <div><label for="who">With</label><select id="who"><option>Anyone available</option><option>Lerato</option><option>Naledi</option><option>Ayanda</option></select></div>
+      <div><label for="day">Day</label><input id="day" type="date"></div>
+      <div><label for="nm">Your name</label><input id="nm" placeholder="Your name"></div>
+    </div>
+    <label>Time</label><div class="slots" id="slots"></div><br>
+    <a class="btn wa" href="#" id="go">Request booking on WhatsApp</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>The team</h2><p class="sub">Example stylists for this demo.</p>
+  <div class="team">
+    <div class="member"><div class="av" style="background:#8a3d6f">L</div><b>Lerato</b><br><small>Braids & protective styles</small></div>
+    <div class="member"><div class="av" style="background:#c8963e">N</div><b>Naledi</b><br><small>Colour & silk press</small></div>
+    <div class="member"><div class="av" style="background:#5b2a4e">A</div><b>Ayanda</b><br><small>Cuts & kids' styles</small></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>Marula &amp; Mink Hair Studio</b> (fictional) · Tue-Sat 08:00-18:00 · Sun by appointment<br>
+Demo by Live HQ Web Studio: website + WhatsApp booking form. Want one for your salon? Ask us.</div></footer>
+
+<dialog id="dlg"><b>On the real site this opens WhatsApp</b> with this message ready to send:<br><br><div class="bubble" id="msg"></div><br><button class="btn p" onclick="dlg.close()">OK</button></dialog>
+<script>
+  const dlg=document.getElementById('dlg');const wa=t=>{msg.textContent=t;dlg.showModal()};
+  document.querySelectorAll('[data-wa]').forEach(a=>a.onclick=e=>{e.preventDefault();wa(a.dataset.wa)});
+  const times=['08:00','09:30','11:00','12:30','14:00','15:30','17:00'];let pick='09:30';
+  const box=document.getElementById('slots');
+  times.forEach(t=>{const b=document.createElement('button');b.textContent=t;if(t===pick)b.className='on';b.onclick=()=>{pick=t;[...box.children].forEach(x=>x.className=x===b?'on':'')};box.appendChild(b)});
+  const d=new Date();d.setDate(d.getDate()+1);day.value=d.toISOString().slice(0,10);
+  go.onclick=e=>{e.preventDefault();const dd=new Date(day.value+'T00:00');
+    wa(`Hi Marula & Mink! I'd like to book:\nService: ${svc.value}\nWith: ${who.value}\nDay: ${dd.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'})}\nTime: ${pick}\nName: ${nm.value||'(name)'}`)};
+</script>
+</body>
+</html>

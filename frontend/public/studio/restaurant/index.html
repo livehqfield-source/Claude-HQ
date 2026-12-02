@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember & Salt Grill House · Demo website</title>
+<meta name="description" content="Demo website for a fictional grill house: menu, specials, WhatsApp orders and table bookings.">
+<style>
+  :root{--char:#1b1512;--ember:#e8590c;--amber:#ffb347;--paper:#f6efe6;--ink:#241b16;--muted:#8a7a6e;--line:#e5d8c9}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .demo{background:#000;color:#ffd7b5;font-size:13px;text-align:center;padding:7px 12px}
+  .hero{background:radial-gradient(circle at 70% 110%,rgba(232,89,12,.55),transparent 55%),var(--char);color:#fff;padding:26px 0 70px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+  .logo{font-weight:900;letter-spacing:2px;text-transform:uppercase}.logo span{color:var(--ember)}
+  .hero h1{font-size:clamp(36px,7vw,62px);line-height:1;margin:0 0 16px;letter-spacing:-1px}
+  .hero p{font-size:19px;opacity:.85;max-width:520px;margin:0 0 26px}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:14px 20px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+  .btn.e{background:var(--ember);color:#fff}.btn.wa{background:#1fa855;color:#fff}.btn.o{border:2px solid #fff;color:#fff}
+  .info{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:15px;opacity:.9}
+  section{padding:54px 0}h2{font-size:32px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+  .tabs button.on{background:var(--char);color:#fff;border-color:var(--char)}
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+  .item .t{flex:1}.item b{display:block}.item small{color:var(--muted)}.item .pr{font-weight:900;color:var(--ember);white-space:nowrap}
+  .add{border:0;background:var(--char);color:#fff;border-radius:8px;width:34px;height:34px;font-size:20px;cursor:pointer}
+  .special{background:var(--char);color:#fff;border-radius:20px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .special div{border-left:3px solid var(--ember);padding-left:12px}.special b{color:var(--amber)}
+  .cart{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:var(--ember);color:#fff;border-radius:999px;padding:13px 22px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer;display:none;border:0;font-size:16px;z-index:9}
+  footer{background:var(--char);color:#bfae9f;padding:34px 0;font-size:14px}
+  dialog{border:0;border-radius:16px;max-width:420px;width:92vw;padding:22px}dialog::backdrop{background:rgba(0,0,0,.55)}
+  .bubble{background:#dcf8c6;border-radius:12px;padding:12px;white-space:pre-wrap}
+  label{display:block;font-weight:700;margin:10px 0 5px}input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);font-size:16px}
+</style>
+</head>
+<body>
+<div class="demo">Demo website for a fictional business, made by Live HQ Web Studio. Names, menu and prices are examples.</div>
+<div class="hero"><div class="wrap">
+  <div class="top"><div class="logo">Ember <span>&amp;</span> Salt</div><a class="btn o" href="#book">Book a table</a></div>
+  <h1>Flame-grilled.<br>Slow-cooked.<br>Proper portions.</h1>
+  <p>Ribs, steaks, chicken and wood-fired pizza, made fresh every day. Order on WhatsApp for collection or book your table.</p>
+  <a class="btn e" href="#menu">See the menu</a> <a class="btn wa" href="#" data-wa="Hi Ember & Salt, I'd like to place an order:">Order on WhatsApp</a>
+  <div class="info"><span>🕔 Tue-Sun 11:30-22:00</span><span>🚗 Collection in 25 min</span><span>👨‍👩‍👧 Family-friendly · kids' menu</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>This week's specials</h2><p class="sub">Example specials.</p>
+  <div class="special">
+    <div><b>Tuesday</b><br>2-for-1 wood-fired pizzas · R129</div>
+    <div><b>Wednesday</b><br>Rib & wings combo + chips · R169</div>
+    <div><b>Sunday</b><br>Family platter for 4 · R499</div>
+  </div>
+</div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+  <h2>Menu</h2><p class="sub">Tap + to add to your order, then send it to us on WhatsApp.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="items" id="items"></div>
+</div></section>
+
+<section id="book" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap" style="max-width:560px">
+  <h2>Book a table</h2><p class="sub">We confirm on WhatsApp.</p>
+  <label for="bd">Day</label><input id="bd" type="date">
+  <label for="bt">Time</label><select id="bt"><option>12:00</option><option>13:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option></select>
+  <label for="bp">People</label><select id="bp"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8+</option></select>
+  <label for="bn">Name</label><input id="bn" placeholder="Your name"><br><br>
+  <a class="btn wa" href="#" id="bgo">Request table on WhatsApp</a>
+</div></section>
+
+<footer><div class="wrap"><b style="color:#fff">Ember &amp; Salt Grill House</b> (fictional) · Tue-Sun 11:30-22:00<br>
+Demo by Live HQ Web Studio: website, WhatsApp ordering and table booking. Want one for your restaurant? Ask us.</div></footer>
+
+<button class="cart" id="cart"></button>
+<dialog id="dlg"><b>On the real site this opens WhatsApp</b> with this message ready to send:<br><br><div class="bubble" id="msg"></div><br><button class="btn e" onclick="dlg.close()">OK</button></dialog>
+<script>
+  const M={"Grill":[["Pork ribs (500 g)","Sticky basting, chips or salad",189],["Rump steak 300 g","Pepper or mushroom sauce",215],["Half flame-grilled chicken","Lemon & herb or peri-peri",139],["Boerewors roll","With chakalaka",79]],
+    "Pizza":[["Margherita","Tomato, mozzarella, basil",95],["Braai-chicken & feta","Red onion, peppadews",129],["The Ember","Bacon, beef mince, chilli",139]],
+    "Sides":[["Chips","Regular",35],["Pap & chakalaka","",39],["Garden salad","",45],["Onion rings","",42]],
+    "Kids":[["Kids' burger & chips","",69],["Kids' chicken strips","",65]]};
+  const cart={};const fmt=n=>'R'+n;
+  const dlg=document.getElementById('dlg');const wa=t=>{msg.textContent=t;dlg.showModal()};
+  document.querySelectorAll('[data-wa]').forEach(a=>a.onclick=e=>{e.preventDefault();wa(a.dataset.wa)});
+  function show(cat){[...tabs.children].forEach(b=>b.className=b.textContent===cat?'on':'');items.innerHTML='';
+    M[cat].forEach(([n,d,p])=>{const el=document.createElement('div');el.className='item';
+      el.innerHTML=`<div class="t"><b></b><small></small></div><div class="pr">${fmt(p)}</div><button class="add" aria-label="Add">+</button>`;
+      el.querySelector('b').textContent=n;el.querySelector('small').textContent=d;
+      el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p,q:0};cart[n].q++;upd()};items.appendChild(el)})}
+  Object.keys(M).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b)});show('Grill');
+  function upd(){const n=Object.values(cart).reduce((a,x)=>a+x.q,0),t=Object.values(cart).reduce((a,x)=>a+x.q*x.p,0);
+    cartEl.style.display=n?'block':'none';cartEl.textContent=`🛒 ${n} item${n>1?'s':''} · ${fmt(t)} · Send order`}
+  const cartEl=document.getElementById('cart');
+  cartEl.onclick=()=>{const lines=Object.entries(cart).map(([n,x])=>`${x.q} x ${n} (${fmt(x.p*x.q)})`);const t=Object.values(cart).reduce((a,x)=>a+x.q*x.p,0);
+    wa(`Hi Ember & Salt, order for collection:\n${lines.join('\n')}\nTotal: ${fmt(t)}\nName: \nCollection time: `)};
+  const d=new Date();bd.value=d.toISOString().slice(0,10);
+  bgo.onclick=e=>{e.preventDefault();wa(`Hi Ember & Salt, I'd like to book a table:\nDay: ${bd.value}\nTime: ${bt.value}\nPeople: ${bp.value}\nName: ${bn.value||'(name)'}`)};
+</script>
+</body>
+</html>
