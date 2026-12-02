@@ -402,6 +402,18 @@ function drawFlag(g: CanvasRenderingContext2D, code: string, x: number, y: numbe
     g.fillStyle = '#aa151b'; g.fillRect(x, y, w, h); g.fillStyle = '#f1bf00'; g.fillRect(x, y + h / 4, w, h / 2);
   } else if (code === 'RS') {
     ['#c6363c', '#0c4076', '#ffffff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(x, y + (i * h) / 3, w, h / 3 + 1); });
+  } else if (code === 'ZA') {
+    g.fillStyle = '#e03c31'; g.fillRect(x, y, w, h / 2); g.fillStyle = '#001489'; g.fillRect(x, y + h / 2, w, h / 2);
+    g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(x, y - h * 0.05); g.lineTo(x + w * 0.42, y + h * 0.4); g.lineTo(x + w, y + h * 0.4); g.lineTo(x + w, y + h * 0.6); g.lineTo(x + w * 0.42, y + h * 0.6); g.lineTo(x, y + h * 1.05); g.closePath(); g.fill();
+    g.fillStyle = '#007749'; g.beginPath(); g.moveTo(x, y + h * 0.08); g.lineTo(x + w * 0.38, y + h * 0.45); g.lineTo(x + w, y + h * 0.45); g.lineTo(x + w, y + h * 0.55); g.lineTo(x + w * 0.38, y + h * 0.55); g.lineTo(x, y + h * 0.92); g.closePath(); g.fill();
+    g.fillStyle = '#ffb81c'; g.beginPath(); g.moveTo(x, y + h * 0.2); g.lineTo(x + w * 0.3, y + h / 2); g.lineTo(x, y + h * 0.8); g.closePath(); g.fill();
+    g.fillStyle = '#000000'; g.beginPath(); g.moveTo(x, y + h * 0.28); g.lineTo(x + w * 0.24, y + h / 2); g.lineTo(x, y + h * 0.72); g.closePath(); g.fill();
+  } else if (code === 'GB') {
+    g.fillStyle = '#012169'; g.fillRect(x, y, w, h);
+    g.strokeStyle = '#ffffff'; g.lineWidth = h * 0.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.stroke();
+    g.strokeStyle = '#c8102e'; g.lineWidth = h * 0.07; g.stroke();
+    g.fillStyle = '#ffffff'; g.fillRect(x + w / 2 - h * 0.17, y, h * 0.34, h); g.fillRect(x, y + h / 2 - h * 0.17, w, h * 0.34);
+    g.fillStyle = '#c8102e'; g.fillRect(x + w / 2 - h * 0.1, y, h * 0.2, h); g.fillRect(x, y + h / 2 - h * 0.1, w, h * 0.2);
   } else if (code === 'US') {
     for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#b22234'; g.fillRect(x, y + (i * h) / 13, w, h / 13 + 1); }
     g.fillStyle = '#3c3b6e'; g.fillRect(x, y, w * 0.4, h * (7 / 13));

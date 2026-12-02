@@ -1,0 +1,109 @@
+{
+ "kicker": "GUESS THE",
+ "dare": "I DARE YOU",
+ "outro1": "HOW MANY DID YOU GET?",
+ "outro2": "COMMENT YOUR SCORE",
+ "outro3": "FOLLOW FOR DAILY QUIZZES",
+ "voice": "am_fenrir",
+ "sport": "athletics",
+ "title": "ATHLETE",
+ "subtitle": "FROM EACH TRACK & FIELD WORLD RECORD",
+ "accent": "#ff9f43",
+ "say_intro": "Guess the athlete from each track and field world record. I dare you! Only one in ten get all three.",
+ "rounds": [
+  {
+   "number": "43.03",
+   "unit": "SECONDS · MEN'S 400M",
+   "context": "world record · Rio 2016 Olympic final",
+   "answer": "Wayde van Niekerk",
+   "country": "South Africa",
+   "flag": "ZA",
+   "options": [
+    "Michael Johnson",
+    "Wayde van Niekerk",
+    "Usain Bolt"
+   ],
+   "say": "Round one. The men's four hundred metres in forty-three point zero three seconds."
+  },
+  {
+   "number": "10.49",
+   "unit": "SECONDS · WOMEN'S 100M",
+   "context": "world record · Indianapolis 1988",
+   "answer": "Florence Griffith-Joyner",
+   "country": "USA",
+   "flag": "US",
+   "options": [
+    "Elaine Thompson-Herah",
+    "Shelly-Ann Fraser-Pryce",
+    "Florence Griffith-Joyner"
+   ],
+   "say": "Round two. The women's one hundred metres in ten point four nine."
+  },
+  {
+   "number": "18.29",
+   "unit": "METRES · TRIPLE JUMP",
+   "context": "men's world record · Gothenburg 1995",
+   "answer": "Jonathan Edwards",
+   "country": "Great Britain",
+   "flag": "GB",
+   "options": [
+    "Christian Taylor",
+    "Jonathan Edwards",
+    "Kenny Harrison"
+   ],
+   "say": "Final round. A triple jump of eighteen point two nine metres."
+  }
+ ],
+ "facts": [
+  {
+   "fact": "Men's 400m world record: 43.03 s, Rio 2016 Olympic final",
+   "answer": "Wayde van Niekerk",
+   "sources": [
+    "https://www.guinnessworldrecords.com/world-records/fastest-run-400-metres-(male)",
+    "https://www.espn.com/olympics/trackandfield/story/_/id/17304902/2016-rio-olympics-wayde-van-niekerk-south-africa-wins-men-400-meter-final-world-record-4303-seconds"
+   ]
+  },
+  {
+   "fact": "Women's 100m world record: 10.49 s, Indianapolis, 16 July 1988",
+   "answer": "Florence Griffith-Joyner",
+   "sources": [
+    "https://www.guinnessworldrecords.com/world-records/fastest-run-100-metres-(female)",
+    "https://olympics.com/en/news/evolution-womens-100m-world-record-flojo"
+   ]
+  },
+  {
+   "fact": "Men's triple jump world record: 18.29 m, Gothenburg World Championships, 7 Aug 1995",
+   "answer": "Jonathan Edwards",
+   "sources": [
+    "https://www.guinnessworldrecords.com/world-records/longest-triple-jump-male",
+    "https://www.teamgb.com/article/jonathan-edwards-world-record-30-years-on/72KCLz5JDSXtY0Vx1R5DC3"
+   ]
+  }
+ ],
+ "distractors_checked": [
+  {
+   "round": 1,
+   "options": [
+    "Michael Johnson",
+    "Usain Bolt"
+   ],
+   "why_wrong": "Johnson's best was 43.18 and Bolt never set a 400m record; van Niekerk ran 43.03."
+  },
+  {
+   "round": 2,
+   "options": [
+    "Elaine Thompson-Herah",
+    "Shelly-Ann Fraser-Pryce"
+   ],
+   "why_wrong": "Thompson-Herah's best is 10.54 and Fraser-Pryce's 10.60; Griffith-Joyner ran 10.49."
+  },
+  {
+   "round": 3,
+   "options": [
+    "Christian Taylor",
+    "Kenny Harrison"
+   ],
+   "why_wrong": "Taylor's best is 18.21 m and Harrison's 18.09 m; Edwards jumped 18.29 m."
+  }
+ ]
+}

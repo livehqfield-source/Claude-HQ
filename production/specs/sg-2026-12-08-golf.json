@@ -1,0 +1,109 @@
+{
+ "kicker": "GUESS THE",
+ "dare": "I DARE YOU",
+ "outro1": "HOW MANY DID YOU GET?",
+ "outro2": "COMMENT YOUR SCORE",
+ "outro3": "FOLLOW FOR DAILY QUIZZES",
+ "voice": "am_fenrir",
+ "sport": "golf",
+ "title": "GOLFER",
+ "subtitle": "FROM EACH MAJOR CHAMPIONSHIP RECORD",
+ "accent": "#7dff8a",
+ "say_intro": "Guess the golfer from each major championship record. I dare you! Only one in ten get all three.",
+ "rounds": [
+  {
+   "number": "18",
+   "unit": "MAJOR TITLES",
+   "context": "most men's majors · 1962 to 1986",
+   "answer": "Jack Nicklaus",
+   "country": "USA",
+   "flag": "US",
+   "options": [
+    "Tiger Woods",
+    "Jack Nicklaus",
+    "Walter Hagen"
+   ],
+   "say": "Round one. Eighteen major titles, the most ever."
+  },
+  {
+   "number": "15",
+   "unit": "SHOT WINNING MARGIN",
+   "context": "biggest ever in a major · 2000 U.S. Open",
+   "answer": "Tiger Woods",
+   "country": "USA",
+   "flag": "US",
+   "options": [
+    "Rory McIlroy",
+    "Phil Mickelson",
+    "Tiger Woods"
+   ],
+   "say": "Round two. Won a major by fifteen shots."
+  },
+  {
+   "number": "1961",
+   "unit": "FIRST INTERNATIONAL",
+   "context": "first non-American to win the Masters",
+   "answer": "Gary Player",
+   "country": "South Africa",
+   "flag": "ZA",
+   "options": [
+    "Seve Ballesteros",
+    "Gary Player",
+    "Ernie Els"
+   ],
+   "say": "Final round. The first non-American to win the Masters, in 1961."
+  }
+ ],
+ "facts": [
+  {
+   "fact": "Most men's major championships: 18 (1962 US Open to 1986 Masters)",
+   "answer": "Jack Nicklaus",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_men%27s_major_championships_winning_golfers",
+    "https://www.pgatour.com/article/news/stats-report/2023/05/30/eighteen-of-the-most-remarkable-jack-nicklaus-statistics"
+   ]
+  },
+  {
+   "fact": "Largest winning margin in a major: 15 strokes, 2000 U.S. Open at Pebble Beach",
+   "answer": "Tiger Woods",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2000_U.S._Open_(golf)",
+    "https://africa.espn.com/golf/story/_/id/29322610/the-10-wildest-stats-tiger-woods-historic-us-open-blowout-win"
+   ]
+  },
+  {
+   "fact": "First non-American (international) winner of the Masters, 1961",
+   "answer": "Gary Player",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1961_Masters_Tournament",
+    "https://www.history.com/this-day-in-history/april-10/gary-player-masters-champions"
+   ]
+  }
+ ],
+ "distractors_checked": [
+  {
+   "round": 1,
+   "options": [
+    "Tiger Woods",
+    "Walter Hagen"
+   ],
+   "why_wrong": "Tiger Woods has 15 majors and Walter Hagen 11; Nicklaus holds the record 18."
+  },
+  {
+   "round": 2,
+   "options": [
+    "Rory McIlroy",
+    "Phil Mickelson"
+   ],
+   "why_wrong": "McIlroy's biggest major margin is 8 strokes and Mickelson never won a major by 15; Woods won the 2000 U.S. Open by 15."
+  },
+  {
+   "round": 3,
+   "options": [
+    "Seve Ballesteros",
+    "Ernie Els"
+   ],
+   "why_wrong": "Ballesteros first won the Masters in 1980 and Els never won it; Gary Player won in 1961."
+  }
+ ]
+}
