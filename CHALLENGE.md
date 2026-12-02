@@ -34,6 +34,8 @@ the owner's past decisions stand (The Sports Game on hold until the owner's reca
 never give answers away). Be realistic: no fake numbers, no invented earnings, say clearly when something is a guess.
 
 ## The 19:00 daily meeting (every night, SA time)
+This is the only Boardroom meeting: the four daytime money meetings were folded into it (owner, 2 Dec), so it also
+covers the money-making ideas and research those meetings used to bring.
 In the Boardroom with all managers. Agenda: what every department did today (from git log, job files, the Content
 Queue, the HQ chat and reports), money in today / this week / total from the ledger, progress to R1 000 000 and the
 pace needed, what worked and what didn't, tomorrow's priorities, and anything waiting for the owner's approval.

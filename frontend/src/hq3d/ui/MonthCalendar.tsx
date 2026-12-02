@@ -15,7 +15,6 @@ export const ROUTINE: { icon: string; when: string; what: string }[] = [
   { icon: '🌙', when: '19:00', what: 'Daily meeting: today\'s work + today\'s Rand (Cody reports on Discord)' },
   { icon: '📈', when: '08:21 · 13:37', what: 'Cody: morning plan + approvals check' },
   { icon: '💬', when: '07:02 – 22:02, hourly', what: 'Cody reads your chat' },
-  { icon: '🏛️', when: '07:38 · 11:38 · 14:38 · 16:38', what: 'Boardroom money meetings' },
   { icon: '🎮', when: '08:33 · 17:33', what: 'FIVE STACK Discord feedback' },
   { icon: '🛠️', when: '08:48 · 12:48 · 16:48', what: 'HQ work shifts' },
   { icon: '🔎', when: '10:20 · 15:20', what: 'Research desk' },
