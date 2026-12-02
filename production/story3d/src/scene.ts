@@ -33,7 +33,7 @@ const g2 = out.getContext('2d')!;
 let sets: Record<string, SetInfo> = {};
 const actors: Record<string, Character> = {};
 const extras: Character[] = [];
-let hemi: THREE.HemisphereLight, sun: THREE.DirectionalLight, skyMat: THREE.ShaderMaterial;
+let hemi: THREE.HemisphereLight, sun: THREE.DirectionalLight, fill: THREE.DirectionalLight, skyMat: THREE.ShaderMaterial;
 let particles: THREE.Points, pPos: Float32Array, pCol: Float32Array;
 const NP = 500;
 const props: Record<string, THREE.Object3D> = {};
@@ -74,6 +74,7 @@ function setupScene() {
   sun.shadow.mapSize.set(1024, 1024); const sc2 = sun.shadow.camera; sc2.left = -8; sc2.right = 8; sc2.top = 8; sc2.bottom = -8; sc2.near = 0.5; sc2.far = 40;
   sun.shadow.bias = -0.0015; sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
+  fill = new THREE.DirectionalLight('#fff1e0', 0); scene.add(fill, fill.target);
   skyMat = new THREE.ShaderMaterial({
     uniforms: { top: { value: new THREE.Color() }, bottom: { value: new THREE.Color() } }, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -378,6 +379,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   cam.pos.x += noise1(t * 40, 4) * shake; cam.pos.y += noise1(t * 43, 5) * shake; cam.look.x += noise1(t * 37, 6) * shake * 0.6;
   camera.position.copy(cam.pos); camera.fov = cam.fov; camera.updateProjectionMatrix(); camera.lookAt(cam.look);
   sun.position.set(cam.look.x + 6, 12, cam.look.z + 7); sun.target.position.copy(cam.look).setY(0); sun.target.updateMatrixWorld();
+  if (S.spec.realistic) { fill.intensity = indoor ? 1.1 : 1.4; fill.position.copy(cam.pos).add(new THREE.Vector3(0.6, 1.2, 0)); fill.target.position.copy(cam.look); fill.target.updateMatrixWorld(); }
   // glow / aura / eyes / particles
   for (const c of [...Object.values(actors)]) { c.aura!.material.opacity = 0; c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = 0)); }
   const P = b.panel; const pu = P ? tb - (P.at || 0) : -1;

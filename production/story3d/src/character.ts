@@ -151,8 +151,8 @@ export class Character {
     const eyeWhite = new THREE.MeshBasicMaterial({ color: '#d9d6cf' }); const pupilM = new THREE.MeshBasicMaterial({ color: look.eyes ? look.eyes : '#15100c' });
     for (const sx of [-1, 1]) {
       const e = new THREE.Group(); e.position.set(sx * 0.085 * F, 0.04 * F, HR * 0.9); e.scale.setScalar(F * (real ? (REAL ? 0.6 : 0.8) : 1)); this.head.add(e);
-      const w = mesh(new THREE.SphereGeometry(0.055, 10, 8), eyeWhite, 0.012); w.scale.set(0.85, 1.15, 0.5); e.add(w);
-      const p = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), pupilM); p.position.set(0, -0.005, 0.03); p.scale.set(1, 1.2, 0.5); e.add(p);
+      const w = mesh(new THREE.SphereGeometry(0.055, 10, 8), eyeWhite, 0.012); w.scale.set(0.85, REAL && real ? 0.78 : 1.15, 0.5); e.add(w);
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), pupilM); p.position.set(0, -0.005, 0.03); p.scale.set(1, 1.2, 0.5); if (REAL && real) p.scale.set(1.25, 1.25, 0.5); e.add(p);
       const hl = new THREE.Mesh(new THREE.SphereGeometry(0.01, 5, 4), new THREE.MeshBasicMaterial({ color: '#cfcfcf' })); hl.position.set(0.012, 0.018, 0.045); e.add(hl);
       this.eyes.push(e); this.pupils.push(p);
       if (look.eyes) { const g = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: look.eyes, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); g.position.z = 0.04; e.add(g); this.eyeGlow.push(g); }
@@ -228,8 +228,8 @@ export class Character {
     };
     const e = E[expr] || E.neutral;
     this.brows.forEach((b, i) => { const sx = i === 0 ? -1 : 1; b.rotation.z = -sx * e.brow; b.position.y = 0.13 + e.browY; });
-    this.eyes.forEach((ey) => { ey.scale.y = Math.max(0.08, e.eye * (1 - blink)); });
-    this.pupils.forEach((pu) => { pu.scale.set(e.pupil, 1.2 * e.pupil, 0.5); pu.position.x = look[0] * 0.012; pu.position.y = -0.005 + look[1] * 0.01; });
+    this.eyes.forEach((ey) => { ey.scale.y = ey.scale.x * Math.max(0.08, e.eye * (1 - blink)); });
+    this.pupils.forEach((pu) => { const k = REAL && this.legLen > 0.95 ? 1.25 : 1; pu.scale.set(e.pupil * k, (REAL && this.legLen > 0.95 ? 1.25 : 1.2) * e.pupil, 0.5); pu.position.x = look[0] * 0.012; pu.position.y = -0.005 + look[1] * 0.01; });
     for (const [k, m] of Object.entries(this.mouths)) m.visible = k === e.mouth;
   }
 }
