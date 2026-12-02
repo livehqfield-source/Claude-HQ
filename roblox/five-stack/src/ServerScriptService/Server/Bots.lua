@@ -527,14 +527,26 @@ local function coverFrom(root: BasePart, threat: Vector3): Vector3?
 end
 
 -- ---------------------------------------------------------------- the round plan
+Bots.FAKE_TIME = 12 -- seconds attackers spend selling a fake before rotating
+Bots.nextPlan = nil -- { kind = "fake" | "rush" | "default" | "split", site = "A" | "B" } for the next round only
 local function makePlan()
 	local g = Bots.game
 	-- attackers prefer the site that has failed less often this match
 	local a, b = director.attackHistory.A, director.attackHistory.B
 	local site = (math.random() < (b + 1) / (a + b + 2)) and "A" or "B"
 	local r = math.random()
-	local kind = r < 0.25 and "rush" or (r < 0.7 and "default" or "split")
+	local kind = r < 0.2 and "rush" or (r < 0.62 and "default" or (r < 0.82 and "split" or "fake"))
+	local forced = Bots.nextPlan -- tests (and future features) can pick the next plan
+	if forced then
+		Bots.nextPlan = nil
+		site, kind = forced.site or site, forced.kind or kind
+	end
 	director.plan = { site = site, kind = kind, executeAt = nil, started = now() }
+	if kind == "fake" then
+		-- show up loud at the other site first, then rotate to the real one
+		director.plan.fakeSite = site == "A" and "B" or "A"
+		director.plan.fakeUntil = now() + Bots.FAKE_TIME
+	end
 	director.known = { Attackers = {}, Defenders = {} }
 	director.rotated = {}
 	-- defender setup: 2 A, 2 B, 1 mid (anchor/rotator roles decide who goes where); when the attackers keep
@@ -591,7 +603,7 @@ local function makePlan()
 	if g then
 		local any = attackers[1]
 		if any then
-			local word = kind == "rush" and ("Rush " .. Config.siteLabel(site) .. ", go go go!") or (kind == "split" and ("Split " .. Config.siteLabel(site) .. ": lane and courtyard.") or ("Default, then we hit " .. Config.siteLabel(site) .. "."))
+			local word = kind == "fake" and ("Fake " .. Config.siteLabel(director.plan.fakeSite) .. ", then we rotate " .. Config.siteLabel(site) .. ".") or kind == "rush" and ("Rush " .. Config.siteLabel(site) .. ", go go go!") or (kind == "split" and ("Split " .. Config.siteLabel(site) .. ": lane and courtyard.") or ("Default, then we hit " .. Config.siteLabel(site) .. "."))
 			Bots.callout(any.m, word)
 		end
 	end
@@ -777,8 +789,9 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 					local zone = INTEL.zone(r.Position)
 					local nearSite = zone and (r.Position - INTEL.site[zone]).Magnitude < 60
 					if zone and (c:GetAttribute("HasCore") or nearSite) then
-						if plan.site ~= zone then
+						if plan.site ~= zone or plan.fakeUntil then
 							plan.site = zone
+							plan.fakeUntil = nil -- a real player committing ends any fake
 							plan.executeAt = nil
 							Bots.callout(model, "Following " .. pl.DisplayName .. " to " .. Config.siteLabel(zone) .. "!")
 						end
@@ -790,6 +803,20 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 				end
 			end
 			site = plan.site
+		end
+		-- fake play: make noise at the other site's stage, then rotate
+		if plan and plan.fakeUntil and not plan.executeAt then
+			if now() < plan.fakeUntil then
+				moveTo(model, brain, INTEL.stage[plan.fakeSite].main, t)
+				if (brain.role == "entry" or model:GetAttribute("Operator") == "Infernox") and t > brain.nextAbility and arrived(model, INTEL.stage[plan.fakeSite].main, 10) then
+					brain.nextAbility = t + 10
+					Abilities.use(model, 1, INTEL.site[plan.fakeSite]) -- throw utility at the fake site to sell it
+				end
+				return
+			end
+			plan.fakeUntil = nil
+			plan.started = now() -- the real stage gets its own time
+			Bots.callout(model, "Rotate " .. Config.siteLabel(site) .. " now!")
 		end
 		if plan and not plan.executeAt then
 			local staged = 0
