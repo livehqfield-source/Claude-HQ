@@ -17,7 +17,7 @@ def test_layout_is_seeded_with_all_rooms(client):
     assert slugs == ["dna-lab", "war-room", "brain-room", "temporal-room", "dream-chamber",
                      "breeding-arena", "open-office", "vault", "calendar", "youtube-studio", "memory-vault",
                      "youtube-creation", "youtube-publisher", "animation-studio", "discord", "tiktok-studio", "tiktok-posting", "tiktok-games",
-                     "roblox-studio", "roblox-game-lab", "roblox-marketplace"]
+                     "roblox-studio", "roblox-game-lab", "roblox-marketplace", "outreach-hq", "gmail-outreach"]
     office = next(r for r in rooms if r["slug"] == "open-office")
     assert len(office["workstations"]) == 16 + 9  # desks + board table seats
     assert all(r["assets"] for r in rooms)
@@ -78,7 +78,7 @@ def test_occupied_workstation_conflict(client):
 def test_websocket_receives_snapshot_and_live_updates(client):
     with client.websocket_connect("/api/hq/ws") as ws:
         snap = ws.receive_json()
-        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 21
+        assert snap["type"] == "snapshot" and len(snap["data"]["rooms"]) == 23
         client.post("/api/hq/agents", json={"name": "Echo"})
         m1, m2 = ws.receive_json(), ws.receive_json()
         assert m1["type"] == "agent.upsert" and m1["agent"]["name"] == "Echo"

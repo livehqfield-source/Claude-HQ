@@ -333,6 +333,38 @@ export function screenTexture(pattern: string, color: string): THREE.CanvasTextu
       }
       break;
     }
+    case 'inbox': {
+      // email client: folder column, then rows of messages with envelope icons and status dots
+      g.shadowBlur = 0;
+      g.fillStyle = '#0a0f1e';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = color;
+      g.fillRect(0, 0, W, 24);
+      g.fillStyle = 'rgba(255,255,255,0.06)';
+      g.fillRect(0, 24, 92, H - 24);
+      for (let i = 0; i < 5; i++) {
+        g.fillStyle = i === 0 ? color : 'rgba(255,255,255,0.35)';
+        g.fillRect(12, 40 + i * 30, i === 0 ? 62 : 48, 9);
+      }
+      const dots = ['#3dff8f', '#ffd84d', '#25f4ee', '#ff5c7a'];
+      for (let r = 0; r < 7; r++) {
+        const y = 34 + r * 31;
+        g.fillStyle = r % 2 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.07)';
+        g.fillRect(96, y - 4, W - 100, 28);
+        // envelope
+        g.strokeStyle = '#ffffff';
+        g.lineWidth = 2;
+        g.strokeRect(106, y + 2, 22, 15);
+        g.beginPath(); g.moveTo(106, y + 2); g.lineTo(117, y + 11); g.lineTo(128, y + 2); g.stroke();
+        g.fillStyle = 'rgba(255,255,255,0.8)';
+        g.fillRect(140, y + 3, 70 + rnd() * 60, 6);
+        g.fillStyle = 'rgba(255,255,255,0.35)';
+        g.fillRect(140, y + 13, 140 + rnd() * 160, 5);
+        g.fillStyle = dots[Math.floor(rnd() * dots.length)];
+        g.beginPath(); g.arc(W - 22, y + 10, 5, 0, Math.PI * 2); g.fill();
+      }
+      break;
+    }
     case 'shorts': {
       // vertical short-form video: gradient scene, side action icons, caption lines
       g.shadowBlur = 0;

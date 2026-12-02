@@ -13,6 +13,8 @@ Floor plan (camera looks from the south-east, +x/+z):
  z=20   [YT CREATE]  [YT STUDIO]  [YT PUBLISH]  [3D ANIMATION]
                  ~~~ grand staircase down to the lower level (y=-1.8) ~~~
  z=39   [TT POSTING] [TT STUDIO]  [TT GAMES]   (open plaza between the stairs and this row)
+ z=55   [RBX LAB]    [RBX STUDIO] [RBX MARKET]  (y=-3.6)
+ z=71   [GMAIL OUT]  [OUTREACH MGR]             (y=-5.4)
 
 Corridors run along z=-5 (top), z=15 (front), z=25 (landing), z=34 (lower level)
 and x=+-6 (sides, main level).
@@ -335,6 +337,36 @@ LAYOUT: list[dict] = [
             ("block_shop", 2.6, -4.2, 0, 1.0, {}),
             ("schedule_board", -2.6, -4.38, 0, 1.0, {"width": 2.6}),
             ("lounge", 2.6, 3.4, 0, 1.0, {}),
+        ],
+    },
+    # ---- Outreach floor (one level below Roblox)
+    {
+        "slug": "outreach-hq", "name": "Outreach Manager", "color": "#f97316", "accent_color": "#facc15",
+        "purpose": "Runs all outreach: finds the businesses we can help (websites, automations, apps), "
+                   "plans campaigns and gets every message approved by the owner before anything is sent.",
+        "x": 0, "y": -5.4, "z": 71, "width": 11, "depth": 9, "door_side": "n",
+        "workstations": [("Outreach Manager Desk", "desk", -2.4, 1.4, 0), ("Lead Research", "desk", 1.0, 1.4, 0),
+                         ("Proposal Desk", "edit", -2.4, 3.6, 0)],
+        "assets": [
+            ("wall_screen", -3.0, -4.38, 0, 1.0, {"width": 3.2, "pattern": "analytics"}),
+            ("schedule_board", 2.9, -4.38, 0, 1.0, {"width": 2.8}),
+            ("neon_note", 0.0, -4.38, 0, 0.8, {"text": "OUTREACH"}),
+            ("lounge", 3.2, 3.6, 0, 1.0, {}),
+            ("plant", -4.9, -3.8, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "gmail-outreach", "name": "Gmail Outreach", "color": "#ea4335", "accent_color": "#4285f4",
+        "purpose": "Email outreach from livehqfield@gmail.com: owner-approved, POPIA-compliant messages to "
+                   "businesses (one opt-in request each, always with an opt-out), replies and follow-ups.",
+        "x": -11.5, "y": -5.4, "z": 71, "width": 10, "depth": 9, "door_side": "n",
+        "workstations": [("Email Writer", "desk", -2.6, 0.8, 0), ("Inbox Desk", "edit", 0.4, 0.8, 0),
+                         ("Follow-up Desk", "desk", -2.6, 3.4, 0)],
+        "assets": [
+            ("wall_screen", -2.2, -4.38, 0, 1.0, {"width": 3.6, "pattern": "inbox"}),
+            ("neon_note", 2.9, -4.38, 0, 0.9, {"text": "INBOX"}),
+            ("wall_screen", 4.88, 1.2, -1.5708, 1.0, {"width": 2.4, "pattern": "inbox"}),
+            ("plant", 4.4, 3.8, 0, 1.0, {}),
         ],
     },
 ]
