@@ -8,12 +8,12 @@
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |
 |----|-------|----------------|----------|----------------------------|
 | 1 | 20 Years. Zero Wins. Then We Drew the Best Team in the Country (Ep 1) | Sun 13 Dec 17:00 | 42 s ✔ owner OK | |
-| 2 | Our Coach Made Us Train in a Dry Riverbed. Nobody Knew Why (Ep 2) | Mon 14 Dec 17:00 | | |
-| 3 | Our Best Player Quit 3 Days Before the Biggest Game of Our Lives (Ep 3) | Tue 15 Dec 17:00 | | |
-| 4 | Our Bus Broke Down on the Way to the Stadium (Ep 4) | Wed 16 Dec 17:00 | | |
-| 5 | They Scored in the First 4 Minutes (Ep 5) | Thu 17 Dec 17:00 | | |
-| 6 | 3-0 Down at Halftime. Then Coach Opened His Notebook (Ep 6) | Fri 18 Dec 17:00 | | |
-| 7 | The Secret Plan Worked on the First Try (Ep 7) | Sat 19 Dec 17:00 | | |
+| 2 | Our Coach Made Us Train in a Dry Riverbed. Nobody Knew Why (Ep 2) | Mon 14 Dec 17:00 | 47 s ✔ | |
+| 3 | Our Best Player Quit 3 Days Before the Biggest Game of Our Lives (Ep 3) | Tue 15 Dec 17:00 | re-render (bus fix) | |
+| 4 | Our Bus Broke Down on the Way to the Stadium (Ep 4) | Wed 16 Dec 17:00 | re-render (tractor fix) | |
+| 5 | They Scored in the First 4 Minutes (Ep 5) | Thu 17 Dec 17:00 | 37 s ✔ | |
+| 6 | 3-0 Down at Halftime. Then Coach Opened His Notebook (Ep 6) | Fri 18 Dec 17:00 | 49 s ✔ | |
+| 7 | The Secret Plan Worked on the First Try (Ep 7) | Sat 19 Dec 17:00 | 46 s ✔ | |
 | 8 | 3-3. The Best Team in the Country Was Scared (Ep 8) | Sun 20 Dec 17:00 | | |
 | 9 | Penalty in the 89th Minute (Ep 9) | Mon 21 Dec 17:00 | | |
 | 10 | The Final Whistle After 20 Years (Ep 10) | Tue 22 Dec 17:00 | | |
@@ -88,5 +88,6 @@ Coach Hartley (bm_lewis), Commentator (am_michael). Score: emotional piano/strin
 whistles, ball thuds, net swish, crowd roar on goals.
 
 ## Log
+- 2 Dec 16:45 UTC: worker restart killed the queue at Ep 8; restarted (8, 9, 10, then 3 and 4 re-renders). Eps 1, 2, 5, 6, 7 checked OK. Uploads wait for the YouTube limit reset (08:00 UTC 3 Dec).
 - 2 Dec 12:10 UTC: renderer done; Ep 1 rendered, owner approved it; Eps 2-10 rendering; YouTube upload limit reached for today.
 - 2 Dec 11:40 UTC: owner gave the story (soccer, cinematic 3D). Brief + bible + season plan written.
