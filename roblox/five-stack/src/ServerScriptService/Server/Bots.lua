@@ -56,6 +56,8 @@ local director = {
 	humanKills = 0,
 	humanDeaths = 0,
 	attackHistory = { A = 0, B = 0 }, -- failed attacks per site (attackers avoid repeating them)
+	hitHistory = { A = 0, B = 0 }, -- where the attackers (humans or bots) actually went, fading each round
+	roundSite = nil, -- the site this round's attack went for (plant site, else where defenders saw them)
 	plan = nil,
 	known = { Attackers = {}, Defenders = {} }, -- shared enemy sightings per side: { pos, t, area }
 	lastPhase = nil,
@@ -75,6 +77,37 @@ function Bots.newMatch()
 	director.skill = 0.55
 	director.humanKills, director.humanDeaths = 0, 0
 	director.attackHistory = { A = 0, B = 0 }
+	director.hitHistory = { A = 0, B = 0 }
+	director.roundSite = nil
+end
+
+-- which site did this round's attack go for? the plant site, else the lane the defenders saw most attackers on
+function Bots.attackedSite(): string?
+	if director.roundSite then
+		return director.roundSite
+	end
+	local count = { A = 0, B = 0 }
+	for _, k in ipairs(director.known.Defenders) do
+		local z = INTEL.zone(k.pos)
+		if z then
+			count[z] += 1
+		end
+	end
+	if count.A == count.B then
+		return nil
+	end
+	return count.A > count.B and "A" or "B"
+end
+
+-- the site defenders should stack next round (nil = no clear pattern: play 2 / 1 / 2)
+function Bots.stackSite(): string?
+	local h = director.hitHistory
+	if h.A >= h.B + 1.2 then
+		return "A"
+	elseif h.B >= h.A + 1.2 then
+		return "B"
+	end
+	return nil
 end
 
 function Bots.noteKill(killer: Model, victim: Model)
@@ -113,6 +146,14 @@ function Bots.roundEnded(winnerSide: string)
 	if director.plan and winnerSide ~= "Attackers" then
 		director.attackHistory[director.plan.site] += 1
 	end
+	-- remember where the attack went (older rounds fade, so a change of habit is picked up)
+	local hit = Bots.attackedSite()
+	director.hitHistory.A *= 0.7
+	director.hitHistory.B *= 0.7
+	if hit then
+		director.hitHistory[hit] += 1
+	end
+	director.roundSite = nil
 	director.plan = nil
 end
 
@@ -496,7 +537,14 @@ local function makePlan()
 	director.plan = { site = site, kind = kind, executeAt = nil, started = now() }
 	director.known = { Attackers = {}, Defenders = {} }
 	director.rotated = {}
-	-- defender setup: 2 A, 2 B, 1 mid (anchor/rotator roles decide who goes where)
+	-- defender setup: 2 A, 2 B, 1 mid (anchor/rotator roles decide who goes where); when the attackers keep
+	-- hitting one site, 3 hold that site, 1 anchors the other and 1 watches mid
+	local stack = Bots.stackSite()
+	local cap = { A = 2, B = 2 }
+	if stack then
+		cap[stack] = 3
+		cap[stack == "A" and "B" or "A"] = 1
+	end
 	local defenders, slot = {}, { A = 0, B = 0, mid = 0 }
 	for m, br in pairs(brains) do
 		if Combat.sideOf(m) == "Defenders" then
@@ -508,7 +556,7 @@ local function makePlan()
 	end)
 	for i, d in ipairs(defenders) do
 		local area = (d.b.role == "rotator" and slot.mid == 0) and "mid" or (i % 2 == 0 and "B" or "A")
-		if area ~= "mid" and slot[area] >= 2 then
+		if area ~= "mid" and slot[area] >= cap[area] then
 			area = area == "A" and "B" or "A"
 		end
 		slot[area] += 1
@@ -536,6 +584,9 @@ local function makePlan()
 			route = "mid"
 		end
 		at.b.route = route
+	end
+	if g and stack and defenders[1] then
+		Bots.callout(defenders[1].m, "They keep hitting " .. Config.siteLabel(stack) .. ". Three of us hold " .. Config.siteLabel(stack) .. ".")
 	end
 	if g then
 		local any = attackers[1]
@@ -653,6 +704,9 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 	local side = Combat.sideOf(model)
 	local plan = director.plan
 	local planted = g.plantedSite()
+	if planted then
+		director.roundSite = planted
+	end
 	local left = timeLeft()
 
 	-- turn toward a recent gunshot we heard

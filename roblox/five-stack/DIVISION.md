@@ -42,6 +42,9 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
 - `StarterPlayer/StarterPlayerScripts/` : `Client` (HUD, shooting), `BuyMenu`, `TacticalMap`, `Scope`,
   `MouseAim`, `Effects` (tracers, recoil, crosshair), `Objectives`, `Menu`, `LegendSelect`.
 - `ReplicatedStorage/Shared/` : `Config`, `Weapons`, `Operators`, `UIKit` (drawn X close button).
+- Bots remember where each round's attack went (`Bots.attackedSite`: plant site, else the lane defenders saw
+  attackers in; `hitHistory` fades x0.7 per round). When one site leads by 1.2 (`Bots.stackSite`), defenders play
+  3 on it / 1 on the other / 1 mid and call it out.
 - Bots use hard-coded map knowledge (`INTEL` in `Bots.lua`). A second map needs its own INTEL table.
 - Every screen you can close must have the drawn X (`UIKit.closeButton`). Never use symbol glyphs
   like ✕ ⛨ ▲ in TextLabels: Roblox fonts show them as empty squares. Emoji are fine.
@@ -63,7 +66,8 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
    Standing tests: `tools/test_maps.luau` (both maps: build, every bot intel point on floor and clear of walls,
    plant spots in their site, zone/area names, spawn points clear, pathfinding routes spawn -> sites / intel
    points, 5v5 bots get a goal + walk order, no [Bots] warnings; must print `RESULT: 0 failure(s)`),
-   `tools/test_mapvote.luau` (vote winner rules, rotation, switching maps) and `tools/test_bots.luau`
+   `tools/test_mapvote.luau` (vote winner rules, rotation, switching maps), `tools/test_defenders.luau`
+   (adaptive defender setup on both maps) and `tools/test_bots.luau`
    (diagnostic; bots show 0 movement there because physics doesn't run). Upload `./publish.sh Saved`
    first to test new code (tests run on the latest version), then publish live.
    At minimum: the map builds without errors, bots get a plan and walk orders (WalkToPoint) toward
