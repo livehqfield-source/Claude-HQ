@@ -33,8 +33,20 @@ def hq(method, base, path, body=None):
         sys.exit(f"HQ {method} {path} -> {e.code}: {e.read().decode()[:300]}")
 
 
+UNDERDOGS_TAGS = ["the underdogs", "story me bro", "soccer story", "football story", "animated story", "3d animation",
+                  "underdog story", "school soccer", "comeback", "south africa", "shorts", "sports drama", "episode"]
+
+
 def describe(spec):
     n = spec["ep"]
+    if spec.get("series"):
+        last = n >= 10
+        lines = [spec.get("description", ""), "",
+                 "Season 2 coming soon. Follow so you don't miss it!" if last else f"Episode {n + 1} tomorrow at 17:00. Follow for the next episode!",
+                 "", f"{spec['series'].title()} is an original Story Me Bro series. Story, characters and 3D animation are original; "
+                 "names, schools and events are fictional.", "",
+                 f"#Shorts #TheUnderdogs #SoccerStory #Football #Episode{n}"]
+        return "\n".join(lines)[:4900]
     lines = [spec.get("description") or f"Milo Banda woke up able to see everyone's stats. His were the lowest in the city: Level 1. "
              f"Episode {n} of Level 1 Human, an original animated series.", ""]
     lines.append("Next episode tomorrow. Follow to level up with him!" if n < 10 else "Season 2 coming soon. Follow so you don't miss it!")
@@ -54,6 +66,9 @@ def main():
     ap.add_argument("--hq", default="https://live-hq.onrender.com")
     a = ap.parse_args()
     spec = json.load(open(a.ep))
+    sj = os.path.join(os.path.dirname(os.path.abspath(a.ep)), "series.json")
+    if os.path.exists(sj):
+        spec = {**json.load(open(sj)), **spec}
     base = a.hq.rstrip("/") + "/api/hq"
     title = spec["title"][:100]
 
@@ -64,9 +79,9 @@ def main():
             return
 
     tok = hq("GET", base, "/content/upload-token?" + urllib.parse.urlencode({"channel": a.channel}))["access_token"]
-    tags = SERIES_TAGS + [f"episode {spec['ep']}"]
+    tags = (UNDERDOGS_TAGS if spec.get("series") else SERIES_TAGS) + [f"episode {spec['ep']}"]
     meta = {
-        "snippet": {"title": title, "description": describe(spec), "categoryId": "1", "tags": tags},
+        "snippet": {"title": title, "description": describe(spec), "categoryId": "1", "tags": tags},  # 1 = Film & Animation
         "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
     }
     size = os.path.getsize(a.video)

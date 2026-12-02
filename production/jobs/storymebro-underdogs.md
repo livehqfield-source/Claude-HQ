@@ -7,7 +7,7 @@
 
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |
 |----|-------|----------------|----------|----------------------------|
-| 1 | 20 Years. Zero Wins. Then We Drew the Best Team in the Country (Ep 1) | Sun 13 Dec 17:00 | | |
+| 1 | 20 Years. Zero Wins. Then We Drew the Best Team in the Country (Ep 1) | Sun 13 Dec 17:00 | 42 s ✔ owner OK | |
 | 2 | Our Coach Made Us Train in a Dry Riverbed. Nobody Knew Why (Ep 2) | Mon 14 Dec 17:00 | | |
 | 3 | Our Best Player Quit 3 Days Before the Biggest Game of Our Lives (Ep 3) | Tue 15 Dec 17:00 | | |
 | 4 | Our Bus Broke Down on the Way to the Stadium (Ep 4) | Wed 16 Dec 17:00 | | |
@@ -18,8 +18,14 @@
 | 9 | Penalty in the 89th Minute (Ep 9) | Mon 21 Dec 17:00 | | |
 | 10 | The Final Whistle After 20 Years (Ep 10) | Tue 22 Dec 17:00 | | |
 
+## Owner decisions
+- 2 Dec 12:10 UTC, owner watched Ep 1 and said "Perfect schedule it": after uploading Ep 1, approve that one item
+  (POST /api/hq/content/{id}/approve). Eps 2-10 stay private drafts for the owner to approve, unless the owner asks in chat.
+
 ## Next step
-Write the 10 episode scripts, then build the match renderer and test it on Ep 1 and Ep 7 (most action).
+YouTube daily upload limit was hit on 2 Dec (Level 1 Human used it). After 08:00 UTC 3 Dec upload in order (Ep 1 first, then approve Ep 1 only):
+`cd production && python3 story3d/publish_story.py --ep story3d/underdogs/epNN.json --video out/underdogs/epNN/epNN.mp4 --preview out/underdogs/epNN/preview.txt --when 2026-12-DDT15:00:00Z`
+(dates in the table). If `UPLOAD_LIMIT`, stop and retry next wake-up. If media is gone (new container), re-render first: `story3d/render_all.sh -d underdogs N`.
 
 ---
 
@@ -82,4 +88,5 @@ Coach Hartley (bm_lewis), Commentator (am_michael). Score: emotional piano/strin
 whistles, ball thuds, net swish, crowd roar on goals.
 
 ## Log
+- 2 Dec 12:10 UTC: renderer done; Ep 1 rendered, owner approved it; Eps 2-10 rendering; YouTube upload limit reached for today.
 - 2 Dec 11:40 UTC: owner gave the story (soccer, cinematic 3D). Brief + bible + season plan written.
