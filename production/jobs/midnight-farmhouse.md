@@ -5,7 +5,7 @@
   scripts were lost, the story below was recovered from the drafts' titles, descriptions and YouTube auto-captions).
 - Parts 11-15: scripts done, renderer done (`production/horror/`), all five RENDERED (47-60 s) to
   `production/out/fh/part-NN.mp4` (+ stills/preview in `out/fh/sNN/`). Not committed (85-110 MB each).
-- Upload of Part 11 refused on 2 Dec at ~05:45 and again at ~06:40 UTC: YouTube `uploadLimitExceeded` (daily upload cap; yesterday's 10 uploads were at ~01:15-01:35 UTC 2 Dec). Nothing uploaded yet.
+- Upload of Part 11 refused on 2 Dec at ~05:45 again at ~06:40 and ~10:40 UTC: YouTube `uploadLimitExceeded` (daily upload cap; yesterday's 10 uploads were at ~01:15-01:35 UTC 2 Dec). Nothing uploaded yet.
 - **Next step**: check the Content Queue (no Part 11-15 titles yet), then upload in order, stopping on uploadLimitExceeded:
   `python3 horror/publish_story.py --part horror/parts/part-11.json --video out/fh/part-11.mp4 --preview out/fh/s11/preview.txt --publish-at 2026-12-13T18:00:00+00:00`
   (12 → 2026-12-14T18:00Z, 13 → 15th, 14 → 16th, 15 → 17th). After the first upload, check the queue item's publish_local
