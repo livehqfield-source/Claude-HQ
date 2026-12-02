@@ -8,7 +8,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { CARD_IN, COUNT_FROM, COUNT_SECS, INTRO, REVEAL, ROUND, ROUND_OUT, buildTimeline } from './timeline.mjs';
+import { CARD_IN, COUNT_FROM, COUNT_SECS, ENGAGE, INTRO, REVEAL, ROUND_OUT, buildTimeline, phaseAt } from './timeline.mjs';
 
 export interface Round {
   number: string; // the record value, e.g. "13"
@@ -31,6 +31,8 @@ export interface Spec {
   outro2: string;
   outro3: string;
   accent: string; // main accent colour
+  challenge?: string; // intro line, default "ONLY 1 IN 10 GET ALL 3"
+  engage_text?: string; // like break, default "LEAVE A LIKE"
 }
 
 const W = 1080, H = 1920;
@@ -314,9 +316,16 @@ class Stadium {
       cam.position.set(Math.sin(a) * rad, y, Math.cos(a) * rad);
       target.set(0, lerp(0, 5.2, k), 0);
       shake = Math.max(0, 1 - Math.abs(t - DARE_AT) * 4) * 0.6;
+    } else if (phaseAt(tl, t).kind === 'engage') {
+      // like break: slow push-in on the glowing ball
+      const lt = phaseAt(tl, t).lt;
+      const a = 1.6 + lt * 0.12; const rad = lerp(20, 13, easeInOut(lt / ENGAGE));
+      cam.position.set(Math.sin(a) * rad, 4.6, Math.cos(a) * rad);
+      target.set(0, 3.6, 0);
+      this.ball.rotation.y = t * 2.5; this.ball.position.y = 2.6 + Math.sin(t * 3) * 0.35; this.ball.scale.setScalar(1 + Math.sin(t * 6) * 0.04);
+      this.confetti.visible = false;
     } else if (t < tl.outroStart) {
-      const i = Math.min(spec.rounds.length - 1, Math.floor((t - INTRO) / ROUND));
-      const lt = t - (INTRO + i * ROUND);
+      const ph = phaseAt(tl, t); const i = ph.i ?? 0; const lt = ph.lt;
       const base = -0.15 + i * 1.1;
       const a = base + lt * 0.06;
       const punch = lt > REVEAL ? easeOut((lt - REVEAL) / 0.35) * (1 - easeOut((lt - REVEAL - 1.6) / 1.2)) : 0;
@@ -463,13 +472,22 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
       g.font = '112px Anton'; g.fillStyle = '#ffffff'; g.fillText(spec.dare, 0, 20); g.restore();
       const fl = clamp(1 - (t - DARE_AT) / 0.25); if (fl > 0) { g.globalAlpha = fl * 0.6; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
     }
+    // challenge line after the stamp
+    const ch = easeBack((t - 3.2) / 0.4);
+    if (ch > 0) {
+      g.save(); g.translate(W / 2, 1290); g.scale(lerp(0.6, 1, ch), lerp(0.6, 1, ch)); g.globalAlpha = clamp(ch * 1.5);
+      g.fillStyle = 'rgba(8,14,30,0.75)'; g.strokeStyle = spec.accent; g.lineWidth = 4; g.beginPath(); g.roundRect(-400, -62, 800, 104, 52); g.fill(); g.stroke();
+      g.font = '700 54px Oswald'; g.fillStyle = '#ffffff'; g.fillText(spec.challenge || 'ONLY 1 IN 10 GET ALL 3', 0, 10); g.restore();
+    }
     g.globalAlpha = 1;
     return;
   }
 
+  const phase = phaseAt(tl, t);
+  if (phase.kind === 'engage') { engageOverlay(g, phase.lt, spec); return; }
   if (t < tl.outroStart) {
-    const i = Math.min(spec.rounds.length - 1, Math.floor((t - INTRO) / ROUND));
-    const lt = t - (INTRO + i * ROUND);
+    const i = phase.i ?? 0;
+    const lt = phase.lt;
     const rd = spec.rounds[i];
     const out = easeInOut((lt - ROUND_OUT) / 0.4);
     // header
@@ -480,7 +498,7 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
     g.save(); g.translate(W / 2 + (1 - bIn) * -700, 250); g.globalAlpha = 1 - out;
     g.fillStyle = spec.accent; g.shadowColor = spec.accent; g.shadowBlur = 30;
     g.beginPath(); g.roundRect(-190, -52, 380, 84, 42); g.fill(); g.shadowBlur = 0;
-    g.font = '58px Anton'; g.fillStyle = '#06101f'; g.fillText(`ROUND ${i + 1}/${spec.rounds.length}`, 0, 12); g.restore();
+    g.font = '58px Anton'; g.fillStyle = '#06101f'; g.fillText(i === spec.rounds.length - 1 && spec.rounds.length > 1 ? 'FINAL ROUND' : `ROUND ${i + 1}/${spec.rounds.length}`, 0, 12); g.restore();
 
     // record card (kept in YouTube's safe zone: top ~200px and bottom ~420px are covered by its UI)
     const cIn = easeBack((lt - CARD_IN) / 0.5);
@@ -564,18 +582,64 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
     return;
   }
 
-  // outro
+  // outro: score ranks, comment your score, follow
   const ot = t - tl.outroStart;
-  const a = easeBack(ot / 0.45), b = easeOut((ot - 0.5) / 0.5), c = easeBack((ot - 0.9) / 0.5);
+  const a = easeBack(ot / 0.45);
   g.globalAlpha = clamp(a * 1.4); g.font = '700 64px Oswald'; g.fillStyle = '#ffffff'; g.shadowColor = '#4dd8ff'; g.shadowBlur = 20;
-  g.fillText(spec.outro1, W / 2, 700); g.shadowBlur = 0;
-  g.save(); g.translate(W / 2, 880); g.scale(0.7 + b * 0.3, 0.7 + b * 0.3); g.globalAlpha = b;
-  goldText(g, spec.outro2, 0, 0, fitFont(g, spec.outro2, 'Anton', 150, 980)); g.restore();
-  g.save(); g.translate(W / 2, 1100); g.scale(lerp(0.6, 1, c), lerp(0.6, 1, c)); g.globalAlpha = clamp(c * 1.5);
-  g.fillStyle = spec.accent; g.shadowColor = spec.accent; g.shadowBlur = 40; g.beginPath(); g.roundRect(-330, -70, 660, 110, 55); g.fill(); g.shadowBlur = 0;
+  g.fillText(spec.outro1, W / 2, 330); g.shadowBlur = 0;
+  const ranks: [string, string, string][] = [['3/3', 'LEGEND', '#ffd84d'], ['2/3', 'REAL FAN', '#4dd8ff'], ['1/3', 'ROOKIE', '#b6c2d9'], ['0/3', 'REMATCH TOMORROW', '#ff6b81']];
+  ranks.forEach(([sc, name, col], j) => {
+    const k = easeBack((ot - 0.5 - j * 0.35) / 0.4); if (k <= 0) return;
+    const y = 470 + j * 112;
+    g.save(); g.translate(W / 2 + (1 - k) * (j % 2 ? 700 : -700), y); g.globalAlpha = clamp(k * 1.5);
+    g.fillStyle = 'rgba(8,14,30,0.72)'; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.roundRect(-380, -46, 760, 92, 46); g.fill(); g.stroke();
+    g.font = '58px Anton'; g.fillStyle = col; g.textAlign = 'left'; g.fillText(sc, -330, 20);
+    g.font = '700 48px Oswald'; g.fillStyle = '#ffffff'; g.textAlign = 'right'; g.fillText(name, 330, 17); g.textAlign = 'center';
+    g.restore();
+  });
+  const b = easeOut((ot - 2.4) / 0.5), c = easeBack((ot - 3.0) / 0.5);
+  g.save(); g.translate(W / 2, 1010); g.scale(0.7 + b * 0.3, 0.7 + b * 0.3); g.globalAlpha = clamp(b);
+  goldText(g, spec.outro2, 0, 0, fitFont(g, spec.outro2, 'Anton', 140, 980)); g.restore();
+  g.save(); g.translate(W / 2, 1200); g.scale(lerp(0.6, 1, c) * (1 + Math.max(0, Math.sin(ot * 5)) * 0.04 * clamp(ot - 3.5)), lerp(0.6, 1, c)); g.globalAlpha = clamp(c * 1.5);
+  g.fillStyle = spec.accent; g.shadowColor = spec.accent; g.shadowBlur = 40; g.beginPath(); g.roundRect(-360, -70, 720, 110, 55); g.fill(); g.shadowBlur = 0;
   g.font = '62px Anton'; g.fillStyle = '#06101f'; g.fillText(spec.outro3, 0, 12); g.restore();
   const fl = clamp(1 - Math.abs(ot - 0.3) / 0.15); if (fl > 0) { g.globalAlpha = fl * 0.35; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
   g.globalAlpha = 1;
+}
+
+// like break before the final round: "2/2 SO FAR?" + a big pulsing like button
+function drawHeart(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  g.beginPath(); g.moveTo(x, y + r * 0.9);
+  g.bezierCurveTo(x - r * 1.6, y - r * 0.2, x - r * 0.7, y - r * 1.3, x, y - r * 0.45);
+  g.bezierCurveTo(x + r * 0.7, y - r * 1.3, x + r * 1.6, y - r * 0.2, x, y + r * 0.9); g.closePath();
+}
+function engageOverlay(g: CanvasRenderingContext2D, lt: number, spec: Spec) {
+  const done = spec.rounds.length - 1;
+  const a = easeBack(lt / 0.4), b = easeBack((lt - 0.5) / 0.45), c = easeBack((lt - 2.4) / 0.4), out = easeInOut((lt - (ENGAGE - 0.35)) / 0.35);
+  g.globalAlpha = 1; g.font = '700 44px Oswald'; g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillText(`${spec.kicker} ${spec.title}`, W / 2, 150);
+  g.save(); g.translate(W / 2, 520); g.scale(lerp(1.8, 1, a), lerp(1.8, 1, a)); g.globalAlpha = clamp(a * 1.5) * (1 - out);
+  goldText(g, `${done}/${done} SO FAR?`, 0, 0, 150); g.restore();
+  // like button
+  const pulse = 1 + Math.max(0, Math.sin(lt * 7)) * 0.08;
+  g.save(); g.translate(W / 2, 830); g.scale(b * pulse, b * pulse); g.globalAlpha = clamp(b * 1.5) * (1 - out);
+  g.fillStyle = '#ff2e63'; g.shadowColor = '#ff2e63'; g.shadowBlur = 60; g.beginPath(); g.arc(0, 0, 150, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.stroke();
+  g.fillStyle = '#ffffff'; drawHeart(g, 0, 10, 72); g.fill(); g.restore();
+  g.save(); g.globalAlpha = clamp(b * 1.5) * (1 - out); g.font = '700 70px Oswald'; g.fillStyle = '#ffffff'; g.shadowColor = '#ff2e63'; g.shadowBlur = 24;
+  g.fillText(spec.engage_text || 'LEAVE A LIKE', W / 2, 1080); g.shadowBlur = 0;
+  g.font = '700 52px Oswald'; g.fillStyle = '#ffd84d'; g.fillText('TO UNLOCK THE FINAL ROUND', W / 2, 1150); g.restore();
+  // floating hearts
+  for (let k = 0; k < 9; k++) {
+    const st = 0.6 + k * 0.35; const p = (lt - st) / 2.2; if (p <= 0 || p >= 1) continue;
+    const x = W / 2 + Math.sin(k * 2.3) * 260 + Math.sin(p * 6 + k) * 30, y = 900 - p * 600;
+    g.save(); g.globalAlpha = (1 - p) * 0.9 * (1 - out); g.fillStyle = k % 2 ? '#ff2e63' : '#ff8fab'; drawHeart(g, x, y, 22 + (k % 3) * 8); g.fill(); g.restore();
+  }
+  // final round teaser
+  g.save(); g.translate(W / 2, 1300); g.scale(lerp(0.5, 1, c), lerp(0.5, 1, c)); g.globalAlpha = clamp(c * 1.5) * (1 - out);
+  g.fillStyle = spec.accent; g.shadowColor = spec.accent; g.shadowBlur = 30; g.beginPath(); g.roundRect(-300, -55, 600, 96, 48); g.fill(); g.shadowBlur = 0;
+  g.font = '56px Anton'; g.fillStyle = '#06101f'; g.fillText('FINAL ROUND', 0, 12); g.restore();
+  g.globalAlpha = 1;
+
 }
 
 // ---------------------------------------------------------------- page API
