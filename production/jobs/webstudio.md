@@ -14,8 +14,18 @@ apps) and "ways to make money by Friday". Research: `docs/NO_AUDIENCE_MONEY.md`.
 - [ ] Promo-video demo (20 s, Clips desk, story3d renderer) for one demo business: due Fri 4 Dec 12:00
 - [ ] Lead method: OpenStreetMap (Overpass, ODbL) businesses with phone but no `website` tag + manual check; list of
   10, NOT contacted: due Fri 4 Dec
-- [ ] HQ room "Web Studio" + agents (Web Designer, Automation Builder, Lead Researcher) in seed.py
+- [x] HQ: Web Studio room (slug web-studio) on the Outreach floor (level 5), next to Outreach Manager + Gmail Outreach.
+  Agents: 44+ Web Designer, Automation Builder (web-studio); Outreach team 39 Outreach Manager (leads this work,
+  joins the 19:00 meeting), 40 Lead Researcher, 41 Proposal Writer, 42 Gmail Outreach Specialist, 43 Inbox & Follow-up.
 - [ ] Client template: copy a demo, swap in the real business's details (only with the client's own info/photos)
+
+## Who does what
+- Outreach Manager (39): owns the plan, the weekly lead list and getting owner approval on Discord.
+- Lead Researcher (40): OpenStreetMap lead method + list of 10 (not contacted), due Fri 4 Dec.
+- Proposal Writer (41): one-page proposal + quote template per business type.
+- Gmail Outreach (42) / Inbox (43): email from livehqfield@gmail.com ONLY after the owner approves plan + template;
+  one opt-in request per business, always an opt-out, replies handled, STOP honoured forever.
+- Web Studio: demos, client sites, promo-video demo with the Clips desk.
 
 ## Rules
 Made-up names only for demos; never a real business's name/logo/photos without permission. Free hosting only.

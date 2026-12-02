@@ -21,8 +21,11 @@ phone, adapt freely):
 > Would [business] like one? No pressure at all.
 
 ## Step 2: businesses without a website (only after approval of the list AND this template)
+Run by the Outreach floor (Outreach Manager leads). Channel: email from livehqfield@gmail.com, sent only after the
+owner approves this plan and the template on Discord; the Inbox & Follow-up Agent records YES/STOP.
 - Leads: OpenStreetMap (open data) + manual checks; source recorded per lead; max 10 per week; never bought lists.
-- **One** consent request per business (POPIA s69(2)), sent individually by the owner, never repeated:
+- **One** consent request per business (POPIA s69(2)), sent individually (by email from livehqfield@gmail.com once
+  approved), never repeated:
 
 > Hello [business name], this is [owner name] from [studio name], [owner's contact number/email].
 > I noticed [business] doesn't have a website yet. May I send you a short example and a price for a simple
