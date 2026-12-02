@@ -1,8 +1,8 @@
 # Story Me Bro · "The Underdogs" Season 1 (job status)
 
 ## Status
-- [x] Series bible + season plan (below) · [ ] 10 scripts (`production/story3d/underdogs/ep01-10.json`)
-- [ ] Match renderer (stadium, dust pitch, locker room, ball, match poses, broadcast HUD, crowd audio, extra voices)
+- [x] Series bible + season plan (below) · [x] 10 scripts (`production/story3d/underdogs/ep01-10.json`)
+- [x] Match renderer (stadium, dust pitch, locker room, ball, match poses, broadcast HUD, crowd audio, extra voices)
 - [ ] Episodes rendered · [ ] Episodes uploaded
 
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |

@@ -15,7 +15,7 @@ import { clamp, easeInOut, easeOut, lerp, noise1, rng } from './util';
 import { buildMatchSets, goat, bus, tractor, crate } from './matchsets';
 import { drawBug, drawReplay, drawGoal, drawSpeaker, drawLower, drawCard, drawTactics, drawSeriesTitle, drawSeriesBadge, drawSeriesEnd, GREEN, NAVY } from './hudmatch';
 
-type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: [number, number, number][] }?];
+type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: [number, number, number][]; y?: number }?];
 interface Beat {
   set?: string; time?: string; cam?: string; say: string; cast?: CastEntry[]; acts?: [string, string, number][];
   fx?: any[]; sfx?: any[]; panel?: any; crowd?: number; props?: [string, number, number, number?][]; dur?: number;
@@ -334,7 +334,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
     // tremble fx shakes everyone a little
     const tr = fxList(b).find((x) => x.kind === 'tremble' && ta >= x.at);
     if (tr) { f.pose.roll += Math.sin(t * 60) * 0.03; f.pose.side += Math.sin(t * 47) * 0.01; }
-    const c = f.c; c.root.visible = true; c.root.position.copy(f.pos); if (vipY && f.pos.z < -4.4) c.root.position.y = vipY;
+    const c = f.c; c.root.visible = true; c.root.position.copy(f.pos); if (vipY && f.pos.z < -4.4) c.root.position.y = vipY; if ((e[5] as any)?.y) c.root.position.y += (e[5] as any).y;
     c.root.rotation.y = f.rot;
     const blinkPh = (t + e[0].length * 0.77) % 3.7; const blink = blinkPh < 0.12 ? Math.sin(blinkPh / 0.12 * Math.PI) : 0;
     c.apply(f.pose, f.expr, blink);
@@ -358,7 +358,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   }
   // props
   for (const p of Object.values(props)) p.visible = false;
-  R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; o.position.set(pr[1], 0, pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
+  R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; const mu = clamp(ta / Math.max(0.5, b.dur)); o.position.set(pr.length >= 6 ? lerp(pr[1], (pr as any)[4], mu) : pr[1], 0, pr.length >= 6 ? lerp(pr[2], (pr as any)[5], mu) : pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
     if (pr[0] === 'bus' && fxList(b).some((f) => f.kind === 'smoke')) o.position.y = Math.sin(t * 40) * 0.01; });
   ball.visible = ballVisible; ballShadow.visible = ballVisible;
   if (ballVisible) { ball.position.copy(curBall); ballShadow.position.set(curBall.x, 0.012, curBall.z); const sp = ballAt(b, ta + 0.03, R.cast); if (sp) { const d = sp.clone().sub(curBall); ball.rotation.x += d.z * 9; ball.rotation.z -= d.x * 9; } (ballShadow.material as THREE.MeshBasicMaterial).opacity = 0.35 / (1 + curBall.y * 0.8); }
