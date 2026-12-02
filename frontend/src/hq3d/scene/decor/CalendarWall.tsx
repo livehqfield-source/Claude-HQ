@@ -15,6 +15,8 @@ const DAYS = 7;
 
 /** The HQ's daily routine (scheduled tasks), shown beside the posting calendar. */
 const ROUTINE: [string, string][] = [
+  ['19:00', 'Daily meeting + Discord report'],
+  ['08:21 · 13:37', 'Cody: plan + approvals'],
   ['07:02 – 22:02, hourly', 'Cody reads your chat'],
   ['07:38 · 11:38 · 14:38 · 16:38', 'Boardroom money meetings'],
   ['08:33 · 17:33', 'FIVE STACK Discord feedback'],
