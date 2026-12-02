@@ -2,7 +2,7 @@
 
 ## Status
 - [x] Series bible (below) · [x] 10 scripts (`production/story3d/episodes/ep01-10.json`)
-- [ ] Renderer `production/story3d/` · [ ] Episodes rendered · [ ] Episodes uploaded (see table)
+- [x] Renderer `production/story3d/` (render.mjs, render_all.sh, score.py, publish_story.py) · [ ] Episodes rendered · [ ] Episodes uploaded (see table)
 
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |
 |----|-------|----------------|----------|----------------------------|
@@ -18,7 +18,7 @@
 | 10 | Level 1 vs Level 50: The Final Fight (Ep 10) | Sat 12 Dec 17:00 | | |
 
 ## Next step
-Build the renderer (`production/story3d/`), render Ep 1, check it, upload as private draft for 3 Dec 15:00 UTC.
+Render queue running (`story3d/render_all.sh 1..10`, ~11 min/episode, output in production/out/storymebro/epNN/, not committed). Check each video's stills, then upload with `python3 story3d/publish_story.py --ep story3d/episodes/epNN.json --video out/storymebro/epNN/epNN.mp4 --preview out/storymebro/epNN/preview.txt --when <date>T15:00:00Z` (dates in the table). If media is lost (new container), re-render: `node story3d/render.mjs --ep story3d/episodes/epNN.json`.
 
 ## Reference video
 https://www.youtube.com/watch?v=vqLTPaBxTBY: the watch page could not be read from the container (header overflow);
@@ -91,3 +91,4 @@ Thu 3 Dec to Sat 12 Dec. Check the Content Queue first (no duplicates).
 
 ## Log
 - 2 Dec 03:40 UTC: session 1 started. Bible + 10 scripts written.
+- 2 Dec 05:45 UTC: renderer built and checked on Ep 1 (47 s, 1080x1920, am_puck narration, original score). Rendering all 10.

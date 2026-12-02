@@ -52,7 +52,7 @@
      "panel": {"type": "levelup", "who": "milo", "to": {"LV": 2, "STR": 2, "SPD": 4, "INT": 6, "NRV": 3}, "at": 1.2}},
     {"say": "New ability unlocked: *Read*. I can see anyone's weak spot.",
      "panel": {"type": "ability", "name": "READ", "desc": "See any opponent's weak spot", "at": 0.6}},
-    {"set": "street", "time": "dusk", "cam": "push:vale", "crowd": 4,
+    {"set": "street", "time": "dusk", "cam": "push:vale", "crowd": 0,
      "cast": [["milo", "walk", -2, 1.5, 0], ["vale", "idle", 1.5, -3, "milo"]],
      "say": "But walking home, one man had no numbers. Just *question marks*.",
      "panel": {"type": "scan", "who": "vale", "note": "UNREADABLE", "at": 1.6, "red": true}},

@@ -60,15 +60,18 @@ def levelup():
     x = chime([NOTE(m) for m in (72, 76, 79, 84, 88, 91)], 1.6, 0.06)
     n = len(x); t = np.arange(n) / SR
     shimmer = highpass(rng.standard_normal(n), 6000) * env(n, 0.05, 0.8) * 0.12
-    boom = impact()[:n] * 0.5 if n <= len(impact()) else np.pad(impact(), (0, n - len(impact()))) * 0.5
-    return x + shimmer + boom[:n]
+    return x + shimmer + fit(impact(), n) * 0.5
+
+
+def fit(x, n):
+    return x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
 
 
 def ability():
     n = int(1.6 * SR); t = np.arange(n) / SR
     f = 600 * (2 ** (t * 1.2))
     sweep = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.3, 0.6) * 0.12
-    return sweep + chime([NOTE(m) for m in (79, 83, 86, 91)], 1.2, 0.09)[:n] * 0.9 + highpass(rng.standard_normal(n), 7000) * env(n, 0.4, 0.5) * 0.08
+    return sweep + fit(chime([NOTE(m) for m in (79, 83, 86, 91)], 1.2, 0.09), n) * 0.9 + highpass(rng.standard_normal(n), 7000) * env(n, 0.4, 0.5) * 0.08
 
 
 def blip():
@@ -98,7 +101,7 @@ def sting():
     for m in (36, 43, 48, 51, 55):  # C minor-ish brass hit
         x += saw(NOTE(m), n) * 0.5 + np.sin(2 * np.pi * NOTE(m) * t)
     x = lowpass_fast(x / 5, 1500) * env(n, 0.005, 0.7) * 0.55
-    return x + impact()[:n] * 0.4
+    return x + fit(impact(), n) * 0.4
 
 
 def hit():
