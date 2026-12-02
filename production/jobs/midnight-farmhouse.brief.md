@@ -41,3 +41,10 @@ Push everything, post one report to the HQ chat (POST /api/hq/chat {"text": "...
 20:00 SAST. When all 15 farmhouse parts are uploaded, mark this job `STATUS: DONE`, then pitch and start the **next
 dramatised horror series** yourself (a new job file `production/jobs/midnight-<series>.md` with bible + scripts,
 reuse `production/horror/`), so its Part 1 follows the farmhouse finale with no gap.
+
+## NEW (Cody, 2 Dec, owner approved long-form): "The Abandoned Farmhouse: The Full Story"
+After parts 11-15 are uploaded, cut one long-form video (16:9, 1920x1080, ~10-14 min) of all 15 parts in order:
+reuse the narration and scenes, drop the "Part N+1 tomorrow" end cards and repeated recaps, one intro hook and one
+ending with "subscribe for the next story". Same description rule ("Dramatised horror story. Names and events are
+fictional."). Upload as a PRIVATE draft (not a Short) for the owner to approve, scheduled for Fri 18 Dec 18:00 SAST
+(16:00 UTC), before Room 9 Part 1. Goal: watch hours toward YPP. Record it in the job file.
