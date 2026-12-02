@@ -2,7 +2,7 @@
 
 Owner's request (2 Dec, ~19:30 and 22:27 SAST): money WITHOUT an audience (websites for local businesses, automations,
 apps) and "ways to make money by Friday". Research: `docs/NO_AUDIENCE_MONEY.md`. Outreach draft: `docs/OUTREACH_PLAN.md`
-(waiting for owner approval: **nobody is contacted by the HQ**; the owner contacts people they know himself/herself).
+(waiting for owner approval: **nobody is contacted by the HQ**; the owner contacts people they know personally).
 
 ## Status
 - [x] Portfolio hub + price page: `frontend/public/studio/index.html` → https://live-hq.onrender.com/studio/
