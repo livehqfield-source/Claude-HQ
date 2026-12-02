@@ -35,8 +35,14 @@ def sweep(app: FastAPI, timeout_s: float) -> list[dict]:
 
 async def offline_watchdog(app: FastAPI, timeout_s: float) -> None:
     interval = max(5.0, min(60.0, timeout_s / 4))
+    idle_every = 15 * 60  # with nobody watching, sweep rarely so the free database can sleep
+    last = 0.0
     while True:
         await asyncio.sleep(interval)
+        now = asyncio.get_running_loop().time()
+        if app.state.hq_bus.client_count == 0 and now - last < idle_every:
+            continue  # nobody has the HQ open: keep the database idle (uptime pings stay cheap)
+        last = now
         try:
             msgs = await asyncio.to_thread(sweep, app, timeout_s)
             if msgs:
