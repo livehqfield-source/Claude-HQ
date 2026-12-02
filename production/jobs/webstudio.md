@@ -31,3 +31,10 @@ apps) and "ways to make money by Friday". Research: `docs/NO_AUDIENCE_MONEY.md`.
 Made-up names only for demos; never a real business's name/logo/photos without permission. Free hosting only.
 No Google Maps scraping, no Places API, no cold calls, no mass messages (POPIA s69). Prices in the price page are the
 draft intro prices until the owner approves them. Payments/invoices/contracts/tax: the owner.
+
+## Waiting for the owner (2 Dec, 22:55)
+- Prices + Email 1/2 in `docs/OUTREACH_PLAN.md` (one-pager R1 500, Plus R3 500, R150/edit after 10 free edits; social
+  setup R900/R1 900; marketing Starter R1 200 / Growth R2 500 per month after a free week; bundles R1 800/R3 200/R7 000):
+  NOT approved yet. When approved: update /studio/ to these prices labelled "intro prices".
+- Area and business types for the first lead list: not given yet. Then the Lead Researcher builds 10 leads for approval.
+- Personal details (owner's name, phone) are NEVER committed: the repo is public. Placeholders only; filled in at send time.
