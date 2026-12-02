@@ -1,10 +1,17 @@
 # Midnight Archives · "The Abandoned Farmhouse" (15 Shorts, @midnightarchiveslive)
 
-## Status (updated 2 Dec 2026)
+## Status (updated 2 Dec 2026, ~05:45 UTC)
 - Parts 1-10: private drafts, HQ Content Queue #6-#15, 3-12 Dec at 20:00 SAST (made by the first session; its code and
   scripts were lost, the story below was recovered from the drafts' titles, descriptions and YouTube auto-captions).
-- Parts 11-15: scripts written (below). Renderer: `production/horror/` (in progress).
-- Next step: build the renderer, render 11-15, upload as private drafts for 13-17 Dec 20:00 SAST.
+- Parts 11-15: scripts done, renderer done (`production/horror/`), all five RENDERED (47-60 s) to
+  `production/out/fh/part-NN.mp4` (+ stills/preview in `out/fh/sNN/`). Not committed (85-110 MB each).
+- Upload of Part 11 on 2 Dec was refused: YouTube `uploadLimitExceeded` (daily upload cap). Nothing uploaded yet.
+- **Next step**: check the Content Queue (no Part 11-15 titles yet), then upload in order, stopping on uploadLimitExceeded:
+  `python3 horror/publish_story.py --part horror/parts/part-11.json --video out/fh/part-11.mp4 --preview out/fh/s11/preview.txt --publish-at 2026-12-13T18:00:00+00:00`
+  (12 → 2026-12-14T18:00Z, 13 → 15th, 14 → 16th, 15 → 17th). After the first upload, check the queue item's publish_local
+  says 20:00 on the right day (publish_story.py sends publish_at; fix the item if the HQ ignored it).
+  If `out/fh/` is gone (new container): `cd production && npm ci && pip install kokoro-onnx soundfile` then
+  `node horror/render.mjs --part horror/parts/part-NN.json --out out/fh/part-NN.mp4 --stills out/fh/sNN` (~6 min each).
 
 | Part | Title | Queue # | YouTube | Slot |
 |---|---|---|---|---|
@@ -18,11 +25,11 @@
 | 8 | The Barn Behind the Farmhouse Was Full of Photos | 13 | hVqEEhPzAms | Thu 10 Dec 20:00 |
 | 9 | The Rules Were Written on a Chalkboard | 14 | PnuziwEa8lI | Fri 11 Dec 20:00 |
 | 10 | Then My Mom Texted: Dinner's Ready | 15 | _Jakmv2aWBc | Sat 12 Dec 20:00 |
-| 11 | (to render) | | | Sun 13 Dec 20:00 |
-| 12 | (to render) | | | Mon 14 Dec 20:00 |
-| 13 | (to render) | | | Tue 15 Dec 20:00 |
-| 14 | (to render) | | | Wed 16 Dec 20:00 |
-| 15 | (to render) | | | Thu 17 Dec 20:00 |
+| 11 | The Kitchen Light Came On After 18 Years (rendered, not uploaded) | | | Sun 13 Dec 20:00 |
+| 12 | My Mom's Voice Called Me From Inside (rendered, not uploaded) | | | Mon 14 Dec 20:00 |
+| 13 | The Photo of Us Was Still Developing (rendered, not uploaded) | | | Tue 15 Dec 20:00 |
+| 14 | My Best Friend Was Inside the Photograph (rendered, not uploaded) | | | Wed 16 Dec 20:00 |
+| 15 | This Is How We Got Out (Part 15, Final) (rendered, not uploaded) | | | Thu 17 Dec 20:00 |
 
 ## Series bible
 Dramatised, fictional horror story told first person ("this happened to my friends and me"). No real people/places.
@@ -81,7 +88,7 @@ our four on the porch, captioned "new children".
     kids from 18 years ago by the road, smiling, finally going home. Last line: "I still close my bedroom door every night. Always."
 
 ## Scripts (Parts 11-15)
-Each line = one narration line + one shot. Source of truth: `production/horror/parts/part-NN.json`.
+Each line = one narration line + one shot. Source of truth: `production/horror/parts/make_parts.py` (writes part-NN.json; Part 15 lines were trimmed there to fit 60 s).
 
 ### Part 11 · The Kitchen Light Came On After 18 Years
 The kitchen light came on. In a house that had no power for eighteen years. / We watched it from the barn doorway,
