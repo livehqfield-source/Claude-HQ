@@ -23,7 +23,7 @@
      "say": "Brick. Tank. Vex. Cobra. Hammer. Every one was *stronger* than me.",
      "panel": {"type": "list", "items": ["BRICK · LV 3", "TANK · LV 4", "VEX · LV 5", "COBRA · LV 6", "HAMMER · LV 8"], "at": 0.3}},
     {"cam": "low:milo",
-     "acts": [["milo", "getup", 0.2]],
+     "cast": [["vale", "idle", 0.8, -0.6, "milo"], ["milo", "ready", -0.6, 0.3, "vale"]],
      "say": "And I *won*. Every single time."},
     {"cam": "close:milo",
      "cast": [["vale", "idle", 0.8, -0.6, "milo"], ["milo", "ready", -0.6, 0.3, "vale"]],
