@@ -108,7 +108,7 @@ end
 -- map vote (right): one vote per player, the most votes picks the map; a tie keeps the rotation's pick
 local voteFrame = new("Frame", gui, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -40, 0, 170), Size = UDim2.fromOffset(260, 330), BackgroundTransparency = 1 })
 text(voteFrame, { Size = UDim2.fromOffset(260, 24), FontFace = HEAVY, TextSize = 20, Text = "MAP VOTE" })
-text(voteFrame, { Position = UDim2.fromOffset(0, 24), Size = UDim2.fromOffset(260, 18), TextSize = 13, TextColor3 = DIM, Text = "Vote before you lock in. Tie keeps the current map." })
+text(voteFrame, { Position = UDim2.fromOffset(0, 24), Size = UDim2.fromOffset(260, 18), TextSize = 13, TextColor3 = DIM, Text = "Most votes wins. A tie keeps the current map." })
 local voteRows = {}
 local voteOptionsKey = nil
 local function buildVoteRows(key: string)

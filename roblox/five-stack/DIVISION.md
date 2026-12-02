@@ -32,7 +32,7 @@ Every work session starts by reading this file and `git log --oneline -20 -- rob
   mouse-aim (cursor locked over the shoulder), level rewards (titles, gun glows).
 - Maps rotate per match (Foundry -> Dunehold); at legend select players vote on the map (right panel, remote
   `VoteMap`, player attribute `MapVote`): most votes wins, a tie keeps the rotation's pick (`RM.mapVoteWinner`).
-  Note: select ends early once everyone has locked a legend, so the UI says "vote before you lock in".
+  Select ends early once everyone has locked a legend AND voted, or `RM.VOTE_GRACE` (10 s) after it started.
 - Players joining mid-match replace a living bot. Max 10 players per server (5 per team).
 
 ## Code map (`src/`)

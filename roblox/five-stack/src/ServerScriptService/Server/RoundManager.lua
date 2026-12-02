@@ -610,6 +610,9 @@ end
 -- map vote at legend select: the map with the most votes wins; a tie that includes the current map
 -- (the rotation's pick) keeps it, otherwise the tie goes to the earlier map in MapBuilder.order.
 -- votes: a list of map names (one per player who voted; unknown names are ignored)
+-- seconds of legend select kept for the map vote even when everyone has locked a legend
+RM.VOTE_GRACE = 10
+
 function RM.mapVoteWinner(votes: { string }, current: string): string
 	local count = {}
 	for _, v in ipairs(votes) do
@@ -851,14 +854,18 @@ function RM.start(r, builtMap)
 			announce("MAP: " .. tostring(map.model:GetAttribute("DisplayName")) .. "  ·  SELECT YOUR LEGEND", Color3.new(1, 1, 1), 3)
 			local selectEnds = os.clock() + Config.SELECT_TIME
 			while os.clock() < selectEnds do
-				local waiting = false
+				local waiting, allVoted = false, true
 				for _, p in ipairs(readyPlayers()) do
 					if not p:GetAttribute("Legend") then
 						waiting = true
 					end
+					if not p:GetAttribute("MapVote") then
+						allVoted = false
+					end
 				end
-				if not waiting then
-					break -- everyone locked in
+				-- everyone locked in: start early, but give the map vote a few seconds unless everyone voted
+				if not waiting and (allVoted or os.clock() > selectEnds - Config.SELECT_TIME + RM.VOTE_GRACE) then
+					break
 				end
 				task.wait(0.25)
 			end

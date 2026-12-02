@@ -24,6 +24,7 @@ eq(RM.mapVoteWinner({ "Foundry", "Dunehold" }, "Dunehold"), "Dunehold", "tie kee
 eq(RM.mapVoteWinner({ "Foundry", "Dunehold" }, "Foundry"), "Foundry", "tie keeps the current map (Foundry)")
 eq(RM.mapVoteWinner({ "Foundry", "Foundry", "Dunehold" }, "Dunehold"), "Foundry", "majority wins over the current map")
 eq(RM.mapVoteWinner({ "Nowhere", "Nowhere", "Dunehold" }, "Foundry"), "Dunehold", "unknown map names are ignored")
+eq(type(RM.VOTE_GRACE) == "number" and RM.VOTE_GRACE > 0 and RM.VOTE_GRACE < require(RS.Shared.Config).SELECT_TIME, true, "vote grace is shorter than legend select")
 eq(RM.nextMapName("Foundry"), "Dunehold", "rotation Foundry -> Dunehold")
 eq(RM.nextMapName("Dunehold"), "Foundry", "rotation Dunehold -> Foundry")
 for _, name in ipairs({ "Dunehold", "Foundry", "Dunehold" }) do
