@@ -1,0 +1,32 @@
+{
+ "sport": "tennis",
+ "kicker": "GUESS THE",
+ "title": "TENNIS PLAYER",
+ "subtitle": "FROM EACH GRAND SLAM RECORD",
+ "dare": "I DARE YOU",
+ "accent": "#c8f560",
+ "rounds": [
+  {"number": "14", "unit": "FRENCH OPEN TITLES", "context": "most at a single Grand Slam", "answer": "Rafael Nadal", "country": "Spain", "flag": "ES",
+   "options": ["Björn Borg", "Rafael Nadal", "Novak Djokovic"], "say": "Round one. Fourteen French Open titles."},
+  {"number": "9", "unit": "WIMBLEDON SINGLES TITLES", "context": "1978-79 · 1982-87 · 1990", "answer": "Martina Navratilova", "country": "USA", "flag": "US",
+   "options": ["Serena Williams", "Steffi Graf", "Martina Navratilova"], "say": "Round two. Nine Wimbledon singles titles."},
+  {"number": "10", "unit": "AUSTRALIAN OPEN TITLES", "context": "most men's singles titles", "answer": "Novak Djokovic", "country": "Serbia", "flag": "RS",
+   "options": ["Novak Djokovic", "Roger Federer", "Andre Agassi"], "say": "Round three. Ten Australian Open titles."}
+ ],
+ "outro1": "HOW MANY DID YOU GET?",
+ "outro2": "COMMENT YOUR SCORE",
+ "outro3": "FOLLOW FOR DAILY QUIZZES",
+ "voice": "am_fenrir",
+ "say_intro": "Guess the tennis player, from each Grand Slam record. I dare you!",
+ "say_outro": "How many did you get? Comment your score, and follow for daily quizzes!",
+ "facts": [
+  {"fact": "Most French Open (Roland Garros) singles titles: 14", "answer": "Rafael Nadal", "sources": ["https://en.wikipedia.org/wiki/Rafael_Nadal_at_the_French_Open", "https://www.guinnessworldrecords.com/world-records/112504-most-wins-of-a-grand-slam-singles-tennis-tournament-open-era-male"]},
+  {"fact": "Most Wimbledon singles titles: 9 (1978-79, 1982-87, 1990)", "answer": "Martina Navratilova", "sources": ["https://en.wikipedia.org/wiki/List_of_Wimbledon_ladies%27_singles_champions", "https://en.wikipedia.org/wiki/List_of_career_achievements_by_Rafael_Nadal"]},
+  {"fact": "Most Australian Open men's singles titles: 10", "answer": "Novak Djokovic", "sources": ["https://en.wikipedia.org/wiki/List_of_Australian_Open_men%27s_singles_champions", "https://www.aljazeera.com/sports/2026/2/1/alcaraz-beats-djokovic-to-win-australian-open-completes-career-slam"]}
+ ],
+ "distractors_checked": [
+  {"round": 1, "options": ["Björn Borg", "Novak Djokovic"], "why_wrong": "Borg won 6 French Opens and Djokovic 3; Nadal holds the record 14."},
+  {"round": 2, "options": ["Serena Williams", "Steffi Graf"], "why_wrong": "Serena Williams and Steffi Graf won 7 Wimbledon singles titles each; Navratilova holds the record 9."},
+  {"round": 3, "options": ["Roger Federer", "Andre Agassi"], "why_wrong": "Federer won 6 Australian Opens and Agassi 4; Djokovic holds the record 10."}
+ ]
+}

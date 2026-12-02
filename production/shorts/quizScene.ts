@@ -324,6 +324,14 @@ function drawFlag(g: CanvasRenderingContext2D, code: string, x: number, y: numbe
   } else if (code === 'GB-ENG') {
     g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h); g.fillStyle = '#ce1124';
     g.fillRect(x + w / 2 - h * 0.1, y, h * 0.2, h); g.fillRect(x, y + h * 0.4, w, h * 0.2);
+  } else if (code === 'ES') {
+    g.fillStyle = '#aa151b'; g.fillRect(x, y, w, h); g.fillStyle = '#f1bf00'; g.fillRect(x, y + h / 4, w, h / 2);
+  } else if (code === 'RS') {
+    ['#c6363c', '#0c4076', '#ffffff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(x, y + (i * h) / 3, w, h / 3 + 1); });
+  } else if (code === 'US') {
+    for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#b22234'; g.fillRect(x, y + (i * h) / 13, w, h / 13 + 1); }
+    g.fillStyle = '#3c3b6e'; g.fillRect(x, y, w * 0.4, h * (7 / 13));
+    g.fillStyle = '#ffffff'; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.beginPath(); g.arc(x + w * 0.04 + c * w * 0.08, y + h * 0.06 + r * h * 0.13, Math.max(1.5, h * 0.025), 0, Math.PI * 2); g.fill(); }
   } else { const gr = g.createLinearGradient(x, y, x + w, y); gr.addColorStop(0, '#4dd8ff'); gr.addColorStop(1, '#ffd84d'); g.fillStyle = gr; g.fillRect(x, y, w, h); }
   g.restore();
   g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, w, h, 10); g.stroke();

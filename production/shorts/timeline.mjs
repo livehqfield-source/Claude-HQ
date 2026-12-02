@@ -42,7 +42,10 @@ export function narrationPlan(spec) {
   spec.rounds.forEach((r, i) => {
     const s0 = tl.rounds[i].start;
     lines.push({ t: s0 + SAY_RECORD.at, max: SAY_RECORD.max, text: r.say || `Round ${words[i] || i + 1}. ${r.number} ${lc(r.unit)}, ${clean(r.context)}.` });
-    lines.push({ t: s0 + COUNT_FROM + 0.05, max: 1.3, text: 'Who is it?' });
+    // while the 3 choices are on screen, read all three names out (owner's request, 2 Dec)
+    const opts = (r.options || []).filter(Boolean);
+    const ask = opts.length >= 2 ? `${opts.slice(0, -1).join(', ')}, or ${opts[opts.length - 1]}?` : 'Who is it?';
+    lines.push({ t: s0 + COUNT_FROM + 0.05, max: COUNT_SECS - 0.35, text: spec.read_options === false ? 'Who is it?' : ask });
     lines.push({ t: s0 + SAY_REVEAL.at, max: SAY_REVEAL.max, text: `It's ${r.answer}!` });
   });
   lines.push({ t: tl.outroStart + SAY_OUTRO.at, max: SAY_OUTRO.max, text: spec.say_outro || `${lc(spec.outro1)} ${lc(spec.outro2)}, and ${lc(spec.outro3)}!` });
