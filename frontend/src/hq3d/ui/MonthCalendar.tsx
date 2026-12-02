@@ -17,7 +17,6 @@ export const ROUTINE: { icon: string; when: string; what: string }[] = [
   { icon: '🎮', when: '08:33 · 17:33', what: 'FIVE STACK Discord feedback' },
   { icon: '🛠️', when: '08:48 · 12:48 · 16:48', what: 'HQ work shifts' },
   { icon: '🔎', when: '10:20 · 15:20', what: 'Research desk' },
-  { icon: '🏆', when: '10:13 · 21:13', what: 'Sports Game daily quiz production' },
   { icon: '🎬', when: 'Every 2 hours', what: 'Midnight Archives + Story Me Bro production' },
   { icon: '🧱', when: '23:02 – 08:02, hourly', what: 'Roblox Division night shifts' },
 ];

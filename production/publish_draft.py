@@ -33,14 +33,18 @@ def hq(method, base, path, body=None):
 
 
 def describe(spec):
+    """Video description. Never gives the answers away (owner, 2 Dec): no answers, no stats, and sources are named
+    by site only, because source URLs often contain the athlete's name or the record."""
+    from urllib.parse import urlparse
     lines = [spec.get("description_intro", "Can you name them all before the reveal? Comment your score!"), ""]
-    for i, f in enumerate(spec.get("facts", []), 1):
-        lines.append(f"{i}. {f['fact']} → {f['answer']}")
-    lines += ["", "Facts checked against two sources:"]
+    sites = []
     for f in spec.get("facts", []):
-        for s in f.get("sources", []):
-            if s not in lines:
-                lines.append(s)
+        for src in f.get("sources", []):
+            host = urlparse(src).netloc.lower().removeprefix("www.").removeprefix("en.")
+            if host and host not in sites:
+                sites.append(host)
+    if sites:
+        lines += ["Every fact is checked against two independent sources (" + ", ".join(sites[:6]) + ")."]
     lines += ["", "All visuals and music are original computer-generated graphics.", "",
               "#Shorts #SportsTrivia #GuessThePlayer #" + spec.get("sport", "sports").title().replace(" ", "")]
     return "\n".join(lines)[:4900]
@@ -54,7 +58,7 @@ def main():
     ap.add_argument("--channel", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--hq", default="https://live-hq.onrender.com")
-    ap.add_argument("--no-tiktok", action="store_true", help="don't cross-post to the linked TikTok")
+    ap.add_argument("--tiktok", action="store_true", help="also cross-post to the linked TikTok (off: the owner dropped TikTok)")
     ap.add_argument("--publish-at", default="", help="proposed post time, ISO UTC (e.g. 2026-12-07T14:00:00Z); default: next free slot")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
@@ -69,7 +73,7 @@ def main():
     tok = hq("GET", base, "/content/upload-token?" + urllib.parse.urlencode({"channel": a.channel}))["access_token"]
     meta = {
         "snippet": {"title": a.title[:100], "description": describe(spec), "categoryId": "17",
-                    "tags": ["sports trivia", "guess the player", spec["sport"], "quiz", "shorts"] + athletes},
+                    "tags": ["sports trivia", "guess the player", spec["sport"], "quiz", "shorts"]},  # no answers in tags
         "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
     }
     size = os.path.getsize(a.video)
@@ -98,7 +102,7 @@ def main():
     print(json.dumps({"video_id": vid, "content_id": item["id"], "publish_local": item["publish_local"]}))
 
     # Cross-post: if a TikTok account is linked to this channel, send the Short there too.
-    if not a.no_tiktok:
+    if a.tiktok:
         import subprocess
         here = os.path.dirname(os.path.abspath(__file__))
         subprocess.run([sys.executable, os.path.join(here, "tiktok_post.py"), "--video", a.video,

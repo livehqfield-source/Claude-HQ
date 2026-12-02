@@ -20,7 +20,6 @@ const ROUTINE: [string, string][] = [
   ['08:33 · 17:33', 'FIVE STACK Discord feedback'],
   ['08:48 · 12:48 · 16:48', 'HQ work shifts'],
   ['10:20 · 15:20', 'Research desk'],
-  ['10:13 · 21:13', 'Sports Game daily quiz production'],
   ['Every 2 hours', 'Midnight Archives + Story Me Bro production'],
   ['23:02 – 08:02, hourly', 'Roblox Division night shifts'],
 ];

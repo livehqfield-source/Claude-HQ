@@ -1,3 +1,5 @@
+# CANCELLED (owner, 2 Dec): no new Sports Game videos until the owner's recap next week. Do not use this brief.
+
 # Brief: The Sports Game · daily quiz Shorts (read at the start of every work session)
 
 You are The Sports Game production team of Live HQ (Sports Quiz Producer, Sports Fact Checker, Video Editor,

@@ -4,7 +4,8 @@ The owner runs Live HQ from South Africa. The HQ works on its own; the owner wat
 **📅 Calendar** in the HQ (click a post → watch it → Approve or Decline). Keep the calendar full.
 
 ## Always
-- **Keep every channel's calendar filled at least 7 days ahead**, one post a day per channel at its slot.
+- **Keep every active channel's calendar filled at least 7 days ahead**, one post a day per channel at its slot
+  (The Sports Game is on hold: see below).
   When a series ends, start the next one yourself (pitch it in your job file and the HQ chat, then make it).
 - Everything is **free**: no paid tools, APIs, stock footage or music. Visuals, music and voices are self-made
   (three.js, Kokoro narration, synthesized score).
@@ -19,11 +20,18 @@ The owner runs Live HQ from South Africa. The HQ works on its own; the owner wat
 ## Channels and slots
 | Channel | Slot (SAST) | Format |
 |---|---|---|
-| The Sports Game (@thesportsgame-0) | 16:00 daily | 60 s quiz Shorts (below) |
+| The Sports Game (@thesportsgame-0) | 16:00 daily | **PAUSED for new videos** (see below) |
 | Story Me Bro (@storymebro) | 17:00 daily | 3D animated story series, ~45-60 s episodes |
 | Midnight Archives (@midnightarchiveslive) | 20:00 daily | dramatised horror story series, 45-60 s parts |
 
-## The Sports Game quiz format (owner-approved, 2 Dec)
+## The Sports Game: on hold (owner, 2 Dec)
+**Do not make, upload or schedule any new Sports Game videos** until the owner says so. 10-17 Dec are already
+scheduled in the new **Higher-or-Lower** format (code in livehqfield-source/thesportsgame-youtube, `hol/`). The owner
+wants a recap of how those Shorts do next week before anything is planned from 18 Dec.
+TikTok is dropped: YouTube only. Quiz/game descriptions must **never give the answers away**: no answers, stats
+or source links whose URL contains a name or number from the answers.
+
+## The Sports Game quiz format (owner-approved, 2 Dec; for when Sports Game work resumes)
 Built with `production/render.mjs` + `shorts/timeline.mjs` + `shorts/quizScene.ts`; spec examples in
 `production/specs/sg-2026-12-0{7,8,9}-*.json`.
 - **Exactly 60 s**: hook 5 s ("I DARE YOU" + "ONLY 1 IN 10 GET ALL 3") → 3 rounds of 13.5 s → before the last
