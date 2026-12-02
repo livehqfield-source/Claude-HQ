@@ -5,6 +5,11 @@ The **Roblox Division** (Roblox Manager + team on the Roblox floor of Live HQ) n
 Every work session starts by reading this file and `git log --oneline -20 -- roblox/five-stack`.
 
 ## Owner's goals (current)
+**Owner, 2 Dec 2026: FIVE STACK is NOT going public yet** ("it's not ready, testing should still be done"). Keep it
+private, no game pass or monetisation. Keep testing and polishing; when it is genuinely ready, write
+`roblox/five-stack/LAUNCH_CHECKLIST.md` (every test, both maps, phone/PC, bots, known issues = none) and report it to
+Cody, who brings it to the owner.
+
 1. **Two maps**, both fully playable with bots, both bug-free. Map 1 is *Foundry* (harbour foundry at sunset).
    Map 2 is yours to imagine: original theme, three lanes, two bomb sites, clear callout names.
    Matches pick a map (rotation or a quick vote) and the TAB map, bots and site markers must work on both.

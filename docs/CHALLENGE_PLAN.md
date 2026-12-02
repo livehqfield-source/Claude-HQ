@@ -115,7 +115,24 @@ Our scenarios to Dec 2028 (guesses, reviewed monthly against real numbers):
 6. **Upload-limit fix**: uploads per channel spread over the day so one channel's batch doesn't block another
    (Farmhouse 11-15 waited a day because of it).
 
-## 7. What I need from the owner (most important first)
+## 7. Owner's decisions (2 Dec, ~19:20 SAST)
+
+- **FIVE STACK: NOT public yet** ("it's not ready, testing should still be done"). The game stays private, no Founder
+  pass. The Roblox Division keeps testing and polishing and brings it back with a **testing checklist** when it is
+  genuinely ready. The owner will check Creator Hub > DevEx for South Africa (it shows "not eligible" until
+  30 000 earned Robux).
+- **Adobe Stock contributor + Payoneer: YES**, in the owner's name. The owner signs up personally (email, ID/KYC,
+  banking): guide in `docs/STOCK_SIGNUP.md`, sent on Discord. We keep preparing stock pack #1 meanwhile.
+- **Long-form "full story" videos: YES**, as private drafts for approval as usual.
+
+## 8. Still open with the owner
+
+1. **Approve or decline drafts** in the HQ Calendar as they arrive (I announce each on Discord).
+2. **Sports Game recap next week**: we bring the numbers; you decide the format from 18 Dec.
+3. DevEx: does Creator Hub list South Africa?
+
+<!-- old list kept below for history -->
+### Asked on 2 Dec (answered above)
 
 1. **Approve or decline drafts** in the HQ Calendar as they arrive (I announce each on Discord).
 2. **FIVE STACK: go public + Founder pass (199 Robux, cosmetic)?** Yes/no. And check Creator Hub > DevEx shows
