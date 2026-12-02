@@ -19,10 +19,12 @@ const prod = path.dirname(here);
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]?.startsWith('--') ? true : arr[i + 1] ?? true]] : a), []));
-const spec = JSON.parse(fs.readFileSync(args.ep, 'utf8'));
-const cast = JSON.parse(fs.readFileSync(path.join(here, 'cast.json'), 'utf8'));
+const series = path.join(path.dirname(path.resolve(args.ep)), 'series.json');
+const spec = { ...(fs.existsSync(series) ? JSON.parse(fs.readFileSync(series, 'utf8')) : {}), ...JSON.parse(fs.readFileSync(args.ep, 'utf8')) };
+const epCast = path.join(path.dirname(path.resolve(args.ep)), 'cast.json');
+const cast = JSON.parse(fs.readFileSync(fs.existsSync(epCast) ? epCast : path.join(here, 'cast.json'), 'utf8'));
 const tag = `ep${String(spec.ep).padStart(2, '0')}`;
-const outDir = path.resolve(args.out || path.join(prod, 'out/storymebro', tag));
+const outDir = path.resolve(args.out || path.join(prod, 'out', spec.slug || 'storymebro', tag));
 fs.mkdirSync(outDir, { recursive: true });
 const fps = Number(args.fps || 30);
 const voiceName = args.voice || spec.voice || 'am_puck';
@@ -30,18 +32,26 @@ const run = (cmd, a, opts = {}) => new Promise((res, rej) => { const p = spawn(c
 
 // 1) narration (cached by text)
 const sayText = (s) => s.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
-const plan = spec.beats.map((b) => ({ t: 0, max: 99, speed: 1.06, text: sayText(b.say) }));
+const voiceOf = (b) => (b.by && spec.voices?.[b.by]?.voice) || voiceName;
+const speedOf = (b) => (b.by && spec.voices?.[b.by]?.speed) || spec.speed || 1.06;
+const plan = spec.beats.map((b) => ({ t: 0, max: 99, speed: speedOf(b), text: sayText(b.say), voice: voiceOf(b) }));
 const cacheFile = path.join(outDir, 'voice.json');
 let voice = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : null;
-if (!voice || voice.voice !== voiceName || JSON.stringify(voice.lines.map((l) => l.text)) !== JSON.stringify(plan.map((l) => l.text))) {
-  fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan));
-  const res = await run('python3', [path.join(prod, 'narrate.py'), path.join(outDir, 'plan.json'), path.join(outDir, 'voice'), '--voice', voiceName]);
-  voice = { voice: voiceName, lines: JSON.parse(res.trim().split('\n').pop()) };
+const sig = JSON.stringify(plan.map((l) => [l.text, l.voice, l.speed]));
+if (!voice || voice.sig !== sig) {
+  const lines = new Array(plan.length);
+  for (const v of [...new Set(plan.map((l) => l.voice))]) {
+    const idx = plan.map((l, i) => (l.voice === v ? i : -1)).filter((i) => i >= 0);
+    const pf = path.join(outDir, `plan-${v}.json`); fs.writeFileSync(pf, JSON.stringify(idx.map((i) => plan[i])));
+    const res = await run('python3', [path.join(prod, 'narrate.py'), pf, path.join(outDir, 'voice-' + v), '--voice', v]);
+    JSON.parse(res.trim().split('\n').pop()).forEach((r, k) => (lines[idx[k]] = r));
+  }
+  voice = { sig, lines };
   fs.writeFileSync(cacheFile, JSON.stringify(voice, null, 1));
 }
 
 // 2) timeline: every beat lasts as long as its line + whatever its panel / actions need
-const PANEL_MIN = { levelup: 3.0, drain: 2.6, ability: 2.4, stats: 2.3, quest: 2.3, end: 3.4, title: 0 };
+const PANEL_MIN = { levelup: 3.0, drain: 2.6, ability: 2.4, stats: 2.3, quest: 2.3, end: 3.4, title: 0, goal: 2.6, tactics: 3.6 };
 let t = 0;
 const beats = spec.beats.map((b, i) => {
   const v = voice.lines[i];
@@ -51,10 +61,13 @@ const beats = spec.beats.map((b, i) => {
     const p = b.panel; let m = PANEL_MIN[p.type] ?? 0;
     if (p.type === 'scan') m = p.note ? 2.1 : 1.6;
     if (p.type === 'list') m = 0.4 + p.items.length * 0.28 + 1.0;
+    if (p.type === 'card') m = 1.4 + (p.lines || []).length * 0.3;
     need = Math.max(need, (p.at || 0) + m);
   }
-  for (const a of b.acts || []) need = Math.max(need, a[2] + 0.7);
-  for (const f of b.fx || []) need = Math.max(need, f[1] + (f[0] === 'pop' ? 1.0 : 0.35));
+  const sl = b.slow || 1;
+  for (const a of b.acts || []) need = Math.max(need, a[2] / sl + 0.7);
+  for (const k of b.ball || []) need = Math.max(need, k[0] / sl + 0.2);
+  for (const f of b.fx || []) need = Math.max(need, f[1] / sl + (f[0] === 'pop' ? 1.0 : 0.35));
   for (const s of b.sfx || []) need = Math.max(need, s[1] + 0.3);
   const dur = Math.max(b.dur || 0, need, 1.1);
   const out = { ...b, start: t, dur, voice: { t: t + lead, dur: v.dur, file: v.file } };
@@ -112,7 +125,8 @@ await new Promise((r) => ff.on('close', r));
 await browser.close();
 
 // 6) soundtrack + mux
-const events = { total, from: t0, to: t1, beats: beats.map((b) => ({ start: b.start, dur: b.dur, set: b.set, cam: b.cam, panel: b.panel ? { type: b.panel.type, at: b.panel.at || 0, red: !!b.panel.red } : null, sfx: b.sfx || [], fx: (b.fx || []).map((f) => [f[0], f[1]]), acts: b.acts || [] })), voice: beats.map((b) => ({ t: b.voice.t, file: b.voice.file })) };
+let curSet = 'street';
+const events = { total, from: t0, to: t1, music: spec.music || 'pop', beats: beats.map((b) => ({ start: b.start, dur: b.dur, set: b.set, rset: (curSet = b.set || curSet), slow: b.slow || 1, roar: b.roar, cam: b.cam, panel: b.panel ? { type: b.panel.type, at: b.panel.at || 0, red: !!b.panel.red, home: b.panel.home !== false } : null, sfx: b.sfx || [], fx: (b.fx || []).map((f) => [f[0], f[1]]), acts: b.acts || [] })), voice: beats.map((b) => ({ t: b.voice.t, file: b.voice.file })) };
 fs.writeFileSync(path.join(outDir, 'events.json'), JSON.stringify(events));
 const wav = path.join(outDir, `${tag}.wav`);
 await run('python3', [path.join(here, 'score.py'), path.join(outDir, 'events.json'), wav]);

@@ -159,17 +159,115 @@ def laugh():  # a quick "ha-ha-ha" made of filtered vowel bursts
     return out
 
 
+def whistle(dur=0.5):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 2900 + 180 * np.sign(np.sin(2 * np.pi * 34 * t))  # pea whistle trill
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + highpass(rng.standard_normal(n), 2500) * 0.15
+    a = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.05)
+    return x * a * 0.35
+
+
+def balltouch(strong=1.0):
+    n = int(0.25 * SR); t = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (90 + 160 * np.exp(-t * 60)) * t) * env(n, 0.0005, 0.05)
+    slap = lowpass_fast(rng.standard_normal(n), 3000) * env(n, 0.0003, 0.012) * 0.8
+    return (thump + slap) * 0.6 * strong
+
+
+def net():
+    n = int(0.7 * SR); x = highpass(rng.standard_normal(n), 1800)
+    return x * env(n, 0.01, 0.25) * 0.35
+
+
+def roar(dur=4.0, peak=1.0):
+    n = int(dur * SR); x = rng.standard_normal(n)
+    x = lowpass_fast(highpass(x, 250), 3000) + lowpass_fast(rng.standard_normal(n), 700) * 0.6
+    t = np.arange(n) / SR
+    a = np.minimum(1, t / 0.25) * np.exp(-np.maximum(0, t - 0.8) / (dur * 0.45))
+    return x * a * 0.5 * peak
+
+
+def gasp():
+    n = int(1.4 * SR); x = lowpass_fast(highpass(rng.standard_normal(n), 300), 1400)
+    t = np.arange(n) / SR; a = np.minimum(1, t / 0.15) * np.exp(-t / 0.5)
+    return x * a * 0.4
+
+
+def engine(dur=2.0, dying=False):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 38 * (1 - 0.6 * (t / dur)) if dying else 38 + 3 * np.sin(2 * np.pi * 0.7 * t)
+    x = saw(1, n) * 0
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sign(np.sin(ph)) * 0.5 + np.sin(ph * 2) * 0.4) + lowpass_fast(rng.standard_normal(n), 400) * 0.4
+    x = lowpass_fast(x, 900)
+    if dying:
+        x *= np.exp(-t / (dur * 0.5)) * (1 + 0.6 * (np.sin(2 * np.pi * 3 * t) > 0.6))
+    return x * np.minimum(1, t / 0.1) * 0.35
+
+
+def crowdbed(n, level):
+    x = lowpass_fast(highpass(rng.standard_normal(n), 200), 2200)
+    t = np.arange(n) / SR
+    return x * (0.18 + 0.05 * np.sin(2 * np.pi * 0.13 * t)) * level
+
+
+def piano(f, dur=1.6, vel=1.0):
+    n = int(dur * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * h * t) * w * np.exp(-t * (1.6 + h * 0.8)) for h, w in ((1, 1), (2, 0.45), (3, 0.2), (4, 0.08)))
+    return x * np.minimum(1, t / 0.004) * 0.22 * vel
+
+
+def strings(freqs, dur):
+    n = int(dur * SR); x = np.zeros(n); t = np.arange(n) / SR
+    for f in freqs:
+        for d in (-0.25, 0.0, 0.25):
+            x += saw(f * (1 + d / 100), n) * (1 + 0.15 * np.sin(2 * np.pi * 5.2 * t + f))
+    x = lowpass_fast(x / (len(freqs) * 3), 1100)
+    a = np.minimum(1, t / (0.5)) * np.minimum(1, (dur - t) / 0.5)
+    return x * a * 0.11
+
+
+def drama_score(music, ev, total):
+    """80 bpm piano + strings; drums join on match beats and swell at goals."""
+    bpm = 80; beat = 60 / bpm; bar = 4 * beat
+    prog = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]  # Am F C G
+    arp = [0, 1, 2, 1, 0, 2, 1, 2]
+    beats = ev["beats"]
+    def intensity(t):
+        b = [x for x in beats if x["start"] <= t] or beats[:1]
+        x = b[-1]
+        lvl = 0.35 if x.get("rset") in ("stadium", "tunnel") else 0.15
+        if x.get("panel") and x["panel"]["type"] == "goal": lvl = 1.0
+        if x.get("panel") and x["panel"]["type"] == "end": lvl = 0.5
+        return lvl
+    k, hh = kick(), hat()
+    for bi in range(int(total / bar) + 2):
+        s = bi * bar; root, chord = prog[bi % 4]; lv = intensity(s)
+        place(music, strings([NOTE(m) for m in chord] + [NOTE(root)], bar + 0.4), s, 0.8 + lv * 0.6)
+        for i in range(8):
+            place(music, piano(NOTE(chord[arp[i]] + 12), 1.4, 0.8 if i % 4 == 0 else 0.55), s + i * beat / 2, 0.9)
+        place(music, piano(NOTE(root - 12), 2.4, 0.9), s, 0.9)
+        if lv >= 0.3:
+            for i in range(4):
+                place(music, k, s + i * beat, 0.5 * lv + (0.3 if i == 0 else 0))
+            for i in range(8):
+                place(music, hh, s + i * beat / 2, 0.35 * lv)
+
+
 def main(events_path, out_path):
     ev = json.load(open(events_path))
     total = ev["total"]; t0, t1 = ev.get("from", 0), ev.get("to", total)
     N = int((total + 3) * SR)
     music = np.zeros(N); sfx = np.zeros(N)
     bpm = 124; beat = 60 / bpm; bar = 4 * beat
+    drama = ev.get("music") == "drama"
     prog = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60, 65])]  # C G Am F
     arp = [0, 2, 1, 2, 0, 2, 1, 2]
     end_start = ev["beats"][-1]["start"]
     k, cl, hh, ho = kick(), clap(), hat(), hat(True)
-    nbars = int(total / bar) + 2
+    nbars = 0 if drama else int(total / bar) + 2
+    if drama:
+        drama_score(music, ev, total)
     for b in range(nbars):
         s = b * bar
         root, chord = prog[b % 4]
@@ -190,9 +288,12 @@ def main(events_path, out_path):
     # cut whooshes, panels, actions
     prev_set = None
     for i, b in enumerate(ev["beats"]):
-        st = b["start"]
+        st = b["start"]; sl = b.get("slow", 1) or 1
         if i > 0 and (b.get("set") or b.get("cam")):
-            place(sfx, whoosh(0.45), st - 0.18, 0.35)
+            place(sfx, whoosh(0.45), st - 0.18, 0.2 if drama else 0.35)
+        if b.get("rset") == "stadium":  # crowd bed under every stadium beat
+            n = int(b["dur"] * SR); lvl = b.get("roar") if b.get("roar") is not None else 0.5
+            place(sfx, crowdbed(n, 0.6 + lvl), st)
         p = b.get("panel")
         if p:
             pt = st + p["at"]
@@ -212,12 +313,19 @@ def main(events_path, out_path):
             elif kind == "list":
                 for j in range(5):
                     place(sfx, ding(), pt + 0.2 + j * 0.28, 0.6)
+            elif kind == "goal":
+                place(sfx, net(), pt - 0.15, 0.9); place(sfx, roar(4.5, 1.0 if p.get("home", True) else 0.8), pt - 0.1, 1.0)
+            elif kind in ("card", "tactics"):
+                place(sfx, whoosh(0.35), pt - 0.1, 0.4)
             elif kind == "end":
                 place(sfx, impact(), pt + 0.25, 0.5); place(sfx, chime([NOTE(m) for m in (72, 76, 79, 84)], 1.2), pt + 0.3, 0.6)
         for name, at in b.get("sfx", []):
-            t = st + at
+            t = st + at / sl
             fn = {"hit": hit, "impact": impact, "whoosh": lambda: whoosh(0.5), "sting": sting, "ding": ding, "tick": lambda: tick(2),
-                  "levelup": levelup, "riser": lambda: riser(1.2), "crowd": crowd, "clap": claps, "bell": bell, "drain": drain, "laugh": laugh}.get(name)
+                  "levelup": levelup, "riser": lambda: riser(1.2), "crowd": crowd, "clap": claps, "bell": bell, "drain": drain, "laugh": laugh,
+                  "whistle": whistle, "longwhistle": lambda: whistle(1.2), "final": lambda: np.concatenate([whistle(0.4), np.zeros(int(0.15 * SR)), whistle(0.4), np.zeros(int(0.15 * SR)), whistle(1.1)]),
+                  "kick": balltouch, "net": net, "roar": roar, "gasp": gasp, "cheer": lambda: roar(2.5, 0.6), "engine": lambda: engine(2.5),
+                  "sputter": lambda: engine(2.2, True), "tractor": lambda: engine(4.0) * 1.2, "thud": lambda: balltouch(1.3)}.get(name)
             if fn:
                 place(sfx, fn(), t - (0.25 if name == "whoosh" else 0), 0.9 if name != "crowd" else 0.7)
         for name, at in b.get("fx", []):
@@ -227,7 +335,14 @@ def main(events_path, out_path):
                 place(sfx, whoosh(0.8), st + at, 0.5)
         for who, act, at in b.get("acts", []):
             if act in ("punch", "kick", "shove"):
-                place(sfx, whoosh(0.25), st + at - 0.05, 0.35)
+                place(sfx, whoosh(0.25), st + at / sl - 0.05, 0.35)
+            if act in ("pass", "shoot", "chip", "header", "throwball"):
+                d = {"pass": 0.25, "shoot": 0.3, "chip": 0.3, "header": 0.35, "throwball": 0.3}[act]
+                place(sfx, balltouch(1.3 if act == "shoot" else 1.0), st + (at + d) / sl, 0.9)
+            if act == "whistle":
+                place(sfx, whistle(0.6), st + at / sl + 0.1, 0.8)
+            if act in ("slide", "tumble", "dive", "diver"):
+                place(sfx, hit(), st + (at + 0.3) / sl, 0.4)
 
     # narrator
     import soundfile as sf

@@ -7,16 +7,19 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { Character, Look, Pose, Expr, radialTexture, toon } from './character';
+import { Character, Look, Pose, Expr, radialTexture, toon, setRealistic } from './character';
 import { ACTIONS, DEFAULT_EXPR, actionPose, blendPose, loopPose } from './poses';
 import { buildSets, SKY, SetInfo } from './sets';
 import { W, H, drawTag, drawCaption, drawTitle, drawBadge, drawPanel, drawPop, drawFx, vignette, Stats } from './hud';
 import { clamp, easeInOut, easeOut, lerp, noise1, rng } from './util';
+import { buildMatchSets, goat, bus, tractor, crate } from './matchsets';
+import { drawBug, drawReplay, drawGoal, drawSpeaker, drawLower, drawCard, drawTactics, drawSeriesTitle, drawSeriesBadge, drawSeriesEnd, GREEN, NAVY } from './hudmatch';
 
-type CastEntry = [string, string, number, number, number | string, { to?: [number, number] }?];
+type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: [number, number, number][] }?];
 interface Beat {
   set?: string; time?: string; cam?: string; say: string; cast?: CastEntry[]; acts?: [string, string, number][];
-  fx?: any[]; sfx?: any[]; panel?: any; crowd?: number; props?: [string, number, number][]; dur?: number;
+  fx?: any[]; sfx?: any[]; panel?: any; crowd?: number; props?: [string, number, number, number?][]; dur?: number;
+  by?: string; bug?: any; ball?: any[]; slow?: number; roar?: number; lower?: [string, string]; replay?: boolean;
 }
 interface TimedBeat extends Beat { start: number; dur: number; voice?: { t: number; dur: number } }
 interface Setup { spec: any; cast: Record<string, Look>; beats: TimedBeat[]; total: number; scale?: number }
@@ -34,8 +37,10 @@ let hemi: THREE.HemisphereLight, sun: THREE.DirectionalLight, skyMat: THREE.Shad
 let particles: THREE.Points, pPos: Float32Array, pCol: Float32Array;
 const NP = 500;
 const props: Record<string, THREE.Object3D> = {};
+let ball: THREE.Mesh, ballShadow: THREE.Mesh; const curBall = new THREE.Vector3(); let ballVisible = false;
+const TEAM_RE = /^(roo|kbc|opp)(\d+)$/;
 // per-beat resolved state
-let resolved: { set: string; time: string; cast: CastEntry[]; crowd: number; props: [string, number, number][]; statsBefore: Record<string, Stats>; statsAfter: Record<string, Stats> }[] = [];
+let resolved: { set: string; time: string; cast: CastEntry[]; crowd: number; props: [string, number, number, number?][]; statsBefore: Record<string, Stats>; statsAfter: Record<string, Stats>; bug: any; roar: number }[] = [];
 
 const EXTRA_LOOKS = (() => {
   const r = rng(77); const skins = ['#8d5a3b', '#efc19f', '#5a3622', '#c68c5d', '#a8693f', '#f0d2b8'];
@@ -77,13 +82,32 @@ function setupScene() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), skyMat); scene.add(sky);
   scene.fog = new THREE.Fog('#000', 20, 90);
 
-  const builders = buildSets();
+  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets() };
   const timesBySet = new Map<string, Set<string>>();
   for (const b of resolved) { if (!timesBySet.has(b.set)) timesBySet.set(b.set, new Set()); timesBySet.get(b.set)!.add(b.time); }
   for (const [name, times] of timesBySet) for (const time of times) {
     const info = builders[name](time); info.group.visible = false; scene.add(info.group); sets[name + ':' + time] = info;
   }
   for (const [id, look] of Object.entries(S.cast)) { const c = new Character(id, look); c.root.visible = false; scene.add(c.root); actors[id] = c; }
+  // generic team players (roo4, kbc9, ...) from the team templates in spec.teams
+  const ids = new Set<string>(); for (const b of resolved) for (const e of b.cast) ids.add(e[0]);
+  for (const id of ids) {
+    const m = id.match(TEAM_RE); if (!m || actors[id] || !S.spec.teams?.[m[1]]) continue;
+    const tpl = S.spec.teams[m[1]]; const r = rng(parseInt(m[2]) * 97 + m[1].length * 13);
+    const skins = tpl.skins || ['#8d5a3b', '#5a3622', '#a8693f', '#c68c5d', '#efc19f'];
+    const hairs = tpl.hairs || ['buzz', 'short', 'twists', 'curly', 'buzz'];
+    const look: Look = { ...tpl, skin: skins[Math.floor(r() * skins.length)], hair: hairs[Math.floor(r() * hairs.length)], hairColor: ['#1b1410', '#2a2a2a', '#4a2c18', '#c9a46a'][Math.floor(r() * (tpl.blond ? 4 : 3))], number: parseInt(m[2]),
+      build: tpl.builds ? tpl.builds[Math.floor(r() * tpl.builds.length)] : 'ath' };
+    const c = new Character(id, look); c.root.visible = false; scene.add(c.root); actors[id] = c; S.cast[id] = look;
+  }
+  // the ball + its shadow
+  const bc = document.createElement('canvas'); bc.width = 256; bc.height = 128; const bg = bc.getContext('2d')!;
+  bg.fillStyle = '#f6f6f6'; bg.fillRect(0, 0, 256, 128); bg.fillStyle = '#16181d';
+  for (let i = 0; i < 12; i++) { const x = (i % 6) * 44 + (Math.floor(i / 6) % 2) * 22 + 10, y = Math.floor(i / 6) * 64 + 32; bg.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; bg.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); } bg.fill(); }
+  const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace;
+  ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshToonMaterial({ map: btex })); ball.castShadow = true; ball.visible = false; scene.add(ball);
+  ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.35, depthWrite: false }));
+  ballShadow.rotation.x = -Math.PI / 2; ballShadow.visible = false; scene.add(ballShadow);
   EXTRA_LOOKS.forEach((l, i) => { const c = new Character('extra' + i, l); c.root.visible = false; scene.add(c.root); extras.push(c); });
   // props
   const table = new THREE.Group();
@@ -97,6 +121,8 @@ function setupScene() {
   const bt = new THREE.CanvasTexture(ct); bt.colorSpace = THREE.SRGBColorSpace;
   const banner = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.6), new THREE.MeshBasicMaterial({ map: bt, side: THREE.DoubleSide })); banner.position.y = 3.0; banner.rotation.y = Math.PI / 2; fin.add(banner);
   props.finish = fin;
+  const makers: Record<string, () => THREE.Object3D> = { goat: () => goat(0, 0), goatb: () => goat(0, 0, 0, '#6b4a2e'), bus: () => bus(0, 0), tractor: () => tractor(0, 0), tractoronly: () => tractor(0, 0, 0, false), crate: () => crate(0, 0) };
+  for (const b of resolved) b.props.forEach((pr, i) => { const k = pr[0] + '#' + i; if (!props[k] && makers[pr[0]]) props[k] = makers[pr[0]](); });
   for (const p of Object.values(props)) { p.visible = false; scene.add(p); }
   // particles
   const geo = new THREE.BufferGeometry(); pPos = new Float32Array(NP * 3); pCol = new Float32Array(NP * 3);
@@ -108,7 +134,7 @@ function setupScene() {
 /** Resolve inheritance (set/time/cast/crowd/props) and stats before/after each beat. */
 function resolve() {
   const spec = S.spec;
-  let set = 'street', time = 'day', cast: CastEntry[] = [], crowd = 0, prp: [string, number, number][] = [];
+  let set = 'street', time = 'day', cast: CastEntry[] = [], crowd = 0, prp: [string, number, number, number?][] = [], bug: any = null, roar = 0.25;
   const stats: Record<string, Stats> = JSON.parse(JSON.stringify(spec.stats || {}));
   resolved = S.beats.map((b) => {
     const setChanged = b.set !== undefined && b.set !== set;
@@ -118,21 +144,23 @@ function resolve() {
     else if (set === 'end') cast = [['milo', 'power', 0, 0, 0]];
     else {
       cast = cast.map((c) => {
-        const opts = c[5] || {}; const pos = opts.to || [c[2], c[3]];
+        const opts = c[5] || {}; const lastP = opts.path?.[opts.path.length - 1]; const pos = lastP ? [lastP[1], lastP[2]] : opts.to || [c[2], c[3]];
         let pose = c[1];
         const acts = (S.beats[S.beats.indexOf(b) - 1]?.acts || []).filter((a) => a[0] === c[0]).sort((a, z) => a[2] - z[2]);
         if (acts.length) { const last = acts[acts.length - 1][1]; pose = ACTIONS[last] ? ACTIONS[last].then : last; }
-        return [c[0], pose, pos[0], pos[1], c[4]] as CastEntry;
+        return [c[0], pose, pos[0], pos[1], c[4] === 'move' ? (lastP && opts.path!.length > 1 ? Math.atan2(lastP[1] - opts.path![opts.path!.length - 2][1], lastP[2] - opts.path![opts.path!.length - 2][2]) * 180 / Math.PI : 0) : c[4]] as CastEntry;
       });
     }
     if (b.crowd !== undefined) crowd = b.crowd; else if (setChanged) crowd = 0;
+    if (setChanged && b.bug === undefined && set !== 'stadium') bug = null;
+    if (b.bug !== undefined) bug = b.bug; if (b.roar !== undefined) roar = b.roar;
     if (b.props) prp = b.props; else if (setChanged) prp = [];
     const before = JSON.parse(JSON.stringify(stats));
     if (b.panel && (b.panel.type === 'levelup' || b.panel.type === 'drain')) {
       b.panel._from = { ...(stats[b.panel.who] || {}) };
       stats[b.panel.who] = { ...b.panel.to };
     }
-    return { set, time, cast, crowd, props: prp, statsBefore: before, statsAfter: JSON.parse(JSON.stringify(stats)) };
+    return { set, time, cast, crowd, props: prp, statsBefore: before, statsAfter: JSON.parse(JSON.stringify(stats)), bug, roar };
   });
 }
 
@@ -143,7 +171,10 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   const [id, pose0, x, z, face, opts] = entry;
   const c = actors[id];
   let px = x, pz = z;
-  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = pose0 === 'run' || pose0 === 'walk' ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
+  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
+  let moveRot: number | null = null;
+  if (opts?.path) { const pp = pathPos(x, z, opts.path, tb); px = pp[0]; pz = pp[1]; const p2 = pathPos(x, z, opts.path, tb + 0.1); if (Math.hypot(p2[0] - px, p2[1] - pz) > 0.004) moveRot = Math.atan2(p2[0] - px, p2[1] - pz); }
+  if (face === 'move' && moveRot === null && opts?.to) moveRot = Math.atan2(opts.to[0] - x, opts.to[1] - z);
   // segments
   const acts = (b.acts || []).filter((a) => a[0] === id).sort((a, z2) => a[2] - z2[2]);
   const segs: [string, number][] = [[pose0, -10], ...acts.map((a) => [a[1], a[2]] as [string, number])];
@@ -161,8 +192,10 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   let rot = 0;
   if (typeof face === 'string') {
     const tgt = all.find((e) => e[0] === face);
-    if (tgt) { const tp = tgt[5]?.to ? [lerp(tgt[2], tgt[5]!.to![0], clamp(tb / Math.max(0.5, b.dur * 0.95))), lerp(tgt[3], tgt[5]!.to![1], clamp(tb / Math.max(0.5, b.dur * 0.95)))] : [tgt[2], tgt[3]]; rot = Math.atan2(tp[0] - px, tp[1] - pz); }
-  } else rot = (face || 0) * Math.PI / 180;
+    if (face === 'ball') {} else if (tgt) { const tp = tgt[5]?.to ? [lerp(tgt[2], tgt[5]!.to![0], clamp(tb / Math.max(0.5, b.dur * 0.95))), lerp(tgt[3], tgt[5]!.to![1], clamp(tb / Math.max(0.5, b.dur * 0.95)))] : [tgt[2], tgt[3]]; rot = Math.atan2(tp[0] - px, tp[1] - pz); }
+  } else if (face === 'move') rot = moveRot ?? (opts?.path ? Math.atan2(opts.path[opts.path.length - 1][1] - x, opts.path[opts.path.length - 1][2] - z) : 0);
+  else rot = (face || 0) * Math.PI / 180;
+  if (face === 'ball') rot = Math.atan2(curBall.x - px, curBall.z - pz);
   let expr: Expr = DEFAULT_EXPR[cur] || 'neutral';
   const villain = ['vale', 'cobra', 'warden', 'ox', 'lynx', 'hammer', 'brick', 'tank'].includes(id);
   if (id === 'vale' && (cur === 'idle' || cur === 'point')) expr = 'smirk';
@@ -170,6 +203,41 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   else if (villain && cur === 'idle') expr = 'smirk';
   if (id === 'vale' && cur === 'shock') expr = 'shock';
   return { c, pos: new THREE.Vector3(px, 0, pz), rot, pose, expr, name: id };
+}
+
+/** Position along a timed path [[t,x,z],...] starting from (x0,z0) at t=0. */
+function pathPos(x0: number, z0: number, path: [number, number, number][], t: number): [number, number] {
+  let pt: [number, number, number] = [0, x0, z0];
+  for (const q of path) { if (t <= q[0]) { const u = (t - pt[0]) / Math.max(0.001, q[0] - pt[0]); return [lerp(pt[1], q[1], u), lerp(pt[2], q[2], u)]; } pt = q; }
+  return [pt[1], pt[2]];
+}
+/** Foot position of an actor (for the ball) at beat time t. */
+function footAt(id: string, b: TimedBeat, t: number, all: CastEntry[]): THREE.Vector3 | null {
+  const e = all.find((q) => q[0] === id); if (!e) return null;
+  const opts = e[5]; let x = e[2], z = e[3];
+  if (opts?.path) [x, z] = pathPos(e[2], e[3], opts.path, t);
+  else if (opts?.to) { const u = clamp(t / Math.max(0.5, b.dur * 0.95)); x = lerp(e[2], opts.to[0], u); z = lerp(e[3], opts.to[1], u); }
+  let rot = typeof e[4] === 'number' ? e[4] * Math.PI / 180 : 0;
+  if (opts?.path) { const p2 = pathPos(e[2], e[3], opts.path, t + 0.1); if (Math.hypot(p2[0] - x, p2[1] - z) > 0.004) rot = Math.atan2(p2[0] - x, p2[1] - z); }
+  else if (opts?.to) rot = Math.atan2(opts.to[0] - e[2], opts.to[1] - e[3]);
+  else if (typeof e[4] === 'string' && e[4] !== 'move' && e[4] !== 'ball') { const tg = all.find((q) => q[0] === e[4]); if (tg) rot = Math.atan2(tg[2] - x, tg[3] - z); }
+  return new THREE.Vector3(x + Math.sin(rot) * 0.42, 0.11, z + Math.cos(rot) * 0.42);
+}
+/** Ball keyframes: [t, x, y, z, arcHeight?] or [t, actorId] (at that player's feet). */
+function ballAt(b: TimedBeat, t: number, all: CastEntry[]): THREE.Vector3 | null {
+  const keys = b.ball; if (!keys || !keys.length) return null;
+  const P = (k: any, tt: number) => (typeof k[1] === 'string' ? footAt(k[1], b, tt, all) : new THREE.Vector3(k[1], k[2], k[3]));
+  if (t <= keys[0][0]) return P(keys[0], t);
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], c = keys[i];
+    if (t <= c[0]) {
+      if (typeof a[1] === 'string' && typeof c[1] === 'string' && a[1] === c[1]) return P(c, t); // dribble
+      const u = (t - a[0]) / Math.max(0.001, c[0] - a[0]); const pa = P(a, a[0])!, pc = P(c, c[0])!;
+      const v = pa.clone().lerp(pc, u); const arc = typeof c[1] === 'string' ? (c[2] || 0) : (c[4] || 0);
+      v.y += Math.sin(u * Math.PI) * arc; return v;
+    }
+  }
+  const last = keys[keys.length - 1]; return P(last, t);
 }
 
 function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, ActorFrame>, center: THREE.Vector3, spread: number) {
@@ -201,6 +269,17 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
     case 'side': { const d = Math.max(4.8, spread * 1.7 + 2.6) - 0.4 * u;
       look.set(center.x, 1.05, center.z); pos.set(center.x + 0.3, 1.45, center.z + d); break; }
     case 'pan': { look.set(lerp(-1.5, 1.5, u), 1.1, center.z - 0.5); pos.set(lerp(-3.2, 2.2, u), 1.9, center.z + 6.5); break; }
+    case 'tv': { const tgt = ballVisible ? curBall.clone() : center.clone(); const sx = arg === 'far' ? 1.6 : 1;
+      look.set(tgt.x + 1.5, 0.6, tgt.z); pos.set(tgt.x - 1.5 * sx, 8.5 * sx, tgt.z + 15 * sx); fov = 42; break; }
+    case 'ballcam': { const tgt = ballVisible ? curBall.clone() : center.clone(); const dirx = arg === 'left' ? -1 : 1;
+      look.set(tgt.x + dirx * 4, 1.0, tgt.z); pos.set(tgt.x - dirx * 3.2, 1.3, tgt.z + 2.2); fov = 55; break; }
+    case 'goalcam': { const sx = arg === 'left' ? -1 : 1; const gx = sx * (R_SET() === 'stadium' ? 52.5 : 30); const tgt = ballVisible ? curBall.clone() : center.clone();
+      pos.set(gx + sx * 3.2, 1.6, lerp(-0.6, 0.6, u)); look.set(tgt.x, 1.0, tgt.z); fov = 48; break; }
+    case 'stand': { const tgt = ballVisible ? curBall.clone() : center.clone(); look.set(tgt.x, 0.5, tgt.z); pos.set(tgt.x - 6 + 4 * u, 16, tgt.z + 44); fov = 30; break; }
+    case 'drone': { const a = lerp(-0.5, 0.5, easeInOut(u)); const rr2 = arg ? parseFloat(arg) : 28; look.set(center.x, 0, center.z); pos.set(center.x + Math.sin(a) * rr2, rr2 * 0.65, center.z + Math.cos(a) * rr2); fov = 50; break; }
+    case 'crane': { const f = A(arg); const h = head(f); look.set(f.pos.x, h.y - 0.4, f.pos.z); const y = lerp(7, 1.6, easeInOut(u)); const d = lerp(9, 4.2, easeInOut(u)); pos.set(f.pos.x + 0.8, y, f.pos.z + d); fov = 46; break; }
+    case 'chase': { const f = A(arg); const h = head(f); const dir2 = new THREE.Vector3(Math.sin(f.rot), 0, Math.cos(f.rot)); look.copy(f.pos).addScaledVector(dir2, 3).setY(h.y - 0.4); pos.copy(f.pos).addScaledVector(dir2, -3.6).add(new THREE.Vector3(0.8, 0, 0)); pos.y = h.y + 0.25; fov = 55; break; }
+    case 'front': { const f = A(arg); const h = head(f); const dir2 = new THREE.Vector3(Math.sin(f.rot), 0, Math.cos(f.rot)); look.copy(f.pos).setY(h.y - 0.5); pos.copy(f.pos).addScaledVector(dir2, 4.2).add(new THREE.Vector3(0.6, 0, 0)); pos.y = h.y - 0.2; fov = 48; break; }
     case 'end': { const a = Math.sin(tb * 0.3) * 0.25; look.set(0, 1.15, 0); pos.set(Math.sin(a) * 4.2, 1.2, Math.cos(a) * 4.2); break; }
     case 'wide':
     default: { const want = Math.max(6.2, spread * 1.9 + 3.6); const d = Math.min(7.4, want) - u * 0.6;
@@ -226,14 +305,18 @@ function clearDir(f: ActorFrame, look: THREE.Vector3, d: number, off: number, fr
   return new THREE.Vector3(Math.sin(f.rot + off), 0, Math.cos(f.rot + off));
 }
 
+let _rset = ''; const R_SET = () => _rset;
 function beatAt(t: number) { let i = 0; while (i < S.beats.length - 1 && t >= S.beats[i + 1].start) i++; return i; }
 function fxList(b: TimedBeat) { return (b.fx || []).map((f: any) => ({ kind: f[0], at: f[1], arg: f[2] })); }
 
 function render(t: number, opts: { noText?: boolean } = {}) {
-  const bi = beatAt(t); const b = S.beats[bi]; const R = resolved[bi]; const tb = t - b.start;
+  const bi = beatAt(t); const b0 = S.beats[bi]; const R = resolved[bi]; const tb = t - b0.start; _rset = R.set;
+  const slow = b0.slow || 1; const ta = tb * slow; const ga = b0.start + ta;
+  const b: TimedBeat = slow === 1 ? b0 : { ...b0, dur: b0.dur * slow };
+  const series = !!S.spec.series;
   // sets + lighting
   for (const [k, s] of Object.entries(sets)) s.group.visible = k === R.set + ':' + R.time;
-  const sk = SKY[R.time] || SKY.day; const indoor = ['school', 'gym', 'bedroom'].includes(R.set);
+  const sk = SKY[R.time] || SKY.day; const indoor = ['school', 'gym', 'bedroom', 'locker', 'tunnel'].includes(R.set);
   skyMat.uniforms.top.value.set(R.set === 'end' ? '#05040c' : sk.top); skyMat.uniforms.bottom.value.set(R.set === 'end' ? '#1a1030' : sk.bottom);
   hemi.color.set(sk.amb); hemi.intensity = indoor ? 0.85 : sk.hemiI; if (R.set === 'end') hemi.intensity = 0.5;
   sun.color.set(sk.sun); sun.intensity = indoor ? (R.time === 'night' ? 0.5 : 1.1) : sk.sunI;
@@ -243,12 +326,13 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   for (const c of Object.values(actors)) c.root.visible = false;
   for (const c of extras) c.root.visible = false;
   const frames: Record<string, ActorFrame> = {};
+  const bp = ballAt(b, ta, R.cast); ballVisible = !!bp; if (bp) curBall.copy(bp);
   const vipY = sets[R.set + ':' + R.time]?.vipY;
   for (const e of R.cast) {
     if (!actors[e[0]]) continue;
-    const f = actorAt(e, b, tb, R.cast, t); frames[e[0]] = f;
+    const f = actorAt(e, b, ta, R.cast, ga); frames[e[0]] = f;
     // tremble fx shakes everyone a little
-    const tr = fxList(b).find((x) => x.kind === 'tremble' && tb >= x.at);
+    const tr = fxList(b).find((x) => x.kind === 'tremble' && ta >= x.at);
     if (tr) { f.pose.roll += Math.sin(t * 60) * 0.03; f.pose.side += Math.sin(t * 47) * 0.01; }
     const c = f.c; c.root.visible = true; c.root.position.copy(f.pos); if (vipY && f.pos.z < -4.4) c.root.position.y = vipY;
     c.root.rotation.y = f.rot;
@@ -274,16 +358,22 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   }
   // props
   for (const p of Object.values(props)) p.visible = false;
-  for (const [name, x, z] of R.props) if (props[name]) { props[name].visible = true; props[name].position.set(x, 0, z); }
+  R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; o.position.set(pr[1], 0, pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
+    if (pr[0] === 'bus' && fxList(b).some((f) => f.kind === 'smoke')) o.position.y = Math.sin(t * 40) * 0.01; });
+  ball.visible = ballVisible; ballShadow.visible = ballVisible;
+  if (ballVisible) { ball.position.copy(curBall); ballShadow.position.set(curBall.x, 0.012, curBall.z); const sp = ballAt(b, ta + 0.03, R.cast); if (sp) { const d = sp.clone().sub(curBall); ball.rotation.x += d.z * 9; ball.rotation.z -= d.x * 9; } (ballShadow.material as THREE.MeshBasicMaterial).opacity = 0.35 / (1 + curBall.y * 0.8); }
+  const setInfo: any = sets[R.set + ':' + R.time];
+  if (setInfo?.crowd) { setInfo.crowd.uTime.value = t; const goalP = b.panel?.type === 'goal' ? clamp(1 - (tb - (b.panel.at || 0)) / 4) : 0; setInfo.crowd.uExcite.value = Math.max(R.roar, goalP * (b.panel?.home === false ? 0.6 : 1)); }
+  if (setInfo?.windmill) setInfo.windmill.rotation.z = -t * 1.4;
   // camera
   const fr = Object.values(frames);
   const center = new THREE.Vector3(); fr.forEach((f) => center.add(f.pos)); if (fr.length) center.divideScalar(fr.length);
   let spread = 0; fr.forEach((f) => (spread = Math.max(spread, f.pos.distanceTo(center) * 2)));
   for (const f of fr) f.c.root.updateMatrixWorld(true);
-  const cam = camFor(R.set === 'end' ? 'end' : b.cam || 'wide', b, tb, frames, center, spread);
+  const cam = camFor(R.set === 'end' ? 'end' : b.cam || 'wide', b, ta, frames, center, spread);
   // handheld drift + shake
   const hand = 0.02; cam.pos.x += noise1(t * 0.7, 1) * hand * 2; cam.pos.y += noise1(t * 0.6, 2) * hand; cam.look.x += noise1(t * 0.5, 3) * hand;
-  let shake = 0; for (const f of fxList(b)) if (f.kind === 'shake') { const u = tb - f.at; if (u >= 0 && u < 0.45) shake = Math.max(shake, (1 - u / 0.45) * 0.12); }
+  let shake = 0; for (const f of fxList(b)) if (f.kind === 'shake') { const u = ta - f.at; if (u >= 0 && u < 0.45) shake = Math.max(shake, (1 - u / 0.45) * 0.12); }
   for (const s of b.sfx || []) if (s[0] === 'impact' && tb - s[1] >= 0 && tb - s[1] < 0.35) shake = Math.max(shake, 0.06 * (1 - (tb - s[1]) / 0.35));
   cam.pos.x += noise1(t * 40, 4) * shake; cam.pos.y += noise1(t * 43, 5) * shake; cam.look.x += noise1(t * 37, 6) * shake * 0.6;
   camera.position.copy(cam.pos); camera.fov = cam.fov; camera.updateProjectionMatrix(); camera.lookAt(cam.look);
@@ -344,7 +434,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   // ---------------- 2D composite
   g2.save(); g2.clearRect(0, 0, W, H);
   g2.drawImage(renderer.domElement, 0, 0, W, H);
-  const bigPanel = P && pu >= 0 && P.type !== 'title';
+  const bigPanel = P && pu >= 0 && P.type !== 'title' && !(series && ['goal', 'end'].includes(P.type));
   if (bigPanel && P.type !== 'end') { g2.fillStyle = `rgba(4,3,10,${0.45 * clamp(pu / 0.2)})`; g2.fillRect(0, 0, W, H); }
   if (R.set === 'end') { g2.fillStyle = 'rgba(4,3,10,0.35)'; g2.fillRect(0, 0, W, H); }
   vignette(g2, R.time === 'night' ? 0.6 : 0.42);
@@ -365,21 +455,40 @@ function render(t: number, opts: { noText?: boolean } = {}) {
     }
     // title + badge
     const first = S.beats[0];
-    if (bi === 0 && P?.type === 'title') drawTitle(g2, P.text, P.sub, tb, Math.min(first.dur, 2.6));
-    const badgeA = R.set === 'end' ? 0 : clamp((t - Math.min(first.dur, 2.6)) / 0.3);
-    drawBadge(g2, S.spec.ep, badgeA);
+    const isEnd = P?.type === 'end' && pu >= 0;
+    if (series) {
+      if (bi === 0 && P?.type === 'title') drawSeriesTitle(g2, P.text, P.sub, tb, Math.min(first.dur, 3.0));
+      if (R.bug && !isEnd) { const gp = b0.panel?.type === 'goal' ? clamp(1 - Math.abs(tb - (b0.panel.at || 0) - 0.4) / 0.5) : 0; drawBug(g2, R.bug, b0.bug !== undefined ? tb : 0, 1, gp); }
+      else drawSeriesBadge(g2, S.spec.series, S.spec.ep, isEnd ? 0 : clamp((t - Math.min(first.dur, 3.0)) / 0.3));
+      if (b0.replay || (b0.slow && b0.slow < 0.6 && b0.replay !== false)) drawReplay(g2, t);
+      if (b0.lower) drawLower(g2, b0.lower[0], b0.lower[1], tb, b0.dur);
+    } else {
+      if (bi === 0 && P?.type === 'title') drawTitle(g2, P.text, P.sub, tb, Math.min(first.dur, 2.6));
+      const badgeA = R.set === 'end' ? 0 : clamp((t - Math.min(first.dur, 2.6)) / 0.3);
+      drawBadge(g2, S.spec.ep, badgeA);
+    }
     // pops
     for (const f of fxList(b)) if (f.kind === 'pop') { const who = frames.milo || fr[0]; let x = W / 2, y = 700; if (who) { const p = tagFor(who.c); x = clamp(p.x, 200, W - 200); y = clamp(p.y, 400, 1200); } drawPop(g2, f.arg, x, y, tb - f.at); }
     // panel
-    if (P && P.type !== 'title') drawPanel(g2, P, pu, { stats: P.type === 'scan' || P.type === 'stats' ? R.statsAfter : R.statsBefore, names: Object.fromEntries(Object.entries(S.cast).map(([k, v]) => [k, v.name || k])), ep: S.spec.ep }, b.dur - tb + (bi < S.beats.length - 1 ? 0 : 99));
+    const left = b0.dur - tb + (bi < S.beats.length - 1 ? 0 : 99);
+    if (series && P && pu >= 0) {
+      if (P.type === 'end') drawSeriesEnd(g2, P, S.spec.series, pu);
+      else if (P.type === 'goal') drawGoal(g2, pu, P.scorer, P.team, P.color || (P.home === false ? NAVY : GREEN));
+      else if (P.type === 'card') drawCard(g2, P, pu, left);
+      else if (P.type === 'tactics') drawTactics(g2, P, pu, left);
+    } else if (P && P.type !== 'title') drawPanel(g2, P, pu, { stats: P.type === 'scan' || P.type === 'stats' ? R.statsAfter : R.statsBefore, names: Object.fromEntries(Object.entries(S.cast).map(([k, v]) => [k, v.name || k])), ep: S.spec.ep }, b.dur - tb + (bi < S.beats.length - 1 ? 0 : 99));
     // captions
-    if (R.set !== 'end' && b.voice) {
-      const ch = captionAt(b, t);
-      if (ch) drawCaption(g2, ch.words, t - ch.start, bigPanel && ['levelup', 'drain', 'stats'].includes(P.type) ? 1560 : bigPanel ? 1480 : 1400);
+    if (R.set !== 'end' && b0.voice && !(series && isEnd)) {
+      const ch = captionAt(b0, t);
+      const cy = series ? (P && pu >= 0 && ['card', 'tactics'].includes(P.type) ? 1560 : b0.lower && tb < b0.dur - 0.3 ? 1420 : 1460) : bigPanel && ['levelup', 'drain', 'stats'].includes(P.type) ? 1560 : bigPanel ? 1480 : 1400;
+      if (ch) {
+        if (series && b0.by && S.spec.voices?.[b0.by]) { const v = S.spec.voices[b0.by]; drawSpeaker(g2, v.name, v.color || '#333', cy, clamp((t - b0.voice.t + 0.1) / 0.2)); }
+        drawCaption(g2, ch.words, t - ch.start, cy);
+      }
     }
   }
   // screen fx
-  for (const f of fxList(b)) { const u = tb - f.at; if (u >= 0) drawFx(g2, f.kind, u, t); }
+  for (const f of fxList(b)) { const u = ta - f.at; if (u >= 0) drawFx(g2, f.kind, u, t); }
   for (const s of b.sfx || []) if (s[0] === 'impact') { const u = tb - s[1]; if (u >= 0 && !(b.fx || []).some((f: any) => f[0] === 'flash' && Math.abs(f[1] - s[1]) < 0.1)) drawFx(g2, 'flash', u * 1.6, t); }
   // cut flash: a quick white-to-clear on the first frames of each beat (except first)
   if (bi > 0 && tb < 0.06) { g2.fillStyle = 'rgba(255,255,255,0.12)'; g2.fillRect(0, 0, W, H); }
@@ -416,7 +525,7 @@ function captionAt(b: TimedBeat, t: number) {
 
 declare global { interface Window { __setup: (s: Setup) => Promise<boolean>; __frame: (t: number, o?: { noText?: boolean; png?: boolean; scale?: number }) => string } }
 window.__setup = async (s: Setup) => {
-  S = s; resolve(); setupScene();
+  S = s; setRealistic(!!s.spec.realistic); resolve(); setupScene();
   await (document as any).fonts.ready;
   for (const f of ['104px Anton', '600 40px Oswald']) await (document as any).fonts.load(f);
   return true;

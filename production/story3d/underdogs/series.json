@@ -1,0 +1,113 @@
+{
+ "series": "THE UNDERDOGS",
+ "slug": "underdogs",
+ "music": "drama",
+ "voice": "am_puck",
+ "speed": 1.04,
+ "voices": {
+  "coach": {
+   "voice": "bm_george",
+   "name": "COACH MOKOENA",
+   "color": "#2f7a3a",
+   "speed": 0.98
+  },
+  "hartley": {
+   "voice": "bm_lewis",
+   "name": "COACH HARTLEY",
+   "color": "#0d1b4d",
+   "speed": 1.02
+  },
+  "comm": {
+   "voice": "am_michael",
+   "name": "COMMENTATOR",
+   "color": "#b3261e",
+   "speed": 1.14
+  },
+  "radio": {
+   "voice": "am_adam",
+   "name": "RADIO",
+   "color": "#6a4a2a",
+   "speed": 1.06
+  },
+  "jaden": {
+   "voice": "am_echo",
+   "name": "JADEN COLE",
+   "color": "#0d1b4d",
+   "speed": 1.06
+  },
+  "bongani": {
+   "voice": "am_onyx",
+   "name": "BONGANI",
+   "color": "#2f7a3a",
+   "speed": 1.0
+  },
+  "uncle": {
+   "voice": "bm_daniel",
+   "name": "UNCLE SIPHO",
+   "color": "#7a5a3a",
+   "speed": 0.98
+  }
+ },
+ "teams": {
+  "roo": {
+   "top": "#2f7a3a",
+   "topKind": "kit",
+   "kit2": "#f4f4f4",
+   "legs": "#eeeeee",
+   "socks": "#2f7a3a",
+   "shoes": "#1c1c1c",
+   "builds": [
+    "athsmall",
+    "ath",
+    "ath"
+   ],
+   "skins": [
+    "#6b4228",
+    "#4a2c1a",
+    "#7a4a2e",
+    "#8d5a3b",
+    "#e8c4a0"
+   ]
+  },
+  "kbc": {
+   "top": "#0d1b4d",
+   "topKind": "kit",
+   "kit2": "#e9c046",
+   "legs": "#0d1b4d",
+   "socks": "#e9c046",
+   "shoes": "#f4f4f4",
+   "builds": [
+    "athbig",
+    "athtall",
+    "athbig"
+   ],
+   "skins": [
+    "#f0d2b8",
+    "#c68c5d",
+    "#5a3622",
+    "#efc19f",
+    "#8d5a3b"
+   ],
+   "blond": true
+  },
+  "opp": {
+   "top": "#b3261e",
+   "topKind": "kit",
+   "kit2": "#ffffff",
+   "legs": "#ffffff",
+   "socks": "#b3261e",
+   "shoes": "#1c1c1c",
+   "builds": [
+    "ath",
+    "athbig"
+   ],
+   "skins": [
+    "#6b4228",
+    "#4a2c1a",
+    "#e8c4a0",
+    "#8d5a3b"
+   ]
+  }
+ },
+ "realistic": true
+}

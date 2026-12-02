@@ -297,5 +297,9 @@ export function buildSets(): Record<string, (time: string) => SetInfo> {
 export const SKY: Record<string, { top: string; bottom: string; sun: string; sunI: number; hemiI: number; amb: string; fog: string; fogD: [number, number] }> = {
   day: { top: '#3f8ff0', bottom: '#cfe9ff', sun: '#fff3dc', sunI: 2.6, hemiI: 1.3, amb: '#a8c8ff', fog: '#cfe2f5', fogD: [30, 90] },
   dusk: { top: '#2b2366', bottom: '#ff9a5a', sun: '#ffb070', sunI: 2.0, hemiI: 0.9, amb: '#8a70c0', fog: '#c98a7a', fogD: [25, 80] },
+  golden: { top: '#3b6fb0', bottom: '#ffc98a', sun: '#ffd29a', sunI: 2.8, hemiI: 1.1, amb: '#c8b0a0', fog: '#e8c8a0', fogD: [60, 220] },
+  dawn: { top: '#4a5a9a', bottom: '#ffb58a', sun: '#ffc8a0', sunI: 2.0, hemiI: 1.0, amb: '#b0a0c0', fog: '#d8b8a8', fogD: [50, 200] },
+  noon: { top: '#3d8ae0', bottom: '#d8ecff', sun: '#fff6e8', sunI: 3.0, hemiI: 1.3, amb: '#b8d0f0', fog: '#d8e6f2', fogD: [80, 260] },
+  floodlit: { top: '#04060f', bottom: '#141c3c', sun: '#f4f8ff', sunI: 2.6, hemiI: 1.0, amb: '#a8b8e0', fog: '#0c1228', fogD: [90, 260] },
   night: { top: '#050817', bottom: '#1f2a5c', sun: '#b4c4ff', sunI: 1.5, hemiI: 1.0, amb: '#4a5aa0', fog: '#141a3a', fogD: [18, 70] },
 };
