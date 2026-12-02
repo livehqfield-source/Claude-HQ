@@ -1,5 +1,8 @@
 # Live HQ playbook: what the owner wants (every team reads this first)
 
+**The R1 000 000 challenge is on (see `CHALLENGE.md`): Cody (CEO) is in charge; follow his briefs and priorities.
+Log real money only in the HQ ledger. Teams don't message the owner directly: Cody sends approvals and reports on Discord.**
+
 The owner runs Live HQ from South Africa. The HQ works on its own; the owner watches and approves from the
 **📅 Calendar** in the HQ (click a post → watch it → Approve or Decline). Keep the calendar full.
 
