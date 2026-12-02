@@ -22,7 +22,16 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
 
+export interface HQMoneySummary {
+  goal_zar: number; start: string; deadline: string; total_zar: number; remaining_zar: number; progress: number;
+  today_zar: number; month_zar: number; last_7_days_zar: number; days_left: number; needed_per_day_zar: number;
+  by_department: Record<string, number>; entries: number;
+}
+export interface HQMoneyEntry { id: number; day: string; department: string; amount_zar: number; source: string; note: string }
+
 export const hqApi = {
+  moneySummary: () => req<HQMoneySummary>('/money/summary'),
+  moneyEntries: () => req<HQMoneyEntry[]>('/money'),
   snapshot: () => req<HQSnapshot>('/snapshot'),
   createAgent: (body: { name: string; role?: string; color?: string; room_slug?: string }) =>
     req<HQAgent>('/agents', json('POST', body)),

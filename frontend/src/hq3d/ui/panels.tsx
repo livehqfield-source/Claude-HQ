@@ -1,3 +1,4 @@
+import { MoneyPill } from './Money';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { hqApi } from '../api';
 import { activityScore, roomById, roomBySlug, useHQ } from '../store';
@@ -82,6 +83,7 @@ export function TopBar({ onNewAgent }: { onNewAgent: () => void }) {
       </div>
       <div className="hq-actions">
         <TeamButton />
+        <MoneyPill />
         <ChatButton />
         <CalendarButton />
         {walkMode ? (

@@ -16,6 +16,8 @@ interface HQState {
   setChatOpen: (open: boolean) => void;
   teamOpen: boolean;
   calendarOpen: boolean;
+  moneyOpen: boolean;
+  setMoneyOpen: (open: boolean) => void;
   setCalendarOpen: (open: boolean) => void;
   setTeamOpen: (open: boolean) => void;
   /** owner unlock state (HQ_ADMIN_PASSWORD) and the private YouTube data it reveals */
@@ -68,6 +70,8 @@ export const useHQ = create<HQState>((set) => ({
   setChatOpen: (open) => set((s) => ({ chat: { ...s.chat, open, unread: open ? 0 : s.chat.unread }, ...(open ? { teamOpen: false } : {}) })),
   teamOpen: false,
   calendarOpen: false,
+  moneyOpen: false,
+  setMoneyOpen: (moneyOpen) => set({ moneyOpen }),
   setCalendarOpen: (calendarOpen) => set({ calendarOpen }),
   setTeamOpen: (teamOpen) => set((s) => ({ teamOpen, ...(teamOpen ? { chat: { ...s.chat, open: false } } : {}) })),
   admin: { configured: false, unlocked: false },

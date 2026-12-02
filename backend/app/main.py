@@ -20,7 +20,7 @@ from .hq.realtime import Broadcaster
 from .hq.router import router as hq_router
 from .hq.seed import seed_layout
 from .hq.watchdog import offline_watchdog
-from .hq import admin, chat, content, memory, tiktok, youtube
+from .hq import admin, chat, content, memory, money, tiktok, youtube
 
 
 def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[float] = None) -> FastAPI:
@@ -71,6 +71,7 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
     app.include_router(admin.router)
     app.include_router(memory.router)
     app.include_router(content.router)
+    app.include_router(money.router)
 
     @app.get("/api/health")
     def health():
