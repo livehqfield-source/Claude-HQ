@@ -98,6 +98,16 @@ def test_approve_schedules_on_youtube(client):
     assert CALLS[-1][2]["status"]["publishAt"] == later.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def test_preview_makes_draft_unlisted_and_reject_hides_it(client):
+    d = draft(client).json()
+    out = client.post(f"/api/hq/content/{d['id']}/preview").json()
+    assert out["playable"] is True and out["video_id"] == d["youtube_video_id"]
+    assert CALLS[-1][2]["status"]["privacyStatus"] == "unlisted" and "publishAt" not in CALLS[-1][2]["status"]
+    rej = client.post(f"/api/hq/content/{d['id']}/reject").json()
+    assert rej["status"] == "rejected"
+    assert CALLS[-1][2]["status"]["privacyStatus"] == "private"
+
+
 def test_plan_and_experiment_stats(client):
     client.put("/api/hq/content/plan", params={"channel": "@thesportsgame-0"},
                json={"times": ["18:00", "08:15"], "per_day": 1, "mode": "experiment"})

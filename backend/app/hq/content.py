@@ -231,6 +231,15 @@ async def schedule_on_youtube(item: ContentItem, app) -> None:
     }, tok)
 
 
+async def set_privacy(item: ContentItem, app, privacy: str) -> None:
+    """Change a draft's YouTube visibility (private / unlisted) without scheduling it."""
+    tok = await _token_for(item.channel, app)
+    await asyncio.to_thread(_caller(app), "PUT", f"{youtube.DATA_API}/videos?part=status", {
+        "id": item.youtube_video_id,
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True},
+    }, tok)
+
+
 # ---------------------------------------------------------------- API
 
 router = APIRouter(prefix="/api/hq/content", tags=["content"])
@@ -438,14 +447,39 @@ async def approve(item_id: int, body: Approve, request: Request, db: Session = D
     return item_dict(c)
 
 
+@router.post("/{item_id}/preview", dependencies=[Depends(memory.require_access)])
+async def preview(item_id: int, request: Request, db: Session = Depends(_db)):
+    """Make a draft watchable inside the HQ: YouTube won't play private videos in an embed, so the
+    draft becomes unlisted (only people with the link can see it; never listed on the channel).
+    Approving sets it back to private + publishAt; declining sets it back to private."""
+    c = db.get(ContentItem, item_id)
+    if c is None:
+        raise HTTPException(404, "not found")
+    if not c.youtube_video_id:
+        raise HTTPException(409, "No YouTube video attached yet")
+    if c.status == "draft":
+        try:
+            await set_privacy(c, request.app, "unlisted")
+        except HTTPException:
+            raise
+        except Exception as e:
+            raise HTTPException(502, f"YouTube refused: {str(e)[:200]}")
+    return {"id": c.id, "video_id": c.youtube_video_id, "playable": c.status == "draft"}
+
+
 @router.post("/{item_id}/reject", dependencies=[Depends(memory.require_access)])
-def reject(item_id: int, db: Session = Depends(_db)):
+async def reject(item_id: int, request: Request, db: Session = Depends(_db)):
     c = db.get(ContentItem, item_id)
     if c is None:
         raise HTTPException(404, "not found")
     if c.status in ("scheduled", "published"):
         raise HTTPException(409, "already scheduled on YouTube; unschedule it in YouTube Studio")
     c.status = "rejected"
+    if c.youtube_video_id:  # a draft opened for review may be unlisted: hide it again
+        try:
+            await set_privacy(c, request.app, "private")
+        except Exception:
+            pass
     db.commit()
     return item_dict(c)
 

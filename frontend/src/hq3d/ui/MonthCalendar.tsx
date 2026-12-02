@@ -49,6 +49,8 @@ export function MonthCalendar() {
   const [items, setItems] = useState<HQContent[] | null>(null);
   const [error, setError] = useState('');
   const [picked, setPicked] = useState<string | null>(null);
+  const [reviewing, setReviewing] = useState<HQContent | null>(null);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     if (!open || !unlocked) return;
@@ -59,7 +61,7 @@ export function MonthCalendar() {
     load();
     const t = setInterval(load, 60_000);
     return () => { live = false; clearInterval(t); };
-  }, [open, unlocked]);
+  }, [open, unlocked, reload]);
 
   const { weeks, channels } = useMemo(() => {
     const now = new Date();
@@ -137,7 +139,8 @@ export function MonthCalendar() {
                       {d.isToday && <em>TODAY</em>}
                     </div>
                     {d.posts.slice(0, 3).map((p) => (
-                      <div key={p.id} className={`chip ${p.status}`} style={{ borderLeftColor: channelColor(p.channel) }} title={`${timeOf(p.publish_at!)} ${p.channel.trim()}: ${p.title}`}>
+                      <div key={p.id} className={`chip ${p.status}`} style={{ borderLeftColor: channelColor(p.channel) }} title={`${timeOf(p.publish_at!)} ${p.channel.trim()}: ${p.title}`}
+                        onClick={(e) => { e.stopPropagation(); setPicked(d.key); setReviewing(p); }}>
                         <span>{timeOf(p.publish_at!)}</span> {p.title}
                       </div>
                     ))}
@@ -155,11 +158,11 @@ export function MonthCalendar() {
                   {day.posts.map((p) => {
                     const [st, sc] = STATUS[p.status] ?? [p.status, '#94a3b8'];
                     return (
-                      <div key={p.id} className="hq-month-post" style={{ borderLeftColor: channelColor(p.channel) }}>
+                      <button key={p.id} className="hq-month-post" style={{ borderLeftColor: channelColor(p.channel) }} onClick={() => setReviewing(p)}>
                         <div className="t"><b>{timeOf(p.publish_at!)}</b> <span style={{ color: channelColor(p.channel) }}>{p.channel.trim()}</span></div>
                         <div className="n">{p.title}</div>
-                        <div className="s" style={{ color: sc }}>● {st}</div>
-                      </div>
+                        <div className="s" style={{ color: sc }}>● {st} <i>{p.status === 'draft' ? '▶ Watch & approve' : '▶ Details'}</i></div>
+                      </button>
                     );
                   })}
                   {day.missing.map((m) => <p key={m} className="hq-month-gapnote">⚠️ No {m} post queued in the HQ for this day.</p>)}
@@ -182,6 +185,84 @@ export function MonthCalendar() {
             </aside>
           </div>
         )}
+      </div>
+      {reviewing && (
+        <VideoReview item={reviewing} onClose={() => setReviewing(null)}
+          onDone={() => { setReviewing(null); setReload((n) => n + 1); }} />
+      )}
+    </div>
+  );
+}
+
+/** Watch a queued video and approve or decline it. */
+function VideoReview({ item, onClose, onDone }: { item: HQContent; onClose: () => void; onDone: () => void }) {
+  const [vid, setVid] = useState<string | null>(null);
+  const [playable, setPlayable] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  const [confirmDecline, setConfirmDecline] = useState(false);
+  const isDraft = item.status === 'draft';
+
+  useEffect(() => {
+    if (!item.youtube_video_id) { setError('This post has no video attached yet.'); return; }
+    hqApi.previewContent(item.id)
+      .then((r) => { setVid(r.video_id); setPlayable(r.playable); })
+      .catch((e: Error) => setError(String(e.message ?? e)));
+  }, [item.id, item.youtube_video_id]);
+
+  const act = async (kind: 'approve' | 'decline') => {
+    setBusy(kind); setError('');
+    try {
+      if (kind === 'approve') await hqApi.approveContent(item.id);
+      else await hqApi.rejectContent(item.id);
+      onDone();
+    } catch (e) {
+      setError(String((e as Error).message ?? e));
+      setBusy('');
+    }
+  };
+
+  const when = item.publish_at ? new Date(item.publish_at).toLocaleString('en-GB', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : 'next free slot';
+  return (
+    <div className="hq-review-wrap" onClick={(e) => { e.stopPropagation(); onClose(); }}>
+      <div className="hq-panel hq-review" onClick={(e) => e.stopPropagation()}>
+        <button className="hq-close" onClick={onClose} aria-label="Close">×</button>
+        <div className="hq-review-video">
+          {vid && playable ? (
+            <iframe src={`https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1&playsinline=1`} title={item.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+          ) : vid ? (
+            <div className="hq-review-note">
+              <b>{item.status === 'scheduled' ? 'Scheduled: private until it posts' : 'Already handled'}</b>
+              <span>YouTube only plays private videos on YouTube itself.</span>
+              <a href={`https://studio.youtube.com/video/${vid}/edit`} target="_blank" rel="noreferrer">Open in YouTube Studio ↗</a>
+            </div>
+          ) : !error ? <div className="hq-review-note"><b>Loading the video…</b></div> : null}
+        </div>
+        <div className="hq-review-info">
+          <span className="ch" style={{ color: channelColor(item.channel) }}>{item.channel.trim()}</span>
+          <h3>{item.title}</h3>
+          <p className="when">📅 {when} (SA time)</p>
+          {item.description && <p className="desc">{item.description.split('\n').slice(0, 6).join('\n')}</p>}
+          {error && <div className="hq-error">{error}</div>}
+          {isDraft ? (
+            <div className="hq-review-actions">
+              <button className="hq-btn approve" disabled={!!busy} onClick={() => act('approve')}>
+                {busy === 'approve' ? 'Approving…' : '✓ Approve & schedule'}
+              </button>
+              {confirmDecline ? (
+                <button className="hq-btn decline sure" disabled={!!busy} onClick={() => act('decline')}>
+                  {busy === 'decline' ? 'Declining…' : 'Yes, decline it'}
+                </button>
+              ) : (
+                <button className="hq-btn decline" disabled={!!busy} onClick={() => setConfirmDecline(true)}>✕ Decline</button>
+              )}
+            </div>
+          ) : (
+            <p className="hq-review-status">Status: <b>{(STATUS[item.status] ?? [item.status])[0]}</b></p>
+          )}
+          {isDraft && <p className="hint">Approve and it posts by itself at the time above. Decline and it never posts (it stays private on YouTube).</p>}
+        </div>
       </div>
     </div>
   );
