@@ -15,7 +15,7 @@ apps) and "ways to make money by Friday". Research: `docs/NO_AUDIENCE_MONEY.md`.
 - [ ] Lead method: OpenStreetMap (Overpass, ODbL) businesses with phone but no `website` tag + manual check; list of
   10, NOT contacted: due Fri 4 Dec
 - [x] HQ: Web Studio room (slug web-studio) on the Outreach floor (level 5), next to Outreach Manager + Gmail Outreach.
-  Agents: 44+ Web Designer, Automation Builder (web-studio); Outreach team 39 Outreach Manager (leads this work,
+  Agents: Web Designer, Automation Builder (web-studio); Outreach team 39 Outreach Manager (leads this work,
   joins the 19:00 meeting), 40 Lead Researcher, 41 Proposal Writer, 42 Gmail Outreach Specialist, 43 Inbox & Follow-up.
 - [ ] Client template: copy a demo, swap in the real business's details (only with the client's own info/photos)
 
