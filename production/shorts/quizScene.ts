@@ -521,7 +521,8 @@ function overlay(g: CanvasRenderingContext2D, t: number, spec: Spec, opts: { noT
       g.shadowColor = 'rgba(77,216,255,0.6)'; g.shadowBlur = 40; g.beginPath(); g.roundRect(-430, -230, 860, 450, 40); g.fill(); g.shadowBlur = 0; g.stroke();
       const shine = g.createLinearGradient(-430, -230, 430, 220); shine.addColorStop(0, 'rgba(255,255,255,0.14)'); shine.addColorStop(0.45, 'rgba(255,255,255,0)'); g.fillStyle = shine; g.fill();
       const num = parseFloat(rd.number); const k = easeOut((lt - CARD_IN - 0.1) / 0.9);
-      const shown = isNaN(num) ? rd.number : String(Math.round(num * k));
+      const dec = (String(rd.number).split('.')[1] || '').length; // keep decimals (10.49, 43.03)
+      const shown = isNaN(num) ? rd.number : k >= 1 ? rd.number : (num * k).toFixed(dec);
       goldText(g, shown, 0, 30, 240);
       g.font = '700 64px Oswald'; g.fillStyle = '#ffffff'; g.shadowColor = '#4dd8ff'; g.shadowBlur = 18; g.fillText(rd.unit, 0, 115); g.shadowBlur = 0;
       g.font = '500 42px Oswald'; g.fillStyle = '#bcd6ff';
