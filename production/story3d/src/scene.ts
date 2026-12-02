@@ -184,10 +184,14 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
       look.set(f.pos.x, h.y - 0.45, f.pos.z); const dir2 = clearDir(f, look, d, 0.38, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - 0.1; break; }
     case 'close': { const f = A(arg); const h = head(f); const d = lerp(1.55, 1.3, u);
       look.copy(h).add(new THREE.Vector3(0, -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
-    case 'low': { const f = A(arg); const h = head(f); const d = lerp(3.3, 2.7, u); const dir2 = fwd(f, -0.35);
+    case 'low': { const f = A(arg); const h = head(f); const d = lerp(3.3, 2.7, u); const dir2 = clearDir(f, new THREE.Vector3(f.pos.x, h.y - 0.05, f.pos.z), d + 0.4, -0.35, frames);
       look.set(f.pos.x, h.y - 0.05, f.pos.z); pos.copy(f.pos).addScaledVector(dir2, d + 0.4); pos.y = f.pos.y + 0.45; fov = 55; break; }
-    case 'orbit': { const f = A(arg); const h = head(f); const a = f.rot + lerp(-0.7, 0.7, easeInOut(u)); const r = 3.4;
-      look.set(f.pos.x, h.y - 0.55, f.pos.z); pos.set(f.pos.x + Math.sin(a) * r, h.y + 0.1, f.pos.z + Math.cos(a) * r); break; }
+    case 'orbit': { const f = A(arg); const h = head(f); const r = 3.4;
+      look.set(f.pos.x, h.y - 0.55, f.pos.z);
+      const c0 = clearDir(f, look, r, 0, frames); const base = Math.atan2(c0.x, c0.z) - f.rot;
+      let sweep = 0.7; for (const sw of [0.7, 0.45, 0.25]) { const ok = [-sw, sw].every((o) => { const d = clearDir(f, look, r, base + o, frames); return Math.abs(Math.atan2(d.x, d.z) - f.rot - base - o) < 0.01 || Math.abs(Math.abs(Math.atan2(d.x, d.z) - f.rot - base - o) - Math.PI * 2) < 0.01; }); if (ok) { sweep = sw; break; } sweep = sw; }
+      const a = f.rot + base + lerp(-sweep, sweep, easeInOut(u));
+      pos.set(f.pos.x + Math.sin(a) * r, h.y + 0.1, f.pos.z + Math.cos(a) * r); break; }
     case 'over': { const [a, bb] = arg.split('>'); const fa = A(a), fb = A(bb); const hb = head(fb);
       const d = new THREE.Vector3().subVectors(fa.pos, fb.pos).setY(0).normalize(); const side = new THREE.Vector3(-d.z, 0, d.x);
       pos.copy(fa.pos).addScaledVector(d, 1.9).addScaledVector(side, 0.85); pos.y = head(fa).y + 0.2;
@@ -199,7 +203,8 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
     case 'pan': { look.set(lerp(-1.5, 1.5, u), 1.1, center.z - 0.5); pos.set(lerp(-3.2, 2.2, u), 1.9, center.z + 6.5); break; }
     case 'end': { const a = Math.sin(tb * 0.3) * 0.25; look.set(0, 1.15, 0); pos.set(Math.sin(a) * 4.2, 1.2, Math.cos(a) * 4.2); break; }
     case 'wide':
-    default: { const d = Math.max(6.2, spread * 1.9 + 3.6) - u * 0.6;
+    default: { const want = Math.max(6.2, spread * 1.9 + 3.6); const d = Math.min(7.4, want) - u * 0.6;
+      fov = want > 7.4 ? Math.min(66, 50 * want / 7.4) : 50;
       look.set(center.x, 1.0, center.z); pos.set(center.x + lerp(-0.8, 0.8, u), 2.4, center.z + d); break; }
   }
   return { pos, look, fov };

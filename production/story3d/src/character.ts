@@ -101,7 +101,7 @@ export class Character {
       const letter = mesh(new THREE.BoxGeometry(0.1, 0.12, 0.02), toon('#f4f0e6'), 0); letter.position.set(-0.1, th * 0.75, td + 0.01); this.spine.add(letter);
     }
     if (look.topKind === 'vest') {
-      const stripe = mesh(new THREE.BoxGeometry(tw * 2.05, 0.05, td * 2.05), toon('#f8f8f8', '#ffffff'), 0); stripe.position.y = th * 0.5; this.spine.add(stripe);
+      const stripe = mesh(new THREE.BoxGeometry(tw * 2.05, 0.05, td * 2.05), toon('#e8e8e8'), 0); stripe.position.y = th * 0.5; this.spine.add(stripe);
     }
     if (look.topKind === 'suit' || look.topKind === 'coat') {
       const shirt = mesh(new THREE.BoxGeometry(0.08, th * 0.5, 0.02), toon(look.glow && look.topKind === 'suit' && look.build === 'slim' ? look.glow : '#e9e9ef', look.build === 'slim' ? look.glow : undefined), 0);

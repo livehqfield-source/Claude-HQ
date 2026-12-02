@@ -190,7 +190,7 @@ export function buildSets(): Record<string, (time: string) => SetInfo> {
       const group = new THREE.Group(); const lights: THREE.Light[] = [];
       ground(group, null, '#1a1a22', 60);
       // octagon ring
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.5, 8), toon('#d8d2c0')); ring.position.y = -0.24; ring.receiveShadow = true; group.add(ring);
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.5, 8), toon('#a8a292')); ring.position.y = -0.24; ring.receiveShadow = true; group.add(ring);
       const logo = new THREE.Mesh(new THREE.CircleGeometry(1.6, 8), toon('#b3261e')); logo.rotation.x = -Math.PI / 2; logo.position.y = 0.012; group.add(logo);
       const ring2 = new THREE.Mesh(new THREE.RingGeometry(1.7, 1.85, 8), toon('#1a1a1a')); ring2.rotation.x = -Math.PI / 2; ring2.position.y = 0.013; group.add(ring2);
       for (let i = 0; i < 8; i++) {
@@ -223,8 +223,8 @@ export function buildSets(): Record<string, (time: string) => SetInfo> {
       neonSign(group, 'THE PIT', '#ff3b3b', 0, 5.2, -7.5, 5);
       // spotlights
       for (const [x, z, c] of [[-3, 2, '#ffffff'], [3, 2, '#fff2d8'], [0, -3, '#ffd0d0']] as [number, number, string][]) {
-        const s = new THREE.SpotLight(c, 120, 18, 0.45, 0.5, 1.2); s.position.set(x, 9, z); s.target.position.set(0, 0, 0); group.add(s, s.target); lights.push(s);
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 16, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+        const s = new THREE.SpotLight(c, 22, 18, 0.45, 0.5, 1.2); s.position.set(x, 9, z); s.target.position.set(0, 0, 0); group.add(s, s.target); lights.push(s);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 16, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.025, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
         cone.position.set(x * 0.5, 4.5, z * 0.5); cone.lookAt(x, 9, z); cone.rotateX(-Math.PI / 2); group.add(cone);
       }
       return { group, lights, vipY: 1.5 };
@@ -297,5 +297,5 @@ export function buildSets(): Record<string, (time: string) => SetInfo> {
 export const SKY: Record<string, { top: string; bottom: string; sun: string; sunI: number; hemiI: number; amb: string; fog: string; fogD: [number, number] }> = {
   day: { top: '#3f8ff0', bottom: '#cfe9ff', sun: '#fff3dc', sunI: 2.6, hemiI: 1.3, amb: '#a8c8ff', fog: '#cfe2f5', fogD: [30, 90] },
   dusk: { top: '#2b2366', bottom: '#ff9a5a', sun: '#ffb070', sunI: 2.0, hemiI: 0.9, amb: '#8a70c0', fog: '#c98a7a', fogD: [25, 80] },
-  night: { top: '#050817', bottom: '#1f2a5c', sun: '#8aa4ff', sunI: 0.75, hemiI: 0.55, amb: '#4a5aa0', fog: '#141a3a', fogD: [18, 70] },
+  night: { top: '#050817', bottom: '#1f2a5c', sun: '#b4c4ff', sunI: 1.5, hemiI: 1.0, amb: '#4a5aa0', fog: '#141a3a', fogD: [18, 70] },
 };
