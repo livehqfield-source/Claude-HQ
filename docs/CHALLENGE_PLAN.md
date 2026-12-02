@@ -96,6 +96,8 @@ Our scenarios to Dec 2028 (guesses, reviewed monthly against real numbers):
   compilations and pick the stock-media stills from our renders.
 - **Money Research Manager + Shorts Producer**: stock pack #1 (25 stills, labelled, no logos/athletes) ready by
   Mon 7 Dec; check Payhip/Gumroad/Ko-fi SA payouts; one-page "how to sign up" per programme for the owner.
+  The Money Research Manager reports new money ideas and research at the **19:00 meeting** (the only Boardroom
+  meeting now; the daytime money meetings were folded into it on 2 Dec).
 - **Roblox Division**: keep the private game bug-free (DIVISION.md shifts); Founder pass spec + store page text
   ready; a "launch checklist" for going public (age questionnaire, thumbnail, description, icon) for the owner.
 - **Discord team**: Friday Test Nights for FIVE STACK, feedback to the Roblox Division. No public posts without
