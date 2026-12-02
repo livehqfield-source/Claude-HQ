@@ -1,7 +1,7 @@
 # Midnight Archives · "The Abandoned Farmhouse" (15 Shorts, @midnightarchiveslive)
 
 ## Status (updated 2 Dec 2026, ~05:45 UTC)
-- Parts 1-10: private drafts, HQ Content Queue #6-#15, 3-12 Dec at 20:00 SAST (made by the first session; its code and
+- Parts 1-10: SCHEDULED on YouTube (owner approved 1-3 and asked us on 2 Dec to approve 4-10), HQ Content Queue #6-#15, 3-12 Dec at 20:00 SAST (made by the first session; its code and
   scripts were lost, the story below was recovered from the drafts' titles, descriptions and YouTube auto-captions).
 - Parts 11-15: scripts done, renderer done (`production/horror/`), all five RENDERED (47-60 s) to
   `production/out/fh/part-NN.mp4` (+ stills/preview in `out/fh/sNN/`). Not committed (85-110 MB each).
@@ -9,7 +9,7 @@
 - **Next step**: check the Content Queue (no Part 11-15 titles yet), then upload in order, stopping on uploadLimitExceeded:
   `python3 horror/publish_story.py --part horror/parts/part-11.json --video out/fh/part-11.mp4 --preview out/fh/s11/preview.txt --publish-at 2026-12-13T18:00:00+00:00`
   (12 → 2026-12-14T18:00Z, 13 → 15th, 14 → 16th, 15 → 17th). After the first upload, check the queue item's publish_local
-  says 20:00 on the right day (publish_story.py sends publish_at; fix the item if the HQ ignored it).
+  says 20:00 on the right day (publish_story.py sends publish_at; fix the item if the HQ ignored it). Leave 11-15 as drafts for the owner to approve unless they ask again.
   If `out/fh/` is gone (new container): `cd production && npm ci && pip install kokoro-onnx soundfile` then
   `node horror/render.mjs --part horror/parts/part-NN.json --out out/fh/part-NN.mp4 --stills out/fh/sNN` (~6 min each).
 
