@@ -295,7 +295,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   for (const f of fxList(b)) {
     const u = tb - f.at; if (u < 0) continue;
     if (f.kind === 'glow' && hero) { const a = clamp(u / 0.2) * (1 - clamp((u - 1.4) / 0.4)); const m = hero.c.aura!.material; m.opacity = Math.max(m.opacity, a * 0.9); m.color.set('#3ae8ff'); }
-    if (f.kind === 'eyes') { for (const fr2 of fr) fr2.c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = clamp(u / 0.3) * 0.95)); }
+    if (f.kind === 'eyes') { for (const fr2 of fr) fr2.c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = clamp(u / 0.3) * 0.7)); }
   }
   for (const f of fr) if (f.name !== 'milo' && f.c.look.glow && f.c.eyeGlow.length === 0) {} // reserved
   if (frames.vale && R.set !== 'end') frames.vale.c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = Math.max((m.material as THREE.MeshBasicMaterial).opacity, 0.35)));

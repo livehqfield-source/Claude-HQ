@@ -131,7 +131,7 @@ export class Character {
       const p = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), pupilM); p.position.set(0, -0.005, 0.03); p.scale.set(1, 1.2, 0.5); e.add(p);
       const hl = new THREE.Mesh(new THREE.SphereGeometry(0.01, 5, 4), new THREE.MeshBasicMaterial({ color: '#cfcfcf' })); hl.position.set(0.012, 0.018, 0.045); e.add(hl);
       this.eyes.push(e); this.pupils.push(p);
-      if (look.eyes) { const g = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: look.eyes, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); g.position.z = 0.04; e.add(g); this.eyeGlow.push(g); }
+      if (look.eyes) { const g = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: look.eyes, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); g.position.z = 0.04; e.add(g); this.eyeGlow.push(g); }
       const brow = mesh(new THREE.BoxGeometry(0.1, 0.022, 0.03), toon(look.hair === 'bald' ? shade(look.skin, -0.35) : look.hairColor), 0);
       brow.position.set(sx * 0.085, 0.13, HR * 0.93); this.head.add(brow); this.brows.push(brow);
     }

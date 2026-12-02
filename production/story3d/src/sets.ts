@@ -223,7 +223,7 @@ export function buildSets(): Record<string, (time: string) => SetInfo> {
       neonSign(group, 'THE PIT', '#ff3b3b', 0, 5.2, -7.5, 5);
       // spotlights
       for (const [x, z, c] of [[-3, 2, '#ffffff'], [3, 2, '#fff2d8'], [0, -3, '#ffd0d0']] as [number, number, string][]) {
-        const s = new THREE.SpotLight(c, 22, 18, 0.45, 0.5, 1.2); s.position.set(x, 9, z); s.target.position.set(0, 0, 0); group.add(s, s.target); lights.push(s);
+        const s = new THREE.SpotLight(c, 12, 18, 0.45, 0.5, 1.2); s.position.set(x, 9, z); s.target.position.set(0, 0, 0); group.add(s, s.target); lights.push(s);
         const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 16, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.025, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
         cone.position.set(x * 0.5, 4.5, z * 0.5); cone.lookAt(x, 9, z); cone.rotateX(-Math.PI / 2); group.add(cone);
       }
