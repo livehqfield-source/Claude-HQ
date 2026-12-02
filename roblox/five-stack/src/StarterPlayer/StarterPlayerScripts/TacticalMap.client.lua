@@ -1,4 +1,5 @@
--- Tactical map: press TAB (or tap MAP on phones) to open/close a top-down map of Foundry.
+-- Tactical map: press TAB (or tap MAP on phones) to open/close a top-down map of the current map
+-- (Foundry or Dunehold; it redraws itself when the map changes).
 -- Drawn from the real map: walls, buildings and cover, lanes A (left) / B (middle) / C (right),
 -- bomb sites A and B, both spawns, you (with the way you face), your teammates and the bomb.
 -- Enemies are never shown.
@@ -64,7 +65,17 @@ end
 
 -- ---------------------------------------------------------------- static layer (built once)
 local SKIP = { Ground = true, SlabA = true, SlabB = true, SlabAtk = true, SlabDef = true }
+local staticParts = {} -- everything drawn for the current map (cleared when the map changes)
 local function buildStatic(foundry: Instance)
+	for _, o in ipairs(staticParts) do
+		o:Destroy()
+	end
+	staticParts = {}
+	local before = {}
+	for _, c in ipairs(board:GetChildren()) do
+		before[c] = true
+	end
+	title.Text = string.upper(tostring(foundry:GetAttribute("DisplayName") or "MAP"))
 	-- sites and spawns first (underneath)
 	for _, key in ipairs({ "A", "B" }) do
 		local pad = foundry:FindFirstChild("Site" .. key)
@@ -96,9 +107,17 @@ local function buildStatic(foundry: Instance)
 			end
 		end
 	end
-	-- lane names (on the attackers' half, where the lanes are long roads)
-	for _, l in ipairs({ { -56, "A LANE" }, { 0, "B LANE" }, { 56, "C LANE" } }) do
-		label(-75, l[1], l[2], 18, WHITE, 6)
+	-- lane names (each map says where they go)
+	for _, lane in ipairs({ "A", "B", "C" }) do
+		local at = foundry:GetAttribute("Lane" .. lane)
+		if typeof(at) == "Vector3" then
+			label(at.X, at.Z, lane .. " LANE", 18, WHITE, 6)
+		end
+	end
+	for _, c in ipairs(board:GetChildren()) do
+		if not before[c] and not c:IsA("UIBase") then
+			table.insert(staticParts, c)
+		end
 	end
 end
 
@@ -137,7 +156,7 @@ local mapBtn = new("TextButton", gui, { Position = UDim2.fromOffset(180, 8), Siz
 new("UICorner", mapBtn, { CornerRadius = UDim.new(0, 8) })
 mapBtn.Activated:Connect(toggle)
 
-local built = false
+local built: Instance? = nil
 RunService.RenderStepped:Connect(function()
 	local side = player:GetAttribute("Side")
 	local phase = state:GetAttribute("Phase") or "Waiting"
@@ -150,9 +169,9 @@ RunService.RenderStepped:Connect(function()
 	if not open then
 		return
 	end
-	local foundry = workspace:FindFirstChild("Foundry")
-	if foundry and not built then
-		built = true
+	local foundry = workspace:FindFirstChild("Map")
+	if foundry and built ~= foundry then
+		built = foundry
 		buildStatic(foundry)
 	end
 

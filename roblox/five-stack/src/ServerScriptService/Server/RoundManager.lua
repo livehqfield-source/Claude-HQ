@@ -37,6 +37,7 @@ local coreModel: BasePart? = nil
 local droppedCore: BasePart? = nil
 
 local actions: { [Model]: { kind: string, started: number, pos: Vector3 } } = {}
+local matchesStarted = 0
 
 local function setPhase(p: string, seconds: number?)
 	phase = p
@@ -587,10 +588,43 @@ local function onBuy(player: Player, item: string)
 	end
 end
 
+-- ---------------------------------------------------------------- maps
+-- switch to a freshly built map: tell the bots, the clients (GameState.Map) and keep anyone standing safe
+local function useMap(built)
+	map = built
+	if Bots.game then
+		Bots.game.sites = map.sites
+	end
+	Bots.setMap(map.name)
+	state:SetAttribute("Map", map.name)
+	state:SetAttribute("MapDisplay", map.model:GetAttribute("DisplayName"))
+end
+
+-- the next map in the rotation (Foundry -> Dunehold -> Foundry ...)
+function RM.nextMapName(current: string): string
+	local order = MapBuilder.order
+	local i = table.find(order, current) or 0
+	return order[i % #order + 1]
+end
+
+local function rotateMap()
+	local name = RM.nextMapName(map.name)
+	useMap(MapBuilder.build(name))
+	-- players still standing from the last match go to the middle of their old spawn pad (always open ground)
+	for _, p in ipairs(Players:GetPlayers()) do
+		local c = p.Character
+		if c and c.Parent then
+			local pad = map.spawns[p:GetAttribute("Side") or "Attackers"] or map.spawns.Attackers
+			c:PivotTo(CFrame.new(pad.Position + Vector3.new(0, 4, 0)))
+		end
+	end
+end
+RM.rotateMap = rotateMap
+
 -- ---------------------------------------------------------------- main loop
 function RM.start(r, builtMap)
 	remotes = r
-	map = builtMap
+	useMap(builtMap)
 	Combat.remotes = remotes
 	Combat.canShoot = function()
 		return phase == "Action" or phase == "Planted"
@@ -752,6 +786,17 @@ function RM.start(r, builtMap)
 				task.wait(1)
 			end
 			task.wait(2)
+			-- a different map every match (the first match uses the map built at server start)
+			matchesStarted += 1
+			if matchesStarted > 1 then
+				local ok, err = pcall(rotateMap)
+				if not ok then
+					warn("[RoundManager] map rotation failed, staying on " .. tostring(map and map.name) .. ": " .. tostring(err))
+					if not (map and map.model and map.model.Parent) then
+						useMap(MapBuilder.build(MapBuilder.order[1]))
+					end
+				end
+			end
 			score = { 0, 0 }
 			round = 0
 			RM.botCredits = {}
@@ -767,7 +812,7 @@ function RM.start(r, builtMap)
 			assignSquads()
 			updateTeamsUi()
 			setPhase("Select", Config.SELECT_TIME)
-			announce("SELECT YOUR LEGEND", Color3.new(1, 1, 1), 3)
+			announce("MAP: " .. tostring(map.model:GetAttribute("DisplayName")) .. "  ·  SELECT YOUR LEGEND", Color3.new(1, 1, 1), 3)
 			local selectEnds = os.clock() + Config.SELECT_TIME
 			while os.clock() < selectEnds do
 				local waiting = false

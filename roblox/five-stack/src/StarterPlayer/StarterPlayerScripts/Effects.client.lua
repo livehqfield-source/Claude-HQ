@@ -138,7 +138,9 @@ local function recoilOf(name: string)
 	local w = Weapons.list[name]
 	return w and w.recoil or DEFAULT_RECOIL
 end
-local MAX_CLIMB = 7
+local MAX_CLIMB = 5
+-- players found the kick too strong twice: everything visual is scaled down here (patterns stay the same)
+local RECOIL_SCALE = 0.7
 local aim = { pitch = 0, yaw = 0 } -- where recoil pushes the aim (degrees)
 local cur = { pitch = 0, yaw = 0 } -- smoothed, actually applied
 local punch, shake, shotIndex, lastShotAt, weaponNow = 0, 0, 0, 0, "M4"
@@ -152,15 +154,16 @@ local function onLocalShot(weapon: string)
 	end
 	shotIndex += 1
 	local climbing = shotIndex <= p.climb
-	aim.pitch = math.min(MAX_CLIMB, aim.pitch + (climbing and p.up or p.up * 0.18))
+	local k = RECOIL_SCALE
+	aim.pitch = math.min(MAX_CLIMB, aim.pitch + (climbing and p.up or p.up * 0.15) * k)
 	if climbing then
-		aim.yaw += (math.random() - 0.5) * p.side -- small jitter while climbing
+		aim.yaw += (math.random() - 0.5) * p.side * k -- small jitter while climbing
 	else
 		-- after the climb the pattern sways: right, right, left, left ... (same every spray, so it can be learnt)
-		aim.yaw += math.sin((shotIndex - p.climb) * 0.75) * p.sway
+		aim.yaw += math.sin((shotIndex - p.climb) * 0.75) * p.sway * k
 	end
-	punch = math.min(punch + p.punch, 3.5)
-	shake = math.max(shake, p.shake)
+	punch = math.min(punch + p.punch * k, 2.5)
+	shake = math.max(shake, p.shake * k)
 	lastShotAt = os.clock()
 end
 local shotEvent = player:WaitForChild("FiveStackLocalShot", 30)
@@ -250,29 +253,42 @@ gui.IgnoreGuiInset = true
 gui.DisplayOrder = 5
 gui.Parent = player:WaitForChild("PlayerGui")
 
-local marker = Instance.new("TextLabel")
+-- drawn from four short bars (a font glyph like a cross can show as an empty square)
+local marker = Instance.new("Frame")
 marker.AnchorPoint = Vector2.new(0.5, 0.5)
 marker.Position = UDim2.fromScale(0.5, 0.5)
 marker.Size = UDim2.fromOffset(46, 46)
 marker.BackgroundTransparency = 1
-marker.Font = Enum.Font.GothamBold
-marker.Text = "✕"
-marker.TextScaled = true
-marker.TextTransparency = 1
-marker.TextStrokeTransparency = 1
+marker.Visible = false
 marker.Parent = gui
+local markerBars = {}
+for _, d in ipairs({ { -1, -1, 45 }, { 1, -1, -45 }, { -1, 1, -45 }, { 1, 1, 45 } }) do
+	local bar = Instance.new("Frame")
+	bar.AnchorPoint = Vector2.new(0.5, 0.5)
+	bar.Position = UDim2.fromScale(0.5 + d[1] * 0.27, 0.5 + d[2] * 0.27)
+	bar.Size = UDim2.new(0.34, 0, 0, 3)
+	bar.Rotation = d[3]
+	bar.BorderSizePixel = 0
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.new(0, 0, 0)
+	stroke.Transparency = 0.5
+	stroke.Parent = bar
+	bar.Parent = marker
+	table.insert(markerBars, bar)
+end
 local markerToken = 0
 remotes.HitMarker.OnClientEvent:Connect(function(headshot, killed)
 	markerToken += 1
 	local my = markerToken
-	marker.TextColor3 = killed and Color3.fromRGB(255, 70, 60) or (headshot and Color3.fromRGB(255, 210, 80) or Color3.new(1, 1, 1))
+	local color = killed and Color3.fromRGB(255, 70, 60) or (headshot and Color3.fromRGB(255, 210, 80) or Color3.new(1, 1, 1))
+	for _, bar in ipairs(markerBars) do
+		bar.BackgroundColor3 = color
+	end
 	marker.Size = killed and UDim2.fromOffset(64, 64) or UDim2.fromOffset(46, 46)
-	marker.TextTransparency = 0
-	marker.TextStrokeTransparency = 0.5
+	marker.Visible = true
 	task.delay(killed and 0.35 or 0.15, function()
 		if my == markerToken then
-			marker.TextTransparency = 1
-			marker.TextStrokeTransparency = 1
+			marker.Visible = false
 		end
 	end)
 end)

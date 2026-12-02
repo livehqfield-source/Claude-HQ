@@ -25,25 +25,21 @@ local nameIndex = 0
 local brains: { [Model]: any } = {}
 local state = ReplicatedStorage:WaitForChild("GameState")
 
--- ---------------------------------------------------------------- map knowledge (Foundry)
-local V = Vector3.new
-local INTEL = {
-	site = { A = V(60, 0, -52), B = V(60, 0, 52) },
-	plant = { A = { V(58, 0, -48), V(64, 0, -56), V(52, 0, -54) }, B = { V(58, 0, 48), V(64, 0, 56), V(52, 0, 54) } },
-	-- where attackers regroup before hitting a site, per route
-	stage = { A = { main = V(20, 0, -46), link = V(30, 0, -8) }, B = { main = V(20, 0, 46), link = V(30, 0, 8) } },
-	entry = { A = { main = V(36, 0, -44), link = V(50, 0, -24) }, B = { main = V(36, 0, 44), link = V(50, 0, 24) } },
-	-- defender hold spots: { stand, look-at }
-	hold = {
-		A = { { V(72, 0, -40), V(34, 0, -44) }, { V(54, 0, -61), V(34, 0, -44) }, { V(68, 0, -30), V(50, 0, -18) } },
-		B = { { V(72, 0, 40), V(34, 0, 44) }, { V(54, 0, 61), V(34, 0, 44) }, { V(68, 0, 30), V(50, 0, 18) } },
-		mid = { { V(64, 0, 6), V(25, 0, 0) }, { V(64, 0, -6), V(25, 0, 0) } },
-	},
-	retake = { A = V(88, 0, -28), B = V(88, 0, 28) },
-	postplant = { A = { V(43, 0, -36), V(77, 0, -49), V(50, 0, -60), V(41, 0, -58) }, B = { V(43, 0, 36), V(77, 0, 49), V(50, 0, 60), V(41, 0, 58) } },
-	mid = V(-10, 0, 0),
-	lurk = { A = V(-20, 0, -60), B = V(-20, 0, 60) },
-}
+-- ---------------------------------------------------------------- map knowledge (per map, see MapIntel)
+local MapIntel = require(script.Parent.MapIntel)
+local INTEL = MapIntel.Foundry
+
+-- called by the round manager whenever a map is built
+function Bots.setMap(name: string)
+	INTEL = MapIntel[name] or MapIntel.Foundry
+	if not MapIntel[name] then
+		warn("[Bots] no INTEL for map " .. tostring(name) .. ", using Foundry")
+	end
+end
+
+function Bots.intel()
+	return INTEL
+end
 
 local function areaName(p: Vector3): string
 	local g = Bots.game
@@ -51,14 +47,7 @@ local function areaName(p: Vector3): string
 	if site then
 		return Config.siteLabel(site) .. " site"
 	end
-	if p.X < -90 then
-		return "attacker spawn"
-	elseif p.X > 80 then
-		return "defender spawn"
-	elseif p.X >= 32 then
-		return p.Z < -22 and "A site" or (p.Z > 22 and "B site" or "courtyard")
-	end
-	return p.Z < -22 and "A lane" or (p.Z > 22 and "C lane" or "B lane (mid)")
+	return INTEL.area(p)
 end
 
 -- ---------------------------------------------------------------- team director + adaptive difficulty
@@ -312,6 +301,12 @@ function Bots.removeAll()
 	brains = {}
 end
 
+-- for tests: the bot's current walk goal and hold area (read-only view)
+function Bots.debugInfo(model: Model)
+	local b = brains[model]
+	return b and { goal = b.goal, holdArea = b.holdArea, route = b.route, role = b.role } or nil
+end
+
 function Bots.all()
 	local out = {}
 	for m in pairs(brains) do
@@ -467,9 +462,10 @@ local function arrived(model: Model, goal: Vector3, r: number): boolean
 end
 
 -- the nearest bit of cover between us and a threat (crates, containers, barriers, buildings)
-local COVER_NAMES = { Crate = true, Container = true, Barrier = true, BarrierTop = true, Sandbag = true, Barrel = true, Booth = true, Pallet = true, Load = true, Building = true, Wall = true }
+local COVER_NAMES = { Crate = true, Container = true, Barrier = true, BarrierTop = true, Sandbag = true, Barrel = true, Booth = true, Pallet = true, Load = true, Building = true, Wall = true,
+	Stall = true, Planter = true, Cart = true, Well = true, Fountain = true, ArchPillar = true }
 local function coverFrom(root: BasePart, threat: Vector3): Vector3?
-	local map = workspace:FindFirstChild("Foundry")
+	local map = workspace:FindFirstChild("Map")
 	if not map then
 		return nil
 	end
@@ -724,7 +720,7 @@ local function objective(model: Model, root: BasePart, hum: Humanoid, brain, t: 
 				local c = pl.Character
 				local r = c and c:FindFirstChild("HumanoidRootPart")
 				if r and Combat.isAlive(c) and pl:GetAttribute("Side") == "Attackers" then
-					local zone = math.abs(r.Position.Z) > 22 and (r.Position.Z < 0 and "A" or "B") or nil
+					local zone = INTEL.zone(r.Position)
 					local nearSite = zone and (r.Position - INTEL.site[zone]).Magnitude < 60
 					if zone and (c:GetAttribute("HasCore") or nearSite) then
 						if plan.site ~= zone then

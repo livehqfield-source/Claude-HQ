@@ -345,6 +345,6 @@ RunService.RenderStepped:Connect(function()
 		a.name.Text = ab and string.upper(ab.name) or "PICK A LEGEND"
 		a.desc.Text = ab and ab.desc or ""
 		local n = player:GetAttribute(slot == 1 and "A1Charges" or "A2Charges") or 0
-		a.charges.Text = ab and (string.rep("● ", n) .. string.rep("○ ", math.max(0, ab.charges - n)) .. (n >= ab.charges and "  FULL" or "")) or ""
+		a.charges.Text = ab and (string.rep("🟢", n) .. string.rep("⚪", math.max(0, ab.charges - n)) .. (n >= ab.charges and "  FULL" or "")) or ""
 	end
 end)

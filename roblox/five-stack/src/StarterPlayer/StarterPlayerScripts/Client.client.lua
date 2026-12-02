@@ -113,7 +113,14 @@ local ammoPanel = panel(gui, { AnchorPoint = Vector2.new(1, 1), Position = UDim2
 local weaponText = label(ammoPanel, { Position = UDim2.fromOffset(10, 6), Size = UDim2.fromOffset(200, 20), Font = Enum.Font.GothamBold, Text = "" })
 local ammoText = label(ammoPanel, { Position = UDim2.fromOffset(10, 26), Size = UDim2.fromOffset(200, 32), Text = "" })
 
--- credits
+-- credits: next to the round timer (top-left is covered by Roblox's own menu buttons)
+local creditsPanel = panel(gui, { AnchorPoint = Vector2.new(0, 0), Position = UDim2.new(0.5, 158, 0, 8), Size = UDim2.fromOffset(120, 34) })
+local creditsText = label(creditsPanel, { Position = UDim2.fromOffset(8, 2), Size = UDim2.new(1, -16, 1, -4), TextColor3 = Color3.fromRGB(120, 230, 130), Text = "¢0" })
+local function showCredits()
+	creditsText.Text = "¢" .. tostring(player:GetAttribute("Credits") or 0)
+end
+player:GetAttributeChangedSignal("Credits"):Connect(showCredits)
+showCredits()
 
 -- crosshair
 local localShot = Instance.new("BindableEvent") -- Effects.client.lua listens for recoil
@@ -195,7 +202,7 @@ remotes.KillFeed.OnClientEvent:Connect(function(killer, victim, weapon, headshot
 	local function hex(c)
 		return string.format("#%02x%02x%02x", c.R * 255, c.G * 255, c.B * 255)
 	end
-	row.Text = string.format('<font color="%s">%s</font>  [%s%s]  <font color="%s">%s</font>  ', hex(kc), killer, weapon, headshot and " ◎" or "", hex(vc), victim)
+	row.Text = string.format('<font color="%s">%s</font>  [%s%s]  <font color="%s">%s</font>  ', hex(kc), killer, weapon, headshot and " 🎯" or "", hex(vc), victim)
 	row.TextColor3 = Color3.new(1, 1, 1)
 	row.TextXAlignment = Enum.TextXAlignment.Right
 	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
@@ -281,7 +288,7 @@ end)
 -- ---------------------------------------------------------------- plant / defuse
 local actionKind = nil
 local function siteAt(pos: Vector3)
-	local map = workspace:FindFirstChild("Foundry")
+	local map = workspace:FindFirstChild("Map")
 	if not map then
 		return nil
 	end
@@ -450,7 +457,7 @@ RunService.RenderStepped:Connect(function()
 		if phase == "Action" and char:GetAttribute("HasCore") and siteAt(root.Position) then
 			actionKind = "plant"
 		elseif phase == "Planted" and side == "Defenders" then
-			local core = workspace:FindFirstChild("Foundry") and workspace.Foundry:FindFirstChild("PlantedCore")
+			local core = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("PlantedCore")
 			if core and (core.Position - root.Position).Magnitude < 9 then
 				actionKind = "defuse"
 			end

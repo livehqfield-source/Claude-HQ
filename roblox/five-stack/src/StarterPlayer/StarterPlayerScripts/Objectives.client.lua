@@ -88,7 +88,7 @@ RunService.RenderStepped:Connect(function()
 	local side = player:GetAttribute("Side")
 	local char = player.Character
 	local inRound = phase == "Buy" or phase == "Action" or phase == "Planted"
-	local foundry = workspace:FindFirstChild("Foundry")
+	local foundry = workspace:FindFirstChild("Map")
 	local planted = foundry and foundry:FindFirstChild("PlantedCore")
 	local dropped = foundry and foundry:FindFirstChild("DroppedCore")
 

@@ -80,16 +80,17 @@ local career -- forward
 local opsPanel -- forward
 local function item(order, label, size, onClick, color)
 	local holder = new("TextButton", menu, { LayoutOrder = order, Size = UDim2.fromOffset(420, size + 8), BackgroundTransparency = 1, Text = "", AutoButtonColor = false })
-	local bullet = text(holder, { Position = UDim2.fromOffset(0, (size + 8) / 2 - 7), Size = UDim2.fromOffset(14, 14), TextSize = 12, Text = "◆", TextColor3 = DIM })
+	-- a drawn diamond (a font glyph can show as an empty square)
+	local bullet = new("Frame", holder, { Position = UDim2.fromOffset(2, (size + 8) / 2 - 5), Size = UDim2.fromOffset(10, 10), Rotation = 45, BorderSizePixel = 0, BackgroundColor3 = DIM })
 	local t = text(holder, { Position = UDim2.fromOffset(28, 0), Size = UDim2.fromOffset(390, size + 8), FontFace = HEAVY, TextSize = size, Text = label, TextColor3 = color or WHITE })
 	local base = t.TextColor3
 	holder.MouseEnter:Connect(function()
 		TweenService:Create(t, TweenInfo.new(0.15), { Position = UDim2.fromOffset(40, 0), TextColor3 = color and Color3.fromRGB(255, 170, 100) or ORANGE }):Play()
-		bullet.TextColor3 = ORANGE
+		bullet.BackgroundColor3 = ORANGE
 	end)
 	holder.MouseLeave:Connect(function()
 		TweenService:Create(t, TweenInfo.new(0.15), { Position = UDim2.fromOffset(28, 0), TextColor3 = base }):Play()
-		bullet.TextColor3 = DIM
+		bullet.BackgroundColor3 = DIM
 	end)
 	holder.Activated:Connect(onClick)
 	return holder
@@ -103,7 +104,7 @@ text(panel, { Position = UDim2.fromOffset(16, 34), Size = UDim2.fromOffset(300, 
 local rows = {}
 for i, m in ipairs(Config.MISSIONS) do
 	local y = 62 + (i - 1) * 58
-	local name = text(panel, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(220, 18), TextSize = 15, Text = "✱  " .. m.text })
+	local name = text(panel, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(220, 18), TextSize = 15, Text = "🏅  " .. m.text })
 	local prog = text(panel, { Position = UDim2.fromOffset(200, y), Size = UDim2.fromOffset(60, 18), TextSize = 14, TextXAlignment = Enum.TextXAlignment.Right, Text = "0 / " .. m.goal })
 	text(panel, { Position = UDim2.fromOffset(262, y), Size = UDim2.fromOffset(56, 18), TextSize = 13, TextColor3 = Color3.fromRGB(120, 255, 170), TextXAlignment = Enum.TextXAlignment.Right, Text = "+" .. m.xp .. "XP" })
 	local bg = new("Frame", panel, { Position = UDim2.fromOffset(16, y + 26), Size = UDim2.fromOffset(298, 4), BackgroundColor3 = Color3.fromRGB(46, 50, 58), BorderSizePixel = 0 })
@@ -199,7 +200,7 @@ local function refresh()
 	local sel = player:GetAttribute("SelectedOperator") or Operators.default
 	for id, c in pairs(cards) do
 		c.stroke.Color = id == sel and c.color or Color3.fromRGB(50, 55, 66)
-		c.pick.Text = id == sel and "★ FAVOURITE" or "SET FAVOURITE"
+		c.pick.Text = id == sel and "⭐ FAVOURITE" or "SET FAVOURITE"
 		c.pick.TextColor3 = id == sel and c.color or WHITE
 	end
 	local selOp = Operators.list[sel]
