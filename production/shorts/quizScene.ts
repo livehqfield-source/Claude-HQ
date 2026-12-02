@@ -69,6 +69,71 @@ function pitchTexture() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
+// tennis: blue hard court with white lines (the camera looks along the court, net across the middle)
+function tennisCourtTexture() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 1366;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#2f6a3f'; g.fillRect(0, 0, c.width, c.height); // surround
+  const cx = c.width / 2, cy = c.height / 2, L = 1500, Wd = 700, sw = 540; // court length/width, singles width
+  g.fillStyle = '#1f5fae'; g.fillRect(cx - L / 2 - 60, cy - Wd / 2 - 60, L + 120, Wd + 120);
+  g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 9;
+  g.strokeRect(cx - L / 2, cy - Wd / 2, L, Wd); // doubles
+  g.beginPath(); g.moveTo(cx - L / 2, cy - sw / 2); g.lineTo(cx + L / 2, cy - sw / 2); g.moveTo(cx - L / 2, cy + sw / 2); g.lineTo(cx + L / 2, cy + sw / 2); g.stroke();
+  g.beginPath(); g.moveTo(cx - L * 0.27, cy - sw / 2); g.lineTo(cx - L * 0.27, cy + sw / 2); g.moveTo(cx + L * 0.27, cy - sw / 2); g.lineTo(cx + L * 0.27, cy + sw / 2); g.stroke();
+  g.beginPath(); g.moveTo(cx - L * 0.27, cy); g.lineTo(cx + L * 0.27, cy); g.stroke(); // centre service line
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// golf: fairway stripes with a putting green
+function golfTexture() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 1366;
+  const g = c.getContext('2d')!;
+  for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#3f8f3a' : '#4aa043'; g.fillRect((i * c.width) / 12, 0, c.width / 12 + 1, c.height); }
+  g.fillStyle = '#5fc257'; g.beginPath(); g.ellipse(c.width / 2, c.height / 2, 420, 300, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#d9c38a'; g.beginPath(); g.ellipse(c.width / 2 + 560, c.height / 2 - 260, 170, 90, 0.4, 0, Math.PI * 2); g.fill(); // bunker
+  g.fillStyle = '#111'; g.beginPath(); g.arc(c.width / 2 + 120, c.height / 2 - 40, 14, 0, Math.PI * 2); g.fill(); // hole
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// athletics: red running track lanes on a green infield
+function trackTexture() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 1366;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#2f7a35'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#b8432f'; g.fillRect(0, c.height * 0.28, c.width, c.height * 0.44);
+  g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 6;
+  for (let i = 0; i <= 8; i++) { const y = c.height * 0.28 + (i * c.height * 0.44) / 8; g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke(); }
+  g.lineWidth = 10; g.beginPath(); g.moveTo(c.width * 0.62, c.height * 0.28); g.lineTo(c.width * 0.62, c.height * 0.72); g.stroke(); // finish line
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function tennisBallTexture() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d')!; g.fillStyle = '#d7ef3a'; g.fillRect(0, 0, c.width, c.height);
+  const r = rng(11); for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,200,0.25)' : 'rgba(120,140,0,0.18)'; g.fillRect(r() * c.width, r() * c.height, 2, 2); } // felt
+  g.strokeStyle = '#f7f7ee'; g.lineWidth = 16; g.beginPath();
+  for (let x = 0; x <= c.width; x += 8) { const y = c.height / 2 + Math.sin((x / c.width) * Math.PI * 4) * c.height * 0.3; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function golfBallTexture() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d')!; g.fillStyle = '#f6f6f2'; g.fillRect(0, 0, c.width, c.height);
+  for (let y = 12; y < c.height; y += 22) for (let x = (y / 22) % 2 ? 11 : 0; x < c.width; x += 22) { g.fillStyle = 'rgba(0,0,0,0.10)'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function surfaceFor(sport: string) {
+  const s = (sport || '').toLowerCase();
+  if (s.includes('tennis')) return tennisCourtTexture();
+  if (s.includes('golf')) return golfTexture();
+  if (s.includes('athlet') || s.includes('track')) return trackTexture();
+  return pitchTexture();
+}
+function ballMaterialFor(sport: string) {
+  const s = (sport || '').toLowerCase();
+  if (s.includes('tennis')) return new THREE.MeshStandardMaterial({ map: tennisBallTexture(), roughness: 0.9 });
+  if (s.includes('golf')) return new THREE.MeshStandardMaterial({ map: golfBallTexture(), roughness: 0.35 });
+  if (s.includes('athlet') || s.includes('track')) return new THREE.MeshStandardMaterial({ color: '#d4a53a', metalness: 0.9, roughness: 0.25 }); // a gold medal-like shot put
+  return new THREE.MeshStandardMaterial({ map: ballTexture(), roughness: 0.32, metalness: 0.05 });
+}
+
 function crowdTexture() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512;
   const g = c.getContext('2d')!; g.fillStyle = '#07080f'; g.fillRect(0, 0, c.width, c.height);
@@ -127,7 +192,7 @@ class Stadium {
   dust: THREE.Points;
   cones: THREE.Mesh[] = [];
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(private canvas: HTMLCanvasElement, sport = 'football') {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
@@ -138,7 +203,7 @@ class Stadium {
     const rim = new THREE.DirectionalLight('#5fd0ff', 1.6); rim.position.set(-40, 20, -40); this.scene.add(rim);
 
     // pitch
-    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(110, 73), new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.85 }));
+    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(110, 73), new THREE.MeshStandardMaterial({ map: surfaceFor(sport), roughness: 0.85 }));
     pitch.rotation.x = -Math.PI / 2; this.scene.add(pitch);
     const apron = new THREE.Mesh(new THREE.PlaneGeometry(260, 220), new THREE.MeshStandardMaterial({ color: '#0f2a16', roughness: 1 }));
     apron.rotation.x = -Math.PI / 2; apron.position.y = -0.05; this.scene.add(apron);
@@ -194,7 +259,7 @@ class Stadium {
     }
 
     // the match ball
-    this.ball = new THREE.Mesh(new THREE.SphereGeometry(1.15, 64, 32), new THREE.MeshStandardMaterial({ map: ballTexture(), roughness: 0.32, metalness: 0.05 }));
+    this.ball = new THREE.Mesh(new THREE.SphereGeometry(1.15, 64, 32), ballMaterialFor(sport));
     this.ball.position.set(0, 2.6, 0); this.scene.add(this.ball);
     const ballGlow = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.6, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd84d').multiplyScalar(1.6), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
     ballGlow.rotation.x = -Math.PI / 2; ballGlow.position.y = 0.05; this.scene.add(ballGlow);
@@ -526,7 +591,7 @@ window.__setup = async (s: Spec) => {
   await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('700 60px Oswald'), document.fonts.load('500 60px Oswald')]);
   gl = document.createElement('canvas');
   out = document.createElement('canvas');
-  stadium = new Stadium(gl);
+  stadium = new Stadium(gl, s.sport);
   return true;
 };
 
