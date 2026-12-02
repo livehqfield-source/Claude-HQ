@@ -275,7 +275,7 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
     case 'ballcam': { const tgt = ballVisible ? curBall.clone() : center.clone(); const dirx = arg === 'left' ? -1 : 1;
       look.set(tgt.x + dirx * 4, 1.0, tgt.z); pos.set(tgt.x - dirx * 3.2, 1.3, tgt.z + 2.2); fov = 55; break; }
     case 'goalcam': { const sx = arg === 'left' ? -1 : 1; const gx = sx * (R_SET() === 'stadium' ? 52.5 : 30); const tgt = ballVisible ? curBall.clone() : center.clone();
-      pos.set(gx + sx * 3.2, 1.6, lerp(-0.6, 0.6, u)); look.set(tgt.x, 1.0, tgt.z); fov = 48; break; }
+      pos.set(gx + sx * 1.1, 1.45, lerp(-0.8, 0.8, u)); look.set(tgt.x, 1.0, tgt.z); fov = 52; break; }
     case 'stand': { const tgt = ballVisible ? curBall.clone() : center.clone(); look.set(tgt.x, 0.5, tgt.z); pos.set(tgt.x - 6 + 4 * u, 16, tgt.z + 44); fov = 30; break; }
     case 'drone': { const a = lerp(-0.5, 0.5, easeInOut(u)); const rr2 = arg ? parseFloat(arg) : 28; look.set(center.x, 0, center.z); pos.set(center.x + Math.sin(a) * rr2, rr2 * 0.65, center.z + Math.cos(a) * rr2); fov = 50; break; }
     case 'crane': { const f = A(arg); const h = head(f); look.set(f.pos.x, h.y - 0.4, f.pos.z); const y = lerp(7, 1.6, easeInOut(u)); const d = lerp(9, 4.2, easeInOut(u)); pos.set(f.pos.x + 0.8, y, f.pos.z + d); fov = 46; break; }
