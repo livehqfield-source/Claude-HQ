@@ -1,0 +1,240 @@
+{
+ "part": 12,
+ "voice": "am_fenrir",
+ "thumb": [
+  5,
+  0.5
+ ],
+ "title": "My Mom's Voice Called Me From Inside (Abandoned Farmhouse Part 12)",
+ "hook": "My mom's voice called me from inside a house she has never been in.",
+ "endcard": "PART 13\nTOMORROW",
+ "endsay": "Part thirteen, tomorrow.",
+ "tension": [
+  0.4,
+  0.95
+ ],
+ "lines": [
+  {
+   "say": "My mom's voice called me from inside a house she has never been in.",
+   "shot": {
+    "set": "exterior",
+    "cam": "door",
+    "doorOpen": true,
+    "lights": 3
+   },
+   "hot": [
+    "MOM'S",
+    "NEVER"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Wes, honey. Dinner. Exactly how she says it. Every night of my life.",
+   "shot": {
+    "set": "corridor",
+    "cam": "slow",
+    "warmEnd": true
+   },
+   "hot": [
+    "DINNER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Theo grabbed my jacket with his good hand. Don't. It's using her. It learned her from the photos.",
+   "shot": {
+    "set": "exterior",
+    "cam": "porch",
+    "doorOpen": true,
+    "lights": 3,
+    "camOverride": {
+     "from": [
+      0.6,
+      1.6,
+      7.4
+     ],
+     "to": [
+      0.9,
+      1.6,
+      8.6
+     ],
+     "look": [
+      0,
+      1.7,
+      4
+     ]
+    }
+   },
+   "hot": [
+    "USING",
+    "HER"
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Every picture, it knows you better. And it had a picture of my mom.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "chalk",
+    "torches": 1
+   },
+   "hot": [
+    "BETTER",
+    "MOM"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Juny pointed her light at the kitchen window. The table was set. Five plates now.",
+   "shot": {
+    "set": "exterior",
+    "cam": "kitchenWin",
+    "kitchenLight": "on",
+    "lights": 1
+   },
+   "hot": [
+    "FIVE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.5,
+     "shot": {
+      "set": "kitchen",
+      "cam": "plates",
+      "plates": 5,
+      "old": 0
+     }
+    }
+   ]
+  },
+  {
+   "say": "And there were people sitting at it. Four of them. Backs to us. Perfectly still.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "backs",
+    "old": 4,
+    "plates": 5
+   },
+   "hot": [
+    "FOUR",
+    "STILL"
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Two boys, two girls. Their clothes were old. Like from eighteen years ago.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "table",
+    "old": 4,
+    "plates": 5
+   },
+   "hot": [
+    "OLD"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The kids from the album. The ones who let it finish.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "porch",
+    "caption": "we let it finish"
+   },
+   "hot": [
+    "FINISH"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.7
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.7
+   ]
+  },
+  {
+   "say": "Then Theo's phone buzzed. One new photo.",
+   "shot": {
+    "set": "phone",
+    "cam": "phone",
+    "bars": 0,
+    "header": "1 New Photo",
+    "photo": "table",
+    "develop": 0.12
+   },
+   "hot": [
+    "BUZZED"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": 0.15
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "That kitchen table, and four more people sitting at it. Us. Smiling. And the picture was still developing.",
+   "shot": {
+    "set": "phone",
+    "cam": "phone",
+    "bars": 0,
+    "header": "1 New Photo",
+    "photo": "table",
+    "develop": "run",
+    "devFrom": 0.15,
+    "devTo": 0.6
+   },
+   "hot": [
+    "US",
+    "DEVELOPING"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.42
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.42
+   ],
+   "pause": 0.6
+  }
+ ]
+}

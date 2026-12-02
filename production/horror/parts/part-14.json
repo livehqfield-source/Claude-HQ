@@ -1,0 +1,225 @@
+{
+ "part": 14,
+ "voice": "am_fenrir",
+ "thumb": [
+  3,
+  0.5
+ ],
+ "title": "My Best Friend Was Inside the Photograph (Abandoned Farmhouse Part 14)",
+ "hook": "We forced the barn doors open. And there were only three flashlights.",
+ "endcard": "PART 15\nTOMORROW",
+ "endsub": "The final part",
+ "endsay": "Part fifteen, the final part, tomorrow.",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "lines": [
+  {
+   "say": "We forced the barn doors open. And there were only three flashlights.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "enter",
+    "torches": 3,
+    "theoPrint": false
+   },
+   "hot": [
+    "THREE"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.0
+    },
+    {
+     "type": "boom",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Theo was gone. One second he was right beside me. Then a flash. Then nothing.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "wide",
+    "torches": 3,
+    "theoPrint": false
+   },
+   "hot": [
+    "GONE",
+    "FLASH"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.72
+    }
+   ],
+   "flash": [
+    0.7
+   ],
+   "shake": []
+  },
+  {
+   "say": "Mara found him first. On the string. A fresh print, still wet.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "theo",
+    "torches": 2,
+    "theoDev": 0.75
+   },
+   "hot": [
+    "PRINT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Theo at the kitchen table. His cast on his wrist. And his hand pressed flat against the inside of the photo.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "theo",
+    "develop": 0.85
+   },
+   "hot": [
+    "HAND",
+    "INSIDE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    },
+    {
+     "type": "heartbeat",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "Juny ripped the black cloth off the windows. No moon. Just fog.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "wide",
+    "torches": 3
+   },
+   "hot": [
+    "FOG"
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "So we made our own daylight. Three flashlights, three phone flashes, pointed at every string.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "strings",
+    "torches": 3
+   },
+   "hot": [
+    "DAYLIGHT"
+   ],
+   "sfx": [],
+   "flash": [
+    0.55,
+    0.68,
+    0.8
+   ],
+   "shake": []
+  },
+  {
+   "say": "And the photos started dying. Our faces bleaching out, going white, one after another. Hundreds of them.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "strings",
+    "torches": 3,
+    "bleach": "run",
+    "exposure": 1.15
+   },
+   "hot": [
+    "WHITE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Every one except Theo's. His just stopped. Half finished.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "theo",
+    "torches": 2,
+    "bleach": "done",
+    "theoDev": 0.5
+   },
+   "hot": [
+    "STOPPED"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.35
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then from across the yard, Theo's voice, from the kitchen. Wes. Please. It's almost done with me.",
+   "shot": {
+    "set": "exterior",
+    "cam": "houseFromYard",
+    "kitchenLight": "on",
+    "lights": 2
+   },
+   "hot": [
+    "WES",
+    "PLEASE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.55
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.55
+   ]
+  },
+  {
+   "say": "I told the girls to keep the lights on the photos. And I walked back into that house alone.",
+   "shot": {
+    "set": "corridor",
+    "cam": "walk",
+    "warmEnd": true
+   },
+   "hot": [
+    "ALONE"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.35
+    }
+   ],
+   "flash": [],
+   "shake": [],
+   "pause": 0.6
+  }
+ ]
+}

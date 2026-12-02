@@ -1,0 +1,301 @@
+{
+ "part": 15,
+ "voice": "am_fenrir",
+ "thumb": [
+  0,
+  0.5
+ ],
+ "title": "This Is How We Got Out (Abandoned Farmhouse Part 15, Final)",
+ "hook": "The camera was pointed at the only empty chair. Mine. The final part of The Abandoned Farmhouse.",
+ "endcard": "THE END",
+ "endsub": "Thanks for listening. Follow for the next story.",
+ "endsay": "The end.",
+ "final": true,
+ "tension": [
+  0.6,
+  0.2
+ ],
+ "lines": [
+  {
+   "say": "The camera was on the kitchen table. Pointed at the only empty chair. Mine.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "emptyChair",
+    "camera": true,
+    "old": 4,
+    "theo": true,
+    "plates": 6
+   },
+   "hot": [
+    "MINE"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.85
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.85
+   ]
+  },
+  {
+   "say": "Theo sat across from it, frozen. Around him, the four kids from the album. Faces dark, wherever I pointed my light.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "table",
+    "camera": true,
+    "old": 4,
+    "theo": true,
+    "plates": 6,
+    "torch": true
+   },
+   "hot": [
+    "DARK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.5,
+     "shot": {
+      "set": "kitchen",
+      "cam": "theo",
+      "camera": true,
+      "old": 4,
+      "theo": true,
+      "plates": 6,
+      "torch": true
+     }
+    }
+   ]
+  },
+  {
+   "say": "The camera clicked. Whirred. Waiting for me to sit down.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "camera",
+    "camera": true,
+    "old": 4,
+    "theo": true,
+    "plates": 6
+   },
+   "hot": [
+    "SIT"
+   ],
+   "sfx": [
+    {
+     "type": "camera",
+     "at": 0.03
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I didn't sit. I held up Theo's phone. Forty photos it took of us. Each of us asleep in our own beds.",
+   "shot": {
+    "set": "phone",
+    "cam": "phone",
+    "bars": 0,
+    "header": "40 Photos",
+    "photo": "bed",
+    "develop": 1,
+    "grid": true
+   },
+   "hot": [
+    "BEDS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Rule three. If a picture shows you home, you are home.",
+   "shot": {
+    "set": "phone",
+    "cam": "phone",
+    "bars": 0,
+    "header": "Theo",
+    "photo": "bed",
+    "develop": 1
+   },
+   "hot": [
+    "HOME"
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I held Theo's photo right in front of his eyes. Then I turned the camera around, at the house, and pressed the button.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "theo",
+    "camera": true,
+    "old": 4,
+    "theo": true,
+    "plates": 6,
+    "torch": true
+   },
+   "hot": [
+    "BUTTON"
+   ],
+   "sfx": [
+    {
+     "type": "flash",
+     "at": 0.95
+    }
+   ],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.55,
+     "shot": {
+      "set": "kitchen",
+      "cam": "camera",
+      "camera": true,
+      "old": 4,
+      "theo": true,
+      "plates": 6,
+      "camOverride": {
+       "from": [
+        -1.3,
+        1.1,
+        0.6
+       ],
+       "to": [
+        -1.0,
+        1.05,
+        0.4
+       ],
+       "look": [
+        -0.4,
+        0.95,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "pause": 0.15
+  },
+  {
+   "say": "The flash didn't stop. White, everywhere. Like the whole house was a photo left out in the sun.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "table",
+    "camera": true,
+    "old": 4,
+    "theo": true,
+    "plates": 6,
+    "whiteout": true
+   },
+   "hot": [
+    "WHITE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.0
+   ]
+  },
+  {
+   "say": "I woke up in my bed. Door closed. Three texts, same minute. Theo. Mara. Juny. We were all home.",
+   "shot": {
+    "set": "bedroom",
+    "cam": "wake",
+    "fadeIn": "white"
+   },
+   "hot": [
+    "HOME"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.4,
+     "shot": {
+      "set": "phone",
+      "cam": "phone",
+      "bars": 3,
+      "header": "",
+      "screen": "text",
+      "msgs": [
+       "Theo|you home??",
+       "Mara|im in my bed. how",
+       "Juny|we're home"
+      ],
+      "msgAt": [
+       0.1,
+       0.35,
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "We went back in daylight. The photo wall was empty, except one frame. The four kids from eighteen years ago, by the road. Smiling. Going home.",
+   "shot": {
+    "set": "exterior",
+    "cam": "daylight",
+    "day": true,
+    "lights": 0
+   },
+   "hot": [
+    "HOME"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.22,
+     "shot": {
+      "set": "wall",
+      "cam": "wall",
+      "day": true
+     }
+    },
+    {
+     "at": 0.5,
+     "shot": {
+      "set": "photo",
+      "cam": "photo",
+      "photo": "road",
+      "day": true
+     }
+    }
+   ]
+  },
+  {
+   "say": "I still close my bedroom door every night. Always.",
+   "shot": {
+    "set": "bedroom",
+    "cam": "door"
+   },
+   "hot": [
+    "ALWAYS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.9
+  }
+ ]
+}

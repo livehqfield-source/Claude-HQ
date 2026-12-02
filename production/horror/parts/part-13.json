@@ -1,0 +1,219 @@
+{
+ "part": 13,
+ "voice": "am_fenrir",
+ "thumb": [
+  9,
+  0.8
+ ],
+ "title": "The Photo of Us Was Still Developing (Abandoned Farmhouse Part 13)",
+ "hook": "The photo of us at that table was only half there. And every second, it got clearer.",
+ "endcard": "PART 14\nTOMORROW",
+ "endsay": "Part fourteen, tomorrow.",
+ "tension": [
+  0.45,
+  1.0
+ ],
+ "lines": [
+  {
+   "say": "The photo of us at that table was only half there. And every second, it got clearer.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "table",
+    "develop": "run",
+    "devFrom": 0.35,
+    "devTo": 0.62
+   },
+   "hot": [
+    "HALF",
+    "CLEARER"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.02
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "First the plates. Then our jackets. Then our hands on the table, like we'd been sitting there for years.",
+   "shot": {
+    "set": "kitchen",
+    "cam": "plates",
+    "plates": 4,
+    "old": 0
+   },
+   "hot": [
+    "YEARS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Mara whispered, my feet are cold. Like I'm not wearing shoes.",
+   "shot": {
+    "set": "exterior",
+    "cam": "porch",
+    "doorOpen": true,
+    "lights": 3,
+    "camOverride": {
+     "from": [
+      0.5,
+      1.3,
+      8.4
+     ],
+     "to": [
+      0.4,
+      1.0,
+      8.0
+     ],
+     "look": [
+      0,
+      0.3,
+      6.5
+     ]
+    }
+   },
+   "hot": [
+    "COLD",
+    "SHOES"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In the photo, she wasn't.",
+   "shot": {
+    "set": "phone",
+    "cam": "phone",
+    "bars": 0,
+    "header": "1 New Photo",
+    "photo": "table",
+    "develop": 0.78
+   },
+   "hot": [
+    "WASN'T"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.15
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.15
+   ],
+   "pause": 0.5
+  },
+  {
+   "say": "Rule three. If a picture shows you home, you are home. When it finished, we'd be at that table. Forever.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "chalk",
+    "torches": 1
+   },
+   "hot": [
+    "HOME",
+    "FOREVER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then Juny said the thing that saved us. Photos only develop in the dark.",
+   "shot": {
+    "set": "darkroom",
+    "cam": "wide",
+    "torches": 0
+   },
+   "hot": [
+    "DARK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The barn. The darkroom. That red light. That's where it finishes them.",
+   "shot": {
+    "set": "exterior",
+    "cam": "barnFront",
+    "barnRed": true,
+    "lights": 2
+   },
+   "hot": [
+    "RED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And undeveloped pictures die in the light, Theo said. We just need light.",
+   "shot": {
+    "set": "exterior",
+    "cam": "wide",
+    "kitchenLight": "on",
+    "lights": 3
+   },
+   "hot": [
+    "LIGHT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "So we ran for the barn. Four flashlights. Every one on full.",
+   "shot": {
+    "set": "exterior",
+    "cam": "barnApproach",
+    "lights": 3,
+    "barnRed": true
+   },
+   "hot": [
+    "FULL"
+   ],
+   "sfx": [
+    {
+     "type": "run",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "We were three steps away when the barn doors slammed shut. From the inside. And through the cracks, everything glowed red.",
+   "shot": {
+    "set": "exterior",
+    "cam": "barnFront",
+    "lights": 3,
+    "barnDoors": "slam",
+    "slamAt": 0.33,
+    "barnRed": "afterSlam"
+   },
+   "hot": [
+    "SLAMMED",
+    "RED"
+   ],
+   "sfx": [
+    {
+     "type": "slam",
+     "at": 0.33
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.33
+   ],
+   "pause": 0.6
+  }
+ ]
+}

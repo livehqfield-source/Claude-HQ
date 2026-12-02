@@ -1,0 +1,252 @@
+{
+ "part": 11,
+ "voice": "am_fenrir",
+ "thumb": [
+  0,
+  0.8
+ ],
+ "title": "The Kitchen Light Came On After 18 Years (Abandoned Farmhouse Part 11)",
+ "hook": "The kitchen light came on. In a house that had no power for eighteen years.",
+ "endcard": "PART 12\nTOMORROW",
+ "endsay": "Part twelve, tomorrow.",
+ "tension": [
+  0.35,
+  0.9
+ ],
+ "lines": [
+  {
+   "say": "The kitchen light came on. In a house that had no power for eighteen years.",
+   "shot": {
+    "set": "exterior",
+    "cam": "houseFromYard",
+    "kitchenLight": "turnOn"
+   },
+   "hot": [
+    "LIGHT",
+    "EIGHTEEN"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.25
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.25
+   ]
+  },
+  {
+   "say": "We watched it from the barn doorway, through the fog. Yellow. Warm. Like somebody was home.",
+   "shot": {
+    "set": "exterior",
+    "cam": "barnDoor",
+    "kitchenLight": "on",
+    "lights": 2
+   },
+   "hot": [
+    "HOME"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Theo said no. We are not going back in there. We find the road.",
+   "shot": {
+    "set": "exterior",
+    "cam": "wide",
+    "kitchenLight": "on",
+    "lights": 3
+   },
+   "hot": [
+    "ROAD"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "So we ran. Past the barn, through the wet grass, flashlights bouncing, nobody looking back.",
+   "shot": {
+    "set": "exterior",
+    "cam": "run",
+    "thick": true
+   },
+   "hot": [
+    "RAN"
+   ],
+   "sfx": [
+    {
+     "type": "run",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The fog got thicker. Then the ground turned to gravel. The road. We'd found the road.",
+   "shot": {
+    "set": "exterior",
+    "cam": "road",
+    "thick": true,
+    "camOverride": {
+     "from": [
+      0,
+      1.5,
+      44
+     ],
+     "to": [
+      0.1,
+      1.5,
+      38
+     ],
+     "look": [
+      0,
+      0.6,
+      26
+     ]
+    }
+   },
+   "hot": [
+    "ROAD"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Mara laughed. That broken kind of laugh, when you think it's over.",
+   "shot": {
+    "set": "exterior",
+    "cam": "road",
+    "thick": true,
+    "camOverride": {
+     "from": [
+      0.3,
+      1.6,
+      34
+     ],
+     "to": [
+      0.2,
+      1.6,
+      30
+     ],
+     "look": [
+      0,
+      1.0,
+      14
+     ]
+    }
+   },
+   "hot": [
+    "OVER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then my light hit wood. Steps. A porch.",
+   "shot": {
+    "set": "exterior",
+    "cam": "porch",
+    "thick": true,
+    "lights": 1
+   },
+   "hot": [
+    "PORCH"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.45
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.45
+   ]
+  },
+  {
+   "say": "We were at the front door of the farmhouse. We ran in a straight line, and it brought us back.",
+   "shot": {
+    "set": "exterior",
+    "cam": "door",
+    "lights": 3
+   },
+   "hot": [
+    "BACK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The door was open now. Warm light. The smell of birthday candles.",
+   "shot": {
+    "set": "exterior",
+    "cam": "door",
+    "lights": 2,
+    "doorOpen": "opening",
+    "camOverride": {
+     "from": [
+      0,
+      1.62,
+      6.6
+     ],
+     "to": [
+      0,
+      1.62,
+      5.6
+     ],
+     "look": [
+      0,
+      1.7,
+      2
+     ]
+    }
+   },
+   "hot": [
+    "CANDLES"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And from inside, in my mom's voice, someone called. Wes, honey. Dinner.",
+   "shot": {
+    "set": "corridor",
+    "cam": "slow",
+    "warmEnd": true
+   },
+   "hot": [
+    "WES",
+    "DINNER"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.62
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.62
+   ],
+   "pause": 0.6
+  }
+ ]
+}
