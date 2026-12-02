@@ -76,8 +76,9 @@ export function tractor(x: number, z: number, rot = 0, trailer = true) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
   const red = toon('#c0392b'), dark = toon('#1f1f1f');
   g.add(box(2.2, 0.9, 1.1, red, 0, 1.15, 0));
-  g.add(box(1.0, 1.2, 1.2, red, -0.6, 2.1, 0));
-  g.add(box(1.0, 0.1, 1.3, dark, -0.6, 2.75, 0));
+  for (const [px, pz] of [[-1.05, -0.55], [-1.05, 0.55], [-0.15, -0.55], [-0.15, 0.55]]) g.add(box(0.07, 1.25, 0.07, dark, px, 2.2, pz));
+  g.add(box(1.1, 0.1, 1.3, red, -0.6, 2.85, 0));
+  g.add(box(0.5, 0.35, 0.6, dark, -0.75, 1.75, 0)); // seat
   const big = cyl(0.8, 0.8, 0.4, dark, -0.8, 0.8, 0.75, 14); big.rotation.x = Math.PI / 2; g.add(big);
   const big2 = big.clone(); big2.position.z = -0.75; g.add(big2);
   for (const s of [-0.55, 0.55]) { const w = cyl(0.45, 0.45, 0.3, dark, 1.0, 0.45, s, 12); w.rotation.x = Math.PI / 2; g.add(w); }

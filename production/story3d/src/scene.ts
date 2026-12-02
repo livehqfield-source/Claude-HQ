@@ -172,7 +172,7 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   const [id, pose0, x, z, face, opts] = entry;
   const c = actors[id];
   let px = x, pz = z;
-  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
+  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp', 'ride', 'sit'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
   let moveRot: number | null = null;
   if (opts?.path) { const pp = pathPos(x, z, opts.path, tb); px = pp[0]; pz = pp[1]; const p2 = pathPos(x, z, opts.path, tb + 0.1); if (Math.hypot(p2[0] - px, p2[1] - pz) > 0.004) moveRot = Math.atan2(p2[0] - px, p2[1] - pz); }
   if (face === 'move' && moveRot === null && opts?.to) moveRot = Math.atan2(opts.to[0] - x, opts.to[1] - z);
