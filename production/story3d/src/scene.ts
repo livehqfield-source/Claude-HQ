@@ -180,10 +180,10 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
   const fwd = (f: ActorFrame, off = 0) => new THREE.Vector3(Math.sin(f.rot + off), 0, Math.cos(f.rot + off));
   let pos = new THREE.Vector3(), look = new THREE.Vector3(), fov = 50;
   switch (mode) {
-    case 'push': { const f = A(arg); const h = head(f); const d = lerp(4.6, 2.9, easeOut(u)); const dir2 = fwd(f, 0.38);
-      look.set(f.pos.x, h.y - 0.45, f.pos.z); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - 0.1; break; }
-    case 'close': { const f = A(arg); const h = head(f); const d = lerp(1.55, 1.3, u); const dir2 = fwd(f, 0.28);
-      look.copy(h).add(new THREE.Vector3(0, -0.12, 0)); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
+    case 'push': { const f = A(arg); const h = head(f); const d = lerp(4.6, 2.9, easeOut(u));
+      look.set(f.pos.x, h.y - 0.45, f.pos.z); const dir2 = clearDir(f, look, d, 0.38, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - 0.1; break; }
+    case 'close': { const f = A(arg); const h = head(f); const d = lerp(1.55, 1.3, u);
+      look.copy(h).add(new THREE.Vector3(0, -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
     case 'low': { const f = A(arg); const h = head(f); const d = lerp(3.3, 2.7, u); const dir2 = fwd(f, -0.35);
       look.set(f.pos.x, h.y - 0.05, f.pos.z); pos.copy(f.pos).addScaledVector(dir2, d + 0.4); pos.y = f.pos.y + 0.45; fov = 55; break; }
     case 'orbit': { const f = A(arg); const h = head(f); const a = f.rot + lerp(-0.7, 0.7, easeInOut(u)); const r = 3.4;
@@ -203,6 +203,22 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
       look.set(center.x, 1.0, center.z); pos.set(center.x + lerp(-0.8, 0.8, u), 2.4, center.z + d); break; }
   }
   return { pos, look, fov };
+}
+
+/** Direction from the subject to the camera that no other actor blocks (tries wider angles). */
+function clearDir(f: ActorFrame, look: THREE.Vector3, d: number, off: number, frames: Record<string, ActorFrame>) {
+  const others = Object.values(frames).filter((o) => o !== f);
+  for (const o2 of [off, off + 0.6, off - 0.9, off + 1.1, off - 1.4, off + 1.6]) {
+    const dir = new THREE.Vector3(Math.sin(f.rot + o2), 0, Math.cos(f.rot + o2));
+    const cam = look.clone().addScaledVector(dir, d);
+    const blocked = others.some((o) => {
+      const p = o.pos.clone().setY(look.y); const seg = cam.clone().sub(look); const len = seg.length(); seg.normalize();
+      const k = p.clone().sub(look).dot(seg); if (k < 0.2 || k > len + 0.3) return false;
+      return look.clone().addScaledVector(seg, k).distanceTo(p) < 0.55;
+    });
+    if (!blocked) return dir;
+  }
+  return new THREE.Vector3(Math.sin(f.rot + off), 0, Math.cos(f.rot + off));
 }
 
 function beatAt(t: number) { let i = 0; while (i < S.beats.length - 1 && t >= S.beats[i + 1].start) i++; return i; }

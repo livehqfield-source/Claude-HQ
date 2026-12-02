@@ -67,7 +67,7 @@ export function loopPose(name: string, t: number, g: number): Pose {
     }
     case 'pushup': {
       const c = (S(g * 2 * PI * 0.9) + 1) / 2; // 0 up .. 1 down
-      return mk({ pitch: PI / 2 - 0.12 + c * 0.06, lift: 0.18 - c * 0.12, lArmF: PI / 2 + 0.15, rArmF: PI / 2 + 0.15, lElbow: c * 1.4, rElbow: c * 1.4, lArmOut: 0.25, rArmOut: 0.25, headX: -0.6 });
+      return mk({ pitch: PI / 2 - 0.42 + c * 0.16, lift: 0.08, lArmF: PI / 2 - 0.3 + c * 0.2, rArmF: PI / 2 - 0.3 + c * 0.2, lElbow: c * 1.3, rElbow: c * 1.3, lArmOut: 0.3, rArmOut: 0.3, headX: -0.7, lLegF: -0.05, rLegF: -0.05 });
     }
     case 'armwrestle': return mk({ spine: 0.55, rArmF: 1.1, rElbow: 1.5, rArmOut: -0.25, lArmF: 0.5, lElbow: 0.8, lArmOut: 0.3, lLegF: 0.3, rLegF: -0.3, lKnee: 0.3, rKnee: 0.2, hipY: -0.05, headX: -0.4, roll: S(g * 28) * 0.012 });
     case 'armwon': return mk({ spine: 0.5, rArmF: 1.2, rElbow: 0.9, rArmOut: 0.45, lArmF: 0.5, lElbow: 0.8, lArmOut: 0.3, lLegF: 0.3, rLegF: -0.3, headX: -0.3 });
