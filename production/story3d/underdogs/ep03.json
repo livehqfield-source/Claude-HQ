@@ -38,7 +38,7 @@
      "cast": [["bongani", "walk2", 6, -4, "move", {"to": [1, 0]}], ["thabo", "cheer", -1, 1, 120], ["kagiso", "cheer", -2, -0.5, 100]],
      "say": "And Bongani was *back*.", "sfx": [["cheer", 1.2]]},
     {"set": "schoolyard", "time": "dawn", "cam": "wide",
-     "props": [["bus", 2, 6, 0]],
+     "props": [["bus", 1, -1.2, 0]],
      "cast": [["lerato", "wave", -3, 3, 60], ["thabo", "wave", 0, 3.6, 30], ["kagiso", "idle", 1.5, 3.8, 0], ["mokoena", "idle", 4, 3.8, -20], ["uncle", "wave", -4.5, 2.2, 70]],
      "say": "Saturday. Match day. The whole town came to wave us off.", "lower": ["SATURDAY · MATCH DAY", "KICK-OFF 15:00 AT KINGSBRIDGE"]},
     {"cam": "push:mokoena",
