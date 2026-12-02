@@ -543,3 +543,10 @@ button.hq-month-post:hover { background: rgba(255,255,255,0.1); }
   .hq-review { grid-template-columns: 1fr; justify-items: center; }
   .hq-review-video { width: min(300px, 70vw); }
 }
+
+.hq-review-field { display: flex; flex-direction: column; gap: 3px; }
+.hq-review-field label { font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #67e8f9; }
+.hq-review-field .ytitle { font-size: 16px; font-weight: 700; line-height: 1.3; padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,0.06); }
+.hq-review-field .ydesc { font-size: 12px; line-height: 1.45; color: #d6dbea; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 210px; overflow-y: auto; padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+.hq-review-field .ytags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hq-review-field .ytags span { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: rgba(103,232,249,0.12); color: #a5f3fc; }

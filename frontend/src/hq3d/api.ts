@@ -63,7 +63,7 @@ export const hqApi = {
   // content queue + scheduler
   content: (channel: number, kind: string) => req<HQContent[]>(`/content?${new URLSearchParams({ channel: String(channel) })}`).then((r) => r.filter((c) => c.kind === kind)),
   allContent: () => req<HQContent[]>('/content'),
-  previewContent: (id: number) => req<{ id: number; video_id: string; playable: boolean }>(`/content/${id}/preview`, { method: 'POST' }),
+  previewContent: (id: number) => req<{ id: number; video_id: string; playable: boolean; title: string; description: string; tags: string[] }>(`/content/${id}/preview`, { method: 'POST' }),
   approveContent: (id: number, publish_at?: string) => req<HQContent>(`/content/${id}/approve`, json('POST', { publish_at })),
   rejectContent: (id: number) => req<HQContent>(`/content/${id}/reject`, { method: 'POST' }),
   moveContent: (id: number, publish_at: string) => req<HQContent>(`/content/${id}`, json('PATCH', { publish_at })),

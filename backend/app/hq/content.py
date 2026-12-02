@@ -464,7 +464,17 @@ async def preview(item_id: int, request: Request, db: Session = Depends(_db)):
             raise
         except Exception as e:
             raise HTTPException(502, f"YouTube refused: {str(e)[:200]}")
-    return {"id": c.id, "video_id": c.youtube_video_id, "playable": c.status == "draft"}
+    # what YouTube itself will show (title, description, tags); fall back to the HQ's copy
+    title, description, tags = c.title, c.description, list(c.tags or [])
+    try:
+        tok = await _token_for(c.channel, request.app)
+        got = await asyncio.to_thread(_caller(request.app), "GET", f"{youtube.DATA_API}/videos?part=snippet&id={c.youtube_video_id}", None, tok)
+        sn = ((got or {}).get("items") or [{}])[0].get("snippet") or {}
+        title, description, tags = sn.get("title") or title, sn.get("description") or description, sn.get("tags") or tags
+    except Exception:
+        pass
+    return {"id": c.id, "video_id": c.youtube_video_id, "playable": c.status == "draft",
+            "title": title, "description": description, "tags": tags}
 
 
 @router.post("/{item_id}/reject", dependencies=[Depends(memory.require_access)])

@@ -27,6 +27,8 @@ def fake_post(url, data):
 
 def fake_json(method, url, body, token):
     CALLS.append((method, url, body, token))
+    if method == "GET":
+        return {"items": [{"snippet": {"title": "YT title", "description": "YT description", "tags": ["quiz"]}}]}
     return {"id": body["id"], "status": body["status"]}
 
 
@@ -102,7 +104,9 @@ def test_preview_makes_draft_unlisted_and_reject_hides_it(client):
     d = draft(client).json()
     out = client.post(f"/api/hq/content/{d['id']}/preview").json()
     assert out["playable"] is True and out["video_id"] == d["youtube_video_id"]
-    assert CALLS[-1][2]["status"]["privacyStatus"] == "unlisted" and "publishAt" not in CALLS[-1][2]["status"]
+    assert out["title"] == "YT title" and out["description"] == "YT description" and out["tags"] == ["quiz"]
+    put = [c for c in CALLS if c[0] == "PUT"][-1]
+    assert put[2]["status"]["privacyStatus"] == "unlisted" and "publishAt" not in put[2]["status"]
     rej = client.post(f"/api/hq/content/{d['id']}/reject").json()
     assert rej["status"] == "rejected"
     assert CALLS[-1][2]["status"]["privacyStatus"] == "private"

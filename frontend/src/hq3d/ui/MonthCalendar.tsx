@@ -198,6 +198,7 @@ export function MonthCalendar() {
 function VideoReview({ item, onClose, onDone }: { item: HQContent; onClose: () => void; onDone: () => void }) {
   const [vid, setVid] = useState<string | null>(null);
   const [playable, setPlayable] = useState(false);
+  const [yt, setYt] = useState<{ title: string; description: string; tags: string[] } | null>(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [confirmDecline, setConfirmDecline] = useState(false);
@@ -206,7 +207,7 @@ function VideoReview({ item, onClose, onDone }: { item: HQContent; onClose: () =
   useEffect(() => {
     if (!item.youtube_video_id) { setError('This post has no video attached yet.'); return; }
     hqApi.previewContent(item.id)
-      .then((r) => { setVid(r.video_id); setPlayable(r.playable); })
+      .then((r) => { setVid(r.video_id); setPlayable(r.playable); setYt({ title: r.title, description: r.description, tags: r.tags ?? [] }); })
       .catch((e: Error) => setError(String(e.message ?? e)));
   }, [item.id, item.youtube_video_id]);
 
@@ -241,9 +242,21 @@ function VideoReview({ item, onClose, onDone }: { item: HQContent; onClose: () =
         </div>
         <div className="hq-review-info">
           <span className="ch" style={{ color: channelColor(item.channel) }}>{item.channel.trim()}</span>
-          <h3>{item.title}</h3>
-          <p className="when">📅 {when} (SA time)</p>
-          {item.description && <p className="desc">{item.description.split('\n').slice(0, 6).join('\n')}</p>}
+          <p className="when">📅 Posts {when} (SA time)</p>
+          <div className="hq-review-field">
+            <label>YouTube title</label>
+            <div className="ytitle">{yt?.title ?? item.title}</div>
+          </div>
+          <div className="hq-review-field">
+            <label>YouTube description</label>
+            <div className="ydesc">{yt ? (yt.description || 'No description') : (item.description || 'Loading…')}</div>
+          </div>
+          {(yt?.tags ?? item.tags ?? []).length > 0 && (
+            <div className="hq-review-field">
+              <label>Tags</label>
+              <div className="ytags">{(yt?.tags ?? item.tags).map((t) => <span key={t}>{t}</span>)}</div>
+            </div>
+          )}
           {error && <div className="hq-error">{error}</div>}
           {isDraft ? (
             <div className="hq-review-actions">
