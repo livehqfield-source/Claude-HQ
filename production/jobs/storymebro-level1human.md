@@ -6,10 +6,10 @@
 
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |
 |----|-------|----------------|----------|----------------------------|
-| 1 | I Can See Everyone's Stats... Mine Are the Lowest (Ep 1) | Thu 3 Dec 17:00 | | |
-| 2 | The Strongest Guy in the Gym Laughed at My Stats (Ep 2) | Fri 4 Dec 17:00 | | |
-| 3 | Speed 4 vs the Fastest Courier in the City (Ep 3) | Sat 5 Dec 17:00 | | |
-| 4 | My Best Friend Had 24 Hours Left. So I Fought a Level 6 (Ep 4) | Sun 6 Dec 17:00 | | |
+| 1 | I Can See Everyone's Stats... Mine Are the Lowest (Ep 1) | Thu 3 Dec 17:00 | 47 s ✔ | #16 (Z_KnySA5xr0) |
+| 2 | The Strongest Guy in the Gym Laughed at My Stats (Ep 2) | Fri 4 Dec 17:00 | 48 s ✔ | #17 (jbHHI4CCcQY) |
+| 3 | Speed 4 vs the Fastest Courier in the City (Ep 3) | Sat 5 Dec 17:00 | 43.5 s ✔ | #18 (2p6e3p95y4E) |
+| 4 | My Best Friend Had 24 Hours Left. So I Fought a Level 6 (Ep 4) | Sun 6 Dec 17:00 | 43.5 s ✔ | #19 (3O6Cnd8MFOw) |
 | 5 | I Fought a Level 8 in an Underground Arena (Ep 5) | Mon 7 Dec 17:00 | | |
 | 6 | Another Kid Can See Stats... And She's Level 9 (Ep 6) | Tue 8 Dec 17:00 | | |
 | 7 | We Fought Two Level 10s at the Same Time (Ep 7) | Wed 9 Dec 17:00 | | |
@@ -63,10 +63,10 @@ ABILITY UNLOCKED (rotating hex badge), QUEST (red alert variant for danger), DRA
 | Ep | Opponent (LV) | Win by | Milo after (LV STR SPD INT NRV) | New ability | Cliffhanger |
 |----|---------------|--------|----------------------------------|-------------|-------------|
 | start | | | 1 · 2 · 3 · 4 · 1 | | |
-| 1 | Brick (3) | dodge, bad knee | 2 · 2 · 4 · 6 · 3 | READ (see weak spots) | a man with "???" stats stares at him |
-| 2 | Tank (4) arm wrestle | outlast stamina 2 | 3 · 4 · 4 · 6 · 4 | SECOND WIND | red quest: win the courier race or lose a level |
-| 3 | Vex (5) race | alley shortcuts + Second Wind | 4 · 4 · 7 · 6 · 5 | DASH | Jaya's stats flash "DANGER · 24 HOURS" |
-| 4 | Cobra (6) | dodge 3 punches, counter | 5 · 6 · 7 · 8 · 7 | FOCUS (slow time) | "The Collector will want you"; black card: THE PIT |
+| 1 | Brick (3) | dodge, bad knee | 47 s ✔ | #16 (Z_KnySA5xr0) | a man with "???" stats stares at him |
+| 2 | Tank (4) arm wrestle | outlast stamina 2 | 48 s ✔ | #17 (jbHHI4CCcQY) | red quest: win the courier race or lose a level |
+| 3 | Vex (5) race | alley shortcuts + Second Wind | 43.5 s ✔ | #18 (2p6e3p95y4E) | Jaya's stats flash "DANGER · 24 HOURS" |
+| 4 | Cobra (6) | dodge 3 punches, counter | 43.5 s ✔ | #19 (3O6Cnd8MFOw) | "The Collector will want you"; black card: THE PIT |
 | 5 | Hammer (8) | Second Wind + Focus | 6 · 9 · 8 · 8 · 8 | COUNTER | the ??? man is Silas Vale |
 | 6 | Nova (9) rooftop | counter on landing | 7 · 9 · 11 · 9 · 9 | WALL RUN | Vale steals levels; Nova was level 30 |
 | 7 | Ox & Lynx (10+10) | split the twins | 8 · 12 · 11 · 10 · 10 | IRON SKIN | Vale drains Nova to level 1 |
@@ -91,4 +91,5 @@ Thu 3 Dec to Sat 12 Dec. Check the Content Queue first (no duplicates).
 
 ## Log
 - 2 Dec 03:40 UTC: session 1 started. Bible + 10 scripts written.
+- 2 Dec 06:45 UTC: Eps 1-4 uploaded as private drafts (Content Queue #16-#19). Eps 5-10 rendering (5 and 6 get a second render with softer arena lights).
 - 2 Dec 05:45 UTC: renderer built and checked on Ep 1 (47 s, 1080x1920, am_puck narration, original score). Rendering all 10.
