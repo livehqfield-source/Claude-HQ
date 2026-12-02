@@ -31,6 +31,9 @@
 | 14 | My Best Friend Was Inside the Photograph (rendered, not uploaded) | | | Wed 16 Dec 20:00 |
 | 15 | This Is How We Got Out (Part 15, Final) (rendered, not uploaded) | | | Thu 17 Dec 20:00 |
 
+## Next series
+Pitched on 2 Dec: "Room 9" (night-shift motel), see `production/jobs/midnight-motel.md`. Starts 18 Dec 20:00.
+
 ## Series bible
 Dramatised, fictional horror story told first person ("this happened to my friends and me"). No real people/places.
 
