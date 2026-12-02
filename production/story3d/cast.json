@@ -1,0 +1,14 @@
+{
+  "milo":   {"name": "Milo Banda",  "build": "slim",  "skin": "#8d5a3b", "hair": "curly",    "hairColor": "#1b1410", "top": "#16b6a6", "topKind": "hoodie", "legs": "#24304f", "shoes": "#f2f2f2", "extra": "backpack"},
+  "jaya":   {"name": "Jaya",        "build": "slim",  "skin": "#a8693f", "hair": "ponytail", "hairColor": "#120d0b", "top": "#ffc928", "topKind": "jacket", "legs": "#2b2b36", "shoes": "#ff5a7a"},
+  "brick":  {"name": "Brick",       "build": "big",   "skin": "#efc19f", "hair": "buzz",     "hairColor": "#d0562a", "top": "#c8202f", "topKind": "varsity", "legs": "#3a3f4a", "shoes": "#222"},
+  "tank":   {"name": "Tank",        "build": "huge",  "skin": "#5a3622", "hair": "bald",     "hairColor": "#000",    "top": "#8a8f98", "topKind": "tank",   "legs": "#1f1f24", "shoes": "#d23"},
+  "vex":    {"name": "Vex",         "build": "slim",  "skin": "#c99a6b", "hair": "helmet",   "hairColor": "#7a3cff", "top": "#ff7a1a", "topKind": "vest",   "legs": "#18181f", "shoes": "#7a3cff"},
+  "cobra":  {"name": "Cobra",       "build": "mid",   "skin": "#f0d2b8", "hair": "mohawk",   "hairColor": "#38e06a", "top": "#1a1a1e", "topKind": "jacket", "legs": "#2a2a30", "shoes": "#111"},
+  "hammer": {"name": "Hammer",      "build": "huge",  "skin": "#c68c5d", "hair": "beard",    "hairColor": "#4a2c18", "top": "#7d1616", "topKind": "tank",   "legs": "#262626", "shoes": "#111"},
+  "nova":   {"name": "Nova",        "build": "slim",  "skin": "#b57a50", "hair": "short",    "hairColor": "#f4f4ff", "top": "#2a1747", "topKind": "suit",   "legs": "#1b1030", "shoes": "#b07bff", "glow": "#b07bff"},
+  "vale":   {"name": "Silas Vale",  "build": "tall",  "skin": "#e9d6c6", "hair": "slick",    "hairColor": "#c9ccd6", "top": "#2c2f38", "topKind": "suit",   "legs": "#22242b", "shoes": "#0d0d0f", "glow": "#ffcf3a", "eyes": "#ffcf3a"},
+  "ox":     {"name": "Ox",          "build": "huge",  "skin": "#9b6a45", "hair": "mask",     "hairColor": "#1c3fae", "top": "#1c3fae", "topKind": "jacket", "legs": "#15182a", "shoes": "#111"},
+  "lynx":   {"name": "Lynx",        "build": "slim",  "skin": "#9b6a45", "hair": "mask",     "hairColor": "#1c3fae", "top": "#1c3fae", "topKind": "jacket", "legs": "#15182a", "shoes": "#111"},
+  "warden": {"name": "The Warden",  "build": "tall",  "skin": "#d8b49a", "hair": "visor",    "hairColor": "#ff3b3b", "top": "#3b3f47", "topKind": "coat",   "legs": "#202228", "shoes": "#111", "glow": "#ff3b3b"}
+}
