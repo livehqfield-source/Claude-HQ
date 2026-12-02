@@ -14,3 +14,6 @@ production/voices/*.onnx
 production/voices/*.bin
 production/voices/*.npz
 production/voices/*.wav
+
+# screenshots downloaded by discord/read_feedback.py (local cache, not committed)
+feedback_shots/
