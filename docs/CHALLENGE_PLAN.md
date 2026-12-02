@@ -5,6 +5,21 @@ have, what each money path really pays a free, brand-new South African operation
 Rule for this document: **numbers marked "real" come from the HQ APIs today; everything else is labelled guess,
 target or "to verify".** Rates: US$1 ≈ R17 (last quote found: R16.98 on 16 Nov 2026; a guess for today).
 
+## ⭐ Priority now: AUDIENCE FIRST (owner, 2 Dec ~19:25 SAST)
+> "Most of the money making stuff needs an audience; at the moment I don't have any, so it's not worth doing it now."
+
+- **Every department's #1 target is audience growth**: subscribers, views, watch hours, retention (per episode),
+  Discord members, and later Roblox players. Money comes after the audience exists.
+- **Parked until we have an audience**: tips (Ko-fi), merch, sponsorships, affiliates, digital products. No research
+  or owner sign-ups for these now.
+- **Stock images** are the one path that needs no audience: the team still prepares stock pack #1, the guide stays in
+  `docs/STOCK_SIGNUP.md`, and we don't chase the owner about it (mention it at most once in a while, no pressure).
+  DevEx: the owner checks it later.
+- **19:00 meetings report audience numbers first** (subs, views, watch hours, retention, Discord members, per channel
+  vs yesterday), then work done, then the ledger.
+- Audience milestones in section 4 (100/50/50 subs by 31 Dec, 500 subs on the lead channel by March, YPP by June)
+  are now the targets that count; the Rand targets follow from them.
+
 ---
 
 ## 1. Where we really stand today (real, 2 Dec 2026, HQ APIs)
@@ -94,7 +109,7 @@ Our scenarios to Dec 2028 (guesses, reviewed monthly against real numbers):
 - **Analytics Analyst**: daily per-video numbers for the 19:00 meeting; weekly "what worked" (hook, length, title).
 - **Former TikTok team (18-23) → Clips & Long-form desk**: TikTok is dropped, so they cut the long-form
   compilations and pick the stock-media stills from our renders.
-- **Money Research Manager + Shorts Producer**: stock pack #1 (25 stills, labelled, no logos/athletes) ready by
+- **Money Research Manager + Shorts Producer** (other money research parked, see Priority above): stock pack #1 (25 stills, labelled, no logos/athletes) ready by
   Mon 7 Dec; check Payhip/Gumroad/Ko-fi SA payouts; one-page "how to sign up" per programme for the owner.
   The Money Research Manager reports new money ideas and research at the **19:00 meeting** (the only Boardroom
   meeting now; the daytime money meetings were folded into it on 2 Dec).
