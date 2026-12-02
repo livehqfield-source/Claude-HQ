@@ -50,6 +50,11 @@ def create_app(database_url: Optional[str] = None, agent_timeout_s: Optional[flo
             youtube.refresher(app, float(os.environ.get("YOUTUBE_REFRESH_MIN", "30")))))
         tasks.append(asyncio.create_task(
             tiktok.refresher(app, float(os.environ.get("TIKTOK_REFRESH_MIN", "30")))))
+        # keep the free Render instance awake (Render sets RENDER_EXTERNAL_URL; HQ_KEEP_AWAKE=0 turns it off)
+        public = os.environ.get("RENDER_EXTERNAL_URL", "").rstrip("/")
+        if public and os.environ.get("HQ_KEEP_AWAKE", "1") != "0":
+            from .hq.watchdog import keep_awake
+            tasks.append(asyncio.create_task(keep_awake(public + "/api/health", 600.0)))
         yield
         for task in tasks:
             task.cancel()

@@ -49,3 +49,15 @@ async def offline_watchdog(app: FastAPI, timeout_s: float) -> None:
                 await app.state.hq_bus.broadcast(*msgs)
         except Exception:  # keep the watchdog alive
             log.exception("offline watchdog sweep failed")
+
+
+async def keep_awake(url: str, every_s: float = 600.0) -> None:
+    """Render's free plan sleeps after 15 min without visitors: visit our own public health URL every 10 min.
+    /api/health doesn't touch the database, so the free database can still sleep."""
+    import urllib.request
+    while True:
+        await asyncio.sleep(every_s)
+        try:
+            await asyncio.to_thread(lambda: urllib.request.urlopen(url, timeout=30).read())
+        except Exception:  # never let the pinger die
+            log.warning("keep-awake ping to %s failed", url)
