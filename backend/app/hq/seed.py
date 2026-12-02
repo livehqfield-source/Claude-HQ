@@ -9,7 +9,7 @@ Floor plan (camera looks from the south-east, +x/+z):
  z=-20              [MEMORY VAULT]   (behind the War Room, via the side corridors)
  z=-10  [DNA LAB]   [WAR ROOM]   [BRAIN ROOM]
  z=0    [TEMPORAL]  [  OPEN   ]  [DREAM CHMB]
- z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]
+ z=10   [BREEDING]  [ OFFICE  ]  [  VAULT   ]  [CALENDAR]
  z=20   [YT CREATE]  [YT STUDIO]  [YT PUBLISH]  [3D ANIMATION]
                  ~~~ grand staircase down to the lower level (y=-1.8) ~~~
  z=39   [TT POSTING] [TT STUDIO]  [TT GAMES]   (open plaza between the stairs and this row)
@@ -152,6 +152,19 @@ LAYOUT: list[dict] = [
             ("data_cubes", 3.8, -1.6, 0, 1.0, {}),
             ("data_cubes", -3.8, -3.0, 0, 1.0, {}),
             ("laser_grid", 0.8, -1.6, 0, 1.0, {}),
+        ],
+    },
+    {
+        "slug": "calendar", "name": "Calendar", "color": "#22d3ee", "accent_color": "#facc15",
+        "purpose": "The HQ's planning room: every scheduled post across our channels, plus the daily "
+                   "routine of meetings, work shifts and production runs.",
+        "x": 23, "z": 10, "width": 10, "depth": 9, "door_side": "s",
+        "workstations": [("Planner Desk", "desk", -2.6, 2.2, 0), ("Schedule Desk", "desk", 0.4, 2.2, 0)],
+        "assets": [
+            ("calendar_wall", 0, -4.38, 0, 1.0, {"width": 5.2}),
+            ("clock_rings", 3.4, 1.2, 0, 0.8, {}),
+            ("plant", -4.5, -3.8, 0, 1.0, {}),
+            ("plant", 4.5, 3.8, 0, 1.0, {}),
         ],
     },
     {

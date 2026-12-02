@@ -62,6 +62,7 @@ export const hqApi = {
   deleteMemory: (id: number) => req<void>(`/memories/${id}`, { method: 'DELETE' }),
   // content queue + scheduler
   content: (channel: number, kind: string) => req<HQContent[]>(`/content?${new URLSearchParams({ channel: String(channel) })}`).then((r) => r.filter((c) => c.kind === kind)),
+  allContent: () => req<HQContent[]>('/content'),
   approveContent: (id: number, publish_at?: string) => req<HQContent>(`/content/${id}/approve`, json('POST', { publish_at })),
   rejectContent: (id: number) => req<HQContent>(`/content/${id}/reject`, { method: 'POST' }),
   moveContent: (id: number, publish_at: string) => req<HQContent>(`/content/${id}`, json('PATCH', { publish_at })),
