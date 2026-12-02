@@ -37,5 +37,7 @@ the HQ (PATCH /api/hq/agents/{id}) and back to idle when you stop.
 
 ## End of each session
 Push everything, post one report to the HQ chat (POST /api/hq/chat {"text": "...", "kind": "report"}) starting
-"🌙 Midnight Archives · The Abandoned Farmhouse". When all 15 parts are uploaded, make `STATUS: DONE` the first line of
-the job file; later wake-ups then just reply "done" and stop.
+"🌙 Midnight Archives". Read `production/PLAYBOOK.md`: the channel must stay queued 7 days ahead, one part a day at
+20:00 SAST. When all 15 farmhouse parts are uploaded, mark this job `STATUS: DONE`, then pitch and start the **next
+dramatised horror series** yourself (a new job file `production/jobs/midnight-<series>.md` with bible + scripts,
+reuse `production/horror/`), so its Part 1 follows the farmhouse finale with no gap.
