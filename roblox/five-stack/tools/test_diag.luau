@@ -20,8 +20,9 @@ Bots.spawn("Attackers", 1, MapBuilder.spawnPoint(map.spawns.Attackers, 1), nil, 
 Bots.spawn("Defenders", 2, MapBuilder.spawnPoint(map.spawns.Defenders, 1), nil, "Diag B")
 state:SetAttribute("Phase", "Action")
 require(SSS.Server.Diag).start(Bots)
-task.wait(11)
-warn("[DiagTest] a warning to record")
+task.wait(1)
+warn("[DiagTest] a warning to record") -- well before the save, so log delivery timing can't race it
+task.wait(10)
 state:SetAttribute("Phase", "RoundEnd")
 task.wait(4)
 local ds = game:GetService("DataStoreService"):GetDataStore("FiveStackDiag")

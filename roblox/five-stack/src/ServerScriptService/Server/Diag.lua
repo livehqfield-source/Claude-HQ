@@ -71,6 +71,7 @@ function Diag.start(Bots)
 					goal and string.format("(%.0f,%.0f)", goal.X, goal.Z) or "none", tostring(info.role)))
 			end
 		end
+		data.maxPlayers = math.max(data.maxPlayers or 0, #Players:GetPlayers())
 		table.insert(data.samples, {
 			t = os.date("!%H:%M:%S"),
 			phase = phase,
@@ -89,9 +90,12 @@ function Diag.start(Bots)
 			return
 		end
 		data.saved = os.time()
-		pcall(function()
-			store:SetAsync("latest", data)
-		end)
+		-- only servers where someone actually played may replace "latest" (test runs have no players)
+		if (data.maxPlayers or 0) > 0 then
+			pcall(function()
+				store:SetAsync("latest", data)
+			end)
+		end
 		pcall(function()
 			store:SetAsync("server-" .. data.job, data)
 		end)

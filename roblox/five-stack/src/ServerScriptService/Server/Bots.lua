@@ -453,10 +453,18 @@ local function moveTo(model: Model, brain, goal: Vector3, t: number)
 	if not brain.computing and (not brain.path or not brain.goal or (brain.goal - goal).Magnitude > 4 or t > brain.repath) then
 		brain.computing = true
 		brain.goal = goal
-		local path = PathfindingService:CreatePath({ AgentRadius = 2.2, AgentHeight = 5, AgentCanJump = true })
+		-- right after getting stuck, plan with a wider berth so the new route doesn't clip the same corner
+		local wide = brain.wideUntil and t < brain.wideUntil
+		local path = PathfindingService:CreatePath({ AgentRadius = wide and 3.5 or 2.2, AgentHeight = 5, AgentCanJump = true })
 		local ok = pcall(function()
 			path:ComputeAsync(root.Position, goal)
 		end)
+		if wide and not (ok and path.Status == Enum.PathStatus.Success) then
+			path = PathfindingService:CreatePath({ AgentRadius = 2.2, AgentHeight = 5, AgentCanJump = true })
+			ok = pcall(function()
+				path:ComputeAsync(root.Position, goal)
+			end)
+		end
 		if ok and path.Status == Enum.PathStatus.Success then
 			brain.path = path:GetWaypoints()
 			brain.wp = 2
@@ -501,6 +509,7 @@ local function moveTo(model: Model, brain, goal: Vector3, t: number)
 		hum.Jump = true
 		hum:MoveTo(root.Position + back * 5)
 		brain.unstickUntil = t + 0.6
+		brain.wideUntil = t + 6
 		brain.repath = 0
 		brain.progWp = nil
 		return

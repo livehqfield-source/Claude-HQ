@@ -72,6 +72,10 @@ Cody, who brings it to the owner.
 - 2 Dec flight recorder (v41, owner playing Dunehold): bots DO move; the real problem was bots grinding on
   Dunehold's lane-dividing buildings (z +-30) for 5-15 s. Fixed with progress-based unstick (`Bots.STUCK_TIME`
   1.2 s without 1 stud progress to the next waypoint -> jump, back off at an angle, re-plan).
+- Map cover: `tools/probe_cover.luau` measures cover pieces and how much of each site is visible from the attackers'
+  entries. 3 Dec: Dunehold A 93%->44%, B 85%->28% seen from both entries (Foundry A 77%, B 38%) after adding carts,
+  crates and barrels. Keep new props ~5 studs from bot intel points; run test_maps + test_walk after map edits.
+- Low ragged props (stacked pallets) confuse pathfinding: give them one clean invisible collider (see MapKit.pallets).
 - Player feedback: `python3 discord/read_feedback.py 24` (read-only) and the HQ chat reports.
 
 ## Testing (before every publish)

@@ -1,7 +1,7 @@
 -- Walking simulator test (python3 tools/run_luau.py tools/test_walk.luau 400).
 -- Roblox test servers don't run physics, so this test walks the bots itself: every frame each bot moves toward
 -- its Humanoid.WalkToPoint at its WalkSpeed; if its body would go into a wall it slides along it (like a real
--- character) or stops. That reproduces bots grinding on building corners, which the real game showed on Dunehold.
+-- character) or stops; while a bot jumps it clears obstacles up to ~4 studs. That reproduces bots grinding on building corners, which the real game showed on Dunehold.
 -- Per map: 5 attackers alone (they stage, execute and plant) and 5 defenders alone (they walk to their holds),
 -- no enemies so nobody stops to fight. Counted: "stuck" = 3 s without getting 1 stud closer to the goal while
 -- still more than 8 studs from it. Run once with unsticking off (baseline) and once with it on.
@@ -61,9 +61,13 @@ local op = OverlapParams.new()
 op.FilterType = Enum.RaycastFilterType.Include
 op.RespectCanCollide = true
 local BODY = Vector3.new(2, 3.6, 2)
-local function free(pos: Vector3): boolean
-	-- body box from 1.4 studs above the feet (low steps/kerbs are stepped over) to head height
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(pos.X, pos.Y + 0.2, pos.Z), BODY, op)
+local JUMP_BODY = Vector3.new(2, 1.2, 2)
+local airborne = {}
+local function free(pos: Vector3, jumping: boolean?): boolean
+	-- body box from 1.4 studs above the feet (low steps/kerbs are stepped over) to head height;
+	-- mid-jump only the top of the body counts (a real jump clears sandbags, crates under ~4 studs)
+	local parts = jumping and workspace:GetPartBoundsInBox(CFrame.new(pos.X, pos.Y + 1.4, pos.Z), JUMP_BODY, op)
+		or workspace:GetPartBoundsInBox(CFrame.new(pos.X, pos.Y + 0.2, pos.Z), BODY, op)
 	return #parts == 0
 end
 RunService.Heartbeat:Connect(function(dt)
@@ -75,11 +79,16 @@ RunService.Heartbeat:Connect(function(dt)
 			local p = root.Position
 			local to = Vector3.new(hum.WalkToPoint.X - p.X, 0, hum.WalkToPoint.Z - p.Z)
 			local dist = to.Magnitude
+			if hum.Jump then
+				hum.Jump = false
+				airborne[m] = os.clock() + 0.7 -- airtime of a normal jump
+			end
+			local jumping = airborne[m] and os.clock() < airborne[m]
 			if dist > 0.3 then
 				local step = to.Unit * math.min(dist, hum.WalkSpeed * dt)
 				local moved = nil
 				for _, s in ipairs({ step, Vector3.new(step.X, 0, 0), Vector3.new(0, 0, step.Z) }) do
-					if s.Magnitude > 0.01 and free(p + s) then
+					if s.Magnitude > 0.01 and free(p + s, jumping) and (jumping or free(p + s)) then
 						moved = s
 						break
 					end

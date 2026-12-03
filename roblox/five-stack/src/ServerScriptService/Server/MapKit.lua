@@ -214,11 +214,16 @@ local function barrels(pos: Vector3, colors)
 end
 
 local function pallets(pos: Vector3, layers: number)
+	-- the skewed pallets made a ragged knee-high edge that pathfinding treated as a step bots could climb
+	-- (they ground against it): the visible pieces don't collide, one clean invisible box blocks instead
 	for i = 0, layers - 1 do
 		local cf = CFrame.new(pos + Vector3.new(0, 0.35 + i * 0.75, 0)) * CFrame.Angles(0, i * 0.1, 0)
-		part("Pallet", Vector3.new(5, 0.7, 4), cf, Color3.fromRGB(150, 120, 80), Enum.Material.WoodPlanks)
+		part("Pallet", Vector3.new(5, 0.7, 4), cf, Color3.fromRGB(150, 120, 80), Enum.Material.WoodPlanks, { CanCollide = false })
 	end
-	part("Load", Vector3.new(4.6, 3, 3.6), CFrame.new(pos + Vector3.new(0, layers * 0.75 + 1.5, 0)), Color3.fromRGB(200, 195, 180), Enum.Material.Fabric)
+	part("Load", Vector3.new(4.6, 3, 3.6), CFrame.new(pos + Vector3.new(0, layers * 0.75 + 1.5, 0)), Color3.fromRGB(200, 195, 180), Enum.Material.Fabric, { CanCollide = false })
+	local h = layers * 0.75 + 3
+	part("Pallet", Vector3.new(5.6, h, 4.9), CFrame.new(pos + Vector3.new(0, h / 2, 0)), Color3.new(), Enum.Material.SmoothPlastic,
+		{ Transparency = 1, CastShadow = false })
 end
 
 local function sandbags(pos: Vector3, yaw: number, len: number)
