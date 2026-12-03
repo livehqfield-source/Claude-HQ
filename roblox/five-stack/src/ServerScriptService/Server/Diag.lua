@@ -76,6 +76,7 @@ function Diag.start(Bots)
 			phase = phase,
 			map = state:GetAttribute("Map"),
 			players = #Players:GetPlayers(),
+			unsticks = Bots.unsticks,
 			bots = bots,
 		})
 		if #data.samples > MAX_SAMPLES then

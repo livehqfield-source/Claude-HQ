@@ -466,34 +466,51 @@ local function moveTo(model: Model, brain, goal: Vector3, t: number)
 		end
 		brain.repath = t + 2.5 + math.random()
 		brain.computing = false
+		brain.progWp, brain.progBest, brain.progT = nil, nil, t
 	end
 	if not brain.path then
 		return
 	end
-	-- stuck (blocked by a teammate or a prop): sidestep and re-plan
-	local moved = brain.lastPos and (root.Position - brain.lastPos).Magnitude or 1
-	brain.lastPos = root.Position
-	if moved < 0.05 and brain.path[brain.wp] then
-		brain.stuck = (brain.stuck or 0) + 1
-		if brain.stuck > 8 then
-			brain.stuck = 0
-			hum.Jump = true
-			hum:MoveTo(root.Position + root.CFrame.RightVector * (math.random() < 0.5 and -6 or 6))
-			brain.repath = 0
-			return
-		end
-	else
-		brain.stuck = 0
+	-- backing off a wall: keep that move for a moment
+	if brain.unstickUntil and t < brain.unstickUntil then
+		return
 	end
 	local wp = brain.path[brain.wp]
-	if wp then
-		hum:MoveTo(wp.Position)
-		if wp.Action == Enum.PathWaypointAction.Jump then
-			hum.Jump = true
-		end
-		if (Vector3.new(wp.Position.X, root.Position.Y, wp.Position.Z) - root.Position).Magnitude < 3.5 then
-			brain.wp += 1
-		end
+	if not wp then
+		return
+	end
+	-- stuck = no real progress toward the current waypoint for a while (grinding on a corner still
+	-- wiggles a little, so "did it move at all" is not enough): jump, back off at an angle, re-plan
+	local flat = Vector3.new(wp.Position.X - root.Position.X, 0, wp.Position.Z - root.Position.Z)
+	local d = flat.Magnitude
+	-- (a pause to fight or hold doesn't count as being stuck)
+	if brain.progCall and t - brain.progCall > 0.5 then
+		brain.progWp = nil
+	end
+	brain.progCall = t
+	if brain.progWp ~= brain.wp then
+		brain.progWp, brain.progBest, brain.progT = brain.wp, d, t
+	elseif d < brain.progBest - 1 then
+		brain.progBest, brain.progT = d, t
+	elseif t - brain.progT > Bots.STUCK_TIME and hum.WalkSpeed > 0 then
+		brain.stuckCount = (brain.stuckCount or 0) + 1
+		Bots.unsticks += 1
+		local away = d > 0.1 and -flat.Unit or -root.CFrame.LookVector
+		local angle = math.rad((brain.stuckCount % 2 == 0 and 1 or -1) * (40 + math.random(0, 40)))
+		local back = CFrame.Angles(0, angle, 0):VectorToWorldSpace(away)
+		hum.Jump = true
+		hum:MoveTo(root.Position + back * 5)
+		brain.unstickUntil = t + 0.6
+		brain.repath = 0
+		brain.progWp = nil
+		return
+	end
+	hum:MoveTo(wp.Position)
+	if wp.Action == Enum.PathWaypointAction.Jump then
+		hum.Jump = true
+	end
+	if d < 3.5 then
+		brain.wp += 1
 	end
 end
 
@@ -527,6 +544,8 @@ local function coverFrom(root: BasePart, threat: Vector3): Vector3?
 end
 
 -- ---------------------------------------------------------------- the round plan
+Bots.STUCK_TIME = 1.2 -- seconds without getting 1 stud closer to the next waypoint before a bot backs off and re-plans
+Bots.unsticks = 0 -- how often bots had to unstick (tests, flight recorder)
 Bots.FAKE_TIME = 12 -- seconds attackers spend selling a fake before rotating
 Bots.nextPlan = nil -- { kind = "fake" | "rush" | "default" | "split", site = "A" | "B" } for the next round only
 local function makePlan()

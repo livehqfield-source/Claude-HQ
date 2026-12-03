@@ -69,6 +69,9 @@ Cody, who brings it to the owner.
   Frozen, anchored, physics owner, goal) + server warnings/errors to DataStore "FiveStackDiag". After someone plays,
   read it with `python3 tools/run_luau.py tools/read_diag.luau 60`. It also shows the place version the server ran.
   `tools/test_speed.luau` checks walk speeds recover after the buy phase and ability zones.
+- 2 Dec flight recorder (v41, owner playing Dunehold): bots DO move; the real problem was bots grinding on
+  Dunehold's lane-dividing buildings (z +-30) for 5-15 s. Fixed with progress-based unstick (`Bots.STUCK_TIME`
+  1.2 s without 1 stud progress to the next waypoint -> jump, back off at an angle, re-plan).
 - Player feedback: `python3 discord/read_feedback.py 24` (read-only) and the HQ chat reports.
 
 ## Testing (before every publish)
@@ -79,7 +82,8 @@ Cody, who brings it to the owner.
    plant spots in their site, zone/area names, spawn points clear, pathfinding routes spawn -> sites / intel
    points, 5v5 bots get a goal + walk order, no [Bots] warnings; must print `RESULT: 0 failure(s)`),
    `tools/test_mapvote.luau` (vote winner rules, rotation, switching maps), `tools/test_defenders.luau`
-   (adaptive defender setup on both maps), `tools/test_fakes.luau` (fake plays on both maps) and `tools/test_bots.luau`
+   (adaptive defender setup on both maps), `tools/test_fakes.luau` (fake plays on both maps), `tools/test_walk.luau` (walking simulator: moves bots
+   toward WalkToPoint, blocked/sliding on walls; catches bots stuck on corners, ~4 min) and `tools/test_bots.luau`
    (diagnostic; bots show 0 movement there because physics doesn't run). Upload `./publish.sh Saved`
    first to test new code (tests run on the latest version), then publish live.
    At minimum: the map builds without errors, bots get a plan and walk orders (WalkToPoint) toward

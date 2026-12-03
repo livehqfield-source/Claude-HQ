@@ -19,7 +19,7 @@ local samples = d.samples or {}
 table.insert(out, "-- last samples (" .. #samples .. " kept):")
 for i = math.max(1, #samples - 5), #samples do
 	local s = samples[i]
-	table.insert(out, string.format("[%s] %s on %s, %d player(s)", s.t, tostring(s.phase), tostring(s.map), s.players or 0))
+	table.insert(out, string.format("[%s] %s on %s, %d player(s), %s unsticks so far", s.t, tostring(s.phase), tostring(s.map), s.players or 0, tostring(s.unsticks or "?")))
 	for _, b in ipairs(s.bots or {}) do
 		table.insert(out, "  " .. b)
 	end
