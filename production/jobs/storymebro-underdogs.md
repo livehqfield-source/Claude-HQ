@@ -19,13 +19,14 @@
 | 10 | The Final Whistle After 20 Years (Ep 10) | Tue 22 Dec 17:00 | 43 s ✔ | |
 
 ## Owner decisions
-- 2 Dec 12:10 UTC, owner watched Ep 1 and said "Perfect schedule it": after uploading Ep 1, approve that one item
-  (POST /api/hq/content/{id}/approve). Eps 2-10 stay private drafts for the owner to approve, unless the owner asks in chat.
+- 2 Dec 12:10 UTC: owner watched Ep 1: "Perfect schedule it".
+- 3 Dec ~03:00 UTC, owner in chat: "schedule all of them" (all 10 Underdogs episodes). So upload every episode with
+  `--approve` so it is scheduled for its date (13-22 Dec 17:00 SAST), not left as a draft.
 
 ## Next step
-YouTube daily upload limit was hit on 2 Dec (Level 1 Human used it). After 08:00 UTC 3 Dec upload in order (Ep 1 first, then approve Ep 1 only):
-`cd production && python3 story3d/publish_story.py --ep story3d/underdogs/epNN.json --video out/underdogs/epNN/epNN.mp4 --preview out/underdogs/epNN/preview.txt --when 2026-12-DDT15:00:00Z`
-(dates in the table). If `UPLOAD_LIMIT`, stop and retry next wake-up. If media is gone (new container), re-render first: `story3d/render_all.sh -d underdogs N`.
+After 08:00 UTC 3 Dec upload + schedule in order (Ep 1 = 13 Dec ... Ep 10 = 22 Dec):
+`cd production && python3 story3d/publish_story.py --ep story3d/underdogs/epNN.json --video out/underdogs/epNN/epNN.mp4 --preview out/underdogs/epNN/preview.txt --when 2026-12-DDT15:00:00Z --approve`
+Check the Content Queue first (the script skips titles already there). If `UPLOAD_LIMIT`, stop and retry next wake-up. If media is gone (new container), re-render first: `story3d/render_all.sh -d underdogs N`.
 
 ---
 

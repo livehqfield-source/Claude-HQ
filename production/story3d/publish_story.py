@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--when", required=True, help="planned publish time, ISO UTC")
     ap.add_argument("--channel", default="@storymebro")
     ap.add_argument("--hq", default="https://live-hq.onrender.com")
+    ap.add_argument("--approve", action="store_true", help="also schedule it (only for videos the owner told us to schedule)")
     a = ap.parse_args()
     spec = json.load(open(a.ep))
     sj = os.path.join(os.path.dirname(os.path.abspath(a.ep)), "series.json")
@@ -107,7 +108,11 @@ def main():
     item = hq("POST", base, "/content", {
         "channel": a.channel, "kind": "short", "title": title, "description": describe(spec), "tags": tags,
         "youtube_video_id": vid, "preview_jpeg": preview, "publish_at": a.when})
-    print(json.dumps({"video_id": vid, "content_id": item["id"], "publish_local": item["publish_local"]}))
+    status = "draft"
+    if a.approve:
+        ok = hq("POST", base, f"/content/{item['id']}/approve", {})
+        status = ok.get("status", "?")
+    print(json.dumps({"video_id": vid, "content_id": item["id"], "publish_local": item["publish_local"], "status": status}))
 
 
 if __name__ == "__main__":
