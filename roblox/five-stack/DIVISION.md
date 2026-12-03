@@ -79,6 +79,9 @@ Cody, who brings it to the owner.
 - Player feedback: `python3 discord/read_feedback.py 24` (read-only) and the HQ chat reports.
 
 ## Testing (before every publish)
+`tools/run_all_tests.sh` runs everything below (selene, Rojo, all Luau tests; ~12 min, `--quick` skips the walk
+simulator). The draft `LAUNCH_CHECKLIST.md` lists the manual PC/phone checks still needed before "ready".
+
 1. `selene src` with 0 errors.
 2. Rojo build succeeds.
 3. Run the relevant Luau tests on Roblox (write new ones for new systems, keep them in `tools/`).
