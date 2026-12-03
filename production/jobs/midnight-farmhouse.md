@@ -1,6 +1,10 @@
+STATUS: DONE
+
 # Midnight Archives · "The Abandoned Farmhouse" (15 Shorts, @midnightarchiveslive)
 
-## Status (updated 2 Dec 2026, ~05:45 UTC)
+## Status (3 Dec 2026: all 15 parts uploaded; 11-15 uploaded at ~02:40 UTC as private drafts, Content Queue #37-#41, awaiting owner approval)
+
+### Earlier status (2 Dec 2026, ~05:45 UTC)
 - Parts 1-10: SCHEDULED on YouTube (owner approved 1-3 and asked us on 2 Dec to approve 4-10), HQ Content Queue #6-#15, 3-12 Dec at 20:00 SAST (made by the first session; its code and
   scripts were lost, the story below was recovered from the drafts' titles, descriptions and YouTube auto-captions).
 - Parts 11-15: scripts done, renderer done (`production/horror/`), all five RENDERED (47-60 s) to
@@ -25,11 +29,11 @@
 | 8 | The Barn Behind the Farmhouse Was Full of Photos | 13 | hVqEEhPzAms | Thu 10 Dec 20:00 |
 | 9 | The Rules Were Written on a Chalkboard | 14 | PnuziwEa8lI | Fri 11 Dec 20:00 |
 | 10 | Then My Mom Texted: Dinner's Ready | 15 | _Jakmv2aWBc | Sat 12 Dec 20:00 |
-| 11 | The Kitchen Light Came On After 18 Years (rendered, not uploaded) | | | Sun 13 Dec 20:00 |
-| 12 | My Mom's Voice Called Me From Inside (rendered, not uploaded) | | | Mon 14 Dec 20:00 |
-| 13 | The Photo of Us Was Still Developing (rendered, not uploaded) | | | Tue 15 Dec 20:00 |
-| 14 | My Best Friend Was Inside the Photograph (rendered, not uploaded) | | | Wed 16 Dec 20:00 |
-| 15 | This Is How We Got Out (Part 15, Final) (rendered, not uploaded) | | | Thu 17 Dec 20:00 |
+| 11 | The Kitchen Light Came On After 18 Years (private draft, awaiting approval) | 37 | lCJH9IUzBd0 | Sun 13 Dec 20:00 |
+| 12 | My Mom's Voice Called Me From Inside (private draft, awaiting approval) | 38 | rb5__9WWpxM | Mon 14 Dec 20:00 |
+| 13 | The Photo of Us Was Still Developing (private draft, awaiting approval) | 39 | pPV0VkUTOSg | Tue 15 Dec 20:00 |
+| 14 | My Best Friend Was Inside the Photograph (private draft, awaiting approval) | 40 | nVkt3doXR28 | Wed 16 Dec 20:00 |
+| 15 | This Is How We Got Out (Part 15, Final) (private draft, awaiting approval) | 41 | Z-bKNPcj1jA | Thu 17 Dec 20:00 |
 
 ## Next series
 Pitched on 2 Dec: "Room 9" (night-shift motel), see `production/jobs/midnight-motel.md`. Starts 18 Dec 20:00.
