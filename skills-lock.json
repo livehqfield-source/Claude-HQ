@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "YouTube Automation": {
+      "commit": "9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11",
+      "computedHash": "1314cbb1f2b554ec1c6ba8ff5df7796ca4bd6a3d80c31c43d1a04ea1b5ee36d7",
+      "skillPath": "youtube-automation/SKILL.md",
+      "source": "claude-office-skills/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
