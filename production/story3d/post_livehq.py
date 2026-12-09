@@ -22,7 +22,7 @@ PROD = os.path.dirname(HERE)
 
 def req(method, path, data=None, headers=None, raw=None):
     h = {"Content-Type": raw or "application/json"}
-    if raw == "application/octet-stream":
+    if raw:
         h["x-livehq-upload"] = "1"
     h.update(headers or {})
     body = data if isinstance(data, (bytes, type(None))) else json.dumps(data).encode()
@@ -65,7 +65,9 @@ def main():
     # skip if this episode is already in LiveHQ
     for p in req("GET", f"/posts?brand={a.brand}&from=2026-12-01&to=2027-02-01"):
         if (p.get("youtube") or {}).get("title") == spec["title"]:
-            print("already posted:", p["id"], p["status"], p["scheduledAt"]); return
+            if p["status"] == "scheduled" and p.get("clip"):
+                print("already scheduled:", p["id"], p["scheduledAt"]); return
+            finish(p["id"], video); return
     post = req("POST", "/posts", {"brandId": a.brand, "text": text, "platforms": ["yt", "tt"], "scheduledAt": a.at, "status": "draft",
                                   "youtubeTitle": spec["title"], "tiktok": {"mode": "inbox"}})
     pid = post["id"]; print("post", pid)
@@ -79,10 +81,14 @@ def main():
             if r.get("videoId"):
                 print("youtube", r["videoId"]); break
             off = r["received"]
+    finish(pid, video)
+
+
+def finish(pid, video):
     tt = tiktok_copy(video, video.replace(".mp4", ".tiktok.mp4"))
     print("tiktok clip", req("PUT", f"/posts/{pid}/clip", open(tt, "rb").read(), raw="video/mp4").get("url"))
     p = req("PATCH", f"/posts/{pid}", {"status": "scheduled"})
-    print("scheduled", p["status"], p["scheduledAt"], (p.get("youtube") or {}).get("videoId"))
+    print("scheduled", p["status"], p["scheduledAt"], (p.get("youtube") or {}).get("videoId"), "tiktok:", bool(p.get("clip")))
 
 
 if __name__ == "__main__":
