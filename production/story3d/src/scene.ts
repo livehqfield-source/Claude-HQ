@@ -327,7 +327,8 @@ function fxList(b: TimedBeat) { return (b.fx || []).map((f: any) => ({ kind: f[0
 // flow: camera glides between shots in the same place; dissolves when the place changes
 const lastCam: Record<number, { pos: THREE.Vector3; look: THREE.Vector3; fov: number }> = {};
 let lastBi = -1, fadeFrom = -1; const fadeCv = document.createElement('canvas'); fadeCv.width = W; fadeCv.height = H;
-const GLIDE = 0.75, DISSOLVE = 0.5; let glided = false;
+const GLIDE = 0.75, DISSOLVE = 0.5, CARRY = 0.5; let glided = false;
+const lastActor: Record<string, { pose: Pose; pos: THREE.Vector3; rot: number; bi: number; set: string }> = {};
 function render(t: number, opts: { noText?: boolean } = {}) {
   { const bi0 = beatAt(t); if (S.spec.flow && bi0 !== lastBi && lastBi === bi0 - 1) { fadeCv.getContext('2d')!.drawImage(out, 0, 0); fadeFrom = lastBi; } lastBi = bi0; }
   const bi = beatAt(t); const b0 = S.beats[bi]; const R = resolved[bi]; const tb = t - b0.start; _rset = R.set;
@@ -352,6 +353,14 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   for (const e of R.cast) {
     if (!actors[e[0]]) continue;
     const f = actorAt(e, b, ta, R.cast, ga); frames[e[0]] = f;
+    if (S.spec.flow) { // carry each actor's pose + place across the shot change so nobody snaps
+      const la = lastActor[e[0]];
+      if (la && la.bi === bi - 1 && la.set === R.set + ':' + R.time && tb < CARRY && !b0.cut) {
+        const w = easeInOut(clamp(tb / CARRY));
+        f.pose = blendPose(la.pose, f.pose, w);
+        if (la.pos.distanceTo(f.pos) < 2.5) { f.pos.lerpVectors(la.pos, f.pos.clone(), w); let dr = f.rot - la.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); f.rot = la.rot + dr * w; }
+      }
+    }
     // tremble fx shakes everyone a little
     const tr = fxList(b).find((x) => x.kind === 'tremble' && ta >= x.at);
     if (tr) { f.pose.roll += Math.sin(t * 60) * 0.03; f.pose.side += Math.sin(t * 47) * 0.01; }
@@ -359,6 +368,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
     c.root.rotation.y = f.rot;
     const blinkPh = (t + e[0].length * 0.77) % 3.7; const blink = blinkPh < 0.12 ? Math.sin(blinkPh / 0.12 * Math.PI) : 0;
     c.apply(f.pose, f.expr, blink);
+    if (S.spec.flow) lastActor[e[0]] = { pose: { ...f.pose }, pos: f.pos.clone(), rot: f.rot, bi, set: R.set + ':' + R.time };
     if (c.cape) { const cu = f.cur; const w = Math.sin(t * 7 + e[0].length) ;
       const base = cu === 'fly' ? 0.12 + w * 0.06 : ['run', 'sprint', 'jog'].includes(cu) ? 0.75 + w * 0.08 : ['hover', 'takeoff'].includes(cu) ? 0.3 + w * 0.06 : ['walk', 'walk2', 'sneak'].includes(cu) ? 0.3 + w * 0.03 : ['sit', 'sitsad', 'kneel', 'cower', 'down', 'hurtground'].includes(cu) ? 0.9 : 0.1 + Math.sin(t * 1.7 + e[0].length) * 0.03;
       c.cape.rotation.x = base + (f.pose.spine > 0.2 ? f.pose.spine * 0.8 : 0); c.cape.scale.y = cu === 'fly' ? 1 + w * 0.03 : 1; }
