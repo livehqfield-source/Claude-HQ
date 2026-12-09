@@ -109,20 +109,34 @@ if (args['stills-only'] || args.stills) {
   if (args['stills-only']) { await browser.close(); process.exit(0); }
 }
 
-// 5) frames -> FFmpeg
+// 5) frames -> FFmpeg, in resumable 8-second segments (a restart only loses the segment in progress)
 const silent = path.join(outDir, `${tag}.video.mp4`);
-const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(fps), '-i', '-',
-  '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent], { stdio: ['pipe', 'inherit', 'inherit'] });
+const segDir = path.join(outDir, 'segs'); fs.mkdirSync(segDir, { recursive: true });
 const frames = Math.round((t1 - t0) * fps);
-const started = Date.now();
-for (let f = 0; f < frames; f++) {
-  const buf = await grab(t0 + f / fps);
-  if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-  if (f % 60 === 0) { const el = (Date.now() - started) / 1000; console.log(`frame ${f}/${frames}  ${(el / (f + 1)).toFixed(2)}s/frame  eta ${Math.round((el / (f + 1)) * (frames - f))}s`); }
+const SEG = 240; const nseg = Math.ceil(frames / SEG);
+const sigFile = path.join(segDir, 'sig.txt'); const segSig = JSON.stringify([total, fps, t0, t1, fs.statSync(path.join(dist, 'scene.js')).size, JSON.stringify(spec.beats).length]);
+if (!fs.existsSync(sigFile) || fs.readFileSync(sigFile, 'utf8') !== segSig) { for (const f of fs.readdirSync(segDir)) fs.rmSync(path.join(segDir, f)); fs.writeFileSync(sigFile, segSig); }
+const started = Date.now(); let done = 0;
+for (let sgi = 0; sgi < nseg; sgi++) {
+  const segFile = path.join(segDir, `seg${String(sgi).padStart(3, '0')}.mp4`);
+  if (fs.existsSync(segFile + '.ok')) continue;
+  const f0 = sgi * SEG, f1 = Math.min(frames, f0 + SEG);
+  // warm-up: the last frame of the previous shot, so camera glides / dissolves / pose carry-over match an unbroken render
+  const ts = t0 + f0 / fps; const bi = beats.findIndex((b, i) => ts >= b.start && (i === beats.length - 1 || ts < beats[i + 1].start));
+  if (bi > 0) await grab(Math.max(0, beats[bi].start - 1 / fps));
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(fps), '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', segFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = f0; f < f1; f++) {
+    const buf = await grab(t0 + f / fps);
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+  }
+  ff.stdin.end(); await new Promise((r) => ff.on('close', r));
+  fs.writeFileSync(segFile + '.ok', ''); done += f1 - f0;
+  const el = (Date.now() - started) / 1000; console.log(`segment ${sgi + 1}/${nseg} (frame ${f1}/${frames})  eta ${Math.round(el / done * (frames - f1))}s`);
 }
-ff.stdin.end();
-await new Promise((r) => ff.on('close', r));
 await browser.close();
+const list = path.join(segDir, 'list.txt'); fs.writeFileSync(list, Array.from({ length: nseg }, (_, i) => `file 'seg${String(i).padStart(3, '0')}.mp4'`).join('\n'));
+await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', silent]);
 
 // 6) soundtrack + mux
 let curSet = 'street';
@@ -132,6 +146,6 @@ const wav = path.join(outDir, `${tag}.wav`);
 await run('python3', [path.join(here, 'score.py'), path.join(outDir, 'events.json'), wav]);
 const final = path.join(outDir, `${tag}.mp4`);
 await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
-fs.rmSync(silent, { force: true });
+fs.rmSync(silent, { force: true }); fs.rmSync(segDir, { recursive: true, force: true });
 fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify({ total, beats: beats.map((b) => ({ start: +b.start.toFixed(2), dur: +b.dur.toFixed(2), say: b.say })) }, null, 1));
 console.log(`done -> ${final} (${(t1 - t0).toFixed(1)}s, ${frames} frames in ${Math.round((Date.now() - started) / 1000)}s)`);
