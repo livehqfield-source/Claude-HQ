@@ -1,22 +1,24 @@
+STATUS: DONE
+
 # Story Me Bro · "The Underdogs" Season 1 (job status)
 
 ## Status
 - [x] Series bible + season plan (below) · [x] 10 scripts (`production/story3d/underdogs/ep01-10.json`)
 - [x] Match renderer (stadium, dust pitch, locker room, ball, match poses, broadcast HUD, crowd audio, extra voices)
-- [x] Episodes rendered (all 10 checked, 2 Dec 20:40 UTC) · [ ] Episodes uploaded
+- [x] Episodes rendered (all 10 checked, 2 Dec 20:40 UTC) · [x] Episodes uploaded + scheduled (LiveHQ app)
 
 | Ep | Title | Publish (SAST) | Rendered | Uploaded (Content Queue #) |
 |----|-------|----------------|----------|----------------------------|
-| 1 | 20 Years. Zero Wins. Then We Drew the Best Team in the Country (Ep 1) | Sun 13 Dec 17:00 | 42 s ✔ owner OK | |
-| 2 | Our Coach Made Us Train in a Dry Riverbed. Nobody Knew Why (Ep 2) | Mon 14 Dec 17:00 | 47 s ✔ | |
-| 3 | Our Best Player Quit 3 Days Before the Biggest Game of Our Lives (Ep 3) | Tue 15 Dec 17:00 | 39 s ✔ | |
-| 4 | Our Bus Broke Down on the Way to the Stadium (Ep 4) | Wed 16 Dec 17:00 | 42 s ✔ | |
-| 5 | They Scored in the First 4 Minutes (Ep 5) | Thu 17 Dec 17:00 | 37 s ✔ | |
-| 6 | 3-0 Down at Halftime. Then Coach Opened His Notebook (Ep 6) | Fri 18 Dec 17:00 | 49 s ✔ | |
-| 7 | The Secret Plan Worked on the First Try (Ep 7) | Sat 19 Dec 17:00 | 46 s ✔ | |
-| 8 | 3-3. The Best Team in the Country Was Scared (Ep 8) | Sun 20 Dec 17:00 | 42 s ✔ | |
-| 9 | Penalty in the 89th Minute (Ep 9) | Mon 21 Dec 17:00 | 38 s ✔ | |
-| 10 | The Final Whistle After 20 Years (Ep 10) | Tue 22 Dec 17:00 | 43 s ✔ | |
+| 1 | 20 Years. Zero Wins. Then We Drew the Best Team in the Country (Ep 1) | Sun 13 Dec 17:00 | 42 s ✔ owner OK | LiveHQ app, scheduled (YouTube BHaGIkbsUdo) |
+| 2 | Our Coach Made Us Train in a Dry Riverbed. Nobody Knew Why (Ep 2) | Mon 14 Dec 17:00 | 47 s ✔ | LiveHQ app, scheduled (YouTube XJtci6weStc) |
+| 3 | Our Best Player Quit 3 Days Before the Biggest Game of Our Lives (Ep 3) | Tue 15 Dec 17:00 | 39 s ✔ | LiveHQ app, scheduled (YouTube 5vUcTILioPs) |
+| 4 | Our Bus Broke Down on the Way to the Stadium (Ep 4) | Wed 16 Dec 17:00 | 42 s ✔ | LiveHQ app, scheduled (YouTube JWTY_-86__8) |
+| 5 | They Scored in the First 4 Minutes (Ep 5) | Thu 17 Dec 17:00 | 37 s ✔ | LiveHQ app, scheduled (YouTube vnjR1KS0VYQ) |
+| 6 | 3-0 Down at Halftime. Then Coach Opened His Notebook (Ep 6) | Fri 18 Dec 17:00 | 49 s ✔ | LiveHQ app, scheduled (YouTube eYPHBAEdLYc) |
+| 7 | The Secret Plan Worked on the First Try (Ep 7) | Sat 19 Dec 17:00 | 46 s ✔ | LiveHQ app, scheduled (YouTube ddAll8WrJbg) |
+| 8 | 3-3. The Best Team in the Country Was Scared (Ep 8) | Sun 20 Dec 17:00 | 42 s ✔ | LiveHQ app, scheduled (YouTube BbaOOc4BXtI) |
+| 9 | Penalty in the 89th Minute (Ep 9) | Mon 21 Dec 17:00 | 38 s ✔ | LiveHQ app, scheduled (YouTube RSMW8bq5i6E) |
+| 10 | The Final Whistle After 20 Years (Ep 10) | Tue 22 Dec 17:00 | 43 s ✔ | LiveHQ app, scheduled (YouTube 3NUBZfWnaz8) |
 
 ## Owner decisions
 - 2 Dec 12:10 UTC: owner watched Ep 1: "Perfect schedule it".
@@ -24,9 +26,7 @@
   `--approve` so it is scheduled for its date (13-22 Dec 17:00 SAST), not left as a draft.
 
 ## Next step
-After 08:00 UTC 3 Dec upload + schedule in order (Ep 1 = 13 Dec ... Ep 10 = 22 Dec):
-`cd production && python3 story3d/publish_story.py --ep story3d/underdogs/epNN.json --video out/underdogs/epNN/epNN.mp4 --preview out/underdogs/epNN/preview.txt --when 2026-12-DDT15:00:00Z --approve`
-Check the Content Queue first (the script skips titles already there). If `UPLOAD_LIMIT`, stop and retry next wake-up. If media is gone (new container), re-render first: `story3d/render_all.sh -d underdogs N`.
+None. All 10 episodes are uploaded to YouTube and scheduled 13-22 Dec 17:00 SAST (YouTube + TikTok) in the LiveHQ app at livehq-j0ak.onrender.com (brand Story Me Bro). The old HQ (live-hq.onrender.com) is suspended; the app's API takes an lhq_ key from Settings, Claude access.
 
 ---
 
@@ -89,6 +89,7 @@ Coach Hartley (bm_lewis), Commentator (am_michael). Score: emotional piano/strin
 whistles, ball thuds, net swish, crowd roar on goals.
 
 ## Log
+- 9 Dec: the old HQ was suspended and the 2-hourly wake-up paused on 3 Dec. Eps 1-9 had been uploaded and scheduled in the new LiveHQ app by another session; Ep 10 was a draft without a YouTube video: uploaded it (3NUBZfWnaz8) and scheduled it for 22 Dec, as the owner asked ("schedule all of them"). Job done.
 - 2 Dec 20:40 UTC: all 10 episodes rendered and checked (goal camera moved inside the goal; Ep 3/4/7/9 re-rendered). Only uploads left (after 08:00 UTC 3 Dec).
 - 2 Dec 16:45 UTC: worker restart killed the queue at Ep 8; restarted (8, 9, 10, then 3 and 4 re-renders). Eps 1, 2, 5, 6, 7 checked OK. Uploads wait for the YouTube limit reset (08:00 UTC 3 Dec).
 - 2 Dec 12:10 UTC: renderer done; Ep 1 rendered, owner approved it; Eps 2-10 rendering; YouTube upload limit reached for today.
