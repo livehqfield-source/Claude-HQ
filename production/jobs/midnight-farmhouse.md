@@ -143,3 +143,10 @@ Then I turned the camera around, at the house, and pressed the button. / The fla
 whole house was a photo left out in the sun. / I woke up in my bed. Door closed. Three texts, all at the same minute.
 Theo. Mara. Juny. We were all home. / We drove back in daylight. The photo wall was empty. Except one frame. Four kids from
 eighteen years ago, by the road. Smiling. Finally going home. / I still close my bedroom door every night. Always.
+
+## Backend note (9 Dec 2026)
+The old HQ (live-hq.onrender.com) is suspended. The owner's new backend is **https://livehq-j0ak.onrender.com**
+(API key saved as a network secret; the proxy injects it). Useful endpoints: GET /api/me, /api/brands, /api/accounts,
+/api/posts, /api/analytics. Midnight Archives = brand `br_wjUwJ9o7ouL4` (YouTube + TikTok accounts connected).
+On 9 Dec it had farmhouse parts 1-6 published and 7-10 scheduled (9-12 Dec 18:00 UTC). Parts 11-15 (YouTube private
+drafts lCJH9IUzBd0, rb5__9WWpxM, pPV0VkUTOSg, nVkt3doXR28, Z-bKNPcj1jA) are NOT in the new backend yet.
