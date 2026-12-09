@@ -46,8 +46,9 @@ def main():
     dup = [x for x in posts if x.get("brandId") == a.brand and (x.get("youtube") or {}).get("title") == title]
     if dup and (dup[0].get("youtube") or {}).get("videoId"):
         sys.exit(f"already queued: {title} ({dup[0]['id']})")
+    # a new post starts as a draft and is only scheduled once its video is on YouTube (an upload can be refused)
     post = dup[0] if dup else api("POST", "/api/posts", {"brandId": a.brand, "text": describe(p), "platforms": ["yt"],
-                                                         "scheduledAt": a.at, "status": a.status, "youtubeTitle": title})
+                                                         "scheduledAt": a.at, "status": "draft", "youtubeTitle": title})
     pid = post["id"]; size = os.path.getsize(a.video)
     print("post", pid, post.get("status"), post.get("scheduledAt"))
     api("POST", f"/api/posts/{pid}/youtube/upload", {"size": size, "type": "video/mp4", "title": title})
@@ -68,6 +69,8 @@ def main():
                 vid = r["videoId"]; break
             off = r["received"]
             print(f"  {off * 100 // size}%", flush=True)
+    if vid and a.status == "scheduled":
+        api("PATCH", f"/api/posts/{pid}", {"status": "scheduled", "scheduledAt": a.at})
     print(json.dumps({"post": pid, "videoId": vid, "scheduledAt": post.get("scheduledAt"), "title": title}))
 
 

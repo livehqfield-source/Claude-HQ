@@ -6,6 +6,11 @@
   `production/horror/parts/make_motel.py` (writes motel-NN.json). New sets in `production/horror/motel.ts`.
 - Schedule: Night 1 on Fri 18 Dec ... Night 15 on Fri 1 Jan, 20:00 SAST (18:00 UTC), via HQ Live
   (`production/horror/queue_hqlive.py`, brand br_wjUwJ9o7ouL4).
+- 9 Dec: all 15 episodes rendered (32-45 s) to production/out/m9/ep-NN.mp4 (not committed; ~5 min each to re-render).
+  Nights 1-5 uploaded and SCHEDULED for 18-22 Dec 20:00 SAST (posts po_LGlJ3eNes3D-, po_FstyqbwUf8-q, po_a0XhIMRSHdMi,
+  po_AZmJshUv6HG3, po_3XDQ6ekEQ8Zy). Nights 6-15: YouTube said the channel hit its daily upload limit; their posts exist
+  as DRAFTS (23 Dec - 1 Jan) with no video yet. Next: re-run queue_hqlive.py for 6-15 after ~21:20 UTC on 10 Dec
+  (a reminder is set); it reuses the draft posts and schedules each once its video is in.
 - The serial outline below is superseded (kept for reference).
 
 
