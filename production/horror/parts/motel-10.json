@@ -1,0 +1,163 @@
+{
+ "part": 10,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 10",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "Rule Two: Don't Look Up Until the Bell Rings Twice. It Only Rang Once.",
+ "hook": "Rule two: when the bell rings at 3:07, don't look up until it rings again. Last night it only rang once.",
+ "lines": [
+  {
+   "say": "Rule two at the Lowmoor. When the bell rings at three oh seven, don't look up until it rings again.",
+   "shot": {
+    "set": "desk",
+    "cam": "bell",
+    "clock": "3:07"
+   },
+   "hot": [
+    "DON'T"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Usually the second ring comes after a minute. Last night it didn't come.",
+   "shot": {
+    "set": "desk",
+    "cam": "counter"
+   },
+   "hot": [
+    "DIDN'T"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I kept my eyes on the ledger. Something was breathing on the other side of the counter.",
+   "shot": {
+    "set": "desk",
+    "cam": "counterLow"
+   },
+   "hot": [
+    "BREATHING"
+   ],
+   "sfx": [
+    {
+     "type": "breath",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Slow. Wet. Patient.",
+   "shot": {
+    "set": "desk",
+    "cam": "counterLow"
+   },
+   "hot": [
+    "PATIENT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Four o'clock. Five. My neck ached. I didn't look up.",
+   "shot": {
+    "set": "desk",
+    "cam": "clock",
+    "clock": "5:12"
+   },
+   "hot": [
+    "LOOK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At six, the sky started going grey. And the bell rang a second time.",
+   "shot": {
+    "set": "desk",
+    "cam": "bell",
+    "day": true
+   },
+   "hot": [
+    "SECOND"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked up. Nobody there.",
+   "shot": {
+    "set": "desk",
+    "cam": "wide",
+    "day": true
+   },
+   "hot": [
+    "NOBODY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But the wooden counter had two deep handprints pressed into it. Like someone had leaned there all night.",
+   "shot": {
+    "set": "desk",
+    "cam": "handprints",
+    "day": true
+   },
+   "hot": [
+    "HANDPRINTS"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "Leaning in. Waiting for me to look.",
+   "shot": {
+    "set": "desk",
+    "cam": "handprints",
+    "day": true
+   },
+   "hot": [
+    "WAITING"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

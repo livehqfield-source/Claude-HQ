@@ -1,0 +1,182 @@
+{
+ "part": 4,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 4",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "Something Knocked Back From Inside the Motel Ice Machine",
+ "hook": "Room 6 complained that the ice machine was knocking. So I knocked back.",
+ "lines": [
+  {
+   "say": "Room Six called at one a.m. The ice machine outside their door was knocking.",
+   "shot": {
+    "set": "motel",
+    "cam": "ice"
+   },
+   "hot": [
+    "KNOCKING"
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I went out with a flashlight. The fog was so thick the neon sign looked red all the way through.",
+   "shot": {
+    "set": "motel",
+    "cam": "walkway"
+   },
+   "hot": [
+    "FOG"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Knock. Knock knock. Coming from inside the machine.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceClose"
+   },
+   "hot": [
+    "INSIDE"
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": 0.0
+    },
+    {
+     "type": "knock",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I don't know why, but I knocked back. Twice.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceClose"
+   },
+   "hot": [
+    "TWICE"
+   ],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": 0.5
+    },
+    {
+     "type": "knock",
+     "at": 0.65
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "It answered. Twice. Then it stopped.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceClose"
+   },
+   "hot": [],
+   "sfx": [
+    {
+     "type": "knock",
+     "at": 0.25
+    },
+    {
+     "type": "knock",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And a voice from inside the ice said my name.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceClose"
+   },
+   "hot": [
+    "NAME"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "I ran back to the office and told Mrs Odell in the morning. She went very quiet.",
+   "shot": {
+    "set": "desk",
+    "cam": "wide",
+    "day": true
+   },
+   "hot": [
+    "QUIET"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "That machine's been unplugged since nineteen eighty-seven, she said. We never got rid of it.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceClose",
+    "unplugged": true
+   },
+   "hot": [
+    "UNPLUGGED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I went to look. The plug was lying in the dirt. And the ice inside was fresh.",
+   "shot": {
+    "set": "motel",
+    "cam": "iceOpen",
+    "unplugged": true
+   },
+   "hot": [
+    "FRESH"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.55
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.55
+   ],
+   "pause": 0.7
+  }
+ ]
+}

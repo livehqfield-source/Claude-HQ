@@ -6,6 +6,7 @@
  * film grain, flicker and burned-in captions. Faces are always kept in shadow.
  */
 import * as THREE from 'three';
+import { makeMotelSets, paperFor } from './motel';
 
 const W = 1080, H = 1920;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -737,7 +738,8 @@ class Closeup extends SetBase {
     if (isPhone) { this.phone.rotation.copy(sway); this.drawScreen(shot, u, t); this.screenLight.intensity = 2; }
     else {
       const key = `${shot.photo}|${shot.caption || ''}|${shot.stamp || ''}`;
-      this.photoMat.map = this.tex(key, () => polaroid(shot.photo || 'table', 400 + key.length, shot.caption || '', shot.stamp || ''));
+      const fkey = shot.flat ? 'flat|' + JSON.stringify(shot) : key;
+      this.photoMat.map = this.tex(fkey, () => shot.flat ? paperFor(KIT_REF, shot) : polaroid(shot.photo || 'table', 400 + key.length, shot.caption || '', shot.stamp || ''));
       this.photoMat.needsUpdate = true; this.photo.rotation.copy(sway);
       const dev = shot.develop === 'run' ? lerp(shot.devFrom ?? 0, shot.devTo ?? 1, u) : shot.develop ?? 1;
       this.blank.opacity = 1 - clamp(dev);
@@ -801,7 +803,7 @@ class PhotoWall extends SetBase {
 
 // ------------------------------------------------------------------ main renderer
 let plan: Plan; let gl: HTMLCanvasElement; let out: HTMLCanvasElement; let renderer: THREE.WebGLRenderer; let camera: THREE.PerspectiveCamera;
-let sets: Record<string, SetBase> = {}; let grain: HTMLCanvasElement[] = [];
+let sets: Record<string, SetBase> = {}; let KIT_REF: any = null; let grain: HTMLCanvasElement[] = [];
 
 function segAt(t: number) { return plan.segs.find((s) => t >= s.t0 && t < s.t1) ?? plan.segs[plan.segs.length - 1]; }
 
@@ -824,8 +826,8 @@ function render3D(t: number) {
   const key = shot.set === 'phone' ? 'photo' : shot.set;
   const set = sets[key]; (set as any).camRef = camera;
   placeCamera(set, shot, u, t);
-  set.update(t, u, shot, seg);
-  const EXP: Record<string, number> = { exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
+  (set as any).update(t, u, shot, (set as any).camRef ? camera : seg);
+  const EXP: Record<string, number> = { motel: 1.2, desk: 1.3, room: 1.35, exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
   renderer.toneMappingExposure = shot.exposure ?? EXP[key] ?? 1;
   renderer.render(set.scene, camera);
   return { seg, u };
@@ -886,8 +888,8 @@ function overlay(g: CanvasRenderingContext2D, t: number, seg: Seg, u: number, no
 
   // series badge (top)
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.font = '500 34px Oswald'; g.fillStyle = 'rgba(230,225,215,0.78)'; g.fillText('T H E   A B A N D O N E D   F A R M H O U S E', W / 2, 150);
-  g.font = '64px Anton'; g.fillStyle = '#c8102e'; g.fillText(`PART ${plan.part}`, W / 2, 230);
+  g.font = '500 34px Oswald'; g.fillStyle = 'rgba(230,225,215,0.78)'; g.fillText((plan.series || 'THE ABANDONED FARMHOUSE').split('').join(' ').replace(/   /g, '   '), W / 2, 150);
+  g.font = '64px Anton'; g.fillStyle = '#c8102e'; g.fillText((plan as any).badge || `PART ${plan.part}`, W / 2, 230);
   g.fillStyle = 'rgba(200,16,46,0.8)'; g.fillRect(W / 2 - 90, 250, 180, 4);
 
   // end card
@@ -937,6 +939,9 @@ window.__setup = async (p: Plan) => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 300);
   sets = { exterior: new Exterior(), kitchen: new Kitchen(), corridor: new Corridor(), darkroom: new Darkroom(), photo: new Closeup(), bedroom: new Bedroom(), wall: new PhotoWall() };
+  const KIT = { std, box, person, glowSprite, canvasTex, mk, boardsTex, wallpaperTex, grassTex, gravelTex, fogSprites, dust, Flashlight, noise1, speckle };
+  const ms = makeMotelSets(KIT as any); (sets as any).motel = ms.motel; (sets as any).desk = ms.desk; (sets as any).room = ms.room;
+  KIT_REF = KIT;
   grain = makeGrain();
   return true;
 };

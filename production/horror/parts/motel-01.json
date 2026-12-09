@@ -1,0 +1,198 @@
+{
+ "part": 1,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 1",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "A Guest Checked Into the Room That's Been Boarded Up Since 1987",
+ "hook": "Rule one at the Lowmoor Motor Lodge: never rent Room 9. At 3:07 a.m. someone asked for it anyway.",
+ "lines": [
+  {
+   "say": "Rule one at the Lowmoor Motor Lodge. Never rent Room Nine.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign"
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I was nineteen, working the night shift, when the bell on the desk rang at three oh seven in the morning.",
+   "shot": {
+    "set": "desk",
+    "cam": "bell",
+    "clock": "3:07"
+   },
+   "hot": [
+    "BELL"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.55
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "A man in a soaking wet coat. Hat pulled low. He wanted Room Nine.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I told him it was closed. It's been boarded up since nineteen eighty-seven.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true
+   },
+   "hot": [
+    "BOARDED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He didn't argue. He just slid a key across the counter.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "key9",
+    "flat": true
+   },
+   "hot": [
+    "KEY"
+   ],
+   "sfx": [
+    {
+     "type": "slide",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "A brass key. Room Nine. The only copy, the one locked in the office safe.",
+   "shot": {
+    "set": "desk",
+    "cam": "safe"
+   },
+   "hot": [
+    "SAFE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked down at it for one second. When I looked up, he was gone.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": false
+   },
+   "hot": [
+    "GONE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.75
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.75
+   ]
+  },
+  {
+   "say": "Wet footprints led out the door. Across the lot. Straight to Room Nine.",
+   "shot": {
+    "set": "motel",
+    "cam": "walkway",
+    "prints": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Behind me, the safe door was hanging open.",
+   "shot": {
+    "set": "desk",
+    "cam": "safe",
+    "open": true
+   },
+   "hot": [
+    "OPEN"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And in the ledger, in that same wet ink, he'd signed one line. I never left.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "I never left."
+   },
+   "hot": [
+    "LEFT"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.55
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.55
+   ],
+   "pause": 0.7
+  }
+ ]
+}

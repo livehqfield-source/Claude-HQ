@@ -1,0 +1,169 @@
+{
+ "part": 5,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 5",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "A Car Sat in the Motel Lot All Night. The Engine Was Running. Nobody Was Inside.",
+ "hook": "Every night at 3:07 a car pulls into the lot, engine running, headlights on. Nobody ever gets out.",
+ "lines": [
+  {
+   "say": "Every night at three oh seven, a car pulls into the lot. Engine running. Headlights on.",
+   "shot": {
+    "set": "motel",
+    "cam": "lot",
+    "car": true
+   },
+   "hot": [
+    "CAR"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Nobody gets out. Nobody checks in. At dawn it's gone.",
+   "shot": {
+    "set": "motel",
+    "cam": "lot",
+    "car": true
+   },
+   "hot": [
+    "NOBODY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "On the fifth night I walked out to it.",
+   "shot": {
+    "set": "motel",
+    "cam": "lotWalk",
+    "car": true
+   },
+   "hot": [
+    "FIFTH"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The windows were fogged from the inside. Like someone had been breathing in there for hours.",
+   "shot": {
+    "set": "motel",
+    "cam": "carClose",
+    "car": true
+   },
+   "hot": [
+    "BREATHING"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The driver's door was unlocked. The seat was empty. Still warm.",
+   "shot": {
+    "set": "motel",
+    "cam": "carClose",
+    "car": true
+   },
+   "hot": [
+    "WARM"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "On the dashboard, a motel key. Room Nine.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "key9",
+    "flat": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And a driver's license. My name. My face. Only older. Sixty, maybe.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "license",
+    "flat": true
+   },
+   "hot": [
+    "MY"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ]
+  },
+  {
+   "say": "The expiry date was a year I won't even be alive to see.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "license",
+    "flat": true
+   },
+   "hot": [
+    "EXPIRY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I haven't parked my car in that spot since. Some nights it's still there. Waiting.",
+   "shot": {
+    "set": "motel",
+    "cam": "lot",
+    "car": true
+   },
+   "hot": [
+    "WAITING"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

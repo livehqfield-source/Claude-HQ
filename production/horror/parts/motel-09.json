@@ -1,0 +1,157 @@
+{
+ "part": 9,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 9",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "Everything in the Motel's Lost and Found Belonged to Me",
+ "hook": "The Lowmoor keeps a lost and found box. Everything in it is mine.",
+ "lines": [
+  {
+   "say": "The Lowmoor keeps a lost and found box under the desk. Twenty years of forgotten things.",
+   "shot": {
+    "set": "desk",
+    "cam": "box"
+   },
+   "hot": [
+    "LOST"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I opened it on a slow night. On top was a toy car. Red, with one wheel missing.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "toycar",
+    "flat": true
+   },
+   "hot": [
+    "RED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I had that exact car when I was six. I lost it on a road trip.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "toycar",
+    "flat": true
+   },
+   "hot": [
+    "SIX"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Under it, my first phone. The cracked one. My school ID. A birthday card from my grandmother.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "lostfound",
+    "flat": true
+   },
+   "hot": [
+    "MY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Everything I've ever lost was in that box.",
+   "shot": {
+    "set": "desk",
+    "cam": "box"
+   },
+   "hot": [
+    "EVERYTHING"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At the very bottom was a jacket. Black, with a torn left pocket.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "jacket",
+    "flat": true
+   },
+   "hot": [
+    "JACKET"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I was wearing that jacket. Right then. Torn pocket and all.",
+   "shot": {
+    "set": "desk",
+    "cam": "desk"
+   },
+   "hot": [
+    "WEARING"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "I pulled the one from the box out. It was still warm.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "jacket",
+    "flat": true
+   },
+   "hot": [
+    "WARM"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I don't know what I'm going to lose next. But I know where it'll end up.",
+   "shot": {
+    "set": "desk",
+    "cam": "box"
+   },
+   "hot": [
+    "NEXT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

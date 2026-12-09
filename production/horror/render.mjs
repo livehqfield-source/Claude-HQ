@@ -74,7 +74,7 @@ voiceAt.push({ ...ev, t: ecT + 0.45 });
 const total = Math.max(ecT + 0.45 + ev.dur + 1.6, ecT + 3.2);
 segs.push({ t0: cur, t1: total + 1, shot: part.endShot || { set: 'black' }, words: [], hot: [] });
 sfx.push({ type: part.final ? 'final' : 'endhit', t: ecT });
-const plan = { part: part.part, total, segs, endcard: { t0: ecT, text: part.endcard, sub: part.endsub || 'Follow so you don\'t miss it' }, final: !!part.final, voiceEnd: ecT };
+const plan = { part: part.part, series: part.series, badge: part.badge, total, segs, endcard: { t0: ecT, text: part.endcard, sub: part.endsub || 'Follow so you don\'t miss it' }, final: !!part.final, voiceEnd: ecT };
 fs.writeFileSync(base + '.plan.json', JSON.stringify(plan, null, 1));
 console.log(`part ${part.part}: ${total.toFixed(1)}s, ${segs.length - 1} shots`);
 for (const s of segs) console.log(`  ${s.t0.toFixed(2)}-${s.t1.toFixed(2)} ${s.shot.set}/${s.shot.cam || ''} ${s.words.map((w) => w.w).join(' ')}`);

@@ -1,0 +1,154 @@
+{
+ "part": 13,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 13",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Last Night Clerk Left a Note in the Desk Drawer",
+ "hook": "In the desk drawer, I found the last night clerk's notebook. The last line was written to me.",
+ "lines": [
+  {
+   "say": "In the back of the desk drawer, I found a notebook. The last night clerk's.",
+   "shot": {
+    "set": "desk",
+    "cam": "drawer"
+   },
+   "hot": [
+    "NOTEBOOK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Most of it was boring. Guests. Weather. Then the handwriting changed.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "notebook",
+    "flat": true,
+    "page": 1
+   },
+   "hot": [
+    "CHANGED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Three oh seven again. It knows my name now. It's practising my signature.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "notebook",
+    "flat": true,
+    "page": 2
+   },
+   "hot": [
+    "SIGNATURE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The last page just said: if you're reading this, look at the clock.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "notebook",
+    "flat": true,
+    "page": 3
+   },
+   "hot": [
+    "CLOCK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked up at the wall clock. Three oh seven.",
+   "shot": {
+    "set": "desk",
+    "cam": "clock",
+    "clock": "3:07"
+   },
+   "hot": [
+    "THREE"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The second hand stopped. Dead still.",
+   "shot": {
+    "set": "desk",
+    "cam": "clockClose",
+    "clock": "3:07"
+   },
+   "hot": [
+    "STOPPED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And somewhere behind me, very close, I heard ticking.",
+   "shot": {
+    "set": "desk",
+    "cam": "desk"
+   },
+   "hot": [
+    "TICKING"
+   ],
+   "sfx": [
+    {
+     "type": "tick",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Like someone was standing there, holding a watch up to my ear.",
+   "shot": {
+    "set": "desk",
+    "cam": "desk"
+   },
+   "hot": [
+    "EAR"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    },
+    {
+     "type": "tick",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ],
+   "pause": 0.7
+  }
+ ]
+}

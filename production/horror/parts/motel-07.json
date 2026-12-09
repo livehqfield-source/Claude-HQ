@@ -1,0 +1,165 @@
+{
+ "part": 7,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 7",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "Housekeeping Kept Folding Towels Into Shapes. Last Night It Was Me.",
+ "hook": "Every morning there's a housekeeping cart outside Room 9. We don't have housekeeping on the night shift.",
+ "lines": [
+  {
+   "say": "Every morning there's a housekeeping cart outside Room Nine.",
+   "shot": {
+    "set": "motel",
+    "cam": "cart",
+    "cart": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "We don't have housekeeping at night. We don't even have housekeeping on weekends.",
+   "shot": {
+    "set": "motel",
+    "cam": "cart",
+    "cart": true
+   },
+   "hot": [
+    "HOUSEKEEPING"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And on top of the cart, a towel. Folded into a shape.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "towel",
+    "flat": true,
+    "towel": "swan"
+   },
+   "hot": [
+    "SHAPE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Monday it was a swan. Tuesday, a little boat.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "towel",
+    "flat": true,
+    "towel": "boat"
+   },
+   "hot": [
+    "BOAT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Wednesday it was a box. Long and narrow, with a lid.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "towel",
+    "flat": true,
+    "towel": "coffin"
+   },
+   "hot": [
+    "LID"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Thursday it was a little person, lying very still inside the box.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "towel",
+    "flat": true,
+    "towel": "coffin2"
+   },
+   "hot": [
+    "STILL"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Last night I stayed up to catch whoever was doing it. I watched the cart until sunrise.",
+   "shot": {
+    "set": "desk",
+    "cam": "window",
+    "day": true
+   },
+   "hot": [
+    "WATCHED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Nobody came. But when I looked down, there was a towel on the counter in front of me.",
+   "shot": {
+    "set": "desk",
+    "cam": "counterTowel"
+   },
+   "hot": [
+    "COUNTER"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "Folded into a little man. Wearing a name badge. Mine.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "towel",
+    "flat": true,
+    "towel": "badge"
+   },
+   "hot": [
+    "MINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

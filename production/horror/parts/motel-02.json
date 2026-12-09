@@ -1,0 +1,178 @@
+{
+ "part": 2,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 2",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Phone Rang From Room 9. There's No Phone Line in Room 9.",
+ "hook": "The desk phone lit up: Room 9. There is no phone line in Room 9.",
+ "lines": [
+  {
+   "say": "At two in the morning the desk phone lit up. Room Nine.",
+   "shot": {
+    "set": "desk",
+    "cam": "phone",
+    "phoneLight": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [
+    {
+     "type": "ring",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "There's no phone in Room Nine. There isn't even a line. I checked the wiring myself.",
+   "shot": {
+    "set": "desk",
+    "cam": "phone",
+    "phoneLight": true
+   },
+   "hot": [
+    "LINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I picked up anyway. Static. Then a voice, calm and slow.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose",
+    "phoneLight": true
+   },
+   "hot": [
+    "VOICE"
+   ],
+   "sfx": [
+    {
+     "type": "static",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "You're holding the phone in your left hand, it said. You're standing next to the key board.",
+   "shot": {
+    "set": "desk",
+    "cam": "keys"
+   },
+   "hot": [
+    "LEFT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I was.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose"
+   },
+   "hot": [],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.6
+  },
+  {
+   "say": "Now you're looking at the window, it said. Don't.",
+   "shot": {
+    "set": "desk",
+    "cam": "window"
+   },
+   "hot": [
+    "DON'T"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In the reflection, right behind my shoulder, someone was standing in a wet coat.",
+   "shot": {
+    "set": "desk",
+    "cam": "window",
+    "reflection": true
+   },
+   "hot": [
+    "BEHIND"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "I spun around. Nobody. Just the office, and the buzzing sign.",
+   "shot": {
+    "set": "desk",
+    "cam": "wide"
+   },
+   "hot": [
+    "NOBODY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I lifted the phone to hang up and the cord swung loose.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose",
+    "cut": true
+   },
+   "hot": [
+    "CORD"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "It had been cut. Clean through. Long before the phone rang.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "cord",
+    "flat": true
+   },
+   "hot": [
+    "CUT"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ],
+   "pause": 0.7
+  }
+ ]
+}

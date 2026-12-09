@@ -1,0 +1,182 @@
+{
+ "part": 15,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 15",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "ROOM 9",
+ "endsub": "Thanks for staying the night. Follow for the next story.",
+ "endsay": "Don't rent Room Nine.",
+ "title": "Why I Quit the Night Shift at the Lowmoor Motor Lodge",
+ "hook": "On my last night at the Lowmoor, I signed out of the ledger. Someone finished my signature.",
+ "lines": [
+  {
+   "say": "My last night at the Lowmoor Motor Lodge. I had one job left. Sign out in the ledger.",
+   "shot": {
+    "set": "desk",
+    "cam": "desk"
+   },
+   "hot": [
+    "LAST"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I wrote my name. K. A. I.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Kai"
+   },
+   "hot": [
+    "NAME"
+   ],
+   "sfx": [
+    {
+     "type": "scratch",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At three oh seven, the bell rang. I didn't look up. It rang again. I still didn't look up.",
+   "shot": {
+    "set": "desk",
+    "cam": "bell",
+    "clock": "3:07"
+   },
+   "hot": [
+    "DIDN'T"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.15
+    },
+    {
+     "type": "bell",
+     "at": 0.55
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "When I finally looked down, my signature had kept going. In that old, wet ink.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Kai  see you at 3:07"
+   },
+   "hot": [
+    "KEPT"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "See you at three oh seven.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Kai  see you at 3:07"
+   },
+   "hot": [
+    "SEE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I left the keys on the counter and drove. I didn't stop until the sun came up.",
+   "shot": {
+    "set": "motel",
+    "cam": "drive"
+   },
+   "hot": [
+    "DROVE"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In the rear-view mirror, the sign flickered. And for the first time, all of it lit up. No Vacancy.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign",
+    "no": true
+   },
+   "hot": [
+    "NO"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And in Room Nine, a light came on.",
+   "shot": {
+    "set": "motel",
+    "cam": "room9",
+    "lit9": true
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Somebody took my shift. If you ever stop at the Lowmoor, don't rent Room Nine.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign"
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.9
+  }
+ ],
+ "final": true
+}

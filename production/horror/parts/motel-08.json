@@ -1,0 +1,165 @@
+{
+ "part": 8,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 8",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Guest Asked for a 3:07 a.m. Wake-Up Call. A Child Answered.",
+ "hook": "Room 6 asked for a wake-up call at 3:07 a.m. When I called, a child picked up.",
+ "lines": [
+  {
+   "say": "A woman in Room Six asked for a wake-up call. Three oh seven in the morning, exactly.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true,
+    "coat": "woman"
+   },
+   "hot": [
+    "THREE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At three oh seven, I dialled Room Six.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose"
+   },
+   "hot": [
+    "SIX"
+   ],
+   "sfx": [
+    {
+     "type": "dial",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "A little girl answered. Mommy won't wake up, she said. She's been sleeping a really long time.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose"
+   },
+   "hot": [
+    "WON'T"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I grabbed the master key and ran.",
+   "shot": {
+    "set": "motel",
+    "cam": "walkway"
+   },
+   "hot": [
+    "RAN"
+   ],
+   "sfx": [
+    {
+     "type": "run",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Room Six was dark. The bed was made. The air smelled like nobody had breathed it in years.",
+   "shot": {
+    "set": "room",
+    "cam": "dark"
+   },
+   "hot": [
+    "YEARS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "No woman. No girl. No luggage.",
+   "shot": {
+    "set": "room",
+    "cam": "dark"
+   },
+   "hot": [
+    "NO"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Back at the desk, I checked the ledger. Room Six. Checked in tonight.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Room 6 \u00b7 M. Avery + 1"
+   },
+   "hot": [
+    "TONIGHT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I turned back a page. Same name. Same room. Checked in, December nineteen eighty-seven.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Dec 1987 \u00b7 Room 6 \u00b7 M. Avery + 1",
+    "old": true
+   },
+   "hot": [
+    "1987"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.5
+   ]
+  },
+  {
+   "say": "Next to it, someone had written: never checked out.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "never checked out",
+    "old": true
+   },
+   "hot": [
+    "NEVER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

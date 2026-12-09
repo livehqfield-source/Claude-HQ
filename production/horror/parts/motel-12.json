@@ -1,0 +1,175 @@
+{
+ "part": 12,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 12",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "Wet Footprints Came Out of the Motel's Empty Swimming Pool",
+ "hook": "The Lowmoor's pool has been empty for years. Last night I heard someone swimming in it.",
+ "lines": [
+  {
+   "say": "The Lowmoor's swimming pool has been drained for years. Dead leaves. A cracked blue floor.",
+   "shot": {
+    "set": "motel",
+    "cam": "pool"
+   },
+   "hot": [
+    "DRAINED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At three oh seven, I heard splashing. Someone swimming laps.",
+   "shot": {
+    "set": "motel",
+    "cam": "pool"
+   },
+   "hot": [
+    "SWIMMING"
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I walked out with the flashlight. The pool was still empty.",
+   "shot": {
+    "set": "motel",
+    "cam": "poolLook"
+   },
+   "hot": [
+    "EMPTY"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But the splashing didn't stop. Stroke. Stroke. Turn at the wall.",
+   "shot": {
+    "set": "motel",
+    "cam": "poolLook"
+   },
+   "hot": [
+    "STROKE"
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "at": 0.2
+    },
+    {
+     "type": "splash",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then it stopped. And I heard someone climb the ladder.",
+   "shot": {
+    "set": "motel",
+    "cam": "ladder"
+   },
+   "hot": [
+    "LADDER"
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Wet footprints appeared on the dry concrete. One. Then another. Coming toward me.",
+   "shot": {
+    "set": "motel",
+    "cam": "prints",
+    "prints": true
+   },
+   "hot": [
+    "TOWARD"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "I ran back into the office and locked the door.",
+   "shot": {
+    "set": "desk",
+    "cam": "door"
+   },
+   "hot": [
+    "LOCKED"
+   ],
+   "sfx": [
+    {
+     "type": "slam",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The footprints stopped outside. Right at the glass.",
+   "shot": {
+    "set": "desk",
+    "cam": "doorPrints",
+    "prints": true
+   },
+   "hot": [
+    "GLASS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In the morning they were still there. Pointing in. None of them pointing away.",
+   "shot": {
+    "set": "motel",
+    "cam": "prints",
+    "prints": true,
+    "day": true
+   },
+   "hot": [
+    "AWAY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

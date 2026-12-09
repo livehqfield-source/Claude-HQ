@@ -1,4 +1,13 @@
-# Midnight Archives · "Room 9" (next series after The Abandoned Farmhouse)
+# Midnight Archives · "Room 9" (18 Dec 2026 - 1 Jan 2027)
+
+## Status (9 Dec 2026)
+- FORMAT CHANGED after the 9 Dec channel review (owner's choice): 15 STANDALONE night-shift stories, each a complete
+  scare with its own twist, same motel (the Lowmoor Motor Lodge), same narrator (Kai). Source of truth:
+  `production/horror/parts/make_motel.py` (writes motel-NN.json). New sets in `production/horror/motel.ts`.
+- Schedule: Night 1 on Fri 18 Dec ... Night 15 on Fri 1 Jan, 20:00 SAST (18:00 UTC), via HQ Live
+  (`production/horror/queue_hqlive.py`, brand br_wjUwJ9o7ouL4).
+- The serial outline below is superseded (kept for reference).
+
 
 ## Status (2 Dec 2026)
 - Pitched; bible, 15-part outline and scripts for parts 1-3 written. Nothing rendered yet.

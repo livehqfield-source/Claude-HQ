@@ -1,0 +1,165 @@
+{
+ "part": 6,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 6",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Security Camera Showed Me Walking to Room 9. I Was Sitting at the Desk.",
+ "hook": "Camera three showed me get up from the desk and walk to Room 9. I was still sitting at the desk.",
+ "lines": [
+  {
+   "say": "The office has one security monitor. Four little black and white squares.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitor",
+    "cctv": "desk"
+   },
+   "hot": [
+    "MONITOR"
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Camera three points at the front desk. At me.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitor",
+    "cctv": "desk"
+   },
+   "hot": [
+    "ME"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At three oh seven, the me on the screen stood up.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitorClose",
+    "cctv": "stand"
+   },
+   "hot": [
+    "STOOD"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I didn't. I was frozen in my chair.",
+   "shot": {
+    "set": "desk",
+    "cam": "desk"
+   },
+   "hot": [
+    "FROZEN"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "On the screen, I walked out of the office. Across the lot. Up to Room Nine.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitorClose",
+    "cctv": "walk"
+   },
+   "hot": [
+    "NINE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He tried the door. It opened for him.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitorClose",
+    "cctv": "door"
+   },
+   "hot": [
+    "OPENED"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then, right before he went inside, he turned around.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitorClose",
+    "cctv": "turn"
+   },
+   "hot": [
+    "TURNED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He looked straight up into camera four. And he waved.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitorClose",
+    "cctv": "wave"
+   },
+   "hot": [
+    "WAVED"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "Camera four doesn't point at Room Nine. Camera four points at me.",
+   "shot": {
+    "set": "desk",
+    "cam": "monitor",
+    "cctv": "desk"
+   },
+   "hot": [
+    "ME"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

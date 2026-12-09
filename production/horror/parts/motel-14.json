@@ -1,0 +1,156 @@
+{
+ "part": 14,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 14",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "I Finally Looked Inside Room 9",
+ "hook": "There's a gap in the boards over Room 9's window. One night, I looked through it.",
+ "lines": [
+  {
+   "say": "There's a gap in the plywood over Room Nine's window. About two fingers wide.",
+   "shot": {
+    "set": "motel",
+    "cam": "gap"
+   },
+   "hot": [
+    "GAP"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I told myself I'd never look through it. On my last week, I did.",
+   "shot": {
+    "set": "motel",
+    "cam": "gapClose"
+   },
+   "hot": [
+    "LOOK"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "A made bed. A rotary phone. A calendar on the wall, stuck on December nineteen eighty-seven.",
+   "shot": {
+    "set": "room",
+    "cam": "room9"
+   },
+   "hot": [
+    "1987"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And a mirror, facing the window. Facing me.",
+   "shot": {
+    "set": "room",
+    "cam": "mirror"
+   },
+   "hot": [
+    "MIRROR"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I could see my eye in it. My flashlight. My face.",
+   "shot": {
+    "set": "room",
+    "cam": "mirror"
+   },
+   "hot": [
+    "FACE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then I noticed. In the mirror, I wasn't holding the flashlight.",
+   "shot": {
+    "set": "room",
+    "cam": "mirror",
+    "reflectionKey": true
+   },
+   "hot": [
+    "WASN'T"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "I was holding the brass key to Room Nine.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "key9",
+    "flat": true
+   },
+   "hot": [
+    "KEY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked down at my own hand. Flashlight.",
+   "shot": {
+    "set": "room",
+    "cam": "mirror"
+   },
+   "hot": [
+    "FLASHLIGHT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked back at the mirror. And my reflection was already unlocking the door.",
+   "shot": {
+    "set": "room",
+    "cam": "mirror",
+    "reflectionKey": true
+   },
+   "hot": [
+    "UNLOCKING"
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}

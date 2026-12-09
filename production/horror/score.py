@@ -140,6 +140,87 @@ SFX = {
 }
 
 
+def _tone(f, dur, decay, partials=((1, 1.0),)):
+    n = int(dur * SR); t = tt(n); x = np.zeros(n)
+    for m, a in partials:
+        x += np.sin(2 * np.pi * f * m * t) * a
+    return x * env(n, 0.001, decay)
+
+
+def bell_ding():
+    return _tone(2093, 2.0, 0.7, ((1, 1.0), (2.76, 0.5), (5.4, 0.25), (0.5, 0.2))) * 0.5
+
+
+def drip():
+    out = np.zeros(int(1.2 * SR))
+    for k in range(3):
+        n = int(0.08 * SR); t = tt(n); f = 1400 + 600 * np.exp(-t * 60)
+        place(out, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.001, 0.02) * 0.4, k * 0.37 + rng.random() * 0.1)
+    return out
+
+
+def phone_ring():
+    n = int(2.0 * SR); t = tt(n)
+    gate = ((t % 0.1) < 0.05) * (t < 1.4)
+    x = (np.sin(2 * np.pi * 1000 * t) + np.sin(2 * np.pi * 1320 * t)) * gate
+    return lowpass_fast(x, 4000) * 0.25
+
+
+def static_noise():
+    n = int(1.5 * SR); return band(rng.standard_normal(n), 800, 6000) * env(n, 0.05, 1.0) * 0.25
+
+
+def knock():
+    out = np.zeros(int(0.5 * SR)); n = int(0.12 * SR); t = tt(n)
+    k = (np.sin(2 * np.pi * (110 + 90 * np.exp(-t * 50)) * t) * env(n, 0.0005, 0.04) + band(rng.standard_normal(n), 300, 2500) * env(n, 0.0005, 0.015) * 0.6)
+    place(out, k, 0.0); return out * 1.1
+
+
+def engine():
+    n = int(4.0 * SR); t = tt(n)
+    x = (saw(38, n) * 0.5 + np.sin(2 * np.pi * 76 * t) * 0.3) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t))
+    return lowpass_fast(x, 300) * np.minimum(1, t / 0.5) * np.minimum(1, (4 - t) / 1.0) * 0.5
+
+
+def hum():
+    n = int(3.0 * SR); t = tt(n); return lowpass_fast(saw(60, n), 900) * 0.08 * np.minimum(1, t / 0.3) * np.minimum(1, (3 - t) / 0.5)
+
+
+def dial():
+    out = np.zeros(int(1.6 * SR))
+    for k in range(7):
+        n = int(0.02 * SR); place(out, band(rng.standard_normal(n), 1500, 6000) * env(n, 0.0003, 0.004) * 0.8, 0.1 + k * 0.09 + (k > 3) * 0.3)
+    return out
+
+
+def breath():
+    n = int(3.0 * SR); t = tt(n); a = np.sin(np.pi * (t % 1.5) / 1.5) ** 2
+    return band(rng.standard_normal(n), 300, 1800) * a * 0.22
+
+
+def splash():
+    n = int(0.7 * SR); return band(rng.standard_normal(n), 400, 5000) * env(n, 0.01, 0.2) * 0.5
+
+
+def tick():
+    out = np.zeros(int(3.0 * SR))
+    for k in range(6):
+        n = int(0.015 * SR); place(out, band(rng.standard_normal(n), 2000, 8000) * env(n, 0.0002, 0.003), k * 0.5)
+    return out * 0.9
+
+
+def scratch():
+    n = int(1.2 * SR); t = tt(n); return band(rng.standard_normal(n), 2500, 8000) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t)) * env(n, 0.02, 0.8) * 0.2
+
+
+def neon_buzz():
+    n = int(2.5 * SR); t = tt(n); return band(saw(120, n), 100, 3000) * 0.07 * (0.7 + 0.3 * (np.sin(2 * np.pi * 13 * t) > 0))
+
+
+SFX.update({"bell": bell_ding, "drip": drip, "slide": lambda: whoosh(0.4) * 0.4, "ring": phone_ring, "static": static_noise, "knock": knock,
+            "engine": engine, "hum": hum, "dial": dial, "breath": breath, "splash": splash, "tick": tick, "scratch": scratch, "buzz": neon_buzz})
+
+
 def sum_beats(k, gap):
     hb = heartbeat_one(); out = np.zeros(int((k * gap + 0.6) * SR))
     for i in range(k):

@@ -1,0 +1,180 @@
+{
+ "part": 3,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 3",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Same Man Checked In Twice. One of Them Wasn't Him.",
+ "hook": "A man checked into Room 4 at midnight. At 3:07 he checked in again, soaking wet, begging me not to let him in.",
+ "lines": [
+  {
+   "say": "At midnight a man checked into Room Four. Grey suit, briefcase, tired eyes.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true,
+    "coat": "suit"
+   },
+   "hot": [
+    "FOUR"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At three oh seven, the bell rang again. Same man. Same suit. Soaked to the skin.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true
+   },
+   "hot": [
+    "SAME"
+   ],
+   "sfx": [
+    {
+     "type": "bell",
+     "at": 0.15
+    },
+    {
+     "type": "drip",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He grabbed my arm. Whatever's in Room Four, he said, don't let it out.",
+   "shot": {
+    "set": "desk",
+    "cam": "guest",
+    "guest": true,
+    "close": true
+   },
+   "hot": [
+    "DON'T"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I called Room Four. Someone picked up on the first ring.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose"
+   },
+   "hot": [
+    "FOUR"
+   ],
+   "sfx": [
+    {
+     "type": "ring",
+     "at": 0.05
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "It was his voice. Is he there, it whispered. Whatever you do, don't let him back in.",
+   "shot": {
+    "set": "desk",
+    "cam": "phoneClose"
+   },
+   "hot": [
+    "HIM"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I looked up. The wet man was gone. The office door was still locked.",
+   "shot": {
+    "set": "desk",
+    "cam": "wide"
+   },
+   "hot": [
+    "GONE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "In the morning Room Four was empty. Bed made. Two dents in the pillow.",
+   "shot": {
+    "set": "room",
+    "cam": "bed"
+   },
+   "hot": [
+    "TWO"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The ledger had his signature twice. Same name. Same pen.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "H. Calder   H. Calder"
+   },
+   "hot": [
+    "TWICE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Except the second one was written backwards. Like it was signed from the other side of the page.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "H. Calder   rebla C .H",
+    "mirror": true
+   },
+   "hot": [
+    "BACKWARDS"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.5
+   ],
+   "pause": 0.7
+  }
+ ]
+}

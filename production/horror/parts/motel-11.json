@@ -1,0 +1,174 @@
+{
+ "part": 11,
+ "voice": "am_fenrir",
+ "series": "ROOM 9",
+ "badge": "NIGHT 11",
+ "tension": [
+  0.4,
+  1.0
+ ],
+ "endcard": "NIGHT SHIFT\nTOMORROW",
+ "endsub": "Follow for the next night at the Lowmoor",
+ "endsay": "Follow for tomorrow night's shift.",
+ "title": "The Motel's Vacancy Sign Said No Vacancy. All 12 Rooms Were Empty.",
+ "hook": "The Lowmoor's NO VACANCY sign has never lit up. Last night it did, and every room was empty.",
+ "lines": [
+  {
+   "say": "The neon sign at the Lowmoor says Vacancy. The NO has never worked. Not once.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign"
+   },
+   "hot": [
+    "NO"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Last night at three oh seven, it flickered on. No Vacancy.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign",
+    "no": true
+   },
+   "hot": [
+    "VACANCY"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": 0.1
+    },
+    {
+     "type": "boom",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I checked the ledger. One guest. Room Two. That's it.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "ledger",
+    "flat": true,
+    "ledger": "Room 2 \u00b7 P. Shaw"
+   },
+   "hot": [
+    "ONE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But outside, every room light was on. All twelve.",
+   "shot": {
+    "set": "motel",
+    "cam": "allLit",
+    "allLit": true
+   },
+   "hot": [
+    "TWELVE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "I walked the row with my flashlight. Every curtain had a shadow behind it.",
+   "shot": {
+    "set": "motel",
+    "cam": "walkway",
+    "allLit": true,
+    "silhouettes": true
+   },
+   "hot": [
+    "SHADOW"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.1
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Standing perfectly still. Facing the window. Facing me.",
+   "shot": {
+    "set": "motel",
+    "cam": "curtain",
+    "allLit": true,
+    "silhouettes": true
+   },
+   "hot": [
+    "FACING"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.5
+   ]
+  },
+  {
+   "say": "All except Room Nine. Room Nine was dark.",
+   "shot": {
+    "set": "motel",
+    "cam": "room9",
+    "allLit": true
+   },
+   "hot": [
+    "DARK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Its window was the only one where the curtain was open.",
+   "shot": {
+    "set": "motel",
+    "cam": "room9",
+    "allLit": true,
+    "open9": true
+   },
+   "hot": [
+    "OPEN"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Like whoever lives there was out. Looking for a room.",
+   "shot": {
+    "set": "motel",
+    "cam": "sign",
+    "no": true
+   },
+   "hot": [
+    "ROOM"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.7
+  }
+ ]
+}
