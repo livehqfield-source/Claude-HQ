@@ -150,3 +150,7 @@ The old HQ (live-hq.onrender.com) is suspended. The owner's new backend is **htt
 /api/posts, /api/analytics. Midnight Archives = brand `br_wjUwJ9o7ouL4` (YouTube + TikTok accounts connected).
 On 9 Dec it had farmhouse parts 1-6 published and 7-10 scheduled (9-12 Dec 18:00 UTC). Parts 11-15 (YouTube private
 drafts lCJH9IUzBd0, rb5__9WWpxM, pPV0VkUTOSg, nVkt3doXR28, Z-bKNPcj1jA) are NOT in the new backend yet.
+- 9 Dec: owner asked to finish the story. Parts 11-15 re-uploaded and scheduled through HQ Live
+  (`production/horror/queue_hqlive.py`): posts po_WFsXasn_fAT0, po_nYpynXrVbFWU, po_fccNB3rDl74y, po_gdMd5HU-9kcr,
+  po_9Nqu2uiRs3sL; YouTube QehtYjpULsY, ZZ336448Zaw, KLuJ9RkJ0XQ, _K6Zamca8lA, nAw2k0kfrXs (private until 13-17 Dec
+  18:00 UTC). The 2 Dec private drafts (lCJH9IUzBd0 etc.) are unused duplicates and stay private.
