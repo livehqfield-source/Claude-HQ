@@ -1,57 +1,574 @@
 {
-  "ep": 7,
-  "title": "The Whole City Went Dark. Only I Could Get Through. (Ep 7)",
-  "description": "New Year's Eve. Megawatt switches off the city, the heroes vanish and every road is jammed. Good thing a traffic jam is just a really big queue. Episode 7 of The World's Worst Superhero, an original animated comedy series.",
-  "beats": [
-    {"set": "plaza", "time": "night", "cam": "crane:benhero", "crowd": 12,
-     "cast": [["benhero", "idle", 0, 1.0, 0], ["priya", "idle", 1.1, 1.3, -20]],
-     "say": "New Year's Eve. One hour to *midnight*.",
-     "panel": {"type": "title", "text": "THE WORLD'S WORST SUPERHERO", "sub": "EPISODE 7"}},
-    {"time": "blackout", "cam": "wide", "crowd": 12, "cut": true,
-     "cast": [["benhero", "shock", 0, 1.0, 0], ["priya", "scared", 1.1, 1.3, -20]],
-     "fx": [["flash", 0.0]],
-     "say": "Then Megawatt switched off the *whole city*.", "sfx": [["powerdown", 0.0], ["gasp", 0.6]]},
-    {"cam": "push:priya", "by": "news", "crowd": 12,
-     "cast": [["priya", "phone", 1.1, 1.3, -20], ["benhero", "shock", 0, 1.0, 20]],
-     "props": [["phone", "priya", 0]],
-     "say": "Breaking news. Captain Apex and Blaze have *vanished*. And every road is jammed.",
-     "panel": {"type": "card", "at": 0.5, "color": "#e62e3d", "kicker": "CHANNEL 9 · BREAKING", "title": "CITYWIDE BLACKOUT", "lines": ["HEROES MISSING", "TOTAL GRIDLOCK"]}},
-    {"set": "lair", "time": "night", "cam": "push:megawatt", "by": "mega", "cut": true,
-     "cast": [["megawatt", "laugh", 2.4, -1.0, -100], ["apex", "struggle", 4.6, -3.4, 60], ["blaze", "struggle", 5.8, -3.0, -60]],
-     "props": [["dome", 5.2, -3.2, 0]],
-     "say": "The city's greatest heroes. In a *jar*."},
-    {"set": "street", "time": "blackout", "cam": "wide", "cut": true,
-     "cast": [["benhero", "idle", 0, 1.4, 0], ["priya", "scared", 1.0, 1.6, -20]],
-     "props": [["car:#e23b3b", -4, 3.6, 0], ["car:#2f7de1", -1, 3.7, 0], ["car:#ffc93c", 2, 3.5, 0], ["car:#58c06c", 5, 3.7, 0], ["car:#7a5cff", -3, 5.6, 180], ["car:#f2f2f2", 0.5, 5.5, 180], ["car:#ff7a1a", 4, 5.7, 180]],
-     "say": "Ten thousand cars. Not *one* of them moving.", "sfx": [["siren", 0.2]]},
-    {"cam": "push:priya", "by": "priya",
-     "cast": [["priya", "despair", 1.0, 1.6, -20], ["benhero", "idle", 0, 1.4, 20]],
-     "say": "We'll never get across town before *midnight*!"},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "think", 0, 1.4, 20], ["priya", "despair", 1.0, 1.6, -20]],
-     "fx": [["sense", 0.3, null, "#ffcf3a", 2.6]],
-     "say": "Priya. A traffic jam is just a really big *queue*."},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "point", 0, 1.4, 90], ["priya", "shock", 1.0, 1.6, -20]],
-     "say": "And I *always* know the fastest lane.",
-     "panel": {"type": "card", "at": 0.5, "kicker": "FASTEST QUEUE SENSE", "title": "ROUTE FOUND", "lines": ["GAP · GAP · ALLEY · LEFT", "ARRIVAL: 11 MINUTES"]}},
-    {"cam": "chase:benhero",
-     "cast": [["benhero", "sprint", -6, 4.6, "move", {"path": [[0.8, -2.5, 4.6], [1.6, 0.5, 4.6], [2.4, 4.0, 4.65]]}], ["priya", "sprint", -7.2, 4.6, "move", {"path": [[0.8, -3.7, 4.6], [1.6, -0.7, 4.6], [2.4, 2.8, 4.65]]}]],
-     "props": [["car:#e23b3b", -4, 3.6, 0], ["car:#2f7de1", -1, 3.7, 0], ["car:#ffc93c", 2, 3.5, 0], ["car:#58c06c", 5, 3.7, 0], ["car:#7a5cff", -3, 5.6, 180], ["car:#f2f2f2", 0.5, 5.5, 180], ["car:#ff7a1a", 4, 5.7, 180]],
-     "say": "Every gap opened *exactly* when we reached it.", "sfx": [["whoosh", 0.3], ["whoosh", 1.5]]},
-    {"set": "alley", "time": "night", "cam": "track:benhero",
-     "cast": [["benhero", "sprint", -4, 0, 90, {"to": [3, 0]}], ["priya", "sprint", -5.2, 0.5, 90, {"to": [1.8, 0.5]}]],
-     "say": "Through the alley. Left at the bins. *Eleven minutes*. Exactly."},
-    {"set": "laundromat", "time": "night", "cam": "push:hen1", "by": "hench",
-     "cast": [["hen1", "ready", -4.6, 0.4, 90], ["hen2", "ready", -4.6, -0.6, 90], ["benhero", "ready", -1.2, 0.4, -90], ["priya", "scared", -0.2, 0.9, -90]],
-     "say": "Stop right there! ...Oh. It's the *toast* kid."},
-    {"cam": "wide", "by": "hench",
-     "cast": [["hen1", "laugh", -4.6, 1.4, 90], ["hen2", "laugh", -4.6, -1.4, 90], ["benhero", "walk2", -1.2, 0.4, "move", {"to": [-4.8, 0.4]}], ["priya", "walk2", -0.2, 0.9, "move", {"to": [-3.8, 0.6]}]],
-     "say": "Go ahead. Boss says you're *harmless*.", "sfx": [["laugh", 0.6]]},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "proud", -4.8, 0.4, 0]],
-     "say": "Turns out being underestimated... is kind of a *superpower* too."},
-    {"set": "plaza", "time": "day", "cam": "end", "cast": [["benhero", "heropose", 0, 0, 0]],
-     "say": "Follow for episode eight, tomorrow.", "panel": {"type": "end", "next": 8}}
-  ]
+ "ep": 7,
+ "title": "The Whole City Went Dark. Only I Could Get Through. (Ep 7)",
+ "description": "New Year's Eve. Megawatt switches off the city, the heroes vanish and every road is jammed. Good thing a traffic jam is just a really big queue. Episode 7 of The World's Worst Superhero, an original animated comedy series.",
+ "beats": [
+  {
+   "set": "plaza",
+   "time": "night",
+   "cam": "crane:benhero",
+   "crowd": 12,
+   "cast": [
+    [
+     "benhero",
+     "idle",
+     0,
+     1.0,
+     0
+    ],
+    [
+     "priya",
+     "idle",
+     1.1,
+     1.3,
+     -20
+    ]
+   ],
+   "say": "New Year's Eve. One hour to *midnight*.",
+   "panel": {
+    "type": "title",
+    "text": "THE WORLD'S WORST SUPERHERO",
+    "sub": "EPISODE 7"
+   }
+  },
+  {
+   "time": "blackout",
+   "cam": "wide",
+   "crowd": 12,
+   "cut": true,
+   "cast": [
+    [
+     "benhero",
+     "shock",
+     0,
+     1.0,
+     0
+    ],
+    [
+     "priya",
+     "scared",
+     1.1,
+     1.3,
+     -20
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.0
+    ]
+   ],
+   "say": "Then Megawatt switched off the *whole city*.",
+   "sfx": [
+    [
+     "powerdown",
+     0.0
+    ],
+    [
+     "gasp",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "push:priya",
+   "by": "news",
+   "crowd": 12,
+   "cast": [
+    [
+     "priya",
+     "phone",
+     1.1,
+     1.3,
+     -20
+    ],
+    [
+     "benhero",
+     "shock",
+     0,
+     1.0,
+     20
+    ]
+   ],
+   "props": [
+    [
+     "phone",
+     "priya",
+     0
+    ]
+   ],
+   "say": "Breaking news. Captain Apex and Blaze have *vanished*. And every road is jammed.",
+   "panel": {
+    "type": "card",
+    "at": 0.5,
+    "color": "#e62e3d",
+    "kicker": "CHANNEL 9 · BREAKING",
+    "title": "CITYWIDE BLACKOUT",
+    "lines": [
+     "HEROES MISSING",
+     "TOTAL GRIDLOCK"
+    ]
+   }
+  },
+  {
+   "set": "lair",
+   "time": "night",
+   "cam": "push:megawatt",
+   "by": "mega",
+   "cut": true,
+   "cast": [
+    [
+     "megawatt",
+     "laugh",
+     2.4,
+     -1.0,
+     -100
+    ],
+    [
+     "apex",
+     "struggle",
+     4.6,
+     -3.4,
+     60
+    ],
+    [
+     "blaze",
+     "struggle",
+     5.8,
+     -3.0,
+     -60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ]
+   ],
+   "say": "The city's greatest heroes. In a *jar*."
+  },
+  {
+   "set": "street",
+   "time": "blackout",
+   "cam": "wide",
+   "cut": true,
+   "cast": [
+    [
+     "benhero",
+     "idle",
+     0,
+     7.0,
+     0
+    ],
+    [
+     "priya",
+     "scared",
+     1.0,
+     7.2,
+     -20
+    ]
+   ],
+   "props": [
+    [
+     "car:#e23b3b",
+     -4,
+     3.6,
+     0
+    ],
+    [
+     "car:#2f7de1",
+     -1,
+     3.7,
+     0
+    ],
+    [
+     "car:#ffc93c",
+     2,
+     3.5,
+     0
+    ],
+    [
+     "car:#58c06c",
+     5,
+     3.7,
+     0
+    ],
+    [
+     "car:#7a5cff",
+     -3,
+     5.6,
+     180
+    ],
+    [
+     "car:#f2f2f2",
+     0.5,
+     5.5,
+     180
+    ],
+    [
+     "car:#ff7a1a",
+     4,
+     5.7,
+     180
+    ]
+   ],
+   "say": "Ten thousand cars. Not *one* of them moving.",
+   "sfx": [
+    [
+     "siren",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "push:priya",
+   "by": "priya",
+   "cast": [
+    [
+     "priya",
+     "despair",
+     1.0,
+     7.2,
+     -20
+    ],
+    [
+     "benhero",
+     "idle",
+     0,
+     7.0,
+     20
+    ]
+   ],
+   "say": "We'll never get across town before *midnight*!"
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "think",
+     0,
+     7.0,
+     20
+    ],
+    [
+     "priya",
+     "despair",
+     1.0,
+     7.2,
+     -20
+    ]
+   ],
+   "fx": [
+    [
+     "sense",
+     0.3,
+     null,
+     "#ffcf3a",
+     2.6
+    ]
+   ],
+   "say": "Priya. A traffic jam is just a really big *queue*."
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "point",
+     0,
+     7.0,
+     90
+    ],
+    [
+     "priya",
+     "shock",
+     1.0,
+     7.2,
+     -20
+    ]
+   ],
+   "say": "And I *always* know the fastest lane.",
+   "panel": {
+    "type": "card",
+    "at": 0.5,
+    "kicker": "FASTEST QUEUE SENSE",
+    "title": "ROUTE FOUND",
+    "lines": [
+     "GAP · GAP · ALLEY · LEFT",
+     "ARRIVAL: 11 MINUTES"
+    ]
+   }
+  },
+  {
+   "cam": "drone:12",
+   "cast": [
+    [
+     "benhero",
+     "sprint",
+     -6,
+     4.6,
+     "move",
+     {
+      "path": [
+       [
+        0.8,
+        -2.5,
+        4.6
+       ],
+       [
+        1.6,
+        0.5,
+        4.6
+       ],
+       [
+        2.4,
+        4.0,
+        4.65
+       ]
+      ]
+     }
+    ],
+    [
+     "priya",
+     "sprint",
+     -7.2,
+     4.6,
+     "move",
+     {
+      "path": [
+       [
+        0.8,
+        -3.7,
+        4.6
+       ],
+       [
+        1.6,
+        -0.7,
+        4.6
+       ],
+       [
+        2.4,
+        2.8,
+        4.65
+       ]
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "car:#e23b3b",
+     -4,
+     3.6,
+     0
+    ],
+    [
+     "car:#2f7de1",
+     -1,
+     3.7,
+     0
+    ],
+    [
+     "car:#ffc93c",
+     2,
+     3.5,
+     0
+    ],
+    [
+     "car:#58c06c",
+     5,
+     3.7,
+     0
+    ],
+    [
+     "car:#7a5cff",
+     -3,
+     5.6,
+     180
+    ],
+    [
+     "car:#f2f2f2",
+     0.5,
+     5.5,
+     180
+    ],
+    [
+     "car:#ff7a1a",
+     4,
+     5.7,
+     180
+    ]
+   ],
+   "say": "Every gap opened *exactly* when we reached it.",
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "whoosh",
+     1.5
+    ]
+   ]
+  },
+  {
+   "set": "alley",
+   "time": "night",
+   "cam": "track:benhero",
+   "cast": [
+    [
+     "benhero",
+     "sprint",
+     -4,
+     0,
+     90,
+     {
+      "to": [
+       3,
+       0
+      ]
+     }
+    ],
+    [
+     "priya",
+     "sprint",
+     -5.2,
+     0.5,
+     90,
+     {
+      "to": [
+       1.8,
+       0.5
+      ]
+     }
+    ]
+   ],
+   "say": "Through the alley. Left at the bins. *Eleven minutes*. Exactly."
+  },
+  {
+   "set": "laundromat",
+   "time": "night",
+   "cam": "push:hen1",
+   "by": "hench",
+   "cast": [
+    [
+     "hen1",
+     "ready",
+     -4.6,
+     0.4,
+     90
+    ],
+    [
+     "hen2",
+     "ready",
+     -4.6,
+     -0.6,
+     90
+    ],
+    [
+     "benhero",
+     "ready",
+     -1.2,
+     0.4,
+     -90
+    ],
+    [
+     "priya",
+     "scared",
+     -0.2,
+     0.9,
+     -90
+    ]
+   ],
+   "say": "Stop right there! ...Oh. It's the *toast* kid."
+  },
+  {
+   "cam": "wide",
+   "by": "hench",
+   "cast": [
+    [
+     "hen1",
+     "laugh",
+     -4.6,
+     1.4,
+     90
+    ],
+    [
+     "hen2",
+     "laugh",
+     -4.6,
+     -1.4,
+     90
+    ],
+    [
+     "benhero",
+     "walk2",
+     -1.2,
+     0.4,
+     "move",
+     {
+      "to": [
+       -4.8,
+       0.4
+      ]
+     }
+    ],
+    [
+     "priya",
+     "walk2",
+     -0.2,
+     0.9,
+     "move",
+     {
+      "to": [
+       -3.8,
+       0.6
+      ]
+     }
+    ]
+   ],
+   "say": "Go ahead. Boss says you're *harmless*.",
+   "sfx": [
+    [
+     "laugh",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "proud",
+     -4.8,
+     0.4,
+     0
+    ]
+   ],
+   "say": "Turns out being underestimated... is kind of a *superpower* too."
+  },
+  {
+   "set": "plaza",
+   "time": "day",
+   "cam": "end",
+   "cast": [
+    [
+     "benhero",
+     "heropose",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode eight, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 8
+   }
+  }
+ ]
 }

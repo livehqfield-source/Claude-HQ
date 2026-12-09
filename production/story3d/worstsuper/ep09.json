@@ -1,69 +1,661 @@
 {
-  "ep": 9,
-  "title": "Midnight. One Second to Save the City. (Ep 9)",
-  "description": "New Year's Eve, one minute to midnight. Ben is tied up next to the off switch, and the Overload Core is about to pop. Pull too early and it explodes; too late and the city is gone. Episode 9 of The World's Worst Superhero, an original animated comedy series.",
-  "beats": [
-    {"set": "lair", "time": "night", "cam": "push:benhero",
-     "cast": [["benhero", "struggle", -6.2, -2.4, 60], ["megawatt", "idle", -2.6, -1.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90], ["cablenet", -6.2, -2.4, 0]],
-     "say": "One minute to midnight. And I was tied up. Next to the *off switch*.",
-     "panel": {"type": "title", "text": "THE WORLD'S WORST SUPERHERO", "sub": "EPISODE 9"}},
-    {"cam": "push:megawatt", "by": "mega",
-     "cast": [["megawatt", "heropose", -2.6, -1.4, -90], ["benhero", "struggle", -6.2, -2.4, 60]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90], ["cablenet", -6.2, -2.4, 0]],
-     "fx": [["eyes", 0.2]],
-     "say": "Any last words, *Finder*?"},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "proud", -6.2, -2.4, 60], ["megawatt", "heropose", -2.6, -1.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90], ["cablenet", -6.2, -2.4, 0]],
-     "say": "Just one question. Do you like your toast light... or *dark*?"},
-    {"cam": "close:megawatt", "by": "mega",
-     "cast": [["megawatt", "shock", -2.6, -1.4, -90], ["benhero", "proud", -6.2, -2.4, 60]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90], ["cablenet", -6.2, -2.4, 0]],
-     "say": "...*What*?", "sfx": [["scratch", 0.1]]},
-    {"cam": "wide",
-     "cast": [["benhero", "ready", -6.2, -2.4, 60], ["megawatt", "shock", -2.6, -1.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90], ["sockpile", -5.6, -1.6, 0]],
-     "fx": [["sense", 0.1, null, "#ffcf3a", 1.6]],
-     "say": "While he was confused, I untangled myself. *Four seconds*.", "sfx": [["sparkle", 0.2]]},
-    {"cam": "drone:14",
-     "cast": [["benhero", "ready", -6.2, -2.4, 60], ["megawatt", "shock", -2.6, -1.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "fx": [["shake", 0.4], ["zap", 0.3, "0,5.5,-6>0,0.4,-6", "#6ae8ff", 2.4]],
-     "say": "The Core started to *shake*. Ten seconds to overload.", "sfx": [["alarm", 0.2], ["riser", 0.8]],
-     "panel": {"type": "card", "at": 0.9, "color": "#e62e3d", "kicker": "OVERLOAD", "title": "10 SECONDS", "lines": []}},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "think", -6.4, -2.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "say": "Pull too early, it explodes. Pull too late, the city's gone *forever*.", "sfx": [["tick", 0.2], ["tick", 1.2], ["tick", 2.2], ["tick", 3.2]]},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "beam", -6.4, -2.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "fx": [["sense", 0.2, null, "#ffcf3a", 2.6]],
-     "say": "So I waited. Like the *perfect toast*.", "sfx": [["tick", 0.2], ["tick", 1.2], ["tick", 2.2]]},
-    {"cam": "side", "slow": 0.5, "by": "mega",
-     "cast": [["megawatt", "sprint", -2.6, -1.4, "move", {"to": [-5.4, -2.2]}], ["benhero", "beam", -6.4, -2.4, -90]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "say": "Get away from that *lever*!"},
-    {"cam": "low:benhero", "cut": true,
-     "cast": [["benhero", "beam", -6.4, -2.4, -90], ["megawatt", "struggle", -5.0, -2.1, -100]],
-     "acts": [["benhero", "shove", 0.3], ["megawatt", "fall", 1.0]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "fx": [["flash", 0.4], ["shake", 0.4], ["zap", 0.45, "0,3,-6>megawatt", "#6ae8ff", 1.2]],
-     "say": "*Pop*.", "sfx": [["pop", 0.35], ["zap", 0.45], ["impact", 0.5]]},
-    {"cam": "push:megawatt",
-     "cast": [["megawatt", "down", -5.0, -2.1, -100], ["benhero", "proud", -6.4, -2.4, 60]],
-     "props": [["dome", 5.2, -3.2, 0], ["lever", -6.9, -2.4, 90]],
-     "say": "All that stolen power went *backwards*. Straight into Megawatt's suit."},
-    {"cam": "wide",
-     "cast": [["apex", "heropose", 4.6, -3.0, 0], ["blaze", "cheer", 5.8, -2.8, -30], ["benhero", "proud", 2.0, -0.6, 60]],
-     "fx": [["flash", 0.0]],
-     "say": "And the dome? It popped *wide open*.", "sfx": [["pop", 0.1], ["cheer", 0.5]]},
-    {"set": "plaza", "time": "night", "cam": "drone:20", "crowd": 12, "cut": true,
-     "cast": [["priya", "cheer", 0, 0, 0], ["mom", "cheer", 1.2, 0.4, -20]],
-     "fx": [["flash", 0.0], ["confetti", 0.2]],
-     "say": "Midnight. And every light in Brightwater came *back on*.", "sfx": [["cheer", 0.2], ["bell", 0.4]]},
-    {"cam": "end", "cast": [["benhero", "heropose", 0, 0, 0]],
-     "say": "Follow for the finale, tomorrow.", "panel": {"type": "end", "next": 10}}
-  ]
+ "ep": 9,
+ "title": "Midnight. One Second to Save the City. (Ep 9)",
+ "description": "New Year's Eve, one minute to midnight. Ben is tied up next to the off switch, and the Overload Core is about to pop. Pull too early and it explodes; too late and the city is gone. Episode 9 of The World's Worst Superhero, an original animated comedy series.",
+ "beats": [
+  {
+   "set": "lair",
+   "time": "night",
+   "cam": "wide",
+   "cast": [
+    [
+     "benhero",
+     "struggle",
+     -6.2,
+     -2.4,
+     60
+    ],
+    [
+     "megawatt",
+     "idle",
+     -2.6,
+     -1.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ],
+    [
+     "cablenet",
+     -6.2,
+     -2.4,
+     0
+    ]
+   ],
+   "say": "One minute to midnight. And I was tied up. Next to the *off switch*.",
+   "panel": {
+    "type": "title",
+    "text": "THE WORLD'S WORST SUPERHERO",
+    "sub": "EPISODE 9"
+   }
+  },
+  {
+   "cam": "push:megawatt",
+   "by": "mega",
+   "cast": [
+    [
+     "megawatt",
+     "heropose",
+     -2.6,
+     -1.4,
+     -90
+    ],
+    [
+     "benhero",
+     "struggle",
+     -6.2,
+     -2.4,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ],
+    [
+     "cablenet",
+     -6.2,
+     -2.4,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "eyes",
+     0.2
+    ]
+   ],
+   "say": "Any last words, *Finder*?"
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "proud",
+     -6.2,
+     -2.4,
+     60
+    ],
+    [
+     "megawatt",
+     "heropose",
+     -2.6,
+     -1.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ],
+    [
+     "cablenet",
+     -6.2,
+     -2.4,
+     0
+    ]
+   ],
+   "say": "Just one question. Do you like your toast light... or *dark*?"
+  },
+  {
+   "cam": "close:megawatt",
+   "by": "mega",
+   "cast": [
+    [
+     "megawatt",
+     "shock",
+     -2.6,
+     -1.4,
+     -90
+    ],
+    [
+     "benhero",
+     "proud",
+     -6.2,
+     -2.4,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ],
+    [
+     "cablenet",
+     -6.2,
+     -2.4,
+     0
+    ]
+   ],
+   "say": "...*What*?",
+   "sfx": [
+    [
+     "scratch",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "benhero",
+     "ready",
+     -6.2,
+     -2.4,
+     60
+    ],
+    [
+     "megawatt",
+     "shock",
+     -2.6,
+     -1.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ],
+    [
+     "sockpile",
+     -5.6,
+     -1.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "sense",
+     0.1,
+     null,
+     "#ffcf3a",
+     1.6
+    ]
+   ],
+   "say": "While he was confused, I untangled myself. *Four seconds*.",
+   "sfx": [
+    [
+     "sparkle",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "drone:14",
+   "cast": [
+    [
+     "benhero",
+     "ready",
+     -6.2,
+     -2.4,
+     60
+    ],
+    [
+     "megawatt",
+     "shock",
+     -2.6,
+     -1.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.4
+    ],
+    [
+     "zap",
+     0.3,
+     "0,5.5,-6>0,0.4,-6",
+     "#6ae8ff",
+     2.4
+    ]
+   ],
+   "say": "The Core started to *shake*. Ten seconds to overload.",
+   "sfx": [
+    [
+     "alarm",
+     0.2
+    ],
+    [
+     "riser",
+     0.8
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.9,
+    "color": "#e62e3d",
+    "kicker": "OVERLOAD",
+    "title": "10 SECONDS",
+    "lines": []
+   }
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "think",
+     -6.4,
+     -2.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "say": "Pull too early, it explodes. Pull too late, the city's gone *forever*.",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ],
+    [
+     "tick",
+     1.2
+    ],
+    [
+     "tick",
+     2.2
+    ],
+    [
+     "tick",
+     3.2
+    ]
+   ]
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "beam",
+     -6.4,
+     -2.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "sense",
+     0.2,
+     null,
+     "#ffcf3a",
+     2.6
+    ]
+   ],
+   "say": "So I waited. Like the *perfect toast*.",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ],
+    [
+     "tick",
+     1.2
+    ],
+    [
+     "tick",
+     2.2
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "slow": 0.5,
+   "by": "mega",
+   "cast": [
+    [
+     "megawatt",
+     "sprint",
+     -2.6,
+     -1.4,
+     "move",
+     {
+      "to": [
+       -5.4,
+       -2.2
+      ]
+     }
+    ],
+    [
+     "benhero",
+     "beam",
+     -6.4,
+     -2.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "say": "Get away from that *lever*!"
+  },
+  {
+   "cam": "side",
+   "cut": true,
+   "cast": [
+    [
+     "benhero",
+     "beam",
+     -6.4,
+     -2.4,
+     -90
+    ],
+    [
+     "megawatt",
+     "struggle",
+     -5.0,
+     -2.1,
+     -100
+    ]
+   ],
+   "acts": [
+    [
+     "benhero",
+     "shove",
+     0.3
+    ],
+    [
+     "megawatt",
+     "fall",
+     1.0
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.4
+    ],
+    [
+     "shake",
+     0.4
+    ],
+    [
+     "zap",
+     0.45,
+     "0,3,-6>megawatt",
+     "#6ae8ff",
+     1.2
+    ]
+   ],
+   "say": "*Pop*.",
+   "sfx": [
+    [
+     "pop",
+     0.35
+    ],
+    [
+     "zap",
+     0.45
+    ],
+    [
+     "impact",
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "crane:megawatt",
+   "cast": [
+    [
+     "megawatt",
+     "down",
+     -5.0,
+     -2.1,
+     -100
+    ],
+    [
+     "benhero",
+     "proud",
+     -6.4,
+     -2.4,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ],
+    [
+     "lever",
+     -6.9,
+     -2.4,
+     90
+    ]
+   ],
+   "say": "All that stolen power went *backwards*. Straight into Megawatt's suit."
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "apex",
+     "heropose",
+     4.6,
+     -3.0,
+     0
+    ],
+    [
+     "blaze",
+     "cheer",
+     5.8,
+     -2.8,
+     -30
+    ],
+    [
+     "benhero",
+     "proud",
+     2.0,
+     -0.6,
+     60
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.0
+    ]
+   ],
+   "say": "And the dome? It popped *wide open*.",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "cheer",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "plaza",
+   "time": "night",
+   "cam": "drone:20",
+   "crowd": 12,
+   "cut": true,
+   "cast": [
+    [
+     "priya",
+     "cheer",
+     0,
+     0,
+     0
+    ],
+    [
+     "mom",
+     "cheer",
+     1.2,
+     0.4,
+     -20
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.0
+    ],
+    [
+     "confetti",
+     0.2
+    ]
+   ],
+   "say": "Midnight. And every light in Brightwater came *back on*.",
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ],
+    [
+     "bell",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "end",
+   "cast": [
+    [
+     "benhero",
+     "heropose",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for the finale, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 10
+   }
+  }
+ ]
 }

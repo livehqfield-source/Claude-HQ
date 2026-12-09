@@ -1,69 +1,522 @@
 {
-  "ep": 5,
-  "title": "One Lost Sock Led Me to the Villain's Secret Lair (Ep 5)",
-  "description": "Megawatt dropped a single sock. Ben's only real power is finding lost socks... and every sock has a partner. Episode 5 of The World's Worst Superhero, an original animated comedy series.",
-  "beats": [
-    {"set": "bedroom", "time": "day", "cam": "push:benhero",
-     "cast": [["benhero", "carry", 0, 0.2, 0], ["priya", "think", 1.3, 0.5, -40]],
-     "props": [["sock:#1c1f26", "benhero", 0]],
-     "say": "Megawatt dropped one sock. And every lost sock has a *partner*.",
-     "panel": {"type": "title", "text": "THE WORLD'S WORST SUPERHERO", "sub": "EPISODE 5"}},
-    {"cam": "push:priya", "by": "priya",
-     "cast": [["priya", "think", 1.3, 0.5, -40], ["benhero", "carry", 0, 0.2, 40]],
-     "props": [["sock:#1c1f26", "benhero", 0]],
-     "say": "So your power can find the *other* one?"},
-    {"cam": "close:benhero",
-     "cast": [["benhero", "proud", 0, 0.2, 40], ["priya", "think", 1.3, 0.5, -40]],
-     "fx": [["sense", 0.3, null, "#ffcf3a", 2.2]],
-     "say": "Every sock wants to go home, Priya."},
-    {"set": "street", "time": "day", "cam": "track:benhero", "crowd": 8,
-     "cast": [["benhero", "walk2", -4, -0.6, 90, {"to": [2, -0.6]}], ["priya", "walk2", -5.2, -0.2, 90, {"to": [0.8, -0.2]}]],
-     "fx": [["trail", 0.2, "8,-0.6,0.3", null, 3]],
-     "say": "I followed the feeling for *two hours*."},
-    {"set": "laundromat", "time": "day", "cam": "wide",
-     "cast": [["benhero", "idle", -0.4, 0.8, 0], ["priya", "shrug", 0.8, 1.0, -20]],
-     "say": "It led us to the most boring place in the *city*.",
-     "lower": ["SPIN CITY LAUNDRY", "5TH STREET"]},
-    {"cam": "push:priya", "by": "priya",
-     "cast": [["priya", "shrug", 0.8, 1.0, -60], ["benhero", "idle", -0.4, 0.8, 60]],
-     "say": "A laundromat? Ben, villains don't do *laundry*."},
-    {"cam": "wide",
-     "cast": [["benhero", "point", -0.4, 0.8, -95], ["priya", "shock", 0.8, 1.0, -60]],
-     "fx": [["trail", 0.2, "-5.3,0.4,1.0", null, 2.6]],
-     "say": "Everyone does laundry, Priya. *Everyone*."},
-    {"cam": "chase:benhero",
-     "cast": [["benhero", "sneak", -0.4, 0.8, "move", {"to": [-4.8, 0.4]}], ["priya", "sneak", 0.6, 1.1, "move", {"to": [-3.8, 0.9]}]],
-     "say": "Behind the staff door... stairs. Going *down*."},
-    {"set": "lair", "time": "night", "cam": "drone:16",
-     "cast": [["benhero", "sneak", 0, 3, 180], ["priya", "sneak", 0.9, 3.3, 180]],
-     "props": [["dome", 5.2, -3.2, 0]],
-     "say": "Megawatt's secret lair. And in the middle... a *machine*.",
-     "lower": ["THE OVERLOAD CORE", "MEGAWATT'S LAIR"], "sfx": [["sting", 0.5]]},
-    {"cam": "push:benhero",
-     "cast": [["benhero", "shock", -3.4, -1.8, 180], ["priya", "shock", -2.4, -1.6, 180]],
-     "props": [["dome", 5.2, -3.2, 0]],
-     "say": "On the screen was his whole *plan*.",
-     "panel": {"type": "card", "at": 0.5, "color": "#46e0ff", "kicker": "MEGAWATT'S PLAN", "title": "OPERATION BLACKOUT", "lines": ["DRAIN THE WHOLE CITY'S POWER", "NEW YEAR'S EVE · MIDNIGHT"]}},
-    {"cam": "push:hen1", "by": "hench",
-     "cast": [["hen1", "point", -1.0, 0.6, -120], ["benhero", "scared", -3.4, -1.8, 60], ["priya", "scared", -2.4, -1.6, 60]],
-     "props": [["dome", 5.2, -3.2, 0]],
-     "say": "Hey! It's the *sock* kid!"},
-    {"cam": "low:megawatt", "by": "mega",
-     "cast": [["megawatt", "idle", 1.0, -2.4, -70], ["hen1", "ready", -1.0, 0.6, -120], ["benhero", "scared", -3.4, -1.8, 60], ["priya", "scared", -2.4, -1.6, 60]],
-     "props": [["dome", 5.2, -3.2, 0]],
-     "fx": [["eyes", 0.2]],
-     "say": "Let them go. He's harmless. Who would ever *believe* him?"},
-    {"set": "plaza", "time": "day", "cam": "push:benhero", "crowd": 8,
-     "cast": [["benhero", "shout", 0, 0.6, 60], ["apex", "heropose", 1.6, 0.0, -110], ["priya", "idle", -1.0, 1.0, 40]],
-     "say": "Captain Apex! Megawatt's lair is under a *laundromat*!"},
-    {"cam": "low:apex", "by": "apex", "crowd": 8,
-     "cast": [["apex", "laugh", 1.6, 0.0, -110, {"y": 0, "y2": 3.5}], ["benhero", "sad", 0, 0.6, 60]],
-     "acts": [["apex", "takeoff", 1.6]],
-     "say": "Under a laundromat? Kid, go find some *socks*.", "sfx": [["whoosh", 1.9]]},
-    {"cam": "push:priya", "by": "priya", "crowd": 8,
-     "cast": [["priya", "hipshands", -1.0, 1.0, 40], ["benhero", "sad", 0, 0.6, -60]],
-     "say": "Fine. Then we'll stop him *ourselves*."},
-    {"cam": "end", "cast": [["benhero", "heropose", 0, 0, 0]],
-     "say": "Follow for episode six, tomorrow.", "panel": {"type": "end", "next": 6}}
-  ]
+ "ep": 5,
+ "title": "One Lost Sock Led Me to the Villain's Secret Lair (Ep 5)",
+ "description": "Megawatt dropped a single sock. Ben's only real power is finding lost socks... and every sock has a partner. Episode 5 of The World's Worst Superhero, an original animated comedy series.",
+ "beats": [
+  {
+   "set": "bedroom",
+   "time": "day",
+   "cam": "push:benhero",
+   "cast": [
+    [
+     "benhero",
+     "carry",
+     0,
+     0.2,
+     0
+    ],
+    [
+     "priya",
+     "think",
+     1.3,
+     0.5,
+     -40
+    ]
+   ],
+   "props": [
+    [
+     "sock:#1c1f26",
+     "benhero",
+     0
+    ]
+   ],
+   "say": "Megawatt dropped one sock. And every lost sock has a *partner*.",
+   "panel": {
+    "type": "title",
+    "text": "THE WORLD'S WORST SUPERHERO",
+    "sub": "EPISODE 5"
+   }
+  },
+  {
+   "cam": "push:priya",
+   "by": "priya",
+   "cast": [
+    [
+     "priya",
+     "think",
+     1.3,
+     0.5,
+     -40
+    ],
+    [
+     "benhero",
+     "carry",
+     0,
+     0.2,
+     40
+    ]
+   ],
+   "props": [
+    [
+     "sock:#1c1f26",
+     "benhero",
+     0
+    ]
+   ],
+   "say": "So your power can find the *other* one?"
+  },
+  {
+   "cam": "close:benhero",
+   "cast": [
+    [
+     "benhero",
+     "proud",
+     0,
+     0.2,
+     40
+    ],
+    [
+     "priya",
+     "think",
+     1.3,
+     0.5,
+     -40
+    ]
+   ],
+   "fx": [
+    [
+     "sense",
+     0.3,
+     null,
+     "#ffcf3a",
+     2.2
+    ]
+   ],
+   "say": "Every sock wants to go home, Priya."
+  },
+  {
+   "set": "street",
+   "time": "day",
+   "cam": "track:benhero",
+   "crowd": 8,
+   "cast": [
+    [
+     "benhero",
+     "walk2",
+     -4,
+     -0.6,
+     90,
+     {
+      "to": [
+       2,
+       -0.6
+      ]
+     }
+    ],
+    [
+     "priya",
+     "walk2",
+     -5.2,
+     -0.2,
+     90,
+     {
+      "to": [
+       0.8,
+       -0.2
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    [
+     "trail",
+     0.2,
+     "8,-0.6,0.3",
+     null,
+     3
+    ]
+   ],
+   "say": "I followed the feeling for *two hours*."
+  },
+  {
+   "set": "laundromat",
+   "time": "day",
+   "cam": "wide",
+   "cast": [
+    [
+     "benhero",
+     "idle",
+     -0.4,
+     0.8,
+     0
+    ],
+    [
+     "priya",
+     "shrug",
+     0.8,
+     1.0,
+     -20
+    ]
+   ],
+   "say": "It led us to the most boring place in the *city*.",
+   "lower": [
+    "SPIN CITY LAUNDRY",
+    "5TH STREET"
+   ]
+  },
+  {
+   "cam": "push:priya",
+   "by": "priya",
+   "cast": [
+    [
+     "priya",
+     "shrug",
+     0.8,
+     1.0,
+     -60
+    ],
+    [
+     "benhero",
+     "idle",
+     -0.4,
+     0.8,
+     60
+    ]
+   ],
+   "say": "A laundromat? Ben, villains don't do *laundry*."
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "benhero",
+     "point",
+     -0.4,
+     0.8,
+     -95
+    ],
+    [
+     "priya",
+     "shock",
+     0.8,
+     1.0,
+     -60
+    ]
+   ],
+   "fx": [
+    [
+     "trail",
+     0.2,
+     "-5.3,0.4,1.0",
+     null,
+     2.6
+    ]
+   ],
+   "say": "Everyone does laundry, Priya. *Everyone*."
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "benhero",
+     "sneak",
+     -0.4,
+     0.8,
+     "move",
+     {
+      "to": [
+       -4.8,
+       0.4
+      ]
+     }
+    ],
+    [
+     "priya",
+     "sneak",
+     0.6,
+     1.1,
+     "move",
+     {
+      "to": [
+       -3.8,
+       0.9
+      ]
+     }
+    ]
+   ],
+   "say": "Behind the staff door... stairs. Going *down*."
+  },
+  {
+   "set": "lair",
+   "time": "night",
+   "cam": "drone:16",
+   "cast": [
+    [
+     "benhero",
+     "sneak",
+     0,
+     3,
+     180
+    ],
+    [
+     "priya",
+     "sneak",
+     0.9,
+     3.3,
+     180
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ]
+   ],
+   "say": "Megawatt's secret lair. And in the middle... a *machine*.",
+   "lower": [
+    "THE OVERLOAD CORE",
+    "MEGAWATT'S LAIR"
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "push:benhero",
+   "cast": [
+    [
+     "benhero",
+     "shock",
+     -3.4,
+     -1.8,
+     180
+    ],
+    [
+     "priya",
+     "shock",
+     -2.4,
+     -1.6,
+     180
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ]
+   ],
+   "say": "On the screen was his whole *plan*.",
+   "panel": {
+    "type": "card",
+    "at": 0.5,
+    "color": "#46e0ff",
+    "kicker": "MEGAWATT'S PLAN",
+    "title": "OPERATION BLACKOUT",
+    "lines": [
+     "DRAIN THE WHOLE CITY'S POWER",
+     "NEW YEAR'S EVE · MIDNIGHT"
+    ]
+   }
+  },
+  {
+   "cam": "push:hen1",
+   "by": "hench",
+   "cast": [
+    [
+     "hen1",
+     "point",
+     -1.0,
+     0.6,
+     -120
+    ],
+    [
+     "benhero",
+     "scared",
+     -3.4,
+     -1.8,
+     60
+    ],
+    [
+     "priya",
+     "scared",
+     -2.4,
+     -1.6,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ]
+   ],
+   "say": "Hey! It's the *sock* kid!"
+  },
+  {
+   "cam": "low:megawatt",
+   "by": "mega",
+   "cast": [
+    [
+     "megawatt",
+     "idle",
+     1.0,
+     -2.4,
+     -70
+    ],
+    [
+     "hen1",
+     "ready",
+     -1.0,
+     0.6,
+     -120
+    ],
+    [
+     "benhero",
+     "scared",
+     -3.4,
+     -1.8,
+     60
+    ],
+    [
+     "priya",
+     "scared",
+     -2.4,
+     -1.6,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "dome",
+     5.2,
+     -3.2,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "eyes",
+     0.2
+    ]
+   ],
+   "say": "Let them go. He's harmless. Who would ever *believe* him?"
+  },
+  {
+   "set": "plaza",
+   "time": "day",
+   "cam": "push:benhero",
+   "crowd": 8,
+   "cast": [
+    [
+     "benhero",
+     "shout",
+     0,
+     0.6,
+     60
+    ],
+    [
+     "apex",
+     "heropose",
+     1.6,
+     0.0,
+     -110
+    ],
+    [
+     "priya",
+     "idle",
+     -1.0,
+     1.0,
+     40
+    ]
+   ],
+   "say": "Captain Apex! Megawatt's lair is under a *laundromat*!"
+  },
+  {
+   "cam": "low:apex",
+   "by": "apex",
+   "crowd": 8,
+   "cast": [
+    [
+     "apex",
+     "laugh",
+     1.6,
+     0.0,
+     -110,
+     {
+      "y": 0,
+      "y2": 3.5
+     }
+    ],
+    [
+     "benhero",
+     "sad",
+     0,
+     0.6,
+     60
+    ]
+   ],
+   "acts": [
+    [
+     "apex",
+     "takeoff",
+     1.6
+    ]
+   ],
+   "say": "Under a laundromat? Kid, go find some *socks*.",
+   "sfx": [
+    [
+     "whoosh",
+     1.9
+    ]
+   ]
+  },
+  {
+   "cam": "push:priya",
+   "by": "priya",
+   "crowd": 8,
+   "cast": [
+    [
+     "priya",
+     "hipshands",
+     -1.0,
+     1.0,
+     40
+    ],
+    [
+     "benhero",
+     "sad",
+     0,
+     0.6,
+     -60
+    ]
+   ],
+   "say": "Fine. Then we'll stop him *ourselves*."
+  },
+  {
+   "cam": "end",
+   "cast": [
+    [
+     "benhero",
+     "heropose",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode six, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 6
+   }
+  }
+ ]
 }
