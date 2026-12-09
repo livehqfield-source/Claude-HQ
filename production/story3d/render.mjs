@@ -126,7 +126,7 @@ await browser.close();
 
 // 6) soundtrack + mux
 let curSet = 'street';
-const events = { total, from: t0, to: t1, music: spec.music || 'pop', beats: beats.map((b) => ({ start: b.start, dur: b.dur, set: b.set, rset: (curSet = b.set || curSet), slow: b.slow || 1, roar: b.roar, cam: b.cam, panel: b.panel ? { type: b.panel.type, at: b.panel.at || 0, red: !!b.panel.red, home: b.panel.home !== false } : null, sfx: b.sfx || [], fx: (b.fx || []).map((f) => [f[0], f[1]]), acts: b.acts || [] })), voice: beats.map((b) => ({ t: b.voice.t, file: b.voice.file })) };
+const events = { total, from: t0, to: t1, flow: !!spec.flow, music: spec.music || 'pop', beats: beats.map((b) => ({ start: b.start, dur: b.dur, set: b.set, rset: (curSet = b.set || curSet), slow: b.slow || 1, roar: b.roar, cam: b.cam, panel: b.panel ? { type: b.panel.type, at: b.panel.at || 0, red: !!b.panel.red, home: b.panel.home !== false } : null, sfx: b.sfx || [], fx: (b.fx || []).map((f) => [f[0], f[1]]), acts: b.acts || [] })), voice: beats.map((b) => ({ t: b.voice.t, file: b.voice.file })) };
 fs.writeFileSync(path.join(outDir, 'events.json'), JSON.stringify(events));
 const wav = path.join(outDir, `${tag}.wav`);
 await run('python3', [path.join(here, 'score.py'), path.join(outDir, 'events.json'), wav]);

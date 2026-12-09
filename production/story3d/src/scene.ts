@@ -7,7 +7,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { Character, Look, Pose, Expr, radialTexture, toon, setRealistic } from './character';
+import { Character, Look, Pose, Expr, radialTexture, toon, setRealistic, setHuman } from './character';
 import { ACTIONS, DEFAULT_EXPR, actionPose, blendPose, loopPose } from './poses';
 import { buildSets, SKY, SetInfo } from './sets';
 import { W, H, drawTag, drawCaption, drawTitle, drawBadge, drawPanel, drawPop, drawFx, vignette, Stats } from './hud';
@@ -20,7 +20,7 @@ type CastEntry = [string, string, number, number, number | string, { to?: [numbe
 interface Beat {
   set?: string; time?: string; cam?: string; say: string; cast?: CastEntry[]; acts?: [string, string, number][];
   fx?: any[]; sfx?: any[]; panel?: any; crowd?: number; props?: [string, number, number, number?][]; dur?: number;
-  by?: string; bug?: any; ball?: any[]; slow?: number; roar?: number; lower?: [string, string]; replay?: boolean;
+  by?: string; cut?: boolean; bug?: any; ball?: any[]; slow?: number; roar?: number; lower?: [string, string]; replay?: boolean;
 }
 interface TimedBeat extends Beat { start: number; dur: number; voice?: { t: number; dur: number } }
 interface Setup { spec: any; cast: Record<string, Look>; beats: TimedBeat[]; total: number; scale?: number }
@@ -265,8 +265,8 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
   switch (mode) {
     case 'push': { const f = A(arg); const h = head(f); const d = lerp(4.6, 2.9, easeOut(u));
       look.set(f.pos.x, h.y - 0.45, f.pos.z); const dir2 = clearDir(f, look, d, 0.38, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - 0.1; break; }
-    case 'close': { const f = A(arg); const h = head(f); const d = lerp(1.55, 1.3, u);
-      look.copy(h).add(new THREE.Vector3(0, -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
+    case 'close': { const f = A(arg); const h = head(f); const d = S.spec.human ? lerp(1.15, 0.95, u) : lerp(1.55, 1.3, u);
+      look.copy(h).add(new THREE.Vector3(0, S.spec.human ? -0.1 : -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
     case 'low': { const f = A(arg); const h = head(f); const d = lerp(3.3, 2.7, u); const dir2 = clearDir(f, new THREE.Vector3(f.pos.x, h.y - 0.05, f.pos.z), d + 0.4, -0.35, frames);
       look.set(f.pos.x, h.y - 0.05, f.pos.z); pos.copy(f.pos).addScaledVector(dir2, d + 0.4); pos.y = f.pos.y + 0.45; fov = 55; break; }
     case 'orbit': { const f = A(arg); const h = head(f); const r = 3.4;
@@ -324,7 +324,12 @@ let _rset = ''; const R_SET = () => _rset;
 function beatAt(t: number) { let i = 0; while (i < S.beats.length - 1 && t >= S.beats[i + 1].start) i++; return i; }
 function fxList(b: TimedBeat) { return (b.fx || []).map((f: any) => ({ kind: f[0], at: f[1], arg: f[2], col: f[3], dur: f[4] })); }
 
+// flow: camera glides between shots in the same place; dissolves when the place changes
+const lastCam: Record<number, { pos: THREE.Vector3; look: THREE.Vector3; fov: number }> = {};
+let lastBi = -1, fadeFrom = -1; const fadeCv = document.createElement('canvas'); fadeCv.width = W; fadeCv.height = H;
+const GLIDE = 0.75, DISSOLVE = 0.5; let glided = false;
 function render(t: number, opts: { noText?: boolean } = {}) {
+  { const bi0 = beatAt(t); if (S.spec.flow && bi0 !== lastBi && lastBi === bi0 - 1) { fadeCv.getContext('2d')!.drawImage(out, 0, 0); fadeFrom = lastBi; } lastBi = bi0; }
   const bi = beatAt(t); const b0 = S.beats[bi]; const R = resolved[bi]; const tb = t - b0.start; _rset = R.set;
   const slow = b0.slow || 1; const ta = tb * slow; const ga = b0.start + ta;
   const b: TimedBeat = slow === 1 ? b0 : { ...b0, dur: b0.dur * slow };
@@ -394,6 +399,13 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   let spread = 0; fr.forEach((f) => (spread = Math.max(spread, f.pos.distanceTo(center) * 2)));
   for (const f of fr) f.c.root.updateMatrixWorld(true);
   const cam = camFor(R.set === 'end' ? 'end' : b.cam || 'wide', b, ta, frames, center, spread);
+  glided = false;
+  if (S.spec.flow && bi > 0 && !b0.cut) {
+    const pr = lastCam[bi - 1]; const same = resolved[bi - 1].set === R.set && resolved[bi - 1].time === R.time;
+    if (pr && same && pr.pos.distanceTo(cam.pos) < 9) glided = true;
+    if (glided && tb < GLIDE) { const e = easeInOut(clamp(tb / GLIDE)); cam.pos.lerpVectors(pr.pos, cam.pos, e); cam.look.lerpVectors(pr.look, cam.look, e); cam.fov = lerp(pr.fov, cam.fov, e); }
+  }
+  lastCam[bi] = { pos: cam.pos.clone(), look: cam.look.clone(), fov: cam.fov };
   // handheld drift + shake
   const hand = 0.02; cam.pos.x += noise1(t * 0.7, 1) * hand * 2; cam.pos.y += noise1(t * 0.6, 2) * hand; cam.look.x += noise1(t * 0.5, 3) * hand;
   let shake = 0; for (const f of fxList(b)) if (f.kind === 'shake') { const u = ta - f.at; if (u >= 0 && u < 0.45) shake = Math.max(shake, (1 - u / 0.45) * 0.12); }
@@ -550,7 +562,10 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   for (const f of fxList(b)) { const u = ta - f.at; if (u >= 0) drawFx(g2, f.kind, u, t); }
   for (const s of b.sfx || []) if (s[0] === 'impact') { const u = tb - s[1]; if (u >= 0 && !(b.fx || []).some((f: any) => f[0] === 'flash' && Math.abs(f[1] - s[1]) < 0.1)) drawFx(g2, 'flash', u * 1.6, t); }
   // cut flash: a quick white-to-clear on the first frames of each beat (except first)
-  if (bi > 0 && tb < 0.06) { g2.fillStyle = 'rgba(255,255,255,0.12)'; g2.fillRect(0, 0, W, H); }
+  if (!S.spec.flow && bi > 0 && tb < 0.06) { g2.fillStyle = 'rgba(255,255,255,0.12)'; g2.fillRect(0, 0, W, H); }
+  if (S.spec.flow && bi > 0 && fadeFrom === bi - 1 && tb < DISSOLVE) {
+    if (!glided) { g2.globalAlpha = 1 - easeInOut(clamp(tb / DISSOLVE)); g2.drawImage(fadeCv, 0, 0); g2.globalAlpha = 1; }
+  }
   g2.restore();
 }
 
@@ -584,9 +599,10 @@ function captionAt(b: TimedBeat, t: number) {
 
 declare global { interface Window { __setup: (s: Setup) => Promise<boolean>; __frame: (t: number, o?: { noText?: boolean; png?: boolean; scale?: number }) => string } }
 window.__setup = async (s: Setup) => {
-  S = s; setRealistic(!!s.spec.realistic); resolve(); setupScene();
+  S = s; setRealistic(!!s.spec.realistic); setHuman(!!s.spec.human);
   await (document as any).fonts.ready;
   for (const f of ['104px Anton', '600 40px Oswald']) await (document as any).fonts.load(f);
+  resolve(); setupScene();
   return true;
 };
 window.__frame = (t, o = {}) => {

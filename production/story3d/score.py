@@ -378,8 +378,8 @@ def main(events_path, out_path):
     prev_set = None
     for i, b in enumerate(ev["beats"]):
         st = b["start"]; sl = b.get("slow", 1) or 1
-        if i > 0 and (b.get("set") or b.get("cam")):
-            place(sfx, whoosh(0.45), st - 0.18, 0.2 if drama else 0.35)
+        if i > 0 and (b.get("set") or (b.get("cam") and not ev.get("flow"))):
+            place(sfx, whoosh(0.45), st - 0.18, 0.12 if ev.get("flow") else (0.2 if drama else 0.35))
         if b.get("rset") == "stadium":  # crowd bed under every stadium beat
             n = int(b["dur"] * SR); lvl = b.get("roar") if b.get("roar") is not None else 0.5
             place(sfx, crowdbed(n, 0.6 + lvl), st)
