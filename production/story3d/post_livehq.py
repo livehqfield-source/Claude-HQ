@@ -67,12 +67,19 @@ def main():
         if (p.get("youtube") or {}).get("title") == spec["title"]:
             if p["status"] == "scheduled" and p.get("clip"):
                 print("already scheduled:", p["id"], p["scheduledAt"]); return
+            if not (p.get("youtube") or {}).get("videoId"):
+                upload_yt(p["id"], video, spec["title"])
             finish(p["id"], video); return
     post = req("POST", "/posts", {"brandId": a.brand, "text": text, "platforms": ["yt", "tt"], "scheduledAt": a.at, "status": "draft",
                                   "youtubeTitle": spec["title"], "tiktok": {"mode": "inbox"}})
     pid = post["id"]; print("post", pid)
+    upload_yt(pid, video, spec["title"])
+    finish(pid, video)
+
+
+def upload_yt(pid, video, title):
     size = os.path.getsize(video)
-    req("POST", f"/posts/{pid}/youtube/upload", {"size": size, "type": "video/mp4", "title": spec["title"]})
+    req("POST", f"/posts/{pid}/youtube/upload", {"size": size, "type": "video/mp4", "title": title})
     off, CH = 0, 8 * 1024 * 1024
     with open(video, "rb") as f:
         while off < size:
@@ -81,7 +88,6 @@ def main():
             if r.get("videoId"):
                 print("youtube", r["videoId"]); break
             off = r["received"]
-    finish(pid, video)
 
 
 def finish(pid, video):
