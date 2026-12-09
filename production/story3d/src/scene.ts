@@ -13,9 +13,10 @@ import { buildSets, SKY, SetInfo } from './sets';
 import { W, H, drawTag, drawCaption, drawTitle, drawBadge, drawPanel, drawPop, drawFx, vignette, Stats } from './hud';
 import { clamp, easeInOut, easeOut, lerp, noise1, rng } from './util';
 import { buildMatchSets, goat, bus, tractor, crate } from './matchsets';
+import { buildHeroSets, HERO_PROPS } from './herosets';
 import { drawBug, drawReplay, drawGoal, drawSpeaker, drawLower, drawCard, drawTactics, drawSeriesTitle, drawSeriesBadge, drawSeriesEnd, GREEN, NAVY } from './hudmatch';
 
-type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: [number, number, number][]; y?: number }?];
+type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: number[][]; y?: number; y2?: number }?];
 interface Beat {
   set?: string; time?: string; cam?: string; say: string; cast?: CastEntry[]; acts?: [string, string, number][];
   fx?: any[]; sfx?: any[]; panel?: any; crowd?: number; props?: [string, number, number, number?][]; dur?: number;
@@ -35,10 +36,11 @@ const actors: Record<string, Character> = {};
 const extras: Character[] = [];
 let hemi: THREE.HemisphereLight, sun: THREE.DirectionalLight, fill: THREE.DirectionalLight, skyMat: THREE.ShaderMaterial;
 let particles: THREE.Points, pPos: Float32Array, pCol: Float32Array;
-const NP = 500;
+const NP = 1200;
 const props: Record<string, THREE.Object3D> = {};
+const beams: THREE.Mesh[] = [];
 let ball: THREE.Mesh, ballShadow: THREE.Mesh; const curBall = new THREE.Vector3(); let ballVisible = false;
-const TEAM_RE = /^(roo|kbc|opp)(\d+)$/;
+const TEAM_RE = /^([a-z]+?)(\d+)$/;
 // per-beat resolved state
 let resolved: { set: string; time: string; cast: CastEntry[]; crowd: number; props: [string, number, number, number?][]; statsBefore: Record<string, Stats>; statsAfter: Record<string, Stats>; bug: any; roar: number }[] = [];
 
@@ -83,7 +85,7 @@ function setupScene() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), skyMat); scene.add(sky);
   scene.fog = new THREE.Fog('#000', 20, 90);
 
-  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets() };
+  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets(), ...buildHeroSets() };
   const timesBySet = new Map<string, Set<string>>();
   for (const b of resolved) { if (!timesBySet.has(b.set)) timesBySet.set(b.set, new Set()); timesBySet.get(b.set)!.add(b.time); }
   for (const [name, times] of timesBySet) for (const time of times) {
@@ -123,8 +125,11 @@ function setupScene() {
   const banner = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.6), new THREE.MeshBasicMaterial({ map: bt, side: THREE.DoubleSide })); banner.position.y = 3.0; banner.rotation.y = Math.PI / 2; fin.add(banner);
   props.finish = fin;
   const makers: Record<string, () => THREE.Object3D> = { goat: () => goat(0, 0), goatb: () => goat(0, 0, 0, '#6b4a2e'), bus: () => bus(0, 0), tractor: () => tractor(0, 0), tractoronly: () => tractor(0, 0, 0, false), crate: () => crate(0, 0) };
-  for (const b of resolved) b.props.forEach((pr, i) => { const k = pr[0] + '#' + i; if (!props[k] && makers[pr[0]]) props[k] = makers[pr[0]](); });
+  for (const b of resolved) b.props.forEach((pr, i) => { const k = pr[0] + '#' + i; if (props[k]) return; const base = pr[0].split('@')[0]; const [nm, arg] = base.split(':');
+    if (makers[nm]) props[k] = makers[nm](); else if (HERO_PROPS[nm]) props[k] = HERO_PROPS[nm](arg); });
   for (const p of Object.values(props)) { p.visible = false; scene.add(p); }
+  for (let i = 0; i < 4; i++) { const bm = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: '#ff3b2a', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+    bm.visible = false; bm.frustumCulled = false; scene.add(bm); beams.push(bm); }
   // particles
   const geo = new THREE.BufferGeometry(); pPos = new Float32Array(NP * 3); pCol = new Float32Array(NP * 3);
   geo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
@@ -166,15 +171,17 @@ function resolve() {
 }
 
 // ---------------------------------------------------------------- per-frame state
-interface ActorFrame { c: Character; pos: THREE.Vector3; rot: number; pose: Pose; expr: Expr; name: string }
+interface ActorFrame { c: Character; pos: THREE.Vector3; rot: number; pose: Pose; expr: Expr; name: string; cur: string }
 
 function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t: number): ActorFrame {
   const [id, pose0, x, z, face, opts] = entry;
   const c = actors[id];
   let px = x, pz = z;
-  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp', 'ride', 'sit'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
+  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp', 'ride', 'sit', 'sneak', 'fly', 'hover'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
   let moveRot: number | null = null;
-  if (opts?.path) { const pp = pathPos(x, z, opts.path, tb); px = pp[0]; pz = pp[1]; const p2 = pathPos(x, z, opts.path, tb + 0.1); if (Math.hypot(p2[0] - px, p2[1] - pz) > 0.004) moveRot = Math.atan2(p2[0] - px, p2[1] - pz); }
+  let py = opts?.y || 0; if (opts?.y2 !== undefined) py = lerp(py, opts.y2, easeInOut(clamp(tb / Math.max(0.5, b.dur * 0.9))));
+  if (opts?.path && opts.path.some((q) => q.length > 3)) py = pathY(opts.y || 0, opts.path, tb);
+  if (opts?.path) { const pp = pathPos(x, z, opts.path as any, tb); px = pp[0]; pz = pp[1]; const p2 = pathPos(x, z, opts.path as any, tb + 0.1); if (Math.hypot(p2[0] - px, p2[1] - pz) > 0.004) moveRot = Math.atan2(p2[0] - px, p2[1] - pz); }
   if (face === 'move' && moveRot === null && opts?.to) moveRot = Math.atan2(opts.to[0] - x, opts.to[1] - z);
   // segments
   const acts = (b.acts || []).filter((a) => a[0] === id).sort((a, z2) => a[2] - z2[2]);
@@ -198,14 +205,21 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   else rot = (face || 0) * Math.PI / 180;
   if (face === 'ball') rot = Math.atan2(curBall.x - px, curBall.z - pz);
   let expr: Expr = DEFAULT_EXPR[cur] || 'neutral';
-  const villain = ['vale', 'cobra', 'warden', 'ox', 'lynx', 'hammer', 'brick', 'tank'].includes(id);
+  const villain = ['vale', 'cobra', 'warden', 'ox', 'lynx', 'hammer', 'brick', 'tank'].includes(id) || !!(S.cast[id] as any)?.villain;
   if (id === 'vale' && (cur === 'idle' || cur === 'point')) expr = 'smirk';
   else if (villain && cur === 'ready') expr = 'angry';
   else if (villain && cur === 'idle') expr = 'smirk';
   if (id === 'vale' && cur === 'shock') expr = 'shock';
-  return { c, pos: new THREE.Vector3(px, 0, pz), rot, pose, expr, name: id };
+  if ((S.cast[id] as any)?.smug && (cur === 'idle' || cur === 'heropose' || cur === 'hover')) expr = 'smirk';
+  return { c, pos: new THREE.Vector3(px, py, pz), rot, pose, expr, name: id, cur };
 }
 
+/** Height along a timed path whose points may carry a 4th value (y). */
+function pathY(y0: number, path: number[][], t: number): number {
+  let pt = [0, 0, 0, y0];
+  for (const q of path) { const qy = q.length > 3 ? q[3] : pt[3]; if (t <= q[0]) { const u = (t - pt[0]) / Math.max(0.001, q[0] - pt[0]); return lerp(pt[3], qy, easeInOut(clamp(u))); } pt = [q[0], q[1], q[2], qy]; }
+  return pt[3];
+}
 /** Position along a timed path [[t,x,z],...] starting from (x0,z0) at t=0. */
 function pathPos(x0: number, z0: number, path: [number, number, number][], t: number): [number, number] {
   let pt: [number, number, number] = [0, x0, z0];
@@ -308,7 +322,7 @@ function clearDir(f: ActorFrame, look: THREE.Vector3, d: number, off: number, fr
 
 let _rset = ''; const R_SET = () => _rset;
 function beatAt(t: number) { let i = 0; while (i < S.beats.length - 1 && t >= S.beats[i + 1].start) i++; return i; }
-function fxList(b: TimedBeat) { return (b.fx || []).map((f: any) => ({ kind: f[0], at: f[1], arg: f[2] })); }
+function fxList(b: TimedBeat) { return (b.fx || []).map((f: any) => ({ kind: f[0], at: f[1], arg: f[2], col: f[3], dur: f[4] })); }
 
 function render(t: number, opts: { noText?: boolean } = {}) {
   const bi = beatAt(t); const b0 = S.beats[bi]; const R = resolved[bi]; const tb = t - b0.start; _rset = R.set;
@@ -317,11 +331,12 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   const series = !!S.spec.series;
   // sets + lighting
   for (const [k, s] of Object.entries(sets)) s.group.visible = k === R.set + ':' + R.time;
-  const sk = SKY[R.time] || SKY.day; const indoor = ['school', 'gym', 'bedroom', 'locker', 'tunnel'].includes(R.set);
+  const sk = SKY[R.time] || SKY.day; const indoor = ['school', 'gym', 'bedroom', 'locker', 'tunnel', 'kitchen', 'supermarket', 'laundromat', 'lair', 'newsroom'].includes(R.set);
   skyMat.uniforms.top.value.set(R.set === 'end' ? '#05040c' : sk.top); skyMat.uniforms.bottom.value.set(R.set === 'end' ? '#1a1030' : sk.bottom);
   hemi.color.set(sk.amb); hemi.intensity = indoor ? 0.85 : sk.hemiI; if (R.set === 'end') hemi.intensity = 0.5;
   sun.color.set(sk.sun); sun.intensity = indoor ? (R.time === 'night' ? 0.5 : 1.1) : sk.sunI;
   renderer.toneMappingExposure = indoor ? 0.92 : 1.0; if (R.set === 'arena') { sun.intensity = 0.4; hemi.intensity = 0.45; }
+  if (R.set === 'lair') { sun.intensity = 0.55; hemi.intensity = 0.5; sun.color.set('#9fdcff'); }
   (scene.fog as THREE.Fog).color.set(R.set === 'end' ? '#05040c' : sk.fog); (scene.fog as THREE.Fog).near = indoor ? 200 : sk.fogD[0]; (scene.fog as THREE.Fog).far = indoor ? 400 : sk.fogD[1];
   // actors
   for (const c of Object.values(actors)) c.root.visible = false;
@@ -335,10 +350,13 @@ function render(t: number, opts: { noText?: boolean } = {}) {
     // tremble fx shakes everyone a little
     const tr = fxList(b).find((x) => x.kind === 'tremble' && ta >= x.at);
     if (tr) { f.pose.roll += Math.sin(t * 60) * 0.03; f.pose.side += Math.sin(t * 47) * 0.01; }
-    const c = f.c; c.root.visible = true; c.root.position.copy(f.pos); if (vipY && f.pos.z < -4.4) c.root.position.y = vipY; if ((e[5] as any)?.y) c.root.position.y += (e[5] as any).y;
+    const c = f.c; c.root.visible = true; c.root.position.copy(f.pos); if (vipY && f.pos.z < -4.4) c.root.position.y = vipY; 
     c.root.rotation.y = f.rot;
     const blinkPh = (t + e[0].length * 0.77) % 3.7; const blink = blinkPh < 0.12 ? Math.sin(blinkPh / 0.12 * Math.PI) : 0;
     c.apply(f.pose, f.expr, blink);
+    if (c.cape) { const cu = f.cur; const w = Math.sin(t * 7 + e[0].length) ;
+      const base = cu === 'fly' ? 0.12 + w * 0.06 : ['run', 'sprint', 'jog'].includes(cu) ? 0.75 + w * 0.08 : ['hover', 'takeoff'].includes(cu) ? 0.3 + w * 0.06 : ['walk', 'walk2', 'sneak'].includes(cu) ? 0.3 + w * 0.03 : ['sit', 'sitsad', 'kneel', 'cower', 'down', 'hurtground'].includes(cu) ? 0.9 : 0.1 + Math.sin(t * 1.7 + e[0].length) * 0.03;
+      c.cape.rotation.x = base + (f.pose.spine > 0.2 ? f.pose.spine * 0.8 : 0); c.cape.scale.y = cu === 'fly' ? 1 + w * 0.03 : 1; }
   }
   // crowd extras
   const r = rng(bi * 31 + 7);
@@ -351,6 +369,8 @@ function render(t: number, opts: { noText?: boolean } = {}) {
     if (R.set === 'street') { const dir = r() < 0.5 ? -1 : 1; pose = r() < 0.75 ? 'walk' : 'idle'; z = -2.9 + r() * 1.5; if (pose === 'walk') { x += dir * 1.1 * tb; rot = dir * Math.PI / 2; } }
     else if (R.set === 'school') { pose = anyDown ? 'shock' : r() < 0.3 ? 'laugh' : 'idle'; z = -2.2 + r() * 0.6; const side = i % 2 ? 1 : -1; x = side * (2.4 + r() * 3.5); rot = -side * 0.6; }
     else if (R.set === 'gym') { pose = anyLaugh ? 'laugh' : r() < 0.4 ? 'flex' : 'idle'; const side = i % 2 ? 1 : -1; x = side * (2.8 + r() * 2.5); z = -2.2 + r() * 1.4; rot = -side * 0.7; }
+    else if (R.set === 'supermarket') { const lane = i % 4; const k = Math.floor(i / 4); x = -4.5 + lane * 3 + 0.9; z = -3.2 + k * 0.85; rot = Math.PI; pose = anyDown || R.cast.some((e) => e[1] === 'cower') ? 'cower' : R.cast.some((e) => e[1] === 'cheer') ? 'clap' : 'idle'; if (anyLaugh && r() < 0.6) pose = 'laugh'; }
+    else if (R.set === 'plaza') { const pc = R.cast.reduce((acc, e) => [acc[0] + e[2] / R.cast.length, acc[1] + e[3] / R.cast.length], [0, 0]); const a = Math.PI * 1.12 + (i / Math.max(1, Math.min(R.crowd, extras.length) - 1)) * Math.PI * 0.76; x = pc[0] + Math.cos(a) * 6.4 + (r() - 0.5) * 0.6; z = pc[1] + Math.sin(a) * 4.0 - 0.8 + (r() - 0.5) * 0.6; rot = Math.atan2(-x, -z); pose = anyLaugh ? (r() < 0.75 ? 'laugh' : 'point') : R.cast.some((e) => e[1] === 'cheer' || e[1] === 'celebrate') ? (r() < 0.6 ? 'cheer' : 'clap') : R.cast.some((e) => ['cower', 'scared', 'shock'].includes(e[1])) ? (r() < 0.5 ? 'scared' : 'shock') : r() < 0.3 ? 'phone' : 'idle'; }
     else if (R.set === 'arena') { pose = 'cheer'; const a = Math.PI * 1.1 + (i / 10) * Math.PI * 0.8; x = Math.cos(a) * 5.6; z = Math.sin(a) * 5.6; rot = Math.atan2(-x, -z); }
     const g = t + i * 0.37;
     c.root.position.set(x, 0, z); c.root.rotation.y = rot;
@@ -359,7 +379,9 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   }
   // props
   for (const p of Object.values(props)) p.visible = false;
-  R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; const mu = clamp(ta / Math.max(0.5, b.dur)); o.position.set(pr.length >= 6 ? lerp(pr[1], (pr as any)[4], mu) : pr[1], 0, pr.length >= 6 ? lerp(pr[2], (pr as any)[5], mu) : pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
+  R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; const mu = clamp(ta / Math.max(0.5, b.dur)); const py = parseFloat(pr[0].split('@')[1] || '0');
+    if (typeof pr[1] === 'string') { const hf = frames[pr[1] as any as string]; if (!hf) { o.visible = false; return; } hf.c.rEl.updateWorldMatrix(true, false); hf.c.rEl.localToWorld(o.position.set(0, -0.34, 0.04)); o.position.y += py; o.rotation.y = hf.rot + ((pr[3] as number) || 0) * Math.PI / 180; return; }
+    o.position.set(pr.length >= 6 ? lerp(pr[1], (pr as any)[4], mu) : pr[1], py, pr.length >= 6 ? lerp(pr[2], (pr as any)[5], mu) : pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
     if (pr[0] === 'bus' && fxList(b).some((f) => f.kind === 'smoke')) o.position.y = Math.sin(t * 40) * 0.01; });
   ball.visible = ballVisible; ballShadow.visible = ballVisible;
   if (ballVisible) { ball.position.copy(curBall); ballShadow.position.set(curBall.x, 0.012, curBall.z); const sp = ballAt(b, ta + 0.03, R.cast); if (sp) { const d = sp.clone().sub(curBall); ball.rotation.x += d.z * 9; ball.rotation.z -= d.x * 9; } (ballShadow.material as THREE.MeshBasicMaterial).opacity = 0.35 / (1 + curBall.y * 0.8); }
@@ -381,12 +403,13 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   sun.position.set(cam.look.x + 6, 12, cam.look.z + 7); sun.target.position.copy(cam.look).setY(0); sun.target.updateMatrixWorld();
   if (S.spec.realistic) { fill.intensity = indoor ? 1.1 : 1.4; fill.position.copy(cam.pos).add(new THREE.Vector3(0.6, 1.2, 0)); fill.target.position.copy(cam.look); fill.target.updateMatrixWorld(); }
   // glow / aura / eyes / particles
+  for (const bm of beams) bm.visible = false;
   for (const c of [...Object.values(actors)]) { c.aura!.material.opacity = 0; c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = 0)); }
   const P = b.panel; const pu = P ? tb - (P.at || 0) : -1;
-  const hero = frames.milo;
+  const heroId = S.spec.hero || 'milo'; const hero = frames[heroId] || frames[heroId + 'hero'];
   for (const f of fxList(b)) {
     const u = tb - f.at; if (u < 0) continue;
-    if (f.kind === 'glow' && hero) { const a = clamp(u / 0.2) * (1 - clamp((u - 1.4) / 0.4)); const m = hero.c.aura!.material; m.opacity = Math.max(m.opacity, a * 0.9); m.color.set('#3ae8ff'); }
+    if ((f.kind === 'glow' || f.kind === 'sense') && hero) { const a = clamp(u / 0.2) * (1 - clamp((u - (f.dur || 1.4)) / 0.4)); const m = hero.c.aura!.material; m.opacity = Math.max(m.opacity, a * 0.9); m.color.set(f.col || S.spec.heroGlow || '#3ae8ff'); }
     if (f.kind === 'eyes') { for (const fr2 of fr) fr2.c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = clamp(u / 0.3) * 0.7)); }
   }
   for (const f of fr) if (f.name !== 'milo' && f.c.look.glow && f.c.eyeGlow.length === 0) {} // reserved
@@ -421,6 +444,40 @@ function render(t: number, opts: { noText?: boolean } = {}) {
         const m = src.c.aura!.material; m.color.set('#ff3b4a'); m.opacity = 0.6;
       }
     }
+    if (f.kind === 'beam' || f.kind === 'zap') {
+      const [sa, sb] = String(f.arg).split('>'); const src = frames[sa]; const dur = f.dur || 1.0; if (u > dur) continue;
+      const a0 = new THREE.Vector3(); const eyes = !!src && f.kind === 'beam' && src.c.eyeGlow.length > 0;
+      if (!src) { const q = sa.split(',').map(Number); if (q.length < 3 || q.some(isNaN)) continue; a0.set(q[0], q[1], q[2]); }
+      else if (eyes) { src.c.head.getWorldPosition(a0); a0.y += 0.02; a0.addScaledVector(new THREE.Vector3(Math.sin(src.rot), 0, Math.cos(src.rot)), 0.16); src.c.eyeGlow.forEach((m) => ((m.material as THREE.MeshBasicMaterial).opacity = 1)); }
+      else { src.c.rEl.localToWorld(a0.set(0, -0.32, 0)); }
+      const a1 = new THREE.Vector3(); const tg = frames[sb];
+      if (tg) tg.c.spine.localToWorld(a1.set(0, 0.3, 0)); else { const q = sb.split(',').map(Number); a1.set(q[0], q[1], q[2]); }
+      const grow = clamp(u / 0.12); const end = a0.clone().lerp(a1, grow); const fade = 1 - clamp((u - dur + 0.15) / 0.15);
+      const col = f.col || (f.kind === 'zap' ? '#6ae8ff' : '#ff3b2a');
+      const used = beams.filter((x) => x.visible).length; const bm = beams[Math.min(used, beams.length - 2)], core = beams[Math.min(used + 1, beams.length - 1)];
+      for (const [m, w, c2] of [[bm, f.kind === 'zap' ? 0.05 + Math.abs(Math.sin(t * 50)) * 0.05 : 0.07, col], [core, 0.022, '#ffffff']] as [THREE.Mesh, number, string][]) {
+        m.visible = true; const len = a0.distanceTo(end); m.position.copy(a0).lerp(end, 0.5); m.scale.set(w, len, w);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(a0).normalize()); (m.material as THREE.MeshBasicMaterial).color.set(c2); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fade; }
+      const cc = new THREE.Color(col); const rr = rng(11);
+      for (let i = 0; i < 90; i++) { const s2 = rr(); const p = a0.clone().lerp(end, s2); const j = f.kind === 'zap' ? 0.18 : 0.05; put(p.x + (rr() - 0.5) * j + Math.sin(t * 40 + i) * j * 0.5, p.y + (rr() - 0.5) * j, p.z + (rr() - 0.5) * j, cc.r, cc.g, cc.b); }
+      if (grow >= 1) for (let i = 0; i < 70; i++) { const a = rr() * 6.28, el = rr() * 3, d = ((u * 2 + rr()) % 1) * 0.6; put(a1.x + Math.cos(a) * d, a1.y + Math.sin(el) * d, a1.z + Math.sin(a) * d, 1, lerp(cc.g, 1, 0.5), lerp(cc.b, 1, 0.3)); }
+      if (tg) { const m = tg.c.aura!.material; m.color.set(col); m.opacity = Math.max(m.opacity, 0.5 * fade * grow); }
+    }
+    if (f.kind === 'sense' && hero) {
+      const rr = rng(21); const o = hero.c.root.position; const hp = new THREE.Vector3(); hero.c.head.getWorldPosition(hp);
+      const k = clamp(u / 0.3) * (1 - clamp((u - (f.dur || 1.4)) / 0.4));
+      for (let i = 0; i < 160 * k; i++) { const a = rr() * 6.28 + t * 1.5, rd = 0.3 + rr() * 0.9, y = ((rr() + t * 0.5) % 1) * 2.4; put(o.x + Math.cos(a) * rd, o.y + y, o.z + Math.sin(a) * rd, 1, 0.85, 0.35); }
+    }
+    if (f.kind === 'trail' && hero) {
+      const q = String(f.arg).split(',').map(Number); const a1 = new THREE.Vector3(q[0], q.length > 2 ? q[2] : 0.3, q[1]); const a0 = hero.c.root.position.clone().setY(0.25);
+      const rr = rng(31); const k = 1 - clamp((u - (f.dur || 2)) / 0.4);
+      for (let i = 0; i < 160 * k; i++) { const s2 = (rr() + u * 0.6) % 1; const p = a0.clone().lerp(a1, s2); put(p.x + (rr() - 0.5) * 0.15, p.y + Math.sin(s2 * Math.PI) * 0.5 + (rr() - 0.5) * 0.1, p.z + (rr() - 0.5) * 0.15, 1, 0.85, 0.3); }
+      for (let i = 0; i < 60 * k; i++) { const a = rr() * 6.28, d = rr() * 0.35, y = ((rr() + t) % 1) * 0.8; put(a1.x + Math.cos(a) * d, a1.y + y - 0.2, a1.z + Math.sin(a) * d, 1, 0.95, 0.6); }
+    }
+    if (f.kind === 'confetti') {
+      const rr = rng(41); const cols = [[1, 0.3, 0.3], [0.3, 0.7, 1], [1, 0.85, 0.2], [0.4, 1, 0.5], [1, 0.4, 0.9]];
+      for (let i = 0; i < 400; i++) { const x = (rr() - 0.5) * 12, z = (rr() - 0.5) * 6, sp = 0.6 + rr() * 0.8; const y = 6 - ((u * sp + rr() * 6) % 6); const c3 = cols[i % 5]; put(x + Math.sin(t * 2 + i) * 0.2, y, z, c3[0] as number, c3[1] as number, c3[2] as number); }
+    }
     if (f.kind === 'burst' && frames.vale) {
       const o = frames.vale.c.root.position; const rr = rng(5);
       for (let i = 0; i < 300; i++) { const a = rr() * 6.28, el = rr() * 1.4, sp = 2 + rr() * 6; const d = (u * sp) % 14;
@@ -439,14 +496,14 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   const bigPanel = P && pu >= 0 && P.type !== 'title' && !(series && ['goal', 'end'].includes(P.type));
   if (bigPanel && P.type !== 'end') { g2.fillStyle = `rgba(4,3,10,${0.45 * clamp(pu / 0.2)})`; g2.fillRect(0, 0, W, H); }
   if (R.set === 'end') { g2.fillStyle = 'rgba(4,3,10,0.35)'; g2.fillRect(0, 0, W, H); }
-  vignette(g2, R.time === 'night' ? 0.6 : 0.42);
+  vignette(g2, R.time === 'night' || R.time === 'blackout' ? 0.6 : 0.42);
   if (!opts.noText) {
     // stat tags
     const tagA = R.set === 'end' ? 0 : bigPanel && P.type !== 'end' ? 0 : 1;
     const proj = (v: THREE.Vector3) => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && p.z > -1 }; };
     const statsNow = P && (P.type === 'levelup' || P.type === 'drain') && pu > 1.0 ? R.statsAfter : R.statsBefore;
     const tagFor = (c: Character) => { const hp = new THREE.Vector3(); c.head.getWorldPosition(hp); hp.y += 0.42; return proj(hp); };
-    if (tagA > 0) {
+    if (tagA > 0 && S.spec.stats) {
       for (const { c, lv } of extraFrames) { const p = tagFor(c); if (p.ok && p.x > 40 && p.x < W - 40 && p.y > 140) drawTag(g2, p.x, p.y, '', lv, 'extra', 0.85 * tagA, t); }
       for (const f of fr) {
         const st = statsNow[f.name]; if (!st) continue;
@@ -470,7 +527,7 @@ function render(t: number, opts: { noText?: boolean } = {}) {
       drawBadge(g2, S.spec.ep, badgeA);
     }
     // pops
-    for (const f of fxList(b)) if (f.kind === 'pop') { const who = frames.milo || fr[0]; let x = W / 2, y = 700; if (who) { const p = tagFor(who.c); x = clamp(p.x, 200, W - 200); y = clamp(p.y, 400, 1200); } drawPop(g2, f.arg, x, y, tb - f.at); }
+    for (const f of fxList(b)) if (f.kind === 'pop') { const who = frames[S.spec.hero || 'milo'] || frames[(S.spec.hero || 'milo') + 'hero'] || fr[0]; let x = W / 2, y = 700; if (who) { const p = tagFor(who.c); x = clamp(p.x, 200, W - 200); y = clamp(p.y, 400, 1200); } drawPop(g2, f.arg, x, y, tb - f.at); }
     // panel
     const left = b0.dur - tb + (bi < S.beats.length - 1 ? 0 : 99);
     if (series && P && pu >= 0) {

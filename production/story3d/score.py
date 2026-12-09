@@ -227,6 +227,71 @@ def strings(freqs, dur):
     return x * a * 0.11
 
 
+def toastpop():  # spring "boing" + bright ding
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 300 + 500 * np.exp(-t * 9) * (1 + 0.3 * np.sin(2 * np.pi * 28 * t))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.002, 0.25) * 0.35
+    c = highpass(rng.standard_normal(int(0.03 * SR)), 2000) * 0.4
+    out = np.zeros(int(0.9 * SR)); place(out, c, 0); place(out, x, 0.01); place(out, ding(), 0.12, 1.1)
+    return out
+
+
+def zap():  # electric crackle
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    buzz = np.sign(np.sin(2 * np.pi * 110 * t + 3 * np.sin(2 * np.pi * 37 * t))) * 0.15
+    crackle = highpass(rng.standard_normal(n), 2500) * (rng.random(n) < 0.08) * 1.2
+    return (buzz + crackle * 0.4) * env(n, 0.005, 0.5)
+
+
+def laser():
+    n = int(0.8 * SR); t = np.arange(n) / SR
+    f = 1800 * np.exp(-t * 2.5) + 400
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 30 * t)) * env(n, 0.003, 0.45) * 0.28
+
+
+def boing():
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    f = 180 + 260 * np.abs(np.sin(2 * np.pi * 6 * t)) * np.exp(-t * 4)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.4) * 0.4
+
+
+def sadtrombone():  # wah wah wah waaah
+    out = np.zeros(int(2.6 * SR))
+    for i, (m, d) in enumerate([(58, 0.4), (57, 0.4), (56, 0.4), (55, 1.2)]):
+        n = int(d * SR); t = np.arange(n) / SR
+        f = NOTE(m - 12) * (1 + (0.012 * np.sin(2 * np.pi * 6 * t) if i == 3 else 0))
+        x = lowpass_fast(saw(1, n) * 0 + np.sign(np.sin(2 * np.pi * np.cumsum(np.full(n, 1.0) * f) / SR)) * 0.5 + np.sin(2 * np.pi * f * t), 1200)
+        place(out, x * env(n, 0.03, d * 0.5) * 0.22, i * 0.42)
+    return out
+
+
+def scratch():  # record scratch
+    n = int(0.45 * SR); t = np.arange(n) / SR
+    f = 900 + 700 * np.sin(2 * np.pi * 4.5 * t)
+    x = highpass(rng.standard_normal(n), 600) * 0.3 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.2
+    return lowpass_fast(x, 3500) * env(n, 0.002, 0.2)
+
+
+def siren(dur=2.4):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 700 + 250 * np.sin(2 * np.pi * 0.9 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.2, 0.6) * 0.12
+
+
+def powerdown():
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    f = 600 * np.exp(-t * 2.2) + 30
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + saw(55, n) * 0.06 * np.exp(-t * 2)) * env(n, 0.005, 1.0)
+
+
+def sparkle():
+    out = np.zeros(int(1.2 * SR))
+    for i, m in enumerate((84, 88, 91, 96, 100)):
+        n = int(0.3 * SR); t = np.arange(n) / SR
+        place(out, np.sin(2 * np.pi * NOTE(m) * t) * env(n, 0.002, 0.2) * 0.12, i * 0.06)
+    return out
+
+
 def drama_score(music, ev, total):
     """80 bpm piano + strings; drums join on match beats and swell at goals."""
     bpm = 80; beat = 60 / bpm; bar = 4 * beat
@@ -261,6 +326,10 @@ def main(events_path, out_path):
     music = np.zeros(N); sfx = np.zeros(N)
     bpm = 124; beat = 60 / bpm; bar = 4 * beat
     drama = ev.get("music") == "drama"
+    comedy = ev.get("music") == "comedy"
+    if comedy:
+        bpm = 132; beat = 60 / bpm; bar = 4 * beat
+        prog = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]  # C Am F G
     prog = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60, 65])]  # C G Am F
     arp = [0, 2, 1, 2, 0, 2, 1, 2]
     end_start = ev["beats"][-1]["start"]
@@ -268,6 +337,26 @@ def main(events_path, out_path):
     nbars = 0 if drama else int(total / bar) + 2
     if drama:
         drama_score(music, ev, total)
+    for b in range(nbars if comedy else 0):
+        s = b * bar
+        root, chord = prog[b % 4]
+        for i in range(4):  # oom-pah: bass on 1 and 3, staccato chord stabs on 2 and 4
+            if i in (0, 2):
+                place(music, pluck(NOTE(root - 12 + (7 if i == 2 else 0)), 0.22, 0.6), s + i * beat, 1.1)
+                place(music, k, s + i * beat, 0.45)
+            else:
+                for m in chord:
+                    place(music, pluck(NOTE(m), 0.12, 1.2), s + i * beat, 0.32)
+                place(music, cl, s + i * beat, 0.35)
+        mel = [0, 2, 1, 2, 0, None, 2, 1]  # light skipping melody on top, one bar in two
+        if b % 2 == 0:
+            for i, ix in enumerate(mel):
+                if ix is not None:
+                    place(music, pluck(NOTE(chord[ix] + 12), 0.16, 1.4), s + i * beat / 2 + (0.04 if i % 2 else 0), 0.42)
+        for i in range(8):
+            place(music, hh, s + i * beat / 2 + (0.05 if i % 2 else 0), 0.35)
+    if comedy:
+        nbars = 0
     for b in range(nbars):
         s = b * bar
         root, chord = prog[b % 4]
@@ -325,7 +414,9 @@ def main(events_path, out_path):
                   "levelup": levelup, "riser": lambda: riser(1.2), "crowd": crowd, "clap": claps, "bell": bell, "drain": drain, "laugh": laugh,
                   "whistle": whistle, "longwhistle": lambda: whistle(1.2), "final": lambda: np.concatenate([whistle(0.4), np.zeros(int(0.15 * SR)), whistle(0.4), np.zeros(int(0.15 * SR)), whistle(1.1)]),
                   "kick": balltouch, "net": net, "roar": roar, "gasp": gasp, "cheer": lambda: roar(2.5, 0.6), "engine": lambda: engine(2.5),
-                  "sputter": lambda: engine(2.2, True), "tractor": lambda: engine(4.0) * 1.2, "thud": lambda: balltouch(1.3)}.get(name)
+                  "sputter": lambda: engine(2.2, True), "tractor": lambda: engine(4.0) * 1.2, "thud": lambda: balltouch(1.3),
+                  "pop": toastpop, "zap": zap, "laser": laser, "boing": boing, "sadtrombone": sadtrombone, "scratch": scratch, "siren": siren,
+                  "powerdown": powerdown, "sparkle": sparkle, "alarm": alarm}.get(name)
             if fn:
                 place(sfx, fn(), t - (0.25 if name == "whoosh" else 0), 0.9 if name != "crowd" else 0.7)
         for name, at in b.get("fx", []):
@@ -333,6 +424,12 @@ def main(events_path, out_path):
                 pass
             if name == "speed":
                 place(sfx, whoosh(0.8), st + at, 0.5)
+            if name in ("sense", "glow") and ev.get("music") == "comedy":
+                place(sfx, sparkle(), st + at / sl, 0.8)
+            if name == "beam":
+                place(sfx, laser(), st + at / sl, 0.8)
+            if name == "zap":
+                place(sfx, zap(), st + at / sl, 0.8)
         for who, act, at in b.get("acts", []):
             if act in ("punch", "kick", "shove"):
                 place(sfx, whoosh(0.25), st + at / sl - 0.05, 0.35)

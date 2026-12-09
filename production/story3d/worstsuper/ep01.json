@@ -1,0 +1,591 @@
+{
+ "ep": 1,
+ "title": "I Finally Got Superpowers... They're the Worst (Ep 1)",
+ "description": "Ben Brooks finally gets superpowers, and they're the worst ones ever: finding lost socks and making perfect toast. Episode 1 of The World's Worst Superhero, an original animated comedy series.",
+ "beats": [
+  {
+   "set": "bedroom",
+   "time": "night",
+   "cam": "push:ben",
+   "cast": [
+    [
+     "ben",
+     "phone",
+     0.4,
+     0.2,
+     0
+    ]
+   ],
+   "say": "My name is Ben Brooks. I'm sixteen. And all I ever wanted was *superpowers*.",
+   "panel": {
+    "type": "title",
+    "text": "THE WORLD'S WORST SUPERHERO",
+    "sub": "EPISODE 1"
+   }
+  },
+  {
+   "set": "plaza",
+   "time": "day",
+   "cam": "low:apex",
+   "crowd": 12,
+   "cast": [
+    [
+     "apex",
+     "lift",
+     0,
+     0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "car:#e23b3b@2.05",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "This is Captain Apex. He can fly. He can lift a *car* with his bare hands.",
+   "lower": [
+    "CAPTAIN APEX",
+    "CITY HERO #1"
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "orbit:blaze",
+   "crowd": 12,
+   "cast": [
+    [
+     "blaze",
+     "beam",
+     1.5,
+     0.5,
+     -30
+    ],
+    [
+     "apex",
+     "heropose",
+     -1.6,
+     0.2,
+     20
+    ]
+   ],
+   "fx": [
+    [
+     "beam",
+     0.5,
+     "blaze>-4,4,-9",
+     "#ff3b2a",
+     1.6
+    ]
+   ],
+   "say": "And this is Blaze. She shoots *lasers* out of her eyes.",
+   "lower": [
+    "BLAZE",
+    "CITY HERO #2"
+   ],
+   "props": []
+  },
+  {
+   "cam": "crane:apex",
+   "crowd": 12,
+   "cast": [
+    [
+     "apex",
+     "heropose",
+     -0.8,
+     0.2,
+     0
+    ],
+    [
+     "blaze",
+     "proud",
+     0.8,
+     0.3,
+     0
+    ]
+   ],
+   "say": "Everybody loves them. Posters. T-shirts. *Action figures*.",
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ]
+   ]
+  },
+  {
+   "set": "bedroom",
+   "time": "night",
+   "cam": "side",
+   "cast": [
+    [
+     "ben",
+     "idle",
+     0.4,
+     -0.6,
+     200
+    ]
+   ],
+   "props": [
+    [
+     "basket",
+     -1.6,
+     0.4,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.4
+    ],
+    [
+     "shake",
+     1.4
+    ]
+   ],
+   "say": "Then one night, something fell out of the sky...",
+   "sfx": [
+    [
+     "whoosh",
+     0.9
+    ],
+    [
+     "impact",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "ben",
+     "shock",
+     0.4,
+     -0.6,
+     -63
+    ]
+   ],
+   "props": [
+    [
+     "basket",
+     -1.6,
+     0.4,
+     0
+    ],
+    [
+     "meteor@0.32",
+     -1.6,
+     0.4,
+     0
+    ]
+   ],
+   "say": "...and landed in my *laundry basket*."
+  },
+  {
+   "cam": "low:ben",
+   "cast": [
+    [
+     "ben",
+     "walk",
+     0.4,
+     -0.6,
+     "move",
+     {
+      "to": [
+       -1.05,
+       0.15
+      ]
+     }
+    ]
+   ],
+   "acts": [
+    [
+     "ben",
+     "grab",
+     1.3
+    ]
+   ],
+   "props": [
+    [
+     "basket",
+     -1.6,
+     0.4,
+     0
+    ],
+    [
+     "meteor@0.32",
+     -1.6,
+     0.4,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.55
+    ],
+    [
+     "sense",
+     1.5,
+     null,
+     "#ffcf3a",
+     1.6
+    ]
+   ],
+   "say": "So I touched it. *Obviously*.",
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ],
+    [
+     "impact",
+     1.55
+    ]
+   ]
+  },
+  {
+   "time": "day",
+   "cam": "side",
+   "cast": [
+    [
+     "ben",
+     "heropose",
+     0.3,
+     0.3,
+     0
+    ]
+   ],
+   "acts": [
+    [
+     "ben",
+     "jump",
+     1.6
+    ],
+    [
+     "ben",
+     "fall",
+     2.15
+    ]
+   ],
+   "props": [
+    [
+     "basket",
+     -1.6,
+     0.4,
+     0
+    ]
+   ],
+   "say": "Next morning, I tried to fly. I did *not* fly.",
+   "sfx": [
+    [
+     "boing",
+     1.7
+    ],
+    [
+     "thud",
+     2.6
+    ],
+    [
+     "sadtrombone",
+     2.9
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "ben",
+     "push",
+     3.3,
+     -1.05,
+     180
+    ]
+   ],
+   "say": "Super strength? I couldn't even lift my *desk*."
+  },
+  {
+   "cam": "close:ben",
+   "cast": [
+    [
+     "ben",
+     "beam",
+     0.4,
+     0.2,
+     0
+    ]
+   ],
+   "acts": [
+    [
+     "ben",
+     "facepalm",
+     1.9
+    ]
+   ],
+   "say": "Laser eyes? Nothing. Just a *headache*."
+  },
+  {
+   "cam": "close:ben",
+   "cast": [
+    [
+     "ben",
+     "think",
+     0.4,
+     0.2,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "sense",
+     0.5,
+     null,
+     "#ffcf3a",
+     2.4
+    ]
+   ],
+   "say": "But then... I felt something. A *tingle*."
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "ben",
+     "point",
+     0.2,
+     0.3,
+     -60
+    ]
+   ],
+   "props": [
+    [
+     "sock:#e23b3b",
+     -2.2,
+     -0.7,
+     30
+    ],
+    [
+     "sock:#2f7de1",
+     -3.5,
+     0.2,
+     110
+    ],
+    [
+     "sock:#58c06c",
+     2.6,
+     -1.4,
+     200
+    ],
+    [
+     "sock:#ffb400",
+     3.6,
+     0.6,
+     70
+    ],
+    [
+     "sock:#f2f2f2",
+     -1.2,
+     1.2,
+     160
+    ]
+   ],
+   "fx": [
+    [
+     "trail",
+     0.3,
+     "-2.2,-0.7",
+     null,
+     3
+    ]
+   ],
+   "say": "I knew where every lost sock in our house was. *Every single one*.",
+   "panel": {
+    "type": "card",
+    "at": 1.2,
+    "kicker": "SUPERPOWER #1",
+    "title": "LOST SOCK SENSE",
+    "lines": [
+     "LOST SOCKS FOUND: 47",
+     "STRENGTH: ZERO"
+    ]
+   }
+  },
+  {
+   "set": "kitchen",
+   "time": "day",
+   "cam": "wide",
+   "cast": [
+    [
+     "ben",
+     "idle",
+     0.35,
+     -1.35,
+     -140
+    ],
+    [
+     "mom",
+     "idle",
+     1.8,
+     -0.6,
+     -120
+    ]
+   ],
+   "props": [
+    [
+     "toaster@0.94",
+     -0.5,
+     -2.15,
+     0
+    ]
+   ],
+   "say": "Power number two: I make the perfect toast. Every. Single. Time.",
+   "sfx": [
+    [
+     "pop",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "push:mom",
+   "by": "mom",
+   "cast": [
+    [
+     "mom",
+     "eat",
+     1.8,
+     -0.6,
+     -120
+    ],
+    [
+     "ben",
+     "proud",
+     0.3,
+     -1.1,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "toasterpop@0.94",
+     -0.5,
+     -2.15,
+     0
+    ]
+   ],
+   "say": "This is the best toast I've ever had. Is this... your *superpower*?"
+  },
+  {
+   "cam": "close:ben",
+   "cast": [
+    [
+     "ben",
+     "heropose",
+     0.3,
+     -1.1,
+     60
+    ],
+    [
+     "mom",
+     "eat",
+     1.8,
+     -0.6,
+     -120
+    ]
+   ],
+   "props": [
+    [
+     "toasterpop@0.94",
+     -0.5,
+     -2.15,
+     0
+    ]
+   ],
+   "say": "Yeah, Mom. I'm a *superhero* now."
+  },
+  {
+   "cam": "push:mom",
+   "by": "mom",
+   "cast": [
+    [
+     "mom",
+     "laugh",
+     1.8,
+     -0.6,
+     -120
+    ],
+    [
+     "ben",
+     "heropose",
+     0.3,
+     -1.1,
+     60
+    ]
+   ],
+   "say": "Sweetie, that's not a superpower. That's *breakfast*."
+  },
+  {
+   "set": "street",
+   "time": "day",
+   "cam": "track:ben",
+   "crowd": 8,
+   "cast": [
+    [
+     "ben",
+     "walk2",
+     -4,
+     -0.6,
+     90,
+     {
+      "to": [
+       2,
+       -0.6
+      ]
+     }
+    ]
+   ],
+   "say": "Real heroes fly. Real heroes shoot lasers. I find *socks*."
+  },
+  {
+   "cam": "front:ben",
+   "cast": [
+    [
+     "ben",
+     "proud",
+     0,
+     -0.6,
+     0
+    ]
+   ],
+   "say": "But tomorrow, a trip to the supermarket would change *everything*."
+  },
+  {
+   "set": "plaza",
+   "time": "day",
+   "cam": "end",
+   "cast": [
+    [
+     "ben",
+     "heropose",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode two, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 2
+   }
+  }
+ ]
+}

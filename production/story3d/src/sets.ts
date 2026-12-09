@@ -6,21 +6,21 @@ import { rng } from './util';
 export interface SetInfo { group: THREE.Group; lights: THREE.Light[]; neon?: THREE.Object3D[]; vipY?: number }
 
 const R = rng(42);
-function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat: [number, number] = [1, 1]) {
+export function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat: [number, number] = [1, 1]) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4;
   return t;
 }
-function box(w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {
+export function box(w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; return m;
 }
-function cyl(rt: number, rb: number, h: number, mat: THREE.Material, x = 0, y = 0, z = 0, seg = 8) {
+export function cyl(rt: number, rb: number, h: number, mat: THREE.Material, x = 0, y = 0, z = 0, seg = 8) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
 }
-const basic = (color: string) => new THREE.MeshBasicMaterial({ color });
-const glowMat = (color: string) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
+export const basic = (color: string) => new THREE.MeshBasicMaterial({ color });
+export const glowMat = (color: string) => new THREE.MeshBasicMaterial({ color, toneMapped: false });
 
-function windowsTex(lit: number, base: string, seed: number) {
+export function windowsTex(lit: number, base: string, seed: number) {
   const r = rng(seed);
   return canvasTex(128, 256, (g) => {
     g.fillStyle = base; g.fillRect(0, 0, 128, 256);
@@ -32,7 +32,7 @@ function windowsTex(lit: number, base: string, seed: number) {
   });
 }
 /** A ring/row of simple buildings with window textures. */
-function skyline(group: THREE.Group, opts: { z: number; x0: number; x1: number; minH: number; maxH: number; night: boolean; seed: number; depth?: number }) {
+export function skyline(group: THREE.Group, opts: { z: number; x0: number; x1: number; minH: number; maxH: number; night: boolean; seed: number; depth?: number }) {
   const r = rng(opts.seed);
   let x = opts.x0;
   while (x < opts.x1) {
@@ -47,17 +47,17 @@ function skyline(group: THREE.Group, opts: { z: number; x0: number; x1: number; 
     x += w + 0.3 + r() * 0.8;
   }
 }
-function ground(group: THREE.Group, tex: THREE.Texture | null, color: string, size = 80) {
+export function ground(group: THREE.Group, tex: THREE.Texture | null, color: string, size = 80) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshToonMaterial({ color, map: tex || null }));
   m.rotation.x = -Math.PI / 2; m.receiveShadow = true; group.add(m); return m;
 }
-function lamp(group: THREE.Group, x: number, z: number, night: boolean, lights: THREE.Light[]) {
+export function lamp(group: THREE.Group, x: number, z: number, night: boolean, lights: THREE.Light[]) {
   group.add(cyl(0.06, 0.08, 4.2, toon('#2b2f3a'), x, 2.1, z, 6));
   group.add(box(0.9, 0.08, 0.12, toon('#2b2f3a'), x + 0.4, 4.2, z));
   const bulb = box(0.4, 0.1, 0.25, glowMat(night ? '#ffe2a0' : '#d8d8c8'), x + 0.75, 4.12, z, false); group.add(bulb);
   if (night) { const l = new THREE.PointLight('#ffcf8a', 14, 9, 1.6); l.position.set(x + 0.75, 3.9, z); group.add(l); lights.push(l); }
 }
-function car(group: THREE.Group, x: number, z: number, color: string, rot = 0) {
+export function car(group: THREE.Group, x: number, z: number, color: string, rot = 0) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
   g.add(box(2.2, 0.55, 1.0, toon(color), 0, 0.5, 0));
   g.add(box(1.2, 0.45, 0.92, toon(shade(color, -0.1)), -0.1, 0.98, 0));
@@ -66,12 +66,12 @@ function car(group: THREE.Group, x: number, z: number, color: string, rot = 0) {
   g.add(box(0.06, 0.14, 0.24, glowMat('#fff4c8'), 1.11, 0.6, 0.3, false)); g.add(box(0.06, 0.14, 0.24, glowMat('#fff4c8'), 1.11, 0.6, -0.3, false));
   group.add(g);
 }
-function tree(group: THREE.Group, x: number, z: number, s = 1) {
+export function tree(group: THREE.Group, x: number, z: number, s = 1) {
   group.add(cyl(0.1 * s, 0.14 * s, 1.4 * s, toon('#6b4a2e'), x, 0.7 * s, z, 6));
   const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9 * s, 0), toon('#3fa356')); crown.position.set(x, 1.9 * s, z); crown.castShadow = true; group.add(crown);
   const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6 * s, 0), toon('#58c06c')); c2.position.set(x + 0.3 * s, 2.4 * s, z + 0.2); c2.castShadow = true; group.add(c2);
 }
-function neonSign(group: THREE.Group, text: string, color: string, x: number, y: number, z: number, w = 2.4, rotY = 0) {
+export function neonSign(group: THREE.Group, text: string, color: string, x: number, y: number, z: number, w = 2.4, rotY = 0) {
   const tex = canvasTex(512, 128, (g) => {
     g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, 512, 128);
     g.font = 'bold 92px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -85,7 +85,7 @@ function neonSign(group: THREE.Group, text: string, color: string, x: number, y:
 export function buildSets(): Record<string, (time: string) => SetInfo> {
   return {
     street: (time) => {
-      const night = time !== 'day' && time !== 'dusk' ? true : false;
+      const night = !['day', 'dusk', 'blackout'].includes(time);
       const group = new THREE.Group(); const lights: THREE.Light[] = [];
       const asphalt = canvasTex(256, 256, (g) => {
         g.fillStyle = '#3b3f48'; g.fillRect(0, 0, 256, 256);
@@ -301,5 +301,6 @@ export const SKY: Record<string, { top: string; bottom: string; sun: string; sun
   dawn: { top: '#4a5a9a', bottom: '#ffb58a', sun: '#ffc8a0', sunI: 2.0, hemiI: 1.0, amb: '#b0a0c0', fog: '#d8b8a8', fogD: [50, 200] },
   noon: { top: '#3d8ae0', bottom: '#d8ecff', sun: '#fff6e8', sunI: 3.0, hemiI: 1.3, amb: '#b8d0f0', fog: '#d8e6f2', fogD: [80, 260] },
   floodlit: { top: '#04060f', bottom: '#141c3c', sun: '#f4f8ff', sunI: 2.6, hemiI: 1.0, amb: '#a8b8e0', fog: '#0c1228', fogD: [90, 260] },
+  blackout: { top: '#020309', bottom: '#0a0e20', sun: '#8494c8', sunI: 1.0, hemiI: 0.62, amb: '#3a4470', fog: '#05070e', fogD: [16, 70] },
   night: { top: '#050817', bottom: '#1f2a5c', sun: '#b4c4ff', sunI: 1.5, hemiI: 1.0, amb: '#4a5aa0', fog: '#141a3a', fogD: [18, 70] },
 };

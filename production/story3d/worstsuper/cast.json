@@ -1,0 +1,13 @@
+{
+ "ben": {"name": "Ben Brooks", "build": "athsmall", "skin": "#c68c5d", "hair": "curly", "hairColor": "#3a2416", "top": "#ffb400", "topKind": "hoodie", "legs": "#3b4a6b", "shoes": "#f2f2f2"},
+ "benhero": {"name": "The Finder", "build": "athsmall", "skin": "#c68c5d", "hair": "curly", "hairColor": "#3a2416", "top": "#2f7de1", "topKind": "hoodie", "legs": "#2f3a5a", "shoes": "#e62e3d", "socks": "#2f3a5a", "cape": "#e62e3d", "mask": "#1c1c1c", "emblem": "F", "emblemBg": "#ffd23a", "emblemColor": "#e62e3d", "belt": "#ffd23a"},
+ "priya": {"name": "Priya Shah", "build": "athsmall", "skin": "#a8693f", "hair": "ponytail", "hairColor": "#1b1410", "top": "#7a5cff", "topKind": "jacket", "legs": "#2b2b36", "shoes": "#f2f2f2", "glasses": "#222222"},
+ "mom": {"name": "Mrs Brooks", "build": "ath", "skin": "#b77a4e", "hair": "curly", "hairColor": "#2a1a10", "top": "#2ec4b6", "topKind": "jacket", "legs": "#3a3f4a", "shoes": "#6b4a2e"},
+ "apex": {"name": "Captain Apex", "build": "athbig", "skin": "#efc19f", "hair": "slick", "hairColor": "#d0a050", "top": "#1d3fa8", "topKind": "track", "legs": "#1d3fa8", "socks": "#e62e3d", "shoes": "#e62e3d", "cape": "#e62e3d", "emblem": "A", "emblemBg": "#ffd23a", "emblemColor": "#1d3fa8", "belt": "#ffd23a", "smug": true},
+ "blaze": {"name": "Blaze", "build": "ath", "skin": "#8d5a3b", "hair": "ponytail", "hairColor": "#b3261e", "top": "#b3261e", "topKind": "track", "legs": "#1c1c1c", "shoes": "#1c1c1c", "socks": "#b3261e", "mask": "#1c1c1c", "eyes": "#ff4a2a", "belt": "#ffb400"},
+ "megawatt": {"name": "Megawatt", "build": "athbig", "skin": "#e8c4a0", "hair": "visor", "hairColor": "#46e0ff", "top": "#1c1f26", "topKind": "coat", "glow": "#46e0ff", "legs": "#1c1f26", "shoes": "#111111", "gloves": "#2a2f38", "eyes": "#46e0ff", "emblem": "M", "emblemBg": "#46e0ff", "emblemColor": "#1c1f26", "villain": true},
+ "vince": {"name": "Sticky Vince", "build": "man", "skin": "#efc19f", "hair": "beanie", "hairColor": "#2a2a2a", "top": "#3a3f4c", "topKind": "hoodie", "legs": "#24304f", "shoes": "#222222", "villain": true},
+ "kid": {"name": "Leo Park", "build": "kid", "skin": "#f0d2b8", "hair": "short", "hairColor": "#1b1410", "top": "#e84a5f", "topKind": "hoodie", "legs": "#24304f", "shoes": "#f2f2f2"},
+ "park": {"name": "Mrs Park", "build": "ath", "skin": "#f0d2b8", "hair": "ponytail", "hairColor": "#1b1410", "top": "#f2f2f2", "topKind": "jacket", "legs": "#24304f", "shoes": "#222222"},
+ "cashier": {"name": "Cashier", "build": "ath", "skin": "#8d5a3b", "hair": "short", "hairColor": "#1b1410", "top": "#e62e3d", "topKind": "vest", "legs": "#2b2b36", "shoes": "#222222"}
+}

@@ -1,0 +1,25 @@
+{
+ "series": "THE WORLD'S WORST SUPERHERO",
+ "slug": "worstsuper",
+ "music": "comedy",
+ "voice": "am_puck",
+ "speed": 1.06,
+ "realistic": true,
+ "hero": "ben",
+ "heroGlow": "#ffcf3a",
+ "voices": {
+  "priya": {"voice": "af_nova", "name": "PRIYA", "color": "#7a5cff", "speed": 1.08},
+  "mom": {"voice": "af_sarah", "name": "MOM", "color": "#1f9e93", "speed": 1.0},
+  "apex": {"voice": "am_fenrir", "name": "CAPTAIN APEX", "color": "#1d3fa8", "speed": 0.98},
+  "blaze": {"voice": "af_kore", "name": "BLAZE", "color": "#b3261e", "speed": 1.04},
+  "mega": {"voice": "bm_george", "name": "MEGAWATT", "color": "#0f6a80", "speed": 0.94},
+  "news": {"voice": "bf_emma", "name": "CHANNEL 9 NEWS", "color": "#e62e3d", "speed": 1.08},
+  "hench": {"voice": "am_eric", "name": "HENCHMAN", "color": "#2a2f38", "speed": 1.04},
+  "vince": {"voice": "am_michael", "name": "STICKY VINCE", "color": "#3a3f4c", "speed": 1.08},
+  "park": {"voice": "af_bella", "name": "MRS PARK", "color": "#c0396b", "speed": 1.1}
+ },
+ "teams": {
+  "hen": {"top": "#2a2f38", "topKind": "jacket", "legs": "#1c1c1c", "shoes": "#111111", "hair": "beanie", "hairs": ["beanie", "buzz", "beanie"], "mask": "#111111", "gloves": "#1c1c1c", "builds": ["ath", "athbig", "man"], "skins": ["#efc19f", "#8d5a3b", "#c68c5d", "#5a3622"], "villain": true},
+  "hero": {"top": "#58c06c", "topKind": "track", "legs": "#1c1c1c", "shoes": "#1c1c1c", "cape": "#ffb400", "mask": "#1c1c1c", "builds": ["ath", "athtall", "athbig"], "hairs": ["short", "slick", "buzz", "curly"]}
+ }
+}

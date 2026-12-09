@@ -6,6 +6,7 @@ export interface Look {
   number?: number; socks?: string; kit2?: string; gloves?: string; beard?: boolean;
   name?: string; build: string; skin: string; hair: string; hairColor: string; top: string; topKind: string;
   legs: string; shoes: string; extra?: string; glow?: string; eyes?: string;
+  cape?: string; mask?: string; emblem?: string; emblemColor?: string; emblemBg?: string; glasses?: string; belt?: string;
 }
 export interface Pose {
   lArmF: number; lArmOut: number; lArmTw: number; lElbow: number;
@@ -33,6 +34,7 @@ const BUILDS: Record<string, { w: number; h: number; d: number; leg: number; arm
   athbig: { w: 1.25, h: 1.16, d: 1.12, leg: 1.24, arm: 1.2, head: 0.72 },
   athtall: { w: 1.05, h: 1.18, d: 0.95, leg: 1.34, arm: 1.26, head: 0.7 },
   man: { w: 1.12, h: 1.1, d: 1.12, leg: 1.16, arm: 1.12, head: 0.74 },
+  kid: { w: 0.72, h: 0.7, d: 0.72, leg: 0.74, arm: 0.72, head: 0.66 },
 };
 
 const gradient = (() => {
@@ -84,7 +86,7 @@ export class Character {
   lHip = new THREE.Group(); rHip = new THREE.Group(); lKn = new THREE.Group(); rKn = new THREE.Group();
   eyes: THREE.Object3D[] = []; pupils: THREE.Mesh[] = []; brows: THREE.Mesh[] = [];
   mouths: Record<string, THREE.Object3D> = {};
-  aura?: THREE.Sprite; eyeGlow: THREE.Mesh[] = [];
+  aura?: THREE.Sprite; eyeGlow: THREE.Mesh[] = []; cape?: THREE.Group;
   legLen: number; headTop: number; scale: number; look: Look;
   constructor(public id: string, look: Look) {
     this.look = look;
@@ -137,6 +139,25 @@ export class Character {
       const front = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11), nm); front.position.set(-0.08, th * 0.82, td + 0.012); this.spine.add(front);
       const collar = mesh(new THREE.TorusGeometry(0.075, 0.018, 4, 12), toon(look.kit2 || '#fff'), 0); collar.rotation.x = Math.PI / 2; collar.position.y = th + 0.05; this.spine.add(collar);
     }
+    if (look.emblem) { // chest emblem: a disc with a letter / symbol
+      const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!;
+      g.fillStyle = look.emblemBg || '#ffd23a'; g.beginPath(); g.arc(64, 64, 60, 0, Math.PI * 2); g.fill();
+      g.lineWidth = 6; g.strokeStyle = look.emblemColor || '#111'; g.stroke();
+      g.font = 'bold 84px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = look.emblemColor || '#111'; g.fillText(look.emblem, 64, 70);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const em = new THREE.Mesh(new THREE.CircleGeometry(0.085 * B.w, 24), new THREE.MeshBasicMaterial({ map: tex, transparent: true })); em.position.set(0, th * 0.74, td + 0.014); this.spine.add(em);
+    }
+    if (look.belt) { const bl = mesh(new THREE.CylinderGeometry(tw * 1.03, tw * 1.03, 0.06, 12), toon(look.belt), 0); bl.scale.z = td / tw; bl.position.y = 0.06; this.spine.add(bl);
+      const bk = mesh(new THREE.BoxGeometry(0.07, 0.06, 0.02), toon('#ffd23a', '#5a4a00'), 0); bk.position.set(0, 0.06, td + 0.012); this.spine.add(bk); }
+    if (look.cape) { // pivot at the shoulder blades; scene.ts swings it per pose
+      this.cape = new THREE.Group(); this.cape.position.set(0, th * 0.98, -td * 0.92); this.spine.add(this.cape);
+      const len = th + thigh * 1.25; const cg = new THREE.PlaneGeometry(tw * 2.3, len, 1, 4); cg.translate(0, -len / 2, 0);
+      const pos = cg.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); pos.setX(i, pos.getX(i) * (1 + (-y / len) * 0.35)); }
+      cg.computeVertexNormals();
+      const cm = REAL ? new THREE.MeshStandardMaterial({ color: look.cape, roughness: 0.6, side: THREE.DoubleSide }) : new THREE.MeshToonMaterial({ color: look.cape, gradientMap: gradient, side: THREE.DoubleSide });
+      const cmesh = new THREE.Mesh(cg, cm); cmesh.castShadow = true; this.cape.add(cmesh);
+      const clasp = mesh(new THREE.CylinderGeometry(tw * 1.05, tw * 1.08, 0.05, 12, 1, true), toon(look.cape), 0); clasp.scale.z = td / tw; clasp.position.y = th * 0.98; this.spine.add(clasp);
+    }
     // neck + head
     this.neck.position.y = th + 0.08; this.spine.add(this.neck);
     const neckM = mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 6), skin, 0.02); neckM.position.y = 0.02; this.neck.add(neckM);
@@ -173,6 +194,16 @@ export class Character {
     if (look.beard) { const bd = mesh(new THREE.SphereGeometry(HR * 0.8, 10, 8, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), toon(look.hairColor === '#000' ? '#888' : '#9a9a9a'), 0.01); bd.position.set(0, -0.02, HR * 0.22); bd.scale.set(1.12, 1.05, 0.95); this.head.add(bd); }
     // hair
     buildHair(this.head, look, HR, hairM);
+    if (look.mask) { // domino eye mask
+      const mk2 = mesh(new THREE.SphereGeometry(HR * 1.025, 20, 8, Math.PI * 0.08, Math.PI * 0.84, Math.PI * 0.36, Math.PI * 0.16), toon(look.mask), 0); mk2.rotation.y = 0; mk2.scale.set(1, REAL && B.head < 0.8 ? 1.16 : 1.08, 1.02); this.head.add(mk2);
+      // keep the eyes visible in front of the mask
+      this.eyes.forEach((ey) => (ey.position.z += HR * 0.08));
+    }
+    if (look.glasses) {
+      const gm = toon(look.glasses);
+      for (const sx of [-1, 1]) { const rim = mesh(new THREE.TorusGeometry(0.045 * F, 0.008 * F, 5, 16), gm, 0); rim.position.set(sx * 0.085 * F, 0.04 * F, HR * 0.99); this.head.add(rim); }
+      const br = mesh(new THREE.BoxGeometry(0.05 * F, 0.008 * F, 0.008 * F), gm, 0); br.position.set(0, 0.05 * F, HR * 1.0); this.head.add(br);
+    }
     // arms
     const armR = 0.065 * Math.sqrt(B.w), ua = 0.3 * B.arm, fa = 0.28 * B.arm;
     for (const [sh, el, sx] of [[this.lSh, this.lEl, 1], [this.rSh, this.rEl, -1]] as [THREE.Group, THREE.Group, number][]) {
