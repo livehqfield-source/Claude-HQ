@@ -11,6 +11,8 @@
   po_AZmJshUv6HG3, po_3XDQ6ekEQ8Zy). Nights 6-15: YouTube said the channel hit its daily upload limit; their posts exist
   as DRAFTS (23 Dec - 1 Jan) with no video yet. Next: re-run queue_hqlive.py for 6-15 after ~21:20 UTC on 10 Dec
   (a reminder is set); it reuses the draft posts and schedules each once its video is in.
+- 10 Dec 21:30 UTC: nights 6-15 uploaded and SCHEDULED (23 Dec - 1 Jan). All 15 Room 9 nights are queued. Next series
+  must start Sat 2 Jan 2027.
 - The serial outline below is superseded (kept for reference).
 
 
