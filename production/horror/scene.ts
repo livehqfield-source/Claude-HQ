@@ -6,6 +6,7 @@
  * film grain, flicker and burned-in captions. Faces are always kept in shadow.
  */
 import * as THREE from 'three';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { makeMotelSets, paperFor } from './motel';
 
 const W = 1080, H = 1920;
@@ -961,4 +962,34 @@ window.__frame = (t, o = {}) => {
   g.drawImage(gl, jx - 20 * scale, jy - 36 * scale, out.width + 40 * scale, out.height + 72 * scale);
   g.save(); g.scale(scale, scale); overlay(g, t, seg, u, !!o.noText); g.restore();
   return o.png ? out.toDataURL('image/png') : out.toDataURL('image/jpeg', 0.92);
+};
+
+// ------------------------------------------------------------------ GLB export (for the Jolteon renderer test)
+// Sets the shot up at time t, then returns the set as a binary glTF (base64) plus the camera, in three.js Y-up coordinates.
+(window as any).__export = async (t: number) => {
+  render3D(t);
+  const seg = segAt(t); const key = seg.shot.set === 'phone' ? 'photo' : seg.shot.set; const src = sets[key].scene;
+  src.updateMatrixWorld(true);
+  const aims = new Map<string, THREE.Vector3>(); src.traverse((o: any) => { if (o.isSpotLight) aims.set(o.uuid, o.target.getWorldPosition(new THREE.Vector3())); });
+  const root = src.clone(true);
+  const fixes: [any, THREE.Vector3][] = []; const ids = [...aims.values()]; let si = 0;
+  root.traverse((o: any) => { if (o.isSpotLight) fixes.push([o, ids[si++]]); });
+  root.updateMatrixWorld(true);
+  for (const [o, to] of fixes) { o.lookAt(to); o.add(o.target); o.target.position.set(0, 0, -1); } // glTF spots shine down their own -Z
+  root.traverse((o: any) => {
+    if (o.isSprite) { o.visible = false; return; }
+    const m = o.material; if (!m || Array.isArray(m)) return;
+    if (m.isShaderMaterial) { o.visible = false; return; } // flashlight beam cones: Jolteon draws real light instead
+    if (m.transparent && m.opacity < 0.05) { o.visible = false; return; }
+    if (m.isMeshBasicMaterial) {
+      const lum = m.color.r + m.color.g + m.color.b;
+      o.material = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: lum > 0.2 ? m.color : new THREE.Color(0), emissiveMap: m.map || null, emissiveIntensity: lum > 0.2 ? 3 : 0, transparent: m.transparent, opacity: m.opacity, side: m.side });
+      if (lum <= 0.2) o.material.color = m.color.clone();
+    }
+  });
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const exp = new GLTFExporter();
+  const buf: ArrayBuffer = await exp.parseAsync(root, { binary: true, onlyVisible: true, maxTextureSize: 1024 }) as ArrayBuffer;
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+  return { glb: btoa(bin), cam: { pos: camera.position.toArray(), dir: dir.toArray(), fov: camera.fov }, exposure: renderer.toneMappingExposure, fog: (src.fog as any)?.density ?? 0, fogColor: (src.fog as any)?.color?.toArray?.() ?? null, bg: (src.background as any)?.toArray?.() ?? null };
 };
