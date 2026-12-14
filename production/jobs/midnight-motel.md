@@ -93,3 +93,10 @@ March. Just stopped coming in. Never collected his pay. / Night three. I kept my
 time. Rain again. The neon buzzing. / Three oh seven. Ding. / Dripping. Closer this time. Right in front of me. /
 I waited. One minute. Two. The second ring didn't come. / Then something wet touched the back of my hand. / When I
 finally looked, the ledger was open. My whole first name, in that same old ink. Kai. / Part four, tomorrow.
+
+## PROBLEM (14 Dec 2026, 16:40 UTC)
+HQ Live (livehq-j0ak.onrender.com) now answers "Service Suspended" (Render). Its scheduler is what flips the uploaded
+private videos to public at their time, so nothing queued through it goes live while it is suspended: farmhouse Part 11
+(QehtYjpULsY, due 13 Dec) is still private. Affected: farmhouse 11-15 and all Room 9 nights 1-15. Parts 1-10 used
+YouTube's own schedule and were not affected. Fix: owner resumes the Render service, or schedules the private videos in
+YouTube Studio (Visibility > Schedule) per the list in the chat of 14 Dec.
