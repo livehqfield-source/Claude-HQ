@@ -15,7 +15,7 @@ import sys
 import urllib.error
 import urllib.request
 
-API = "https://livehq-j0ak.onrender.com/api"
+API = "https://hqlive.hq-live-639.workers.dev/api"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
 

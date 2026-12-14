@@ -144,7 +144,8 @@ whole house was a photo left out in the sun. / I woke up in my bed. Door closed.
 Theo. Mara. Juny. We were all home. / We drove back in daylight. The photo wall was empty. Except one frame. Four kids from
 eighteen years ago, by the road. Smiling. Finally going home. / I still close my bedroom door every night. Always.
 
-## Backend note (9 Dec 2026)
+## Backend note (9 Dec 2026; moved 14 Dec)
+**14 Dec: HQ Live moved to Cloudflare: https://hqlive.hq-live-639.workers.dev (same API, same data; key injected by the proxy). Render is suspended.**
 The old HQ (live-hq.onrender.com) is suspended. The owner's new backend is **https://livehq-j0ak.onrender.com**
 (API key saved as a network secret; the proxy injects it). Useful endpoints: GET /api/me, /api/brands, /api/accounts,
 /api/posts, /api/analytics. Midnight Archives = brand `br_wjUwJ9o7ouL4` (YouTube + TikTok accounts connected).

@@ -94,9 +94,8 @@ time. Rain again. The neon buzzing. / Three oh seven. Ding. / Dripping. Closer t
 I waited. One minute. Two. The second ring didn't come. / Then something wet touched the back of my hand. / When I
 finally looked, the ledger was open. My whole first name, in that same old ink. Kai. / Part four, tomorrow.
 
-## PROBLEM (14 Dec 2026, 16:40 UTC)
-HQ Live (livehq-j0ak.onrender.com) now answers "Service Suspended" (Render). Its scheduler is what flips the uploaded
-private videos to public at their time, so nothing queued through it goes live while it is suspended: farmhouse Part 11
-(QehtYjpULsY, due 13 Dec) is still private. Affected: farmhouse 11-15 and all Room 9 nights 1-15. Parts 1-10 used
-YouTube's own schedule and were not affected. Fix: owner resumes the Render service, or schedules the private videos in
-YouTube Studio (Visibility > Schedule) per the list in the chat of 14 Dec.
+## RESOLVED (14 Dec 2026, 18:00 UTC): HQ Live moved to Cloudflare
+HQ Live now runs on Cloudflare Workers at **https://hqlive.hq-live-639.workers.dev** (repo PostingApp, wrangler.jsonc,
+cron every minute publishes scheduled posts). The Render service (livehq-j0ak.onrender.com) is suspended on purpose.
+The API key is saved as a network secret for the new host too. Farmhouse Part 11 (QehtYjpULsY) was caught up and
+published at 07:36 UTC on 14 Dec; the rest of the queue (farmhouse 12-15, Room 9 nights 1-15) is scheduled there.

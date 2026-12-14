@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue a rendered story part in the HQ Live backend (livehq-j0ak.onrender.com): create a scheduled YouTube post
+"""Queue a rendered story part in the HQ Live backend (hqlive.hq-live-639.workers.dev, Cloudflare): create a scheduled YouTube post
 for the brand, then upload the video through HQ Live in 8 MB pieces (it stays private on YouTube until the post
 publishes at its time). The API key is injected by the session's network proxy.
 
@@ -19,7 +19,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publish_story import describe  # noqa: E402
 
-BASE = "https://livehq-j0ak.onrender.com"
+BASE = "https://hqlive.hq-live-639.workers.dev"
 CHUNK = 8 * 1024 * 1024
 
 
