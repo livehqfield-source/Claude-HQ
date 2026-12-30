@@ -1,0 +1,419 @@
+{
+ "ep": 8,
+ "title": "Ek Het Eindelik Die Tas Oopgemaak... (Ep 8)",
+ "description": "Met sonop maak Frans eindelik die tas oop, en die inhoud verander alles. Episode 8 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "side",
+   "say": "Sonop. Langs die pad. Frans staan voor die tas. Sy hande bewe.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "set": "pad",
+   "time": "dawn",
+   "props": [
+    [
+     "golf",
+     -2.0,
+     4.4,
+     90
+    ],
+    [
+     "tas@0",
+     0.2,
+     3.7,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 8"
+   }
+  },
+  {
+   "cam": "close:frans",
+   "say": "Wat as dit 'n bom is? Wat as dit diamante is? Wat as dit... 'n *kop* is?",
+   "cast": [
+    [
+     "frans",
+     "cower",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Hy tel tot drie. Een. Twee... Hy tel weer tot drie.",
+   "cast": [
+    [
+     "frans",
+     "think",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "low:frans",
+   "say": "Hy maak die tas oop.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "acts": [
+    [
+     "frans",
+     "grab",
+     0.4
+    ]
+   ],
+   "props": [
+    [
+     "tas:trofee@0",
+     0.2,
+     3.7,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.9
+    ],
+    [
+     "glowat",
+     0.9,
+     "0.2,0.1,3.7",
+     "#ffcf3a",
+     2.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.9
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Binne-in is... 'n trofee. 'n Goue trofee. Met 'n *melktert* bo-op.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.0,
+    "kicker": "IN DIE TAS",
+    "title": "'N MELKTERT-TROFEE",
+    "lines": [
+     "BLOEMFONTEIN SE BESTE MELKTERT"
+    ],
+    "color": "#e8b830"
+   }
+  },
+  {
+   "cam": "crane:frans",
+   "say": "Die hele dag. Die Mercedes. Die helikopter. Die bokke. Alles... vir 'n *melktert-trofee*.",
+   "cast": [
+    [
+     "frans",
+     "laugh",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     -2.0,
+     4.4,
+     90
+    ],
+    [
+     "tas:trofee@0",
+     0.2,
+     3.7,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans lag so hard dat hy op die grond gaan sit.",
+   "cast": [
+    [
+     "frans",
+     "sit",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     -2.0,
+     4.4,
+     90
+    ],
+    [
+     "tas:trofee@0",
+     0.2,
+     3.7,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Dit was 'n misverstand. 'n Reuse, malle misverstand. Die man by die vulstasie moes die trofee by die saal gaan aflewer.",
+   "cast": [
+    [
+     "frans",
+     "think",
+     0.2,
+     3.0,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Op die trofee staan: Bloemfontein Melktert Kompetisie. *Vandag*. Om twaalfuur.",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "trofee",
+     "frans",
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.2,
+    "kicker": "DIE TROFEE SÊ",
+    "title": "VANDAG · 12:00",
+    "lines": [
+     "DORPSAAL, BLOEMFONTEIN"
+    ],
+    "color": "#e8b830"
+   }
+  },
+  {
+   "cam": "close:frans",
+   "say": "Twaalfuur? Dis vandag! En *Ma* doen mee!",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0.2,
+     3.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "trofee",
+     "frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans gooi die tas in die Golf en ry. Hierdie keer vinniger as tagtig. Byna tagtig-en-een.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -6,
+     -1.75,
+     90,
+     {
+      "to": [
+       8,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "time": "day",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Vir die eerste keer vandag voel hy soos 'n regte held.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     8,
+     -1.75,
+     90,
+     {
+      "to": [
+       18,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "track:frans",
+   "say": "Hy gaan die trofee terugbring. Hy gaan sien hoe Ma wen. En hy gaan vir hom 'n *pastei* koop.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     18,
+     -1.75,
+     90,
+     {
+      "to": [
+       26,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Maar agter 'n koppie, langs die pad, staan die swart Mercedes. En wag.",
+   "cast": [
+    [
+     "swart2",
+     "phone",
+     30,
+     -7.6,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     32,
+     -8.4,
+     60
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "swart2",
+     "phone",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode nege, môre.",
+   "panel": {
+    "type": "end",
+    "next": 9,
+    "line1": "EPISODE 9",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

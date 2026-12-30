@@ -1,0 +1,635 @@
+{
+ "ep": 11,
+ "title": "Ma Het Die Melktert Kompetisie Gewen... En 'n Miljoen Rand (Ep 11)",
+ "description": "Ma wen die melktert kompetisie, maak die prys oop, en die mans in swart storm die verhoog. Episode 11 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "low:hettie",
+   "say": "...Mevrou Botha! Met haar wêreldberoemde melktert!",
+   "cast": [
+    [
+     "hettie",
+     "cheer",
+     1.8,
+     -5.1,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "set": "saal",
+   "time": "day",
+   "crowd": 10,
+   "by": "hettie",
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 11"
+   },
+   "sfx": [
+    [
+     "cheer",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Ma gil. Sy hardloop op die verhoog. Sy druk Tannie Hettie amper plat.",
+   "cast": [
+    [
+     "ma",
+     "sprint",
+     -2.0,
+     1.6,
+     "move",
+     {
+      "to": [
+       0.4,
+       -4.6
+      ]
+     }
+    ],
+    [
+     "hettie",
+     "cheer",
+     1.8,
+     -5.1,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "crowd": 10,
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:hettie",
+   "say": "Hier is jou trofee! En jou prysgeld!",
+   "cast": [
+    [
+     "hettie",
+     "proud",
+     1.8,
+     -5.1,
+     "ma",
+     {
+      "y": 0.82
+     }
+    ],
+    [
+     "ma",
+     "cheer",
+     0.6,
+     -5.0,
+     "hettie",
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas@1.92",
+     1.2,
+     -4.6,
+     0
+    ]
+   ],
+   "by": "hettie"
+  },
+  {
+   "cam": "push:ma",
+   "say": "Ma maak die tas oop. Voor *almal*.",
+   "cast": [
+    [
+     "ma",
+     "hold",
+     0.6,
+     -5.0,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "ma",
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.0
+    ],
+    [
+     "glowat",
+     1.0,
+     "0.6,1.8,-4.7",
+     "#7ab07a",
+     2.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "Hemel. Dis baie geld vir 'n melktert.",
+   "cast": [
+    [
+     "ma",
+     "shock",
+     0.6,
+     -5.0,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "ma",
+     0
+    ]
+   ],
+   "by": "ma",
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "PRYSGELD",
+    "title": "R1 000 000",
+    "lines": [
+     "VIR 'N MELKTERT?"
+    ],
+    "color": "#58c06c"
+   }
+  },
+  {
+   "cam": "wide",
+   "say": "Die mans in swart storm die verhoog. Die tannies gil.",
+   "cast": [
+    [
+     "baas",
+     "sprint",
+     -0.8,
+     2.0,
+     "move",
+     {
+      "to": [
+       0.2,
+       -2.6
+      ]
+     }
+    ],
+    [
+     "swart1",
+     "sprint",
+     -1.8,
+     2.0,
+     "move",
+     {
+      "to": [
+       -1.2,
+       -2.6
+      ]
+     }
+    ],
+    [
+     "ma",
+     "scared",
+     0.6,
+     -5.0,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "crowd": 10,
+   "sfx": [
+    [
+     "scratch",
+     0.3
+    ],
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Die Baas gryp die tas uit Ma se hande.",
+   "cast": [
+    [
+     "baas",
+     "idle",
+     0.2,
+     -4.4,
+     "ma",
+     {
+      "y": 0.82
+     }
+    ],
+    [
+     "ma",
+     "shock",
+     0.6,
+     -5.0,
+     "baas",
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "acts": [
+    [
+     "baas",
+     "grab",
+     0.6
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "baas",
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.7
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.7
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "Hei! Dis myne! Ek het daarvoor *gebak*!",
+   "cast": [
+    [
+     "ma",
+     "shout",
+     0.6,
+     -5.0,
+     "baas",
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "wide",
+   "say": "En Ma gooi haar melktert. Reg in die Baas se gesig.",
+   "cast": [
+    [
+     "ma",
+     "idle",
+     0.6,
+     -5.0,
+     "baas",
+     {
+      "y": 0.82
+     }
+    ],
+    [
+     "baas",
+     "hold",
+     0.2,
+     -4.0,
+     "ma",
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "acts": [
+    [
+     "ma",
+     "toss",
+     0.5
+    ],
+    [
+     "baas",
+     "fall",
+     1.3
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "baas",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.6
+    ],
+    [
+     "impact",
+     1.2
+    ],
+    [
+     "boing",
+     1.5
+    ]
+   ]
+  },
+  {
+   "cam": "close:baas",
+   "say": "Hy kan niks sien nie. Sy donkerbril is vol *vla*.",
+   "cast": [
+    [
+     "baas",
+     "struggle",
+     0.2,
+     -2.8,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "baas",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Maar hulle hardloop. Met die tas. Uit die deur uit. Na die swart Mercedes.",
+   "cast": [
+    [
+     "baas",
+     "sprint",
+     0.2,
+     -2.0,
+     "move",
+     {
+      "to": [
+       0.4,
+       9
+      ]
+     }
+    ],
+    [
+     "swart1",
+     "sprint",
+     -1.2,
+     -2.0,
+     "move",
+     {
+      "to": [
+       -0.8,
+       9
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas:geld",
+     "baas",
+     0
+    ]
+   ],
+   "crowd": 10,
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>ma",
+   "say": "Frans kyk vir Ma. Ma kyk vir Frans.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0,
+     1.4,
+     "ma"
+    ],
+    [
+     "ma",
+     "point",
+     0.4,
+     -0.4,
+     "frans"
+    ]
+   ],
+   "crowd": 10
+  },
+  {
+   "cam": "close:ma",
+   "say": "Wel? Waarvoor wag jy? Gaan haal my geld!",
+   "cast": [
+    [
+     "ma",
+     "point",
+     0.4,
+     -0.4,
+     "frans"
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "side",
+   "say": "Frans en Ma spring in die Golf. Die jaagtog is weer aan. Maar hierdie keer jaag *Frans*.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -6,
+     -1.75,
+     90,
+     {
+      "to": [
+       6,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     -6,
+     -0.99,
+     90,
+     {
+      "to": [
+       6,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     8,
+     -1.75,
+     90,
+     22,
+     -1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Ry vinniger, Fransie!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     6,
+     -1.75,
+     90,
+     {
+      "to": [
+       14,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     6,
+     -0.99,
+     90,
+     {
+      "to": [
+       14,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "front:frans",
+   "say": "Frans skree: Ma, sy ry net *tagtig*!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     14,
+     -1.75,
+     90,
+     {
+      "to": [
+       22,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     14,
+     -0.99,
+     90,
+     {
+      "to": [
+       22,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "ma",
+     "point",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode twaalf, môre.",
+   "panel": {
+    "type": "end",
+    "next": 12,
+    "line1": "EPISODE 12",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

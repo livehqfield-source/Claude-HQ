@@ -1,0 +1,466 @@
+{
+ "ep": 7,
+ "title": "My Golf Het Iewers In Die Nag Gaan Staan (Ep 7)",
+ "description": "Middernag tussen Bloemfontein en nêrens gaan Frans se Golf staan. Toe stop die swart Mercedes. Episode 7 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "drone:16",
+   "say": "Elfuur in die aand. Iewers tussen Bloemfontein en nêrens. Die Golf het gaan staan.",
+   "cast": [
+    [
+     "frans",
+     "push",
+     -1.2,
+     -1.55,
+     90
+    ]
+   ],
+   "set": "pad",
+   "time": "night",
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 7"
+   },
+   "sfx": [
+    [
+     "powerdown",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans stoot. Die Golf beweeg nie. Die Golf het besluit: genoeg is genoeg.",
+   "cast": [
+    [
+     "frans",
+     "push",
+     -1.2,
+     -1.55,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans praat mooi met haar: Asseblief, ou meisie. Net nog tien kilometer.",
+   "cast": [
+    [
+     "frans",
+     "sad",
+     -1.2,
+     -1.55,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Toe sien hy ligte in die donker. Twee ligte. *Duur* ligte.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     -1.2,
+     -1.55,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ],
+    [
+     "merc",
+     -30,
+     -1.75,
+     90,
+     -9,
+     -1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans duik in 'n sloot.",
+   "cast": [
+    [
+     "frans",
+     "sprint",
+     -1.2,
+     -1.55,
+     "move",
+     {
+      "to": [
+       -1.6,
+       -6.0
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ],
+    [
+     "merc",
+     -9,
+     -1.75,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "impact",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Die Mercedes stop langs die Golf. Drie mans klim uit. Swart pakke. Donkerbrille. In die *nag*.",
+   "cast": [
+    [
+     "baas",
+     "idle",
+     -4.0,
+     0.6,
+     0
+    ],
+    [
+     "swart1",
+     "idle",
+     -5.2,
+     1.0,
+     20
+    ],
+    [
+     "swart2",
+     "idle",
+     -2.8,
+     1.2,
+     -20
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ],
+    [
+     "merc",
+     -4.4,
+     -1.75,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "low:baas",
+   "say": "Die grootste een sê: Hy is hier iewers. Hy het die *trofee*.",
+   "cast": [
+    [
+     "baas",
+     "point",
+     -4.0,
+     0.6,
+     0
+    ],
+    [
+     "swart1",
+     "idle",
+     -5.2,
+     1.0,
+     "baas"
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     -4.4,
+     -1.75,
+     90
+    ]
+   ],
+   "lower": [
+    "DIE BAAS",
+    "GROOT. KWAAI. DONKERBRIL IN DIE NAG."
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "In die sloot hou Frans sy asem op. Trofee? *Watter* trofee?",
+   "cast": [
+    [
+     "frans",
+     "cower",
+     -1.6,
+     -6.0,
+     180
+    ]
+   ]
+  },
+  {
+   "cam": "close:swart1",
+   "say": "Die tweede een sê: Baas, die kompetisie is môre. As ons nie die geld kry nie...",
+   "cast": [
+    [
+     "swart1",
+     "scared",
+     -5.2,
+     1.0,
+     "baas"
+    ],
+    [
+     "baas",
+     "idle",
+     -4.0,
+     0.6,
+     "swart1"
+    ]
+   ]
+  },
+  {
+   "cam": "close:baas",
+   "say": "Die Baas sê: Ons sal die geld kry. Al moet ons die hele Vrystaat omdop.",
+   "cast": [
+    [
+     "baas",
+     "proud",
+     -4.0,
+     0.6,
+     "swart1"
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Geld. Trofee. Kompetisie. Frans se kop draai.",
+   "cast": [
+    [
+     "frans",
+     "think",
+     -1.6,
+     -6.0,
+     180
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Toe huil 'n jakkals in die veld. Die drie groot mans gil soos kinders.",
+   "cast": [
+    [
+     "baas",
+     "scared",
+     -4.0,
+     0.6,
+     0
+    ],
+    [
+     "swart1",
+     "cower",
+     -5.2,
+     1.0,
+     20
+    ],
+    [
+     "swart2",
+     "scared",
+     -2.8,
+     1.2,
+     -20
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ],
+    [
+     "merc",
+     -4.4,
+     -1.75,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "scratch",
+     0.4
+    ],
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "drone:16",
+   "say": "En hulle jaag weg. Met die Mercedes. Baie vinniger as tagtig.",
+   "cast": [
+    [
+     "frans",
+     "cower",
+     -1.6,
+     -6.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     0.6,
+     -1.4,
+     90
+    ],
+    [
+     "merc",
+     -4.4,
+     -1.75,
+     90,
+     20,
+     -1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans klim uit die sloot. Hy draai die sleutel. En die Golf vat. Asof *niks* gebeur het nie.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     0.6,
+     -1.78,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Hy kyk na die tas op die passasiersitplek. Dis tyd. Hy gaan dit *oopmaak*.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     0.6,
+     -1.78,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     1.0
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "baas",
+     "point",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode agt, môre.",
+   "panel": {
+    "type": "end",
+    "next": 8,
+    "line1": "EPISODE 8",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

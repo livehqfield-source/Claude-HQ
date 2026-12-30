@@ -1,0 +1,429 @@
+{
+ "ep": 10,
+ "title": "Frans, Jy Het Die Verkeerde Tas (Ep 10)",
+ "description": "Net toe Frans dink alles is verby, lui sy foon weer. En voor hom staan drie mans in swart pakke. Episode 10 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "close:frans",
+   "say": "Frans antwoord. 'n Diep stem sê: Frans. Jy het die *verkeerde tas*.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     -4.0,
+     1.2,
+     0
+    ]
+   ],
+   "set": "saal",
+   "time": "day",
+   "panel": {
+    "type": "card",
+    "at": 1.6,
+    "kicker": "ONBEKENDE NOMMER",
+    "title": "FRANS, JY HET DIE VERKEERDE TAS.",
+    "lines": [],
+    "color": "#e62e3d"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Frans kyk stadig op.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     -4.0,
+     1.2,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 10"
+   }
+  },
+  {
+   "cam": "wide",
+   "say": "Daar staan drie mans in swart pakke. Reg voor hom.",
+   "cast": [
+    [
+     "baas",
+     "idle",
+     -3.6,
+     3.4,
+     "frans"
+    ],
+    [
+     "swart1",
+     "idle",
+     -4.8,
+     3.8,
+     "frans"
+    ],
+    [
+     "swart2",
+     "idle",
+     -2.4,
+     3.8,
+     "frans"
+    ],
+    [
+     "frans",
+     "shock",
+     -4.0,
+     1.2,
+     "baas"
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sê: Ag nee, bliksem. Ek het nie eers my pastei gekry nie.",
+   "cast": [
+    [
+     "frans",
+     "despair",
+     -4.0,
+     1.2,
+     "baas"
+    ],
+    [
+     "baas",
+     "idle",
+     -3.6,
+     3.4,
+     "frans"
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "low:baas",
+   "say": "Die Baas sê: Die tas op die verhoog. Dis *ons* s'n. Daar is een miljoen rand in.",
+   "cast": [
+    [
+     "baas",
+     "point",
+     -3.6,
+     3.4,
+     "frans"
+    ],
+    [
+     "frans",
+     "idle",
+     -4.0,
+     1.2,
+     "baas"
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sluk en sê: Maar dis die prys vir die beste melktert.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     -4.0,
+     1.2,
+     "baas"
+    ],
+    [
+     "baas",
+     "idle",
+     -3.6,
+     3.4,
+     "frans"
+    ]
+   ]
+  },
+  {
+   "cam": "close:baas",
+   "say": "Die Baas sê: Nie meer nie.",
+   "cast": [
+    [
+     "baas",
+     "proud",
+     -3.6,
+     3.4,
+     "frans"
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Welkom, menere! Kom proe gerus! Die kompetisie begin nou!",
+   "cast": [
+    [
+     "hettie",
+     "cheer",
+     -1.4,
+     2.4,
+     "baas"
+    ],
+    [
+     "baas",
+     "shock",
+     -3.6,
+     3.4,
+     "hettie"
+    ],
+    [
+     "frans",
+     "idle",
+     -4.0,
+     1.2,
+     "hettie"
+    ]
+   ],
+   "by": "hettie"
+  },
+  {
+   "cam": "crane:baas",
+   "say": "Die drie mans kyk vir mekaar. Hulle kan nie die tas vat met tweehonderd tannies wat kyk nie.",
+   "cast": [
+    [
+     "baas",
+     "think",
+     -3.6,
+     3.4,
+     "swart1"
+    ],
+    [
+     "swart1",
+     "shrug",
+     -4.8,
+     3.8,
+     "baas"
+    ],
+    [
+     "swart2",
+     "shrug",
+     -2.4,
+     3.8,
+     "baas"
+    ]
+   ],
+   "crowd": 10
+  },
+  {
+   "cam": "wide",
+   "say": "So gaan sit hulle. Op die voorste ry. Tussen die tannies. Met hulle donkerbrille op.",
+   "cast": [
+    [
+     "baas",
+     "sit",
+     -0.8,
+     2.0,
+     180
+    ],
+    [
+     "swart1",
+     "sit",
+     -1.8,
+     2.0,
+     180
+    ],
+    [
+     "swart2",
+     "sit",
+     0.2,
+     2.0,
+     180
+    ]
+   ],
+   "crowd": 10,
+   "sfx": [
+    [
+     "boing",
+     2.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans moet daai tas kry voordat *hulle* dit kry.",
+   "cast": [
+    [
+     "frans",
+     "think",
+     -4.0,
+     1.2,
+     160
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "Fransie! Kom sit! Hulle gaan nou die wenner aankondig!",
+   "cast": [
+    [
+     "ma",
+     "cheer",
+     -4.6,
+     2.6,
+     "frans"
+    ],
+    [
+     "frans",
+     "idle",
+     -4.0,
+     1.2,
+     "ma"
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "side",
+   "say": "Die beoordelaars proe. Hulle knik. Hulle skryf. Hulle proe weer.",
+   "cast": [
+    [
+     "venter",
+     "eat",
+     5.0,
+     1.6,
+     -90
+    ],
+    [
+     "koos",
+     "eat",
+     5.6,
+     2.4,
+     -90
+    ]
+   ],
+   "props": [
+    [
+     "melktert@0.86",
+     5.5,
+     0.5,
+     0
+    ]
+   ],
+   "lower": [
+    "DIE BEOORDELAARS",
+    "SERSANT VENTER EN OOM KOOS"
+   ]
+  },
+  {
+   "cam": "low:hettie",
+   "say": "En die wenner van die Bloemfontein Melktert Kompetisie is...",
+   "cast": [
+    [
+     "hettie",
+     "proud",
+     1.8,
+     -5.1,
+     0,
+     {
+      "y": 0.82
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas@1.92",
+     1.2,
+     -4.6,
+     0
+    ]
+   ],
+   "by": "hettie",
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Frans hou sy asem op. En die mans in swart... staan stadig op.",
+   "cast": [
+    [
+     "baas",
+     "idle",
+     -0.8,
+     2.0,
+     180
+    ],
+    [
+     "swart1",
+     "idle",
+     -1.8,
+     2.0,
+     180
+    ],
+    [
+     "swart2",
+     "idle",
+     0.2,
+     2.0,
+     180
+    ],
+    [
+     "frans",
+     "scared",
+     -4.0,
+     1.2,
+     160
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "baas",
+     "proud",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode elf, môre.",
+   "panel": {
+    "type": "end",
+    "next": 11,
+    "line1": "EPISODE 11",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

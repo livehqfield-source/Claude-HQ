@@ -1,0 +1,12 @@
+{
+ "frans": { "name": "Frans", "build": "ath", "skin": "#e0b08a", "hair": "short", "hairColor": "#6a4a2a", "beard": true, "top": "#3a6a8a", "topKind": "jacket", "legs": "#c8b080", "shoes": "#5a3a22" },
+ "ma": { "name": "Ma", "build": "ath", "skin": "#f0c8a8", "hair": "bob", "hairColor": "#d8d0c8", "top": "#e86aa0", "topKind": "jacket", "legs": "#5a4a6a", "shoes": "#6a4a3a", "glasses": "#8a3a5a" },
+ "vreemd": { "name": "Die Vreemdeling", "build": "man", "skin": "#c89a7a", "hair": "beanie", "hairColor": "#2a2a2a", "top": "#4a4a3a", "topKind": "coat", "legs": "#2a2a2a", "shoes": "#111111", "glasses": "#111111" },
+ "baas": { "name": "Die Baas", "build": "athbig", "skin": "#d8a888", "hair": "slick", "hairColor": "#1a1a1a", "top": "#141418", "topKind": "suit", "legs": "#141418", "shoes": "#000000", "glasses": "#000000", "smug": true },
+ "swart1": { "name": "Man In Swart", "build": "athtall", "skin": "#8d5a3b", "hair": "buzz", "hairColor": "#111111", "top": "#141418", "topKind": "suit", "legs": "#141418", "shoes": "#000000", "glasses": "#000000" },
+ "swart2": { "name": "Man In Swart", "build": "ath", "skin": "#efc19f", "hair": "buzz", "hairColor": "#c8a060", "top": "#141418", "topKind": "suit", "legs": "#141418", "shoes": "#000000", "glasses": "#000000" },
+ "venter": { "name": "Sersant Venter", "build": "man", "skin": "#e8b898", "hair": "buzz", "hairColor": "#8a6a4a", "beard": true, "top": "#1d3a6a", "topKind": "jacket", "legs": "#1d3a6a", "shoes": "#111111" },
+ "hettie": { "name": "Tannie Hettie", "build": "ath", "skin": "#f0c8a8", "hair": "bob", "hairColor": "#a83a2a", "top": "#58c06c", "topKind": "jacket", "legs": "#3a3a3a", "shoes": "#3a3a3a", "glasses": "#2a5a3a" },
+ "koos": { "name": "Oom Koos", "build": "man", "skin": "#e8c0a0", "hair": "horseshoe", "hairColor": "#c8c8c8", "beard": true, "top": "#e26a1a", "topKind": "vest", "legs": "#4a4a3a", "shoes": "#5a3a22" },
+ "kind": { "name": "Kind", "build": "kid", "skin": "#a8693f", "hair": "curly", "hairColor": "#1b1410", "top": "#ffb400", "topKind": "hoodie", "legs": "#2b3a5a", "shoes": "#f2f2f2" }
+}

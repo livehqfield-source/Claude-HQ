@@ -34,7 +34,7 @@ export const DEFAULT_EXPR: Record<string, Expr> = {
   sit: 'neutral', sitsad: 'sad', ride: 'laugh', shake: 'happy', shout: 'angry', notebook: 'determined', tumble: 'pain', hurtground: 'pain',
   whistle: 'determined', wave: 'happy', dance: 'laugh', cry: 'happy', trip: 'pain', hug: 'happy', dribble: 'determined', walk2: 'neutral', armwon: 'happy', armlose: 'pain', armlost: 'shock',
   fly: 'determined', hover: 'smirk', heropose: 'smirk', lift: 'determined', shrug: 'neutral', facepalm: 'sad', beam: 'angry', sneak: 'determined',
-  hold: 'happy', eat: 'happy', think: 'neutral', phone: 'neutral', cower: 'shock', struggle: 'pain', takeoff: 'determined', zapcast: 'angry', toss: 'determined', grab: 'determined', proud: 'happy',
+  drive: 'determined', hold: 'happy', eat: 'happy', think: 'neutral', phone: 'neutral', cower: 'shock', struggle: 'pain', takeoff: 'determined', zapcast: 'angry', toss: 'determined', grab: 'determined', proud: 'happy',
 };
 
 const guardArms: P = { lArmF: 1.05, lArmOut: 0.2, lElbow: 2.0, rArmF: 1.15, rArmOut: 0.2, rElbow: 2.05, lArmTw: -0.3, rArmTw: -0.3 };
@@ -121,6 +121,7 @@ export function loopPose(name: string, t: number, g: number): Pose {
     case 'push': { const b = S(g * 2.5) * 0.04; return mk({ spine: 0.75, lArmF: 1.4, rArmF: 1.4, lElbow: 0.6 + b, rElbow: 0.6 + b, lLegF: 0.5, rLegF: -0.6, lKnee: 0.6, rKnee: 0.2, hipY: -0.12, headX: -0.5, fwd: b }); }
     case 'hold': { const b = S(g * 2.2) * 0.02; return mk({ lArmF: 1.1, rArmF: 1.1, lElbow: 1.0, rElbow: 1.0, lArmOut: 0.05, rArmOut: 0.05, spine: 0.03 + b, headX: 0.04, lLegOut: 0.06, rLegOut: 0.06 }); }
     case 'carry': { const w = g * 2 * PI * 1.8; return mk({ lLegF: S(w) * 0.45, rLegF: -S(w) * 0.45, lKnee: Math.max(0, -S(w + 1)) * 0.7 + 0.1, rKnee: Math.max(0, S(w + 1)) * 0.7 + 0.1, lArmF: 1.1, rArmF: 1.1, lElbow: 1.0, rElbow: 1.0, lArmOut: 0.05, rArmOut: 0.05, spine: -0.08, headX: -0.1 }); }
+    case 'drive': { const r = S(g * 11) * 0.012; return mk({ hipY: -0.42 + r, lLegF: 1.45, rLegF: 1.45, lKnee: 1.35, rKnee: 1.35, spine: 0.08, headX: -0.04, lArmF: 1.25, rArmF: 1.25, lElbow: 0.7, rElbow: 0.7, lArmOut: 0.12, rArmOut: 0.12 }); }
     case 'sit': case 'sitsad': case 'ride': {
       const sad = name === 'sitsad'; const r = name === 'ride' ? S(g * 9) * 0.015 : 0;
       return mk({ hipY: -0.42 + r, lLegF: 1.5, rLegF: 1.5, lKnee: 1.5, rKnee: 1.5, spine: sad ? 0.45 : 0.05, headX: sad ? 0.5 : -0.05, lArmF: sad ? 0.9 : 0.6, rArmF: sad ? 0.9 : 0.5, lElbow: sad ? 1.0 : 0.9, rElbow: 0.9, lArmOut: 0.1, rArmOut: name === 'ride' ? 1.3 : 0.1 });

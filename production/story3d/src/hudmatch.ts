@@ -163,7 +163,7 @@ export function drawSeriesEnd(g: G, p: any, series: string, u: number) {
   g.fillStyle = `rgba(4,6,10,${0.55 * a(0)})`; g.fillRect(0, 0, W, H);
   g.globalAlpha = a(0); txt(g, series, W / 2, 330, fit(g, series, 940, 140), CREAM, 'center', 'rgba(0,0,0,0.8)');
   g.globalAlpha = a(0.25);
-  const l1 = p.season2 ? 'SEASON 2' : p.final ? 'FINAL EPISODE' : `EPISODE ${p.next}`; const l2 = p.season2 ? 'COMING SOON' : 'TOMORROW · 17:00';
+  const l1 = p.line1 || (p.season2 ? 'SEASON 2' : p.final ? 'FINAL EPISODE' : `EPISODE ${p.next}`); const l2 = p.line2 || (p.season2 ? 'COMING SOON' : 'TOMORROW · 17:00');
   txt(g, l1, W / 2, 1180, fit(g, l1, 900, 150), '#fff', 'center', 'rgba(0,0,0,0.8)');
   txt(g, l2, W / 2, 1300, '64px Anton', GOLDK, 'center');
   g.globalAlpha = a(0.6);

@@ -15,6 +15,7 @@ import { clamp, easeInOut, easeOut, lerp, noise1, rng } from './util';
 import { buildMatchSets, goat, bus, tractor, crate } from './matchsets';
 import { buildHeroSets, HERO_PROPS } from './herosets';
 import { buildLaneSets, LANE_PROPS } from './lanesets';
+import { buildAfSets, AF_PROPS } from './afsets';
 import { drawBug, drawReplay, drawGoal, drawSpeaker, drawLower, drawCard, drawTactics, drawSeriesTitle, drawSeriesBadge, drawSeriesEnd, GREEN, NAVY } from './hudmatch';
 
 type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: number[][]; y?: number; y2?: number }?];
@@ -86,7 +87,7 @@ function setupScene() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), skyMat); scene.add(sky);
   scene.fog = new THREE.Fog('#000', 20, 90);
 
-  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets(), ...buildHeroSets(), ...buildLaneSets() };
+  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets(), ...buildHeroSets(), ...buildLaneSets(), ...buildAfSets() };
   const timesBySet = new Map<string, Set<string>>();
   for (const b of resolved) { if (!timesBySet.has(b.set)) timesBySet.set(b.set, new Set()); timesBySet.get(b.set)!.add(b.time); }
   for (const [name, times] of timesBySet) for (const time of times) {
@@ -127,7 +128,7 @@ function setupScene() {
   props.finish = fin;
   const makers: Record<string, () => THREE.Object3D> = { goat: () => goat(0, 0), goatb: () => goat(0, 0, 0, '#6b4a2e'), bus: () => bus(0, 0), tractor: () => tractor(0, 0), tractoronly: () => tractor(0, 0, 0, false), crate: () => crate(0, 0) };
   for (const b of resolved) b.props.forEach((pr, i) => { const k = pr[0] + '#' + i; if (props[k]) return; const base = pr[0].split('@')[0]; const [nm, arg] = base.split(':');
-    if (makers[nm]) props[k] = makers[nm](); else if (HERO_PROPS[nm]) props[k] = HERO_PROPS[nm](arg); else if (LANE_PROPS[nm]) props[k] = LANE_PROPS[nm](arg); });
+    if (makers[nm]) props[k] = makers[nm](); else if (HERO_PROPS[nm]) props[k] = HERO_PROPS[nm](arg); else if (LANE_PROPS[nm]) props[k] = LANE_PROPS[nm](arg); else if (AF_PROPS[nm]) props[k] = AF_PROPS[nm](arg); });
   for (const p of Object.values(props)) { p.visible = false; scene.add(p); }
   for (let i = 0; i < 4; i++) { const bm = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: '#ff3b2a', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
     bm.visible = false; bm.frustumCulled = false; scene.add(bm); beams.push(bm); }
@@ -178,7 +179,7 @@ function actorAt(entry: CastEntry, b: TimedBeat, tb: number, all: CastEntry[], t
   const [id, pose0, x, z, face, opts] = entry;
   const c = actors[id];
   let px = x, pz = z;
-  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp', 'ride', 'sit', 'sneak', 'fly', 'hover'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
+  if (opts?.to) { const u = clamp(tb / Math.max(0.5, b.dur * 0.95)); const e = ['run', 'walk', 'sprint', 'jog', 'dribble', 'walk2', 'carry', 'limp', 'ride', 'drive', 'sit', 'sneak', 'fly', 'hover'].includes(pose0) ? u : easeInOut(u); px = lerp(x, opts.to[0], e); pz = lerp(z, opts.to[1], e); }
   let moveRot: number | null = null;
   let py = opts?.y || 0; if (opts?.y2 !== undefined) py = lerp(py, opts.y2, easeInOut(clamp(tb / Math.max(0.5, b.dur * 0.9))));
   if (opts?.path && opts.path.some((q) => q.length > 3)) py = pathY(opts.y || 0, opts.path, tb);
@@ -396,6 +397,8 @@ function render(t: number, opts: { noText?: boolean } = {}) {
   // props
   for (const p of Object.values(props)) p.visible = false;
   R.props.forEach((pr, i) => { const k = props[pr[0]] ? pr[0] : pr[0] + '#' + i; const o = props[k]; if (!o) return; o.visible = true; const mu = clamp(ta / Math.max(0.5, b.dur)); const py = parseFloat(pr[0].split('@')[1] || '0');
+    if (typeof pr[1] === 'string' && pr[1].startsWith('@')) { const df = frames[pr[1].slice(1)]; if (!df) { o.visible = false; return; } // vehicle carried by its driver (right-hand seat)
+      const r = df.rot; o.position.set(df.pos.x - Math.cos(r) * 0.38, py, df.pos.z + Math.sin(r) * 0.38); o.rotation.y = r + ((pr[3] as number) || 0) * Math.PI / 180; return; }
     if (typeof pr[1] === 'string') { const hf = frames[pr[1] as any as string]; if (!hf) { o.visible = false; return; } hf.c.rEl.updateWorldMatrix(true, false); hf.c.rEl.localToWorld(o.position.set(0, -0.34, 0.04)); o.position.y += py; o.rotation.y = hf.rot + ((pr[3] as number) || 0) * Math.PI / 180; return; }
     o.position.set(pr.length >= 6 ? lerp(pr[1], (pr as any)[4], mu) : pr[1], py, pr.length >= 6 ? lerp(pr[2], (pr as any)[5], mu) : pr[2]); o.rotation.y = ((pr[3] as number) || 0) * Math.PI / 180;
     if (pr[0] === 'bus' && fxList(b).some((f) => f.kind === 'smoke')) o.position.y = Math.sin(t * 40) * 0.01; });

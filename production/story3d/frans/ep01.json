@@ -1,0 +1,477 @@
+{
+ "ep": 1,
+ "title": "Ek Het 'n WhatsApp Van 'n Onbekende Nommer Gekry... (Ep 1)",
+ "description": "Frans is 'n doodgewone ou van Bloemfontein. Tot een Vrydagoggend, toe hy 'n WhatsApp van 'n onbekende nommer kry. Episode 1 van Die Dag Toe Almal Vir Frans Gesoek Het, 'n oorspronklike Afrikaanse komedie.",
+ "beats": [
+  {
+   "cam": "chase:frans",
+   "say": "Dit is Frans. En oorkant sy huis staan 'n swart Mercedes. Wat vir *hom* wag.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     -2.0,
+     2.6,
+     15
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "props": [
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 1"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Maar kom ons begin by die begin. Frans is 'n doodgewone ou van Bloemfontein.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0.4,
+     0.6,
+     20
+    ],
+    [
+     "koos",
+     "proud",
+     1.8,
+     0.2,
+     -40
+    ]
+   ],
+   "set": "supermarket",
+   "lower": [
+    "FRANS",
+    "HEEL GEWOON. BAIE, BAIE GEWOON."
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Hy werk by Oom Koos se hardewarewinkel. Hy verkoop skroewe. *Baie* skroewe.",
+   "cast": [
+    [
+     "frans",
+     "shrug",
+     0.4,
+     0.6,
+     20
+    ],
+    [
+     "koos",
+     "idle",
+     1.8,
+     0.2,
+     -40
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Hy ry 'n ou rooi Citi Golf. Met een werkende ruitveër.",
+   "cast": [
+    [
+     "frans",
+     "proud",
+     -3.0,
+     2.4,
+     30
+    ]
+   ],
+   "set": "lane",
+   "props": [
+    [
+     "golf",
+     -4.6,
+     5.9,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "En hy het nog nooit, *ooit*, iets opwindends in sy lewe gedoen nie.",
+   "cast": [
+    [
+     "frans",
+     "sitsad",
+     0.4,
+     -0.6,
+     0
+    ]
+   ],
+   "set": "bedroom",
+   "sfx": [
+    [
+     "sadtrombone",
+     2.2
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Tot een Vrydagoggend. Sy foon gaan af.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     0.4,
+     -0.2,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "pop",
+     1.4
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.4,
+    "kicker": "WHATSAPP · ONBEKENDE NOMMER",
+    "title": "DIE GELD IS OORGEPLAAS.",
+    "lines": [
+     "MOENIE DIE PAKKIE VERLOOR NIE."
+    ],
+    "color": "#25a244"
+   }
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans tik terug: Verkeerde nommer, pel.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     0.4,
+     -0.2,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "WHATSAPP · FRANS",
+    "title": "VERKEERDE NOMMER, PEL.",
+    "lines": [],
+    "color": "#25a244"
+   },
+   "sfx": [
+    [
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Vyf sekondes later... nog 'n boodskap.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0.4,
+     -0.2,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.2,
+    "kicker": "WHATSAPP · ONBEKENDE NOMMER",
+    "title": "ONS WEET WAAR JY BLY.",
+    "lines": [],
+    "color": "#e62e3d"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "chase:frans",
+   "say": "Frans kyk by sy venster uit. Oorkant sy huis staan 'n swart Mercedes.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     -2.0,
+     2.6,
+     15
+    ]
+   ],
+   "set": "lane",
+   "props": [
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ],
+    [
+     "golf",
+     -4.6,
+     5.9,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Die venster sak stadig af. Iemand met 'n donkerbril kyk reguit na hom.",
+   "cast": [
+    [
+     "frans",
+     "cower",
+     -2.0,
+     2.6,
+     15
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ],
+    [
+     "golf",
+     -4.6,
+     5.9,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans raak paniekerig. Hy gryp sy sleutels...",
+   "cast": [
+    [
+     "frans",
+     "sprint",
+     -6.2,
+     -0.4,
+     "move",
+     {
+      "to": [
+       -4.6,
+       5.0
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ],
+    [
+     "golf",
+     -4.6,
+     5.9,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "...spring in sy Golf, en jaag weg!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -4.6,
+     5.52,
+     90,
+     {
+      "to": [
+       12,
+       5.52
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "drone:22",
+   "say": "Die Mercedes draai om. En kom agterna.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     8,
+     5.52,
+     90,
+     {
+      "to": [
+       22,
+       5.52
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     -6,
+     8.2,
+     90,
+     10,
+     8.2
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Frans weet nie wat in die pakkie is nie. Hy weet nie eers *watter* pakkie nie.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -6,
+     -1.75,
+     90,
+     {
+      "to": [
+       6,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Al wat hy weet, is: hy is honger. En hy wil 'n *pastei* hê.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -4,
+     -1.75,
+     90,
+     {
+      "to": [
+       8,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode twee, môre.",
+   "panel": {
+    "type": "end",
+    "next": 2,
+    "line1": "EPISODE 2",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "series": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+ "slug": "frans",
+ "music": "comedy",
+ "voice": "piper:0",
+ "speed": 1.0,
+ "realistic": true,
+ "human": true,
+ "flow": true,
+ "hero": "frans",
+ "heroGlow": "#ffcf3a",
+ "episodes": 12,
+ "tags": "#Afrikaans #Komedie #Bloemfontein #SuidAfrika",
+ "dailyText": "Nuwe episode elke dag om 12:00. Volg sodat jy nie die volgende een mis nie!",
+ "lastText": "Seisoen 2 kom binnekort. Volg sodat jy dit nie mis nie!",
+ "aboutText": "'n Oorspronklike Afrikaanse reeks van Story Me Bro. Storie, karakters en 3D-animasie is oorspronklik; name en gebeure is fiktief. Afrikaanse stem: Piper / Google af_ZA (OpenSLR 32), CC BY-SA 4.0.",
+ "voices": {
+  "ma": {
+   "voice": "piper:4",
+   "name": "MA",
+   "color": "#e86aa0",
+   "speed": 1.0
+  },
+  "hettie": {
+   "voice": "piper:7",
+   "name": "TANNIE HETTIE",
+   "color": "#58c06c",
+   "speed": 1.0
+  },
+  "nuus": {
+   "voice": "piper:2",
+   "name": "NUUS 9",
+   "color": "#e62e3d",
+   "speed": 1.05
+  },
+  "tannie": {
+   "voice": "piper:6",
+   "name": "TANNIE BY DIE TOONBANK",
+   "color": "#ffb400",
+   "speed": 1.0
+  }
+ }
+}

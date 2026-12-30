@@ -1,0 +1,501 @@
+{
+ "ep": 2,
+ "title": "'n Vreemde Man Het Vir My 'n Tas Gegee By Die Vulstasie (Ep 2)",
+ "description": "Frans stop by 'n vulstasie vir 'n pastei. Toe druk 'n vreemde man 'n tas in sy hande. Episode 2 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "side",
+   "say": "Frans stop by 'n vulstasie. Want 'n ou kan nie van 'n Mercedes wegjaag op 'n leë maag nie.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -12,
+     2.2,
+     90,
+     {
+      "to": [
+       -3.2,
+       2.2
+      ]
+     }
+    ]
+   ],
+   "set": "vulstasie",
+   "time": "day",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 2"
+   }
+  },
+  {
+   "cam": "wide",
+   "say": "Hy wil net een ding hê. 'n Pastei. Steak-en-niertjie.",
+   "cast": [
+    [
+     "frans",
+     "walk",
+     -2.2,
+     3.2,
+     "move",
+     {
+      "to": [
+       -0.4,
+       2.4
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>vreemd",
+   "say": "Toe kom 'n vreemde man agter die petrolpomp uit.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     -0.4,
+     2.4,
+     "vreemd"
+    ],
+    [
+     "vreemd",
+     "sneak",
+     1.4,
+     1.2,
+     "frans"
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.6
+    ]
+   ],
+   "lower": [
+    "DIE VREEMDELING",
+    "GEEN NAAM. GEEN PASTEI."
+   ]
+  },
+  {
+   "cam": "close:vreemd",
+   "say": "Hy druk 'n tas in Frans se hande. En hy fluister: Jy weet wat om te doen.",
+   "cast": [
+    [
+     "vreemd",
+     "hold",
+     0.9,
+     2.0,
+     "frans"
+    ],
+    [
+     "frans",
+     "shock",
+     -0.4,
+     2.4,
+     "vreemd"
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "vreemd",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sê: Nee, ek weet *nie*! Ek wou net 'n pastei koop!",
+   "cast": [
+    [
+     "frans",
+     "shout",
+     -0.4,
+     2.4,
+     "vreemd"
+    ],
+    [
+     "vreemd",
+     "idle",
+     0.9,
+     2.0,
+     "frans"
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Maar die man was klaar weg. Soos mis voor die son.",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     -0.4,
+     2.4,
+     0
+    ],
+    [
+     "vreemd",
+     "sprint",
+     0.9,
+     2.0,
+     "move",
+     {
+      "to": [
+       9,
+       -2
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans kyk na die tas. Dis swaar. Dis swart. En dit tik nie. Hy *hoop* dit tik nie.",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     -0.4,
+     2.4,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Hy besluit: eers die pastei. Dan die probleem.",
+   "cast": [
+    [
+     "frans",
+     "walk",
+     -0.4,
+     2.0,
+     "move",
+     {
+      "to": [
+       2.4,
+       -3.8
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Jammer, my skat. Die laaste pastei is nou net verkoop.",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ]
+   ],
+   "by": "tannie"
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans wil huil.",
+   "cast": [
+    [
+     "frans",
+     "despair",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Toe hoor hy dit. 'n Duur enjin. Die swart Mercedes draai by die vulstasie in.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ],
+    [
+     "merc",
+     -22,
+     9,
+     90,
+     -7,
+     9
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans hardloop. Met die tas. Sonder 'n pastei.",
+   "cast": [
+    [
+     "frans",
+     "sprint",
+     2.4,
+     -3.0,
+     "move",
+     {
+      "to": [
+       -2.6,
+       2.0
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ],
+    [
+     "golf",
+     -3.2,
+     2.58,
+     90
+    ],
+    [
+     "merc",
+     -7,
+     9,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Die Golf skiet uit die vulstasie uit. Wel... *skiet*. Dit kruip met oortuiging.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -3.2,
+     2.2,
+     90,
+     {
+      "to": [
+       14,
+       2.2
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     -7,
+     9,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "En in die truspieël... kom die Mercedes agterna.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -4,
+     -1.75,
+     90,
+     {
+      "to": [
+       6,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     -16,
+     -1.75,
+     90,
+     -6,
+     -1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode drie, môre.",
+   "panel": {
+    "type": "end",
+    "next": 3,
+    "line1": "EPISODE 3",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

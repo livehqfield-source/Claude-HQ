@@ -59,8 +59,8 @@ def main():
     name = spec["series"].title().replace("'S", "'s")
     tag = "".join(w.capitalize() for w in spec["series"].replace("'", "").split())
     last = a.ep == spec.get("episodes", 10)
-    text = (f"{spec['description']}\n\n" + ("Season 2 coming soon. Follow so you don't miss it!" if last else "New episode every day at 17:00. Follow so you don't miss the next one!")
-            + f"\n\n{name} is an original Story Me Bro series. Story, characters and 3D animation are original; names and events are fictional."
+    text = (f"{spec['description']}\n\n" + (spec.get("lastText", "Season 2 coming soon. Follow so you don't miss it!") if last else spec.get("dailyText", "New episode every day at 17:00. Follow so you don't miss the next one!"))
+            + "\n\n" + spec.get("aboutText", f"{name} is an original Story Me Bro series. Story, characters and 3D animation are original; names and events are fictional.")
             + f"\n\n#Shorts #{tag} #AnimatedStory " + spec.get("tags", "#Superhero #Comedy") + f" #Episode{a.ep}")
     # skip if this episode is already in LiveHQ
     for p in req("GET", f"/posts?brand={a.brand}&from=2026-12-01&to=2027-03-01"):

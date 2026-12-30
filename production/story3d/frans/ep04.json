@@ -1,0 +1,433 @@
+{
+ "ep": 4,
+ "title": "Ek Is Op Die Nuus En Ek Weet Nie Hoekom Nie (Ep 4)",
+ "description": "'n Nuushelikopter verfilm Frans wat deur die Vrystaat jaag, en binne minute dink almal hy is 'n geheime agent. Episode 4 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "drone:18",
+   "say": "'n Nuushelikopter vlieg bo Frans. En hulle verfilm *alles*. Regstreeks.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -8,
+     -1.75,
+     90,
+     {
+      "to": [
+       6,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "time": "day",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "heli@9",
+     -14,
+     -6,
+     90,
+     2,
+     -4
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 4"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Breekpunt nuus! 'n Geheimsinnige man in 'n rooi Citi Golf ontsnap van 'n swart Mercedes buite Bloemfontein!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     6,
+     -1.75,
+     90,
+     {
+      "to": [
+       16,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "by": "nuus",
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "NUUS 9 · REGSTREEKS",
+    "title": "JAAGTOG OP DIE N1",
+    "lines": [
+     "WIE IS DIE MAN IN DIE GOLF?"
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "cam": "push:koos",
+   "say": "By die hardewarewinkel val Oom Koos se koffie uit sy hand. Dis *Frans*! Op TV!",
+   "cast": [
+    [
+     "koos",
+     "shock",
+     0.6,
+     0.4,
+     0
+    ]
+   ],
+   "set": "supermarket",
+   "sfx": [
+    [
+     "impact",
+     1.6
+    ]
+   ],
+   "lower": [
+    "OOM KOOS",
+    "FRANS SE BAAS. GEEN IDEE NIE."
+   ]
+  },
+  {
+   "cam": "crane:kind",
+   "say": "Op Hoffmanplein staan almal stil. Hulle kyk op na die groot skerm.",
+   "cast": [
+    [
+     "kind",
+     "point",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "set": "plaza",
+   "crowd": 12
+  },
+  {
+   "cam": "wide",
+   "say": "Kenners sê die man is 'n geheime agent. Hy ry 'n ou Golf sodat niemand hom verdink nie. *Briljant*.",
+   "cast": [
+    [
+     "kind",
+     "cheer",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "crowd": 12,
+   "by": "nuus",
+   "panel": {
+    "type": "card",
+    "at": 0.8,
+    "kicker": "KENNERS SÊ",
+    "title": "GEHEIME AGENT",
+    "lines": [
+     "VERMOMMING: BAIE GEWOON"
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "cam": "close:kind",
+   "say": "Binne minute is Frans 'n held. Hy is trending. Hy het sy eie hutsmerk.",
+   "cast": [
+    [
+     "kind",
+     "cheer",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "crowd": 12,
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "TRENDING #1",
+    "title": "#GOLFAGENT",
+    "lines": [
+     "2,4 MILJOEN KYKE"
+    ],
+    "color": "#1d3fa8"
+   },
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Frans weet niks hiervan nie. Hy dink net: hoekom is daar 'n helikopter bo my kop?",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     16,
+     -1.75,
+     90,
+     {
+      "to": [
+       26,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Hy waai vir die helikopter. Die hele land waai terug.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     26,
+     -1.75,
+     90,
+     {
+      "to": [
+       34,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "heli@8",
+     22,
+     -5,
+     90,
+     32,
+     -4
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Frans stop in die middestad om asem te skep. En die mense begin *juig*.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "set": "plaza",
+   "crowd": 12,
+   "sfx": [
+    [
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>kind",
+   "say": "'n Kind vra vir sy handtekening. Op sy arm.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0,
+     0.6,
+     "kind"
+    ],
+    [
+     "kind",
+     "point",
+     1.0,
+     1.4,
+     "frans"
+    ]
+   ],
+   "crowd": 12
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans teken. Hy weet nie hoekom nie. Hy teken net.",
+   "cast": [
+    [
+     "frans",
+     "proud",
+     0,
+     0.6,
+     "kind"
+    ],
+    [
+     "kind",
+     "cheer",
+     1.0,
+     1.4,
+     "frans"
+    ]
+   ],
+   "crowd": 12
+  },
+  {
+   "cam": "push:swart2",
+   "say": "Maar toe sien hy dit. Tussen die mense. 'n Swart pak. 'n Donkerbril.",
+   "cast": [
+    [
+     "swart2",
+     "idle",
+     -2.4,
+     -1.6,
+     "frans"
+    ],
+    [
+     "frans",
+     "shock",
+     0,
+     0.6,
+     "swart2"
+    ]
+   ],
+   "crowd": 12,
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Frans hardloop. Die mense dink dis deel van die missie. Hulle hardloop saam.",
+   "cast": [
+    [
+     "frans",
+     "sprint",
+     0,
+     0.6,
+     "move",
+     {
+      "to": [
+       6,
+       2.4
+      ]
+     }
+    ],
+    [
+     "kind",
+     "sprint",
+     -1.0,
+     1.4,
+     "move",
+     {
+      "to": [
+       4.6,
+       3.0
+      ]
+     }
+    ]
+   ],
+   "crowd": 12,
+   "sfx": [
+    [
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Toe lui sy foon. Die skerm sê... *Ma*.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     6,
+     2.4,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.8,
+    "kicker": "INKOMENDE OPROEP",
+    "title": "MA",
+    "lines": [
+     "(SY WEET)"
+    ],
+    "color": "#25a244"
+   },
+   "sfx": [
+    [
+     "pop",
+     0.8
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode vyf, môre.",
+   "panel": {
+    "type": "end",
+    "next": 5,
+    "line1": "EPISODE 5",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

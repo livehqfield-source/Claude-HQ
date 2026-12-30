@@ -1,0 +1,379 @@
+{
+ "ep": 6,
+ "title": "Die Polisie Dink Ek Is 'n Geheime Agent (Ep 6)",
+ "description": "Frans sluip by Ma se agterdeur uit, reg in die arms van Sersant Venter. Maar die sersant dink hy is 'n geheime agent. Episode 6 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "side",
+   "say": "Frans sluip by Ma se agterdeur uit. Reg in die arms van die polisie.",
+   "cast": [
+    [
+     "frans",
+     "sneak",
+     -2.4,
+     1.0,
+     90
+    ],
+    [
+     "venter",
+     "idle",
+     0.4,
+     1.4,
+     "frans"
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 6"
+   },
+   "sfx": [
+    [
+     "siren",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "low:venter",
+   "say": "Sersant Venter. Twintig jaar in die diens. Nog nooit iets opgelos nie.",
+   "cast": [
+    [
+     "venter",
+     "proud",
+     0.4,
+     1.4,
+     "frans"
+    ],
+    [
+     "frans",
+     "shock",
+     -1.4,
+     1.0,
+     "venter"
+    ]
+   ],
+   "lower": [
+    "SERSANT VENTER",
+    "TWINTIG JAAR. NUL SAKE OPGELOS."
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans steek sy hande op en sê: Ek is onskuldig! Ek wou net 'n pastei koop!",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     -1.4,
+     1.0,
+     "venter"
+    ],
+    [
+     "venter",
+     "idle",
+     0.4,
+     1.4,
+     "frans"
+    ]
+   ]
+  },
+  {
+   "cam": "close:venter",
+   "say": "Maar Sersant Venter salueer. En hy fluister: Ek verstaan, Agent. Jou geheim is veilig by my.",
+   "cast": [
+    [
+     "venter",
+     "proud",
+     0.4,
+     1.4,
+     "frans"
+    ],
+    [
+     "frans",
+     "idle",
+     -1.4,
+     1.0,
+     "venter"
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans verstaan *niks*.",
+   "cast": [
+    [
+     "frans",
+     "facepalm",
+     -1.4,
+     1.0,
+     "venter"
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "track:frans",
+   "say": "Die sersant eskorteer hom deur die stad. Met die sirene aan.",
+   "cast": [
+    [
+     "frans",
+     "walk2",
+     -2.0,
+     0.6,
+     "move",
+     {
+      "to": [
+       2.0,
+       0.6
+      ]
+     }
+    ],
+    [
+     "venter",
+     "walk2",
+     -2.8,
+     0.2,
+     "move",
+     {
+      "to": [
+       1.2,
+       0.2
+      ]
+     }
+    ]
+   ],
+   "set": "plaza",
+   "crowd": 12,
+   "sfx": [
+    [
+     "siren",
+     0.4
+    ],
+    [
+     "cheer",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "crane:frans",
+   "say": "Die mense skree: Golf-agent! Golf-agent! Golf-agent!",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0.6,
+     0
+    ],
+    [
+     "venter",
+     "proud",
+     -1.0,
+     0.2,
+     0
+    ]
+   ],
+   "crowd": 12,
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close:kind",
+   "say": "'n Kind hou 'n bord op: Ons is lief vir Frans.",
+   "cast": [
+    [
+     "kind",
+     "hold",
+     1.4,
+     1.8,
+     "frans"
+    ],
+    [
+     "frans",
+     "idle",
+     0,
+     0.6,
+     "kind"
+    ]
+   ],
+   "props": [
+    [
+     "sign:ONS IS LIEF VIR FRANS",
+     "kind",
+     0
+    ]
+   ],
+   "crowd": 12
+  },
+  {
+   "cam": "over:frans>koos",
+   "say": "Toe storm Oom Koos deur die skare. Hy sê: Frans! Jy het nooit gesê jy is 'n spioen nie! Jy is *bevorder*!",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0.6,
+     "koos"
+    ],
+    [
+     "koos",
+     "cheer",
+     -1.2,
+     1.8,
+     "frans"
+    ]
+   ],
+   "crowd": 12
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sê: Oom Koos, ek is nie... Maar Oom Koos luister nie. *Niemand* luister vandag nie.",
+   "cast": [
+    [
+     "frans",
+     "shrug",
+     0,
+     0.6,
+     "koos"
+    ],
+    [
+     "koos",
+     "laugh",
+     -1.2,
+     1.8,
+     "frans"
+    ]
+   ],
+   "crowd": 12
+  },
+  {
+   "cam": "wide",
+   "say": "Die geheimsinnige agent is in die middestad gesien. Bronne sê hy het die wêreld al drie keer gered.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "crowd": 12,
+   "by": "nuus",
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "NUUS 9 · REGSTREEKS",
+    "title": "DIE GOLF-AGENT",
+    "lines": [
+     "HET DIE WÊRELD 3 KEER GERED"
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "cam": "close:frans",
+   "say": "Drie keer. Frans het nog nooit eers sy belasting betyds ingedien nie.",
+   "cast": [
+    [
+     "frans",
+     "facepalm",
+     0,
+     0.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>venter",
+   "say": "Toe buk Sersant Venter nader en fluister: Die Baas wil jou sien. Vanaand.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0,
+     0.6,
+     "venter"
+    ],
+    [
+     "venter",
+     "think",
+     0.9,
+     0.4,
+     "frans"
+    ]
+   ],
+   "crowd": 0,
+   "sfx": [
+    [
+     "sting",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Watter baas?",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0.6,
+     "venter"
+    ],
+    [
+     "venter",
+     "idle",
+     0.9,
+     0.4,
+     "frans"
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode sewe, môre.",
+   "panel": {
+    "type": "end",
+    "next": 7,
+    "line1": "EPISODE 7",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

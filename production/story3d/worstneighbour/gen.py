@@ -221,7 +221,7 @@ EP[11] = ("My Retired Supervillain Neighbour Is BACK (Ep 11)",
 
 EP[12] = ("The Worst Neighbour Ever... Saves The Day (Ep 12 FINALE)",
  "The finale: Sam, Mr Jenkins, Biscuit and Gerald take on Baron Mildew to bring Maple Lane back. Episode 12 of The Worst Neighbour Ever.", [
- B("Remember the glowing casserole? From day one? I *never* ate it. I kept it. In my *pocket*.", "close:sam", [sam("struggle", "mildew", -1.2, 2.6), c("mildew", "point", -0.4, 1.6, "jenkins")], set_="mildewlair", time="night", props=[["iceblock", 1.2, 2.6, 0]], panel=title(12, True), fx=[["glowat", 1.4, "-1.1,0.9,2.8", "#7af07a", 4.0]]),
+ B("Remember the glowing casserole? From day one? I *never* ate it. I kept it. In my *pocket*.", "push:sam", [sam("struggle", "mildew", -1.2, 2.6), c("mildew", "point", -0.4, 1.6, "jenkins")], set_="mildewlair", time="night", props=[["iceblock", 1.2, 2.6, 0]], panel=title(12, True), fx=[["glowat", 1.4, "-1.1,0.9,2.8", "#7af07a", 4.0]]),
  B("You didn't eat it after dark? Lad, that's *pure doom energy*!", "close:jenkins", [c("jenkins", "shock", 1.2, 2.6, "sam")], by="jenkins", fx=[["flash", 0.3]], sfx=[["impact", 0.3]]),
  B("So I threw it. At the *freeze ray*.", "wide", [sam("toss", "jenkins", -1.2, 2.6), c("mildew", "shock", -0.4, 1.6, "sam"), c("jenkins", "idle", 1.2, 2.6, "sam")], props=[["iceblock", 1.2, 2.6, 0]], fx=[["flash", 1.4], ["shake", 1.4]], sfx=[["whoosh", 0.8], ["impact", 1.4]]),
  B("The ice melted. The gnomes woke up. Doctor Doomsday was *free*.", "low:jenkins", [c("jenkins", "heropose", 1.2, 2.6, "mildew"), sam("cheer", "jenkins", -1.2, 2.6)], props=[["gnomes:7", 0, 3.6, 180]], fx=[["confetti", 0.6], ["glowat", 0.3, "0,0.4,3.6", "#ff3030", 3.0]], sfx=[["riser", 0.2], ["cheer", 1.6]]),

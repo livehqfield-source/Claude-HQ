@@ -1,0 +1,361 @@
+{
+ "ep": 5,
+ "title": "Ma Het My Op Die Nuus Gesien (Ep 5)",
+ "description": "Frans se ma sien hom op die nuus en bel. Daarna vind Frans uit van Ma se melktert vir môre se kompetisie. Episode 5 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "push:ma",
+   "say": "Fransie! Hoekom is jy op die *nuus*?",
+   "cast": [
+    [
+     "ma",
+     "phone",
+     1.4,
+     -0.4,
+     -30
+    ]
+   ],
+   "set": "kitchen",
+   "time": "day",
+   "by": "ma",
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 5"
+   },
+   "lower": [
+    "MA",
+    "SIEN ALLES. WEET ALLES."
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans skree: MA, EK WEET NIE! EK WOU NET 'N PASTEI KOOP!",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "set": "plaza",
+   "crowd": 0
+  },
+  {
+   "cam": "close:ma",
+   "say": "Moenie vir my skree nie, ek is jou ma. Het jy darem al geëet?",
+   "cast": [
+    [
+     "ma",
+     "phone",
+     1.4,
+     -0.4,
+     -30
+    ]
+   ],
+   "set": "kitchen",
+   "by": "ma"
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sê nee. Hy het nog *niks* geëet nie. Dis die probleem met hierdie hele dag.",
+   "cast": [
+    [
+     "frans",
+     "sad",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "set": "plaza"
+  },
+  {
+   "cam": "close:ma",
+   "say": "Kom huis toe. Ek maak vir jou toebroodjies. En ek wil jou iets wys.",
+   "cast": [
+    [
+     "ma",
+     "proud",
+     1.4,
+     -0.4,
+     -30
+    ]
+   ],
+   "set": "kitchen",
+   "by": "ma"
+  },
+  {
+   "cam": "drone:20",
+   "say": "Frans ry na sy ma toe. Om die strate. Deur die stegies. Twee keer om die Spar.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -8,
+     5.52,
+     90,
+     {
+      "to": [
+       10,
+       5.52
+      ]
+     }
+    ]
+   ],
+   "set": "lane",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Ma staan in die kombuis. Sy druk hom so styf dat hy nie kan asemhaal nie.",
+   "cast": [
+    [
+     "frans",
+     "hug",
+     0.4,
+     0.4,
+     "ma"
+    ],
+    [
+     "ma",
+     "hug",
+     1.0,
+     0.4,
+     "frans"
+    ]
+   ],
+   "set": "kitchen"
+  },
+  {
+   "cam": "wide",
+   "say": "Kyk! My melktert vir die kompetisie môre. Hierdie jaar wen ek daai trofee.",
+   "cast": [
+    [
+     "ma",
+     "point",
+     1.4,
+     -0.9,
+     -30
+    ],
+    [
+     "frans",
+     "idle",
+     -0.4,
+     0.2,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "melktert@0.94",
+     0.6,
+     -2.2,
+     0
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans knik. Hy het nie geweet daar is 'n trofee nie. Hy gaan baie gou uitvind.",
+   "cast": [
+    [
+     "frans",
+     "think",
+     -0.4,
+     0.2,
+     30
+    ],
+    [
+     "ma",
+     "proud",
+     1.4,
+     -0.9,
+     -30
+    ]
+   ],
+   "props": [
+    [
+     "melktert@0.94",
+     0.6,
+     -2.2,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "Hande weg! Dis vir die beoordelaars!",
+   "cast": [
+    [
+     "ma",
+     "point",
+     1.4,
+     -0.9,
+     "frans"
+    ],
+    [
+     "frans",
+     "idle",
+     0.2,
+     -1.2,
+     160
+    ]
+   ],
+   "props": [
+    [
+     "melktert@0.94",
+     0.6,
+     -2.2,
+     0
+    ]
+   ],
+   "by": "ma",
+   "sfx": [
+    [
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Nog steeds geen kos nie.",
+   "cast": [
+    [
+     "frans",
+     "sad",
+     0.2,
+     -1.2,
+     30
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "En wat is in daai tas, Fransie?",
+   "cast": [
+    [
+     "ma",
+     "think",
+     1.4,
+     -0.9,
+     "frans"
+    ],
+    [
+     "frans",
+     "hold",
+     -0.4,
+     0.2,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "push:frans",
+   "say": "Frans kyk na die tas. Hy het nog nie eers gekyk nie. Hy is te bang.",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     -0.4,
+     0.2,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "chase:frans",
+   "say": "En deur Ma se kombuisvenster... sien hy die swart Mercedes. Reg voor die huis.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     -2.0,
+     2.6,
+     15
+    ]
+   ],
+   "set": "lane",
+   "props": [
+    [
+     "merc",
+     0.6,
+     8.2,
+     90
+    ],
+    [
+     "golf",
+     -4.6,
+     5.9,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode ses, môre.",
+   "panel": {
+    "type": "end",
+    "next": 6,
+    "line1": "EPISODE 6",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

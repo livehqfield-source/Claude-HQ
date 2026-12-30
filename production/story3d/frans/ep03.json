@@ -1,0 +1,582 @@
+{
+ "ep": 3,
+ "title": "My Citi Golf Wil Nie Vinniger As 80 Ry Nie (Ep 3)",
+ "description": "Die groot agtervolging op die N1: 'n swart Mercedes teen 'n Citi Golf wat nie vinniger as tagtig ry nie. Episode 3 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "drone:30",
+   "say": "Die groot agtervolging. Op die N1. Teen 'n spoed van... *tagtig* kilometer per uur.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -20,
+     -1.75,
+     90,
+     {
+      "to": [
+       0,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "time": "day",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     -34,
+     -1.75,
+     90,
+     -14,
+     -1.75
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 3"
+   }
+  },
+  {
+   "cam": "front:frans",
+   "say": "Want Frans se Golf wil nie vinniger as tagtig ry nie. Sy het nog *nooit* nie.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     0,
+     -1.75,
+     90,
+     {
+      "to": [
+       10,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.0,
+    "kicker": "SPOEDMETER",
+    "title": "80 KM/H",
+    "lines": [
+     "MAKSIMUM",
+     "(BERGAF, MET WIND)"
+    ],
+    "color": "#ffb400"
+   }
+  },
+  {
+   "cam": "front:frans",
+   "say": "Frans skree: KOM NOU, OU MEISIE! VANDAG IS NIE DIE DAG VIR JOU NONSENS NIE!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     10,
+     -1.75,
+     90,
+     {
+      "to": [
+       20,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "scratch",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "track:frans",
+   "say": "Die Golf antwoord met 'n hoes. En 'n bietjie rook.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     20,
+     -1.75,
+     90,
+     {
+      "to": [
+       28,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.8
+    ],
+    [
+     "powerdown",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Toe word hy verbygesteek. Deur 'n *trekker*.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     28,
+     -1.75,
+     90,
+     {
+      "to": [
+       34,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "tractor",
+     22,
+     1.75,
+     90,
+     44,
+     1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Die Mercedes kom nader. En nader. Frans kan die man se donkerbril sien. Hy glimlag nie.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     34,
+     -1.75,
+     90,
+     {
+      "to": [
+       42,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     22,
+     -1.75,
+     90,
+     34,
+     -1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Toe kry Frans 'n idee. 'n Slegte idee. Sy *enigste* idee.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     42,
+     -1.75,
+     90,
+     {
+      "to": [
+       48,
+       -1.75
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     34,
+     -1.75,
+     90,
+     40,
+     -1.75
+    ]
+   ]
+  },
+  {
+   "cam": "drone:18",
+   "say": "Hy ruk die stuur. Die Golf vlieg van die teerpad af, die grondpad in!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     48,
+     -1.75,
+     "move",
+     {
+      "to": [
+       56,
+       -14
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     40,
+     -1.75,
+     90,
+     46,
+     -1.75
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.4
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "impact",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Die Mercedes kom agterna... reg in 'n trop *bokke* in.",
+   "cast": [
+    [
+     "swart1",
+     "shout",
+     50,
+     -9,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     46,
+     -1.75,
+     150,
+     49,
+     -6
+    ],
+    [
+     "goat",
+     48.5,
+     -8.5,
+     0
+    ],
+    [
+     "goat",
+     49.4,
+     -7.7,
+     47
+    ],
+    [
+     "goat",
+     50.3,
+     -8.5,
+     94
+    ],
+    [
+     "goat",
+     51.2,
+     -7.7,
+     141
+    ],
+    [
+     "goat",
+     52.1,
+     -8.5,
+     188
+    ],
+    [
+     "goat",
+     53.0,
+     -7.7,
+     235
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.6
+    ],
+    [
+     "boing",
+     2.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:swart1",
+   "say": "Die bokke staan. Die bokke kou. Die bokke beweeg vir *niemand* nie.",
+   "cast": [
+    [
+     "swart1",
+     "facepalm",
+     50,
+     -9,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     49,
+     -6,
+     150
+    ],
+    [
+     "goat",
+     48.5,
+     -8.5,
+     0
+    ],
+    [
+     "goat",
+     49.4,
+     -7.7,
+     47
+    ],
+    [
+     "goat",
+     50.3,
+     -8.5,
+     94
+    ],
+    [
+     "goat",
+     51.2,
+     -7.7,
+     141
+    ],
+    [
+     "goat",
+     52.1,
+     -8.5,
+     188
+    ],
+    [
+     "goat",
+     53.0,
+     -7.7,
+     235
+    ]
+   ],
+   "lower": [
+    "MAN IN SWART",
+    "BOKKE: 1. MAN IN SWART: 0."
+   ]
+  },
+  {
+   "cam": "track:frans",
+   "say": "Frans ry weg. Stadig. Maar weg.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     62,
+     -18,
+     90,
+     {
+      "to": [
+       70,
+       -18
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Vir die eerste keer vandag glimlag hy. Hy het dit *gemaak*!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     70,
+     -18,
+     90,
+     {
+      "to": [
+       76,
+       -18
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "drone:16",
+   "say": "Toe hoor hy iets bo hom. *Woep. Woep. Woep.*",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     76,
+     -18,
+     90,
+     {
+      "to": [
+       84,
+       -18
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "heli@9",
+     70,
+     -24,
+     90,
+     82,
+     -20
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "whoosh",
+     1.0
+    ],
+    [
+     "whoosh",
+     1.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode vier, môre.",
+   "panel": {
+    "type": "end",
+    "next": 4,
+    "line1": "EPISODE 4",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

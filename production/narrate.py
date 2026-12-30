@@ -68,10 +68,33 @@ def trim(x, sr, thresh=0.01):
     return x[a:b]
 
 
+def piper_main(plan_path, out_dir, speaker):
+    """Afrikaans narration: Piper af_ZA (Google/OpenSLR 32, CC BY-SA 4.0). speaker 0 = 'Stem 1'."""
+    import subprocess, tempfile
+    model = os.path.join(VOICES, "piper", "af_ZA-google-medium.onnx")
+    out = []
+    for i, line in enumerate(json.load(open(plan_path))):
+        speed = float(line.get("speed", 1.0))
+        f = os.path.join(out_dir, f"voice-{i:02d}.wav")
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+            raw = tmp.name
+        subprocess.run([sys.executable, "-m", "piper", "-m", model, "-s", str(speaker), "--length-scale", f"{1.25 / speed:.3f}",
+                        "--sentence-silence", "0.25", "-f", raw], input=line["text"].encode(), check=True, capture_output=True)
+        audio, sr = sf.read(raw, dtype="float32"); os.unlink(raw)
+        if audio.ndim > 1:
+            audio = audio.mean(axis=1)
+        audio = trim(audio, sr)
+        sf.write(f, audio, sr)
+        out.append({"t": line["t"], "file": f, "dur": round(len(audio) / sr, 2), "speed": speed, "text": line["text"]})
+    print(json.dumps(out))
+
+
 def main():
     plan_path, out_dir = sys.argv[1], sys.argv[2]
     voice = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else "am_fenrir"
     os.makedirs(out_dir, exist_ok=True)
+    if voice.startswith("piper:"):
+        return piper_main(plan_path, out_dir, int(voice.split(":")[1]))
     from kokoro_onnx import Kokoro
     model, npz = ensure_model(voice)
     k = Kokoro(model, npz)

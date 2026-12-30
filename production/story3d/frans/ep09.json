@@ -1,0 +1,417 @@
+{
+ "ep": 9,
+ "title": "Ek Het Die Melktert-Trofee Gered (Ep 9)",
+ "description": "Frans bring die trofee terug na die Bloemfontein Melktert Kompetisie, waar Ma meedoen. Maar daar wag 'n tweede swart tas. Episode 9 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "push:hettie",
+   "say": "In die dorpsaal is Tannie Hettie op die rand van 'n senuwee-ineenstorting.",
+   "cast": [
+    [
+     "hettie",
+     "scared",
+     0,
+     1.0,
+     0
+    ]
+   ],
+   "set": "saal",
+   "time": "day",
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 9"
+   },
+   "lower": [
+    "TANNIE HETTIE",
+    "VOORSITTER. BAIE GESTRES."
+   ]
+  },
+  {
+   "cam": "close:hettie",
+   "say": "Die trofee is weg! Die kompetisie begin oor tien minute en die trofee is *weg*!",
+   "cast": [
+    [
+     "hettie",
+     "shout",
+     0,
+     1.0,
+     0
+    ]
+   ],
+   "by": "hettie",
+   "sfx": [
+    [
+     "alarm",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "low:ma",
+   "say": "Ma staan by haar melktert. Sy is reg. Sy was nog nooit in haar lewe so reg nie.",
+   "cast": [
+    [
+     "ma",
+     "proud",
+     -4.2,
+     1.6,
+     30
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Toe bars Frans by die deur in. Met 'n swart tas. En sweet op sy voorkop.",
+   "cast": [
+    [
+     "frans",
+     "sprint",
+     0,
+     9,
+     "move",
+     {
+      "to": [
+       0,
+       3.4
+      ]
+     }
+    ],
+    [
+     "hettie",
+     "shock",
+     0,
+     1.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "tas",
+     "frans",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>hettie",
+   "say": "Hy maak die tas oop en sê: Tannie Hettie! Ek het Tannie se trofee!",
+   "cast": [
+    [
+     "frans",
+     "hold",
+     0,
+     3.0,
+     "hettie"
+    ],
+    [
+     "hettie",
+     "shock",
+     0,
+     1.0,
+     "frans"
+    ]
+   ],
+   "props": [
+    [
+     "trofee",
+     "frans",
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     1.0,
+     "0,1.0,3.2",
+     "#ffcf3a",
+     2.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:hettie",
+   "say": "Die Golf-agent! Hy het die trofee *gered*!",
+   "cast": [
+    [
+     "hettie",
+     "cheer",
+     0,
+     1.0,
+     "frans"
+    ],
+    [
+     "frans",
+     "hold",
+     0,
+     3.0,
+     "hettie"
+    ]
+   ],
+   "props": [
+    [
+     "trofee",
+     "frans",
+     0
+    ]
+   ],
+   "by": "hettie",
+   "sfx": [
+    [
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "crane:frans",
+   "say": "Die hele saal juig. Ma huil. Sy vertel vir almal: Dis my seun daai!",
+   "cast": [
+    [
+     "frans",
+     "proud",
+     0,
+     3.0,
+     0
+    ],
+    [
+     "ma",
+     "cry",
+     -2.0,
+     2.6,
+     "frans"
+    ],
+    [
+     "hettie",
+     "clap",
+     0.8,
+     1.6,
+     "frans"
+    ]
+   ],
+   "crowd": 10,
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:ma",
+   "say": "Dis my Fransie! Hy was nog altyd so slim!",
+   "cast": [
+    [
+     "ma",
+     "cheer",
+     -2.0,
+     2.6,
+     "frans"
+    ],
+    [
+     "frans",
+     "proud",
+     0,
+     3.0,
+     "ma"
+    ]
+   ],
+   "by": "ma"
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans voel goed. Vir een oomblik is alles reg.",
+   "cast": [
+    [
+     "frans",
+     "proud",
+     0,
+     3.0,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>hettie",
+   "say": "Snaaks. Die prysgeld het vanoggend al hier aangekom. In 'n swart tas. Net soos joune.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     0,
+     3.0,
+     "hettie"
+    ],
+    [
+     "hettie",
+     "think",
+     0.8,
+     1.6,
+     "frans"
+    ]
+   ],
+   "by": "hettie"
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans frons. 'n *Tweede* swart tas?",
+   "cast": [
+    [
+     "frans",
+     "think",
+     0,
+     3.0,
+     "hettie"
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Op die verhoog, langs die mikrofoon, staan 'n tweede swart tas. Presies dieselfde.",
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0.4,
+     180
+    ]
+   ],
+   "props": [
+    [
+     "tas@0.88",
+     1.2,
+     -4.4,
+     0
+    ],
+    [
+     "trofee@1.92",
+     1.8,
+     -4.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "En in Frans se kop begin 'n alarm lui.",
+   "cast": [
+    [
+     "frans",
+     "scared",
+     0,
+     0.4,
+     180
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Langs hom op die tafel lê 'n pastei. Hy reik daarna...",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     -4.0,
+     1.2,
+     -60
+    ]
+   ],
+   "props": [
+    [
+     "pastei@0.84",
+     -5.0,
+     0.6,
+     0
+    ]
+   ],
+   "acts": [
+    [
+     "frans",
+     "grab",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "...en toe lui sy foon.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     -4.0,
+     1.2,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.4,
+    "kicker": "WHATSAPP · ONBEKENDE NOMMER",
+    "title": "INKOMENDE OPROEP",
+    "lines": [],
+    "color": "#e62e3d"
+   },
+   "sfx": [
+    [
+     "alarm",
+     0.4
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "shock",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Volg vir episode tien, môre.",
+   "panel": {
+    "type": "end",
+    "next": 10,
+    "line1": "EPISODE 10",
+    "line2": "MÔRE · 12:00",
+    "follow": "VOLG VIR DIE VOLGENDE EPISODE"
+   }
+  }
+ ]
+}

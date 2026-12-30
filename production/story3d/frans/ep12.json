@@ -1,0 +1,619 @@
+{
+ "ep": 12,
+ "title": "Die Dag Toe Almal Vir Frans Gesoek Het (Ep 12 FINALE)",
+ "description": "Die finale: een Mercedes, een Citi Golf en een baie kwaai ma. Kry Frans eindelik sy pastei? Episode 12 van Die Dag Toe Almal Vir Frans Gesoek Het.",
+ "beats": [
+  {
+   "cam": "drone:26",
+   "say": "Die finale jaagtog. Een Mercedes. Een Citi Golf. En een *baie* kwaai ma.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     -10,
+     -1.75,
+     90,
+     {
+      "to": [
+       6,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     -10,
+     -0.99,
+     90,
+     {
+      "to": [
+       6,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "set": "pad",
+   "time": "day",
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     0,
+     -1.75,
+     90,
+     16,
+     -1.75
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "DIE DAG TOE ALMAL VIR FRANS GESOEK HET",
+    "sub": "EPISODE 12 · FINALE"
+   }
+  },
+  {
+   "cam": "drone:18",
+   "say": "Regstreeks! Die Golf-agent jaag nou die skurke! En sy ma is saam!",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     6,
+     -1.75,
+     90,
+     {
+      "to": [
+       16,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     6,
+     -0.99,
+     90,
+     {
+      "to": [
+       16,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "heli@9",
+     0,
+     -6,
+     90,
+     14,
+     -5
+    ]
+   ],
+   "by": "nuus",
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "NUUS 9 · REGSTREEKS",
+    "title": "DIE GOLF-AGENT SLAAN TERUG",
+    "lines": [
+     "MET SY MA"
+    ],
+    "color": "#e62e3d"
+   },
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "front:frans",
+   "say": "Toe gebeur 'n wonderwerk. Die Mercedes ry stadiger. Want die Baas kan niks sien nie. Daar is *melktert* op die voorruit.",
+   "cast": [
+    [
+     "frans",
+     "drive",
+     16,
+     -1.75,
+     90,
+     {
+      "to": [
+       24,
+       -1.75
+      ]
+     }
+    ],
+    [
+     "ma",
+     "sit",
+     16,
+     -0.99,
+     90,
+     {
+      "to": [
+       24,
+       -0.99
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "golf",
+     "@frans",
+     0
+    ],
+    [
+     "merc",
+     30,
+     -1.75,
+     90,
+     32,
+     -1.75
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Die Mercedes swaai van die pad af... reg in *dieselfde* trop bokke in.",
+   "cast": [
+    [
+     "swart1",
+     "shock",
+     36,
+     -8,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     32,
+     -1.75,
+     150,
+     35,
+     -6
+    ],
+    [
+     "goat",
+     34.5,
+     -8.5,
+     0
+    ],
+    [
+     "goat",
+     35.4,
+     -7.7,
+     47
+    ],
+    [
+     "goat",
+     36.3,
+     -8.5,
+     94
+    ],
+    [
+     "goat",
+     37.2,
+     -7.7,
+     141
+    ],
+    [
+     "goat",
+     38.1,
+     -8.5,
+     188
+    ],
+    [
+     "goat",
+     39.0,
+     -7.7,
+     235
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.2
+    ],
+    [
+     "boing",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "low:venter",
+   "say": "En toe kom Sersant Venter. Met die sirene aan. Vir die eerste keer in twintig jaar *los hy iets op*.",
+   "cast": [
+    [
+     "venter",
+     "heropose",
+     33,
+     -4.4,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     35,
+     -6,
+     150
+    ],
+    [
+     "goat",
+     34.5,
+     -8.5,
+     0
+    ],
+    [
+     "goat",
+     35.4,
+     -7.7,
+     47
+    ],
+    [
+     "goat",
+     36.3,
+     -8.5,
+     94
+    ],
+    [
+     "goat",
+     37.2,
+     -7.7,
+     141
+    ],
+    [
+     "goat",
+     38.1,
+     -8.5,
+     188
+    ],
+    [
+     "goat",
+     39.0,
+     -7.7,
+     235
+    ]
+   ],
+   "sfx": [
+    [
+     "siren",
+     0.3
+    ],
+    [
+     "cheer",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Die mans in swart word gearresteer. Die bokke kyk tevrede toe.",
+   "cast": [
+    [
+     "baas",
+     "struggle",
+     34,
+     -4.6,
+     0
+    ],
+    [
+     "swart1",
+     "sad",
+     35.4,
+     -4.4,
+     0
+    ],
+    [
+     "venter",
+     "proud",
+     32.8,
+     -4.0,
+     "baas"
+    ]
+   ],
+   "props": [
+    [
+     "merc",
+     35,
+     -6,
+     150
+    ],
+    [
+     "goat",
+     34.5,
+     -8.5,
+     0
+    ],
+    [
+     "goat",
+     35.4,
+     -7.7,
+     47
+    ],
+    [
+     "goat",
+     36.3,
+     -8.5,
+     94
+    ],
+    [
+     "goat",
+     37.2,
+     -7.7,
+     141
+    ],
+    [
+     "goat",
+     38.1,
+     -8.5,
+     188
+    ],
+    [
+     "goat",
+     39.0,
+     -7.7,
+     235
+    ]
+   ]
+  },
+  {
+   "cam": "over:frans>venter",
+   "say": "Sersant Venter salueer en sê: Goeie werk, Agent.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     31.6,
+     -2.6,
+     "venter"
+    ],
+    [
+     "venter",
+     "proud",
+     32.8,
+     -4.0,
+     "frans"
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Frans sê: Ek is nie 'n agent nie. Ek werk by 'n hardewarewinkel.",
+   "cast": [
+    [
+     "frans",
+     "shrug",
+     31.6,
+     -2.6,
+     "venter"
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Die geld kan julle hou. Ek het my trofee. En ek het my seun.",
+   "cast": [
+    [
+     "ma",
+     "hug",
+     30.6,
+     -2.6,
+     "frans"
+    ],
+    [
+     "frans",
+     "hug",
+     31.2,
+     -2.6,
+     "ma"
+    ]
+   ],
+   "by": "ma",
+   "sfx": [
+    [
+     "sparkle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "crane:frans",
+   "say": "Op Hoffmanplein wag die hele Bloemfontein. Hulle juig vir die Golf-agent.",
+   "cast": [
+    [
+     "frans",
+     "proud",
+     0,
+     0.6,
+     0
+    ],
+    [
+     "ma",
+     "cheer",
+     -1.2,
+     0.8,
+     0
+    ],
+    [
+     "koos",
+     "clap",
+     1.2,
+     1.0,
+     0
+    ],
+    [
+     "kind",
+     "cheer",
+     0.6,
+     1.8,
+     0
+    ]
+   ],
+   "set": "plaza",
+   "crowd": 14,
+   "fx": [
+    [
+     "confetti",
+     0.4
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Een pastei, my skat? Op die huis. Vir die held.",
+   "cast": [
+    [
+     "frans",
+     "idle",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "set": "vulstasie",
+   "crowd": 0,
+   "by": "tannie"
+  },
+  {
+   "cam": "close:frans",
+   "say": "En eindelik... *eindelik*... kry Frans sy pastei.",
+   "cast": [
+    [
+     "frans",
+     "eat",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.6,
+     "2.4,1.2,-3.3",
+     "#ffcf3a",
+     2.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.6
+    ],
+    [
+     "cheer",
+     2.0
+    ]
+   ]
+  },
+  {
+   "cam": "orbit:frans",
+   "say": "Dit was die beste pastei van sy *lewe*.",
+   "cast": [
+    [
+     "frans",
+     "eat",
+     2.4,
+     -3.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:frans",
+   "say": "Toe gaan sy foon weer af.",
+   "cast": [
+    [
+     "frans",
+     "phone",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.6,
+    "kicker": "WHATSAPP · ONBEKENDE NOMMER",
+    "title": "GOEIE WERK, FRANS.",
+    "lines": [
+     "JOU VOLGENDE OPDRAG BEGIN MÔRE."
+    ],
+    "color": "#25a244"
+   },
+   "sfx": [
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "push:frans",
+   "say": "Frans sê: Ag nee, bliksem.",
+   "cast": [
+    [
+     "frans",
+     "facepalm",
+     2.4,
+     -3.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "frans",
+     "proud",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Seisoen twee kom binnekort. Volg sodat jy dit nie mis nie.",
+   "panel": {
+    "type": "end",
+    "season2": true,
+    "line1": "SEISOEN 2",
+    "line2": "KOM BINNEKORT",
+    "follow": "VOLG VIR SEISOEN 2"
+   }
+  }
+ ]
+}

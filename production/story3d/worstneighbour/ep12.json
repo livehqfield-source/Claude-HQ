@@ -4,7 +4,7 @@
  "description": "The finale: Sam, Mr Jenkins, Biscuit and Gerald take on Baron Mildew to bring Maple Lane back. Episode 12 of The Worst Neighbour Ever.",
  "beats": [
   {
-   "cam": "close:sam",
+   "cam": "push:sam",
    "say": "Remember the glowing casserole? From day one? I *never* ate it. I kept it. In my *pocket*.",
    "cast": [
     [

@@ -273,7 +273,7 @@ function snowGlobe() {
     g.add(box(0.12, 0.1, 0.12, toon(['#9cc3d8', '#e8d6a8', '#d8a8a8', '#b8d8b0', '#e0e0e0', '#c8b8e0', '#e0d0b0'][i]), hx, 0.47, hz));
     const rf = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.08, 4), toon('#5a3a3a')); rf.position.set(hx, 0.56, hz); rf.rotation.y = Math.PI / 4; g.add(rf); }
   for (let i = 0; i < 40; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.012, 4, 3), glowMat('#ffffff')); const a = r() * 6.28, d = r() * 0.5, y = 0.5 + r() * 0.8; s.position.set(Math.cos(a) * d, y, Math.sin(a) * d); g.add(s); }
-  return g;
+  g.scale.setScalar(0.55); return g;
 }
 function snowCap() { // a layer of snow on Sam's roof/lawn (placed over Sam's house)
   const g = new THREE.Group(); const m = toon('#dfe8f0');
