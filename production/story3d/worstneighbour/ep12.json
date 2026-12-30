@@ -1,0 +1,666 @@
+{
+ "ep": 12,
+ "title": "The Worst Neighbour Ever... Saves The Day (Ep 12 FINALE)",
+ "description": "The finale: Sam, Mr Jenkins, Biscuit and Gerald take on Baron Mildew to bring Maple Lane back. Episode 12 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "close:sam",
+   "say": "Remember the glowing casserole? From day one? I *never* ate it. I kept it. In my *pocket*.",
+   "cast": [
+    [
+     "sam",
+     "struggle",
+     -1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "point",
+     -0.4,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "set": "mildewlair",
+   "time": "night",
+   "props": [
+    [
+     "iceblock",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 12 \u00b7 FINALE"
+   },
+   "fx": [
+    [
+     "glowat",
+     1.4,
+     "-1.1,0.9,2.8",
+     "#7af07a",
+     4.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "You didn't eat it after dark? Lad, that's *pure doom energy*!",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.2,
+     2.6,
+     "sam"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "flash",
+     0.3
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "So I threw it. At the *freeze ray*.",
+   "cast": [
+    [
+     "sam",
+     "idle",
+     -1.2,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "mildew",
+     "shock",
+     -0.4,
+     1.6,
+     "sam"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.2,
+     2.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "iceblock",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.4
+    ],
+    [
+     "shake",
+     1.4
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.8
+    ],
+    [
+     "impact",
+     1.4
+    ]
+   ],
+   "acts": [
+    [
+     "sam",
+     "toss",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "The ice melted. The gnomes woke up. Doctor Doomsday was *free*.",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "sam",
+     "cheer",
+     -1.2,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:7",
+     0,
+     3.6,
+     180
+    ]
+   ],
+   "fx": [
+    [
+     "confetti",
+     0.6
+    ],
+    [
+     "glowat",
+     0.3,
+     "0,0.4,3.6",
+     "#ff3030",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ],
+    [
+     "cheer",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "push:jenkins",
+   "say": "Gerald! Biscuit! *Now!*",
+   "cast": [
+    [
+     "jenkins",
+     "point",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "shock",
+     0,
+     -0.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "wide",
+   "say": "A dog and a dinosaur came through the wall.",
+   "cast": [
+    [
+     "mildew",
+     "cower",
+     0,
+     -0.6,
+     0
+    ],
+    [
+     "sam",
+     "cheer",
+     -1.4,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "props": [
+    [
+     "dino@0",
+     3.6,
+     -1.6,
+     -60
+    ],
+    [
+     "dog",
+     1.4,
+     0.4,
+     -120
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.4
+    ],
+    [
+     "flash",
+     0.4
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.4
+    ],
+    [
+     "cheer",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "And while Mildew was busy screaming... I grabbed the *snow globe*.",
+   "cast": [
+    [
+     "sam",
+     "hold",
+     -0.4,
+     1.6,
+     0
+    ],
+    [
+     "mildew",
+     "cower",
+     1.4,
+     -0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "snowglobe",
+     "sam",
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.8,
+     "-0.4,1.2,1.9",
+     "#ffffff",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "Hold it steady, lad! Reversing the shrink ray in three... two...",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     2.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "hold",
+     -0.4,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowglobe",
+     "sam",
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "beam",
+     2.4,
+     "jenkins>-0.4,1.2,1.9",
+     "#b46aff",
+     1.4
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ],
+    [
+     "laser",
+     2.4
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "drone:26",
+   "say": "...and Maple Lane came *home*.",
+   "cast": [
+    [
+     "sam",
+     "cheer",
+     -1.6,
+     2.4,
+     0
+    ],
+    [
+     "jenkins",
+     "cheer",
+     1.6,
+     2.4,
+     "sam"
+    ]
+   ],
+   "set": "lane",
+   "time": "golden",
+   "fx": [
+    [
+     "flash",
+     0.2
+    ],
+    [
+     "confetti",
+     0.6
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.2
+    ],
+    [
+     "cheer",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Baron Mildew got frozen in a block of ice. And mailed back to prison. In my *new wheelie bin*.",
+   "cast": [
+    [
+     "pearl",
+     "proud",
+     0.2,
+     3.2,
+     0
+    ],
+    [
+     "sam",
+     "laugh",
+     -1.6,
+     2.4,
+     "pearl"
+    ]
+   ],
+   "props": [
+    [
+     "iceblock",
+     2.6,
+     2.6,
+     0
+    ],
+    [
+     "bin",
+     3.6,
+     3.4,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     3.0
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>pearl",
+   "say": "Mr Jenkins! Your *dinosaur* ate my *roses*. That's a *fine*!",
+   "cast": [
+    [
+     "pearl",
+     "point",
+     0.2,
+     3.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "laugh",
+     1.8,
+     1.8,
+     "pearl"
+    ]
+   ],
+   "by": "pearl",
+   "sfx": [
+    [
+     "sadtrombone",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "He's still the worst neighbour ever. Gnomes. Rockets. Lasers. A *dinosaur*.",
+   "cast": [
+    [
+     "sam",
+     "proud",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "laugh",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:7",
+     0,
+     -1.4,
+     0
+    ],
+    [
+     "dog",
+     -0.4,
+     2.4,
+     0
+    ]
+   ],
+   "time": "dusk"
+  },
+  {
+   "cam": "close:sam",
+   "say": "But he's also my *best friend*.",
+   "cast": [
+    [
+     "sam",
+     "proud",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Fancy a casserole, lad?",
+   "cast": [
+    [
+     "jenkins",
+     "hold",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "laugh",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "glowat",
+     0.6,
+     "1.4,1.1,1.8",
+     "#7af07a",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Then a moving truck pulled up. *On my other side*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -3.4,
+     2.6,
+     180
+    ],
+    [
+     "jenkins",
+     "shock",
+     -1.6,
+     2.6,
+     180
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "low:nova",
+   "say": "Hello, neighbours! I'm *retired* too. I used to save the world. You might know me as... *Captain Nova*.",
+   "cast": [
+    [
+     "nova",
+     "heropose",
+     -7.6,
+     2.8,
+     "jenkins"
+    ],
+    [
+     "sam",
+     "shock",
+     -3.4,
+     2.6,
+     "nova"
+    ],
+    [
+     "jenkins",
+     "shock",
+     -1.6,
+     2.6,
+     "nova"
+    ]
+   ],
+   "by": "nova",
+   "fx": [
+    [
+     "flash",
+     2.6
+    ]
+   ],
+   "lower": [
+    "CAPTAIN NOVA",
+    "RETIRED SUPERHERO"
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Oh no. Not *her*.",
+   "cast": [
+    [
+     "jenkins",
+     "facepalm",
+     -1.6,
+     2.6,
+     "nova"
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "sadtrombone",
+     1.0
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Season two is coming. Follow so you don't miss it.",
+   "panel": {
+    "type": "end",
+    "season2": true,
+    "follow": "FOLLOW FOR SEASON 2"
+   }
+  }
+ ]
+}

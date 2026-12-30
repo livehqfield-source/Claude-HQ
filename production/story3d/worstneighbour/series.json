@@ -1,0 +1,52 @@
+{
+ "series": "THE WORST NEIGHBOUR EVER",
+ "slug": "worstneighbour",
+ "music": "comedy",
+ "voice": "am_adam",
+ "speed": 1.05,
+ "realistic": true,
+ "human": true,
+ "flow": true,
+ "hero": "sam",
+ "heroGlow": "#ffcf3a",
+ "voices": {
+  "jenkins": {
+   "voice": "bm_lewis",
+   "name": "MR JENKINS",
+   "color": "#8a5a3a",
+   "speed": 0.96
+  },
+  "doom": {
+   "voice": "bm_lewis",
+   "name": "DOCTOR DOOMSDAY",
+   "color": "#5a2a8a",
+   "speed": 0.92
+  },
+  "mildew": {
+   "voice": "bm_daniel",
+   "name": "BARON MILDEW",
+   "color": "#4a6a2a",
+   "speed": 0.95
+  },
+  "pearl": {
+   "voice": "af_sarah",
+   "name": "MRS PEARL",
+   "color": "#c0396b",
+   "speed": 1.08
+  },
+  "news": {
+   "voice": "bf_emma",
+   "name": "CHANNEL 9 NEWS",
+   "color": "#e62e3d",
+   "speed": 1.08
+  },
+  "nova": {
+   "voice": "af_kore",
+   "name": "???",
+   "color": "#1d3fa8",
+   "speed": 1.0
+  }
+ },
+ "episodes": 12,
+ "tags": "#Comedy #Mystery #Neighbours"
+}

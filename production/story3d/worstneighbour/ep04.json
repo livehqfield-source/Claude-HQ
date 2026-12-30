@@ -1,0 +1,536 @@
+{
+ "ep": 4,
+ "title": "My Neighbour Built A ROCKET In His Garage (Ep 4)",
+ "description": "It's bin day, Sam's wheelie bin is missing, and there's a countdown coming from Mr Jenkins's garage. Episode 4 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "side",
+   "say": "Bin day. My bin was *gone*. And Mr Jenkins's garage was counting *down*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     4.2,
+     2.6,
+     90
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 4"
+   },
+   "sfx": [
+    [
+     "alarm",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "So I opened the garage.",
+   "cast": [
+    [
+     "sam",
+     "sneak",
+     0.6,
+     1.8,
+     -20
+    ]
+   ],
+   "set": "garage",
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "There was a *rocket*. A real rocket. With my *bin* strapped to the top.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     0.4,
+     2.0,
+     -15
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ],
+    [
+     "bin@4.7",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>jenkins",
+   "say": "Ah! You found it! It's for *gardening*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.2,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ],
+    [
+     "bin@4.7",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:sam",
+   "say": "Gardening.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.2,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Seeds, lad! In *space*! Space tomatoes! Your bin was just the test payload.",
+   "cast": [
+    [
+     "jenkins",
+     "point",
+     1.6,
+     0.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.2,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "side",
+   "say": "On the wall there were blueprints. They said *Plan Z*.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -1.2,
+     1.0,
+     -30
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.0,
+    "kicker": "BLUEPRINT \u00b7 TOP SECRET",
+    "title": "PLAN Z",
+    "lines": [
+     "IN CASE OF... HIM"
+    ],
+    "color": "#1d3fa8"
+   }
+  },
+  {
+   "cam": "push:sam",
+   "say": "What's Plan Z?",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -1.2,
+     1.0,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Nothing! Don't touch the big red\u2014",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.6,
+     0.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.2,
+     1.0,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "wide",
+   "say": "I touched the big red button.",
+   "cast": [
+    [
+     "sam",
+     "idle",
+     -1.2,
+     1.0,
+     -60
+    ],
+    [
+     "jenkins",
+     "shock",
+     1.6,
+     0.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ],
+    [
+     "bin@4.7",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.2
+    ],
+    [
+     "shake",
+     1.2
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     0.4
+    ],
+    [
+     "impact",
+     1.2
+    ]
+   ],
+   "acts": [
+    [
+     "sam",
+     "grab",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "*Three... two... one...*",
+   "cast": [
+    [
+     "jenkins",
+     "cower",
+     1.6,
+     0.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "cower",
+     -1.2,
+     1.0,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.3
+    ],
+    [
+     "glowat",
+     0.3,
+     "0,0.2,-1.6",
+     "#ff7a1a",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "drone:20",
+   "say": "And my bin went to *space*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.6,
+     2.4,
+     0
+    ],
+    [
+     "jenkins",
+     "shock",
+     1.6,
+     2.4,
+     "sam"
+    ]
+   ],
+   "set": "lane",
+   "fx": [
+    [
+     "flash",
+     0.3
+    ],
+    [
+     "shake",
+     0.5
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "impact",
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "Breaking news! A mysterious object has been spotted orbiting the Earth. Experts say it looks like a... *wheelie bin*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.6,
+     2.4,
+     0
+    ]
+   ],
+   "by": "news",
+   "panel": {
+    "type": "card",
+    "at": 0.5,
+    "kicker": "CHANNEL 9 \u00b7 LIVE",
+    "title": "UFO OVER MAPLE LANE?",
+    "lines": [
+     "NASA: 'IT HAS WHEELS'"
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Sorry about your bin, lad. I'll get you a new one. A *better* one.",
+   "cast": [
+    [
+     "jenkins",
+     "sad",
+     1.4,
+     2.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     2.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:sam",
+   "say": "Mr Jenkins. What is Plan Z *for*?",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -1.6,
+     2.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.4,
+     2.4,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "He didn't answer. He just looked at the sky. Like he was *scared* of something up there.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.4,
+     2.4,
+     180
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     2.4,
+     "jenkins"
+    ]
+   ],
+   "time": "dusk",
+   "sfx": [
+    [
+     "sting",
+     2.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode five, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 5
+   }
+  }
+ ]
+}

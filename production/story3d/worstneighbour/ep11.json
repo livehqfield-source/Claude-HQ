@@ -1,0 +1,565 @@
+{
+ "ep": 11,
+ "title": "My Retired Supervillain Neighbour Is BACK (Ep 11)",
+ "description": "Plan Z begins. Sam, Mr Jenkins, the gnomes, Biscuit and Gerald head off to face Baron Mildew. Episode 11 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "wide",
+   "say": "Plan Z. One rocket. Seven gnomes. One dinosaur. One dog. And one *very* old supervillain.",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.4,
+     0.8,
+     0
+    ],
+    [
+     "sam",
+     "proud",
+     -1.4,
+     1.0,
+     0
+    ]
+   ],
+   "set": "garage",
+   "time": "day",
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ],
+    [
+     "gnomes:7",
+     0,
+     2.4,
+     0
+    ],
+    [
+     "dog",
+     -2.4,
+     1.6,
+     20
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 11"
+   },
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Have you flown this thing before?",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -1.4,
+     1.0,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.4,
+     0.8,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Once. In 1989. Mostly *sideways*.",
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     1.4,
+     0.8,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.4,
+     1.0,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "rocket",
+     0,
+     -1.6,
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "sadtrombone",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "drone:22",
+   "say": "We flew. Mostly sideways.",
+   "cast": [
+    [
+     "sam",
+     "cower",
+     -1.6,
+     2.4,
+     0
+    ],
+    [
+     "jenkins",
+     "cheer",
+     1.6,
+     2.4,
+     "sam"
+    ]
+   ],
+   "set": "laneempty",
+   "fx": [
+    [
+     "flash",
+     0.3
+    ],
+    [
+     "shake",
+     0.6
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "impact",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Baron Mildew's lair. It smelled like a *wet sock* in a *mushroom*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.2,
+     2.6,
+     0
+    ],
+    [
+     "jenkins",
+     "ready",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "set": "mildewlair",
+   "time": "night",
+   "props": [
+    [
+     "gnomes:7",
+     0,
+     3.6,
+     180
+    ]
+   ]
+  },
+  {
+   "cam": "low:mildew",
+   "say": "Doomsday! You actually *came*! And you brought... a *neighbour*?",
+   "cast": [
+    [
+     "mildew",
+     "laugh",
+     0,
+     -2.0,
+     0
+    ],
+    [
+     "sam",
+     "idle",
+     -1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "jenkins",
+     "ready",
+     1.2,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "props": [
+    [
+     "snowglobe@1.1",
+     1.4,
+     -4.4,
+     0
+    ]
+   ],
+   "by": "mildew"
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Give back the street, Mildew. It's got my *tomatoes* in it.",
+   "cast": [
+    [
+     "jenkins",
+     "point",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "proud",
+     0,
+     -2.0,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "push:jenkins",
+   "say": "Gnomes! *Attack!*",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "idle",
+     0,
+     -2.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:7",
+     0,
+     1.6,
+     180
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "flash",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     0.8
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "The gnomes marched forward... and fell over. Their batteries were *flat*.",
+   "cast": [
+    [
+     "jenkins",
+     "facepalm",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "laugh",
+     0,
+     -2.0,
+     0
+    ],
+    [
+     "sam",
+     "shock",
+     -1.2,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:7",
+     0,
+     0.6,
+     180
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     0.6
+    ],
+    [
+     "sadtrombone",
+     2.4
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "Freeze ray!",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "mildew",
+     "idle",
+     0,
+     -2.0,
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "beam",
+     0.3,
+     "jenkins>1.2,1.0,2.4",
+     "#9fe8ff",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "zap",
+     0.3
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "He froze *himself*. Again.",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.2,
+     2.6,
+     "mildew"
+    ],
+    [
+     "sam",
+     "facepalm",
+     -1.2,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "iceblock",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:mildew",
+   "say": "Pathetic. Forty years, and you're *worse* than ever.",
+   "cast": [
+    [
+     "mildew",
+     "laugh",
+     0,
+     -2.0,
+     0
+    ]
+   ],
+   "by": "mildew"
+  },
+  {
+   "cam": "wide",
+   "say": "Then Mildew grabbed *me*.",
+   "cast": [
+    [
+     "mildew",
+     "idle",
+     -0.4,
+     1.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "struggle",
+     -1.2,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "props": [
+    [
+     "iceblock",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.8
+    ]
+   ],
+   "acts": [
+    [
+     "mildew",
+     "grab",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "push:mildew",
+   "say": "One more move, Doomsday, and your little neighbour goes into the snow globe *too*!",
+   "cast": [
+    [
+     "mildew",
+     "point",
+     -0.4,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "sam",
+     "struggle",
+     -1.2,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "props": [
+    [
+     "iceblock",
+     1.2,
+     2.6,
+     0
+    ]
+   ],
+   "by": "mildew",
+   "sfx": [
+    [
+     "sting",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "And in my pocket... I could feel something *humming*.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -1.2,
+     2.6,
+     "mildew"
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.6,
+     "-1.1,0.9,2.8",
+     "#7af07a",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.5
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "mildew",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode twelve, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 12
+   }
+  }
+ ]
+}

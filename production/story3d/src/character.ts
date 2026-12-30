@@ -257,7 +257,7 @@ export class Character {
     Object.entries({ line, open, smile, frown, grin, smirk }).forEach(([k, m]) => { m.position.add(new THREE.Vector3(0, -0.11 * F, HR * 0.93)); m.scale.multiplyScalar(F * (real ? 0.85 : 1)); this.head.add(m); this.mouths[k] = m; });
     frown.position.y = -0.135 * F; smirk.position.x = 0.02 * F;
     }
-    if (look.beard) { const bd = mesh(new THREE.SphereGeometry(HR * 0.8, 10, 8, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), toon(look.hairColor === '#000' ? '#888' : '#9a9a9a'), 0.01); bd.position.set(0, -0.02, HR * 0.22); bd.scale.set(1.12, 1.05, 0.95); this.head.add(bd); }
+    if (look.beard && !HUMAN) { const bd = mesh(new THREE.SphereGeometry(HR * 0.8, 10, 8, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), toon(look.hairColor === '#000' ? '#888' : '#9a9a9a'), 0.01); bd.position.set(0, -0.02, HR * 0.22); bd.scale.set(1.12, 1.05, 0.95); this.head.add(bd); }
     // hair
     if (HUMAN) buildHairHuman(this.head, look, HR, hairM); else buildHair(this.head, look, HR, hairM);
     if (look.mask && HUMAN) { // domino mask hugging the eyes + strap
@@ -395,6 +395,10 @@ export class Character {
     const gl = new THREE.Mesh(new THREE.TorusGeometry(HR * 0.21, HR * 0.035, 6, 20, Math.PI), lip); gl.rotation.z = Math.PI; gl.scale.set(1.12, 0.85, 0.5); grin.add(gl);
     const gu = new THREE.Mesh(new THREE.CapsuleGeometry(HR * 0.035, HR * 0.36, 4, 10), lip); gu.rotation.z = Math.PI / 2; gu.scale.set(1, 1, 0.5); gu.position.y = HR * 0.01; grin.add(gu);
     Object.entries({ line, open, smile, frown, grin, smirk }).forEach(([k, m]) => { m.position.add(new THREE.Vector3(0, Y, Z)); this.head.add(m); this.mouths[k] = m; });
+    if (look.beard) { // walrus moustache (human mode)
+      const mm = hairMat(look.hairColor);
+      for (const sx of [-1, 1]) { const mu = mesh(new THREE.CapsuleGeometry(HR * 0.075, HR * 0.22, 6, 12), mm, 0); mu.rotation.z = Math.PI / 2 + sx * 0.35; mu.position.set(sx * HR * 0.14, -HR * 0.44, HR * 0.97); mu.scale.set(1, 1, 0.7); this.head.add(mu); }
+    }
   }
   apply(p: Pose, expr: Expr, blink: number, look: [number, number] = [0, 0]) {
     this.body.rotation.set(p.pitch, 0, p.bodyRoll);
@@ -573,6 +577,10 @@ function buildHairHuman(head: THREE.Group, look: Look, HR: number, m: THREE.Mate
     case 'visor': {
       add(new THREE.SphereGeometry(HR * 1.1, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.6), 0, 0, 0, [1.04, 1.06, 1.08], toon('#3b3f47'));
       const band = add(new THREE.BoxGeometry(HR * 1.75, HR * 0.3, HR * 0.3), 0, -HR * 0.05, HR * 0.95, [1, 1, 1], toon(look.hairColor, look.hairColor)); band.rotation.x = 0.1;
+      break; }
+    case 'horseshoe': { // grandpa: bald crown, a fluffy ring round the back and sides
+      add(new THREE.SphereGeometry(HR * 1.08, 40, 20, Math.PI / 2 + 1.05, Math.PI * 2 - 2.1, Math.PI * 0.3, Math.PI * 0.3), 0, -HR * 0.04, -HR * 0.02, [1.04, 1.0, 1.04]);
+      for (const sx of [-1, 1]) add(new THREE.SphereGeometry(HR * 0.3, 16, 10), sx * HR * 0.92, HR * 0.02, -HR * 0.1, [0.6, 1.0, 1.1]);
       break; }
     case 'bald': break;
     default: buildHair(head, look, HR, m);

@@ -1,0 +1,425 @@
+{
+ "ep": 2,
+ "title": "My Neighbour's Garden Gnomes Are MOVING On Their Own (Ep 2)",
+ "description": "Every morning, Mr Jenkins's garden gnomes are a little bit closer to Sam's window. Episode 2 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "push:sam",
+   "say": "Day one. One gnome. On my lawn. Staring at my window.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -2.6,
+     0.6,
+     20
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "props": [
+    [
+     "gnome",
+     -2.0,
+     2.0,
+     -15
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 2"
+   },
+   "sfx": [
+    [
+     "sting",
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Day two. *Three* gnomes. On my porch.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -4.6,
+     1.2,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:3",
+     -6.4,
+     -0.6,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Day three. *Seven*. And they'd brought *friends*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -4.2,
+     2.0,
+     160
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:7",
+     -5.4,
+     -0.2,
+     0
+    ],
+    [
+     "gnome:#7a5cff",
+     -3.0,
+     0.6,
+     30
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>sam",
+   "say": "Mr Jenkins! Your gnomes keep coming into my yard!",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Gnomes wander, lad. Like cats. Very *curious* little fellows.",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "lower": [
+    "MR JENKINS",
+    "GNOME OWNER (ALLEGEDLY)"
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "They're made of *concrete*. They don't wander.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "So that night, I set up a camera.",
+   "cast": [
+    [
+     "sam",
+     "phone",
+     0.4,
+     -0.6,
+     0
+    ]
+   ],
+   "set": "bedroom",
+   "time": "night"
+  },
+  {
+   "cam": "wide",
+   "say": "Two a.m. Nothing. Three a.m. Nothing. Three thirty-three...",
+   "cast": [
+    [
+     "sam",
+     "sit",
+     0.4,
+     -0.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     2.6
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     2.6
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.4,
+    "kicker": "CAMERA 1 \u00b7 LIVE",
+    "title": "03:33:00",
+    "lines": [
+     "SIGNAL LOST"
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "cam": "side",
+   "say": "...the camera went *dead*. And the gnomes were *gone*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.6,
+     2.6,
+     180
+    ]
+   ],
+   "set": "lane",
+   "time": "dawn",
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>jenkins",
+   "say": "Ah! Morning, lad! Lost something?",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.9,
+     2.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.0,
+     2.2,
+     "sam"
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Your gnomes. Where are they?",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -0.9,
+     2.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.0,
+     2.2,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Those aren't *my* gnomes. Mine are in the garage. Charging.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.0,
+     2.2,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.9,
+     2.2,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "push:sam",
+   "say": "...Charging?",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.9,
+     2.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.0,
+     2.2,
+     "sam"
+    ]
+   ],
+   "sfx": [
+    [
+     "scratch",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Then his garage door opened. Just a crack. And something inside... *beeped*.",
+   "cast": [
+    [
+     "sam",
+     "sneak",
+     4.6,
+     2.6,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.8,
+     "7.5,0.3,-2.3",
+     "#ff3030",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "That night I locked every door. Every window.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     0.4,
+     -0.6,
+     0
+    ]
+   ],
+   "set": "bedroom",
+   "time": "night"
+  },
+  {
+   "cam": "side",
+   "say": "And I woke up with a gnome. In my *bed*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.6,
+     0.0,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "gnome",
+     0.6,
+     0.2,
+     -30
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.6
+    ],
+    [
+     "sadtrombone",
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode three, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 3
+   }
+  }
+ ]
+}

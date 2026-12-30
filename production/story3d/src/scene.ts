@@ -14,6 +14,7 @@ import { W, H, drawTag, drawCaption, drawTitle, drawBadge, drawPanel, drawPop, d
 import { clamp, easeInOut, easeOut, lerp, noise1, rng } from './util';
 import { buildMatchSets, goat, bus, tractor, crate } from './matchsets';
 import { buildHeroSets, HERO_PROPS } from './herosets';
+import { buildLaneSets, LANE_PROPS } from './lanesets';
 import { drawBug, drawReplay, drawGoal, drawSpeaker, drawLower, drawCard, drawTactics, drawSeriesTitle, drawSeriesBadge, drawSeriesEnd, GREEN, NAVY } from './hudmatch';
 
 type CastEntry = [string, string, number, number, number | string, { to?: [number, number]; path?: number[][]; y?: number; y2?: number }?];
@@ -85,7 +86,7 @@ function setupScene() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), skyMat); scene.add(sky);
   scene.fog = new THREE.Fog('#000', 20, 90);
 
-  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets(), ...buildHeroSets() };
+  const builders: Record<string, (time: string) => any> = { ...buildSets(), ...buildMatchSets(), ...buildHeroSets(), ...buildLaneSets() };
   const timesBySet = new Map<string, Set<string>>();
   for (const b of resolved) { if (!timesBySet.has(b.set)) timesBySet.set(b.set, new Set()); timesBySet.get(b.set)!.add(b.time); }
   for (const [name, times] of timesBySet) for (const time of times) {
@@ -126,7 +127,7 @@ function setupScene() {
   props.finish = fin;
   const makers: Record<string, () => THREE.Object3D> = { goat: () => goat(0, 0), goatb: () => goat(0, 0, 0, '#6b4a2e'), bus: () => bus(0, 0), tractor: () => tractor(0, 0), tractoronly: () => tractor(0, 0, 0, false), crate: () => crate(0, 0) };
   for (const b of resolved) b.props.forEach((pr, i) => { const k = pr[0] + '#' + i; if (props[k]) return; const base = pr[0].split('@')[0]; const [nm, arg] = base.split(':');
-    if (makers[nm]) props[k] = makers[nm](); else if (HERO_PROPS[nm]) props[k] = HERO_PROPS[nm](arg); });
+    if (makers[nm]) props[k] = makers[nm](); else if (HERO_PROPS[nm]) props[k] = HERO_PROPS[nm](arg); else if (LANE_PROPS[nm]) props[k] = LANE_PROPS[nm](arg); });
   for (const p of Object.values(props)) { p.visible = false; scene.add(p); }
   for (let i = 0; i < 4; i++) { const bm = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: '#ff3b2a', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
     bm.visible = false; bm.frustumCulled = false; scene.add(bm); beams.push(bm); }
@@ -266,7 +267,7 @@ function camFor(dir: string, b: TimedBeat, tb: number, frames: Record<string, Ac
     case 'push': { const f = A(arg); const h = head(f); const d = lerp(4.6, 2.9, easeOut(u));
       look.set(f.pos.x, h.y - 0.45, f.pos.z); const dir2 = clearDir(f, look, d, 0.38, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - 0.1; break; }
     case 'close': { const f = A(arg); const h = head(f); const d = S.spec.human ? lerp(1.15, 0.95, u) : lerp(1.55, 1.3, u);
-      look.copy(h).add(new THREE.Vector3(0, S.spec.human ? -0.1 : -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y; fov = 45; break; }
+      look.copy(h).add(new THREE.Vector3(0, S.spec.human ? -0.1 : -0.12, 0)); const dir2 = clearDir(f, look, d, 0.28, frames); pos.copy(look).addScaledVector(dir2, d); pos.y = h.y - (S.spec.human ? 0.09 : 0); fov = 45; break; }
     case 'low': { const f = A(arg); const h = head(f); const d = lerp(3.3, 2.7, u); const dir2 = clearDir(f, new THREE.Vector3(f.pos.x, h.y - 0.05, f.pos.z), d + 0.4, -0.35, frames);
       look.set(f.pos.x, h.y - 0.05, f.pos.z); pos.copy(f.pos).addScaledVector(dir2, d + 0.4); pos.y = f.pos.y + 0.45; fov = 55; break; }
     case 'orbit': { const f = A(arg); const h = head(f); const r = 3.4;
@@ -489,6 +490,11 @@ function render(t: number, opts: { noText?: boolean } = {}) {
       const rr = rng(21); const o = hero.c.root.position; const hp = new THREE.Vector3(); hero.c.head.getWorldPosition(hp);
       const k = clamp(u / 0.3) * (1 - clamp((u - (f.dur || 1.4)) / 0.4));
       for (let i = 0; i < 160 * k; i++) { const a = rr() * 6.28 + t * 1.5, rd = 0.3 + rr() * 0.9, y = ((rr() + t * 0.5) % 1) * 2.4; put(o.x + Math.cos(a) * rd, o.y + y, o.z + Math.sin(a) * rd, 1, 0.85, 0.35); }
+    }
+    if (f.kind === 'glowat') { // sparkles swirling round a point (glowing casserole, gadgets, snow globe)
+      const q = String(f.arg).split(',').map(Number); const cc = new THREE.Color(f.col || '#7af07a'); const rr = rng(41);
+      const k = clamp(u / 0.3) * (1 - clamp((u - (f.dur || 1.6)) / 0.4));
+      for (let i = 0; i < 90 * k; i++) { const a = rr() * 6.28 + t * 2.2, rd = 0.08 + rr() * 0.35, y = ((rr() + t * 0.6) % 1) * 0.7; put(q[0] + Math.cos(a) * rd, q[1] + y, q[2] + Math.sin(a) * rd, cc.r, cc.g, cc.b); }
     }
     if (f.kind === 'trail' && hero) {
       const q = String(f.arg).split(',').map(Number); const a1 = new THREE.Vector3(q[0], q.length > 2 ? q[2] : 0.3, q[1]); const a0 = hero.c.root.position.clone().setY(0.25);

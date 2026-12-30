@@ -1,0 +1,422 @@
+{
+ "ep": 9,
+ "title": "I Found A SECRET LAIR Under My Neighbour's Shed (Ep 9)",
+ "description": "Sam follows Mr Jenkins down the stairs under his shed and finds a secret lair. Then he learns who his neighbour really is. Episode 9 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "crane:sam",
+   "say": "Under my neighbour's garden shed... there was a *secret lair*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     0,
+     3.2,
+     180
+    ]
+   ],
+   "set": "doomlair",
+   "time": "night",
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 9"
+   },
+   "sfx": [
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Screens. Buttons. Bubbling tubes. And a *cape*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     0,
+     3.2,
+     160
+    ]
+   ],
+   "props": [
+    [
+     "capestand",
+     3.2,
+     -2.0,
+     -20
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "On the wall... old photos. *Wanted* posters. Of a supervillain called *Doctor Doomsday*.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     0,
+     2.6,
+     180
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.6,
+    "kicker": "MOST WANTED \u00b7 1986",
+    "title": "DOCTOR DOOMSDAY",
+    "lines": [
+     "STOLE THE MOON (BRIEFLY)",
+     "REWARD: ONE MILLION"
+    ],
+    "color": "#7a2aa8"
+   }
+  },
+  {
+   "cam": "over:sam>jenkins",
+   "say": "You weren't supposed to come down here, lad.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "capestand",
+     3.2,
+     -2.0,
+     -20
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Who *are* you?",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "I used to be... *Doctor Doomsday*.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "flash",
+     1.2
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "low:doom",
+   "say": "Fear me, city! For I am *Doctor Doomsday*! Mwa-ha-ha-HA!",
+   "cast": [
+    [
+     "doom",
+     "heropose",
+     0,
+     0.6,
+     0
+    ]
+   ],
+   "by": "doom",
+   "fx": [
+    [
+     "zap",
+     1.6,
+     "doom>-4,4,-6",
+     "#b46aff",
+     1.2
+    ],
+    [
+     "shake",
+     1.6
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     1.6
+    ]
+   ],
+   "lower": [
+    "DOCTOR DOOMSDAY",
+    "1986 \u00b7 A LOT MORE HAIR"
+   ]
+  },
+  {
+   "cam": "orbit:doom",
+   "say": "Forty years ago, he was the most feared villain in the world.",
+   "cast": [
+    [
+     "doom",
+     "proud",
+     0,
+     0.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Then one day... I just got *tired*. I wanted a garden. Tomatoes. A quiet street.",
+   "cast": [
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:sam",
+   "say": "So you retired.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "I'm *terrible* at being retired, lad. I can't stop *inventing* things.",
+   "cast": [
+    [
+     "jenkins",
+     "shrug",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "wide",
+   "say": "The gnomes? Security robots. The rocket? Escape pod. The snow? Freeze ray. Gerald? Old guard lizard.",
+   "cast": [
+    [
+     "jenkins",
+     "point",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "facepalm",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "gnomes:5",
+     -2.6,
+     -1.4,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     4.0
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "So what happened to the *street*?",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Before he could answer, every screen in the lair turned *green*.",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.6,
+     1.0,
+     180
+    ],
+    [
+     "sam",
+     "shock",
+     -0.8,
+     2.6,
+     180
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.6
+    ],
+    [
+     "glowat",
+     0.6,
+     "0,2.6,-6.4",
+     "#9ac040",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:mildew",
+   "say": "Hello, *Doomsday*. Long time no see.",
+   "cast": [
+    [
+     "mildew",
+     "proud",
+     0,
+     0,
+     0
+    ]
+   ],
+   "set": "mildewlair",
+   "by": "mildew",
+   "lower": [
+    "BARON MILDEW",
+    "OLD RIVAL. SMELLS OF MUSHROOMS."
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.4
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "mildew",
+     "proud",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode ten, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 10
+   }
+  }
+ ]
+}

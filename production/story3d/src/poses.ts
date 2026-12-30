@@ -19,7 +19,7 @@ export const ACTIONS: Record<string, { d: number; then: string }> = {
   diver: { d: 0.9, then: 'gkdown' }, throwball: { d: 0.6, then: 'jog' }, kneeslide: { d: 1.0, then: 'celebrate' },
   tumble: { d: 0.8, then: 'hurtground' }, whistle: { d: 0.8, then: 'idle' }, trip: { d: 0.7, then: 'down' },
   // superhero
-  takeoff: { d: 0.6, then: 'hover' }, zapcast: { d: 0.4, then: 'beam' }, toss: { d: 0.5, then: 'idle' }, grab: { d: 0.4, then: 'carry' },
+  takeoff: { d: 0.6, then: 'hover' }, zapcast: { d: 0.4, then: 'beam' }, toss: { d: 0.5, then: 'idle' }, grab: { d: 0.4, then: 'hold' },
 };
 
 export const DEFAULT_EXPR: Record<string, Expr> = {
@@ -34,7 +34,7 @@ export const DEFAULT_EXPR: Record<string, Expr> = {
   sit: 'neutral', sitsad: 'sad', ride: 'laugh', shake: 'happy', shout: 'angry', notebook: 'determined', tumble: 'pain', hurtground: 'pain',
   whistle: 'determined', wave: 'happy', dance: 'laugh', cry: 'happy', trip: 'pain', hug: 'happy', dribble: 'determined', walk2: 'neutral', armwon: 'happy', armlose: 'pain', armlost: 'shock',
   fly: 'determined', hover: 'smirk', heropose: 'smirk', lift: 'determined', shrug: 'neutral', facepalm: 'sad', beam: 'angry', sneak: 'determined',
-  eat: 'happy', think: 'neutral', phone: 'neutral', cower: 'shock', struggle: 'pain', takeoff: 'determined', zapcast: 'angry', toss: 'determined', grab: 'determined', proud: 'happy',
+  hold: 'happy', eat: 'happy', think: 'neutral', phone: 'neutral', cower: 'shock', struggle: 'pain', takeoff: 'determined', zapcast: 'angry', toss: 'determined', grab: 'determined', proud: 'happy',
 };
 
 const guardArms: P = { lArmF: 1.05, lArmOut: 0.2, lElbow: 2.0, rArmF: 1.15, rArmOut: 0.2, rElbow: 2.05, lArmTw: -0.3, rArmTw: -0.3 };
@@ -119,6 +119,7 @@ export function loopPose(name: string, t: number, g: number): Pose {
     case 'hipshands': return mk({ lArmOut: 0.75, rArmOut: 0.75, lElbow: 1.6, rElbow: 1.6, lArmF: -0.2, rArmF: -0.2, lArmTw: 0.9, rArmTw: 0.9, headX: 0.25 + S(g * 2) * 0.03, spine: 0.08, hipY: S(g * 3) * 0.01 });
     case 'limp': { const w = g * 2 * PI * 1.1; return mk({ lLegF: S(w) * 0.35, rLegF: -S(w) * 0.2, lKnee: Math.max(0, -S(w + 1)) * 0.6 + 0.1, rKnee: 0.35, bodyRoll: S(w) * 0.08, hipY: -0.04 - Math.max(0, S(w)) * 0.05, spine: 0.15, lArmOut: 0.3, rArmOut: 0.25, lElbow: 0.5, rElbow: 0.5 }); }
     case 'push': { const b = S(g * 2.5) * 0.04; return mk({ spine: 0.75, lArmF: 1.4, rArmF: 1.4, lElbow: 0.6 + b, rElbow: 0.6 + b, lLegF: 0.5, rLegF: -0.6, lKnee: 0.6, rKnee: 0.2, hipY: -0.12, headX: -0.5, fwd: b }); }
+    case 'hold': { const b = S(g * 2.2) * 0.02; return mk({ lArmF: 1.1, rArmF: 1.1, lElbow: 1.0, rElbow: 1.0, lArmOut: 0.05, rArmOut: 0.05, spine: 0.03 + b, headX: 0.04, lLegOut: 0.06, rLegOut: 0.06 }); }
     case 'carry': { const w = g * 2 * PI * 1.8; return mk({ lLegF: S(w) * 0.45, rLegF: -S(w) * 0.45, lKnee: Math.max(0, -S(w + 1)) * 0.7 + 0.1, rKnee: Math.max(0, S(w + 1)) * 0.7 + 0.1, lArmF: 1.1, rArmF: 1.1, lElbow: 1.0, rElbow: 1.0, lArmOut: 0.05, rArmOut: 0.05, spine: -0.08, headX: -0.1 }); }
     case 'sit': case 'sitsad': case 'ride': {
       const sad = name === 'sitsad'; const r = name === 'ride' ? S(g * 9) * 0.015 : 0;

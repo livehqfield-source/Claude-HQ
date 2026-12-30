@@ -1,0 +1,8 @@
+{
+ "sam": { "name": "Sam Carter", "build": "ath", "skin": "#d9a27a", "hair": "short", "hairColor": "#5a3a22", "top": "#2f6bd8", "topKind": "hoodie", "legs": "#3b3f4a", "shoes": "#f2f2f2" },
+ "jenkins": { "name": "Mr Jenkins", "build": "man", "skin": "#efc8a8", "hair": "horseshoe", "hairColor": "#e4e4e0", "beard": true, "top": "#9a6a3a", "topKind": "jacket", "legs": "#6a6a72", "shoes": "#7a2a2a", "glasses": "#3a2a1a" },
+ "doom": { "name": "Doctor Doomsday", "build": "man", "skin": "#efc8a8", "hair": "slick", "hairColor": "#1a1410", "top": "#3a1a5a", "topKind": "track", "legs": "#2a1040", "shoes": "#111111", "cape": "#7a2aa8", "mask": "#111111", "emblem": "D", "emblemBg": "#ffcf3a", "emblemColor": "#3a1a5a", "belt": "#ffcf3a", "gloves": "#111111" },
+ "mildew": { "name": "Baron Mildew", "build": "athtall", "skin": "#d8ccb0", "hair": "slick", "hairColor": "#4a5a32", "top": "#3f5a2a", "topKind": "coat", "legs": "#1f2a14", "shoes": "#111111", "cape": "#2a3a1a", "emblem": "M", "emblemBg": "#9ac040", "emblemColor": "#1f2a14", "gloves": "#1f2a14", "smug": true },
+ "pearl": { "name": "Mrs Pearl", "build": "ath", "skin": "#f0c8a8", "hair": "bob", "hairColor": "#c8b890", "top": "#e86aa0", "topKind": "jacket", "legs": "#f2f2f2", "shoes": "#e86aa0", "glasses": "#c0396b" },
+ "nova": { "name": "Captain Nova", "build": "ath", "skin": "#8d5a3b", "hair": "ponytail", "hairColor": "#d8d8d8", "top": "#1d3fa8", "topKind": "track", "legs": "#1d3fa8", "shoes": "#ffcf3a", "cape": "#ffcf3a", "emblem": "N", "emblemBg": "#ffcf3a", "emblemColor": "#1d3fa8", "belt": "#ffcf3a" }
+}

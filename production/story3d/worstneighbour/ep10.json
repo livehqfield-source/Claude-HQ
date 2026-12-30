@@ -1,0 +1,422 @@
+{
+ "ep": 10,
+ "title": "The Villain Shrank My Whole Street Into A SNOW GLOBE (Ep 10)",
+ "description": "Baron Mildew reveals what happened to Maple Lane, and Mr Jenkins has to decide if he's really retired. Episode 10 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "push:mildew",
+   "say": "The villain on the screen was holding a snow globe. And inside it... was *my street*.",
+   "cast": [
+    [
+     "mildew",
+     "hold",
+     0,
+     0.4,
+     0
+    ]
+   ],
+   "set": "mildewlair",
+   "time": "night",
+   "props": [
+    [
+     "snowglobe",
+     "mildew",
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 10"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:mildew",
+   "say": "I shrank your precious little street, Doomsday. Every house. Every lawn. Every *gnome*.",
+   "cast": [
+    [
+     "mildew",
+     "hold",
+     0,
+     0.4,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "snowglobe",
+     "mildew",
+     0
+    ]
+   ],
+   "by": "mildew"
+  },
+  {
+   "cam": "orbit:mildew",
+   "say": "This is a *violation*! Section *one*!",
+   "cast": [
+    [
+     "mildew",
+     "laugh",
+     0,
+     0.4,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "snowglobe",
+     "mildew",
+     0
+    ]
+   ],
+   "by": "pearl",
+   "fx": [
+    [
+     "glowat",
+     0.3,
+     "0,1.2,0.8",
+     "#ffffff",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "That's Mrs Pearl. In the snow globe. Still giving out *fines*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -0.8,
+     2.6,
+     180
+    ]
+   ],
+   "set": "doomlair"
+  },
+  {
+   "cam": "low:mildew",
+   "say": "Come out of retirement and face me, Doomsday. Or Maple Lane stays in my snow globe *forever*.",
+   "cast": [
+    [
+     "mildew",
+     "heropose",
+     0,
+     0.4,
+     0
+    ]
+   ],
+   "set": "mildewlair",
+   "props": [
+    [
+     "snowglobe@0",
+     1.2,
+     0.8,
+     0
+    ]
+   ],
+   "by": "mildew",
+   "sfx": [
+    [
+     "riser",
+     1.0
+    ],
+    [
+     "impact",
+     3.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Then the screen went black.",
+   "cast": [
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     180
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "set": "doomlair",
+   "fx": [
+    [
+     "flash",
+     0.3
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>sam",
+   "say": "Mr Jenkins! You have to *do* something!",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "I *can't*, lad. I'm retired. I'm seventy-three. My knees *click*.",
+   "cast": [
+    [
+     "jenkins",
+     "sitsad",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "push:sam",
+   "say": "You froze me in a block of ice. You launched my bin into *space*. You have a *dinosaur*.",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sitsad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "You're the worst neighbour *ever*... and the only person who can *fix this*.",
+   "cast": [
+    [
+     "sam",
+     "proud",
+     -0.8,
+     2.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "sitsad",
+     1.6,
+     1.0,
+     "sam"
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Mr Jenkins was quiet for a long time. Then he stood up.",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "capestand",
+     3.2,
+     -2.0,
+     -20
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "He put on the old cape. It was a bit *small*. He'd had a lot of *biscuits* since 1986.",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     1.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "capestand",
+     3.2,
+     -2.0,
+     -20
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "Right then. Plan Z.",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "shock",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "flash",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Fetch the gnomes. Wake up Gerald. And lad... bring your *dog*.",
+   "cast": [
+    [
+     "jenkins",
+     "point",
+     1.6,
+     1.0,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     2.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "orbit:jenkins",
+   "say": "Doctor Doomsday was *back*. Wearing *slippers*.",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.6,
+     1.0,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "confetti",
+     0.6
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.6
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.8,
+    "kicker": "40 YEARS LATER",
+    "title": "DOCTOR DOOMSDAY IS BACK",
+    "lines": [
+     "(BACK PAIN ALSO BACK)"
+    ],
+    "color": "#7a2aa8"
+   }
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "doom",
+     "heropose",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode eleven, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 11
+   }
+  }
+ ]
+}

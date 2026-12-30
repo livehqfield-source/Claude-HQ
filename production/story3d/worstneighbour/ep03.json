@@ -1,0 +1,484 @@
+{
+ "ep": 3,
+ "title": "Someone Mowed A MESSAGE Into My Lawn Overnight (Ep 3)",
+ "description": "Sam wakes up to find his lawn mowed into a giant message. Then the street's strictest neighbour arrives. Episode 3 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "drone:16",
+   "say": "I woke up, opened my curtains... and someone had mowed a *message* into my lawn.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -5.2,
+     2.8,
+     0
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "props": [
+    [
+     "lawntext",
+     -5.2,
+     0.6,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 3"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "crane:sam",
+   "say": "HI NEIGHBOUR. With a *smiley face*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -5.2,
+     3.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "lawntext",
+     -5.2,
+     0.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>pearl",
+   "say": "Excuse me! Is this *your* lawn?",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -3.4,
+     2.6,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "hipshands",
+     -1.6,
+     3.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "lawntext",
+     -5.2,
+     0.6,
+     0
+    ]
+   ],
+   "by": "pearl",
+   "lower": [
+    "MRS PEARL",
+    "STREET COMMITTEE"
+   ]
+  },
+  {
+   "cam": "close:pearl",
+   "say": "Lawn *messages* are a violation. Section twelve. That's a *fine*.",
+   "cast": [
+    [
+     "pearl",
+     "point",
+     -1.6,
+     3.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -3.4,
+     2.6,
+     "pearl"
+    ]
+   ],
+   "by": "pearl",
+   "panel": {
+    "type": "card",
+    "at": 1.2,
+    "kicker": "MAPLE LANE STREET COMMITTEE",
+    "title": "FINE: R500",
+    "lines": [
+     "VIOLATION: LAWN MESSAGE",
+     "SECTION 12, PARAGRAPH 4"
+    ],
+    "color": "#c0396b"
+   }
+  },
+  {
+   "cam": "side",
+   "say": "Then I heard it. A *lawnmower*. Doing sixty.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -2.6,
+     1.4,
+     90
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "siren",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "Morning! Like it? The Laser Mower Three Thousand!",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.6,
+     1.8,
+     "sam"
+    ],
+    [
+     "sam",
+     "shock",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "zap",
+     1.4,
+     "jenkins>-2.2,0.4,0.6",
+     "#ff3b2a",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Cuts grass at the speed of light!",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.8,
+     "sam"
+    ],
+    [
+     "sam",
+     "cower",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "beam",
+     0.3,
+     "jenkins>-3.0,0.4,-2.2",
+     "#ff3b2a",
+     1.4
+    ],
+    [
+     "shake",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     0.3
+    ],
+    [
+     "impact",
+     1.0
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "He also cut my hedge into the shape of a *duck*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     1.8,
+     "sam"
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "Mr Jenkins! Can you please just be... *normal*?",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.8,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Normal. Right. Course, lad. Sorry.",
+   "cast": [
+    [
+     "jenkins",
+     "sad",
+     1.6,
+     1.8,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "side",
+   "say": "And he just walked back inside. In his slippers. Looking... *sad*.",
+   "cast": [
+    [
+     "jenkins",
+     "walk2",
+     2.2,
+     1.6,
+     "move",
+     {
+      "to": [
+       4.0,
+       -1.2
+      ]
+     }
+    ],
+    [
+     "sam",
+     "sad",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "I felt *terrible*.",
+   "cast": [
+    [
+     "sam",
+     "sad",
+     -1.6,
+     1.4,
+     40
+    ]
+   ],
+   "time": "dusk"
+  },
+  {
+   "cam": "drone:16",
+   "say": "Next morning, the lawn said something new.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -5.2,
+     2.8,
+     0
+    ]
+   ],
+   "time": "day",
+   "props": [
+    [
+     "lawntext:SORRY",
+     -5.2,
+     0.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Sorry. With a *sad face*. I actually smiled.",
+   "cast": [
+    [
+     "sam",
+     "proud",
+     -5.2,
+     2.8,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "lawntext:SORRY",
+     -5.2,
+     0.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>pearl",
+   "say": "Another lawn message! *Another fine!*",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -3.4,
+     2.6,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "point",
+     -1.6,
+     3.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "lawntext:SORRY",
+     -5.2,
+     0.6,
+     0
+    ]
+   ],
+   "by": "pearl",
+   "sfx": [
+    [
+     "sadtrombone",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "And from Jenkins's garage... a countdown started.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     3.8,
+     2.6,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.4,
+     "7.5,0.6,-2.3",
+     "#ffcf3a",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "alarm",
+     0.6
+    ],
+    [
+     "riser",
+     1.4
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 0.8,
+    "kicker": "???",
+    "title": "T-MINUS 10",
+    "lines": [
+     "...9...8...7..."
+    ],
+    "color": "#e62e3d"
+   }
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode four, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 4
+   }
+  }
+ ]
+}

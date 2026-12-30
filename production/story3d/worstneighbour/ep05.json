@@ -1,0 +1,512 @@
+{
+ "ep": 5,
+ "title": "There's A DINOSAUR In My Swimming Pool (Ep 5)",
+ "description": "Sam goes for a morning swim and finds a dinosaur in his pool. Mr Jenkins says it's his pet lizard. Episode 5 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "wide",
+   "say": "I went for a morning swim. There was a *dinosaur* in my pool.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.4,
+     3.6,
+     160
+    ]
+   ],
+   "set": "backyard",
+   "time": "day",
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 5"
+   },
+   "sfx": [
+    [
+     "sting",
+     0.8
+    ]
+   ]
+  },
+  {
+   "cam": "low:sam",
+   "say": "A real one. With *teeth*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -0.4,
+     3.6,
+     160
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Gerald! There you are, you cheeky boy!",
+   "cast": [
+    [
+     "jenkins",
+     "walk2",
+     3.6,
+     3.6,
+     "move",
+     {
+      "to": [
+       1.6,
+       3.2
+      ]
+     }
+    ],
+    [
+     "sam",
+     "cower",
+     -0.8,
+     3.6,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "This is Gerald. My pet *lizard*.",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     3.2,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     3.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "by": "jenkins",
+   "lower": [
+    "GERALD",
+    "'PET LIZARD'"
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Lizards are not *this big*.",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -0.8,
+     3.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     1.6,
+     3.2,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "He's *big-boned*.",
+   "cast": [
+    [
+     "jenkins",
+     "shrug",
+     1.6,
+     3.2,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     3.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "sadtrombone",
+     0.9
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Gerald ate my pool noodle. Then my deck chair. Then *half my fence*.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -0.8,
+     3.6,
+     160
+    ],
+    [
+     "jenkins",
+     "laugh",
+     1.6,
+     3.2,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.4
+    ],
+    [
+     "impact",
+     2.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "And then Biscuit walked outside.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -2.4,
+     3.6,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ],
+    [
+     "dog",
+     -1.0,
+     3.0,
+     60
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "Biscuit barked. Gerald roared. I closed my eyes...",
+   "cast": [
+    [
+     "sam",
+     "cower",
+     -2.4,
+     3.6,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ],
+    [
+     "dog",
+     -1.0,
+     3.0,
+     60
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     1.2
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "...and they became *best friends*. They played fetch. With my *garden hose*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -2.4,
+     3.6,
+     90
+    ],
+    [
+     "jenkins",
+     "proud",
+     2.4,
+     3.4,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     50
+    ],
+    [
+     "dog",
+     -0.4,
+     2.8,
+     120
+    ]
+   ],
+   "fx": [
+    [
+     "confetti",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>pearl",
+   "say": "Is everything alright back there? I heard *roaring*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -2.4,
+     3.6,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "idle",
+     -5.0,
+     4.4,
+     "sam"
+    ]
+   ],
+   "by": "pearl"
+  },
+  {
+   "cam": "close:sam",
+   "say": "Uh! Just... a really loud *lawnmower*!",
+   "cast": [
+    [
+     "sam",
+     "shrug",
+     -2.4,
+     3.6,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "idle",
+     -5.0,
+     4.4,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Where did you even *get* a dinosaur?",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -0.8,
+     3.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     3.2,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Found him. Long story. Involves a volcano and a very angry *Baron*.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.6,
+     3.2,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -0.8,
+     3.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "push:sam",
+   "say": "A *Baron*?",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.8,
+     3.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     3.2,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Never mind! Come on, Gerald! Bath time's over!",
+   "cast": [
+    [
+     "jenkins",
+     "walk2",
+     1.6,
+     3.2,
+     "move",
+     {
+      "to": [
+       4.2,
+       2.0
+      ]
+     }
+    ],
+    [
+     "sam",
+     "think",
+     -0.8,
+     3.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "dino@-0.4",
+     0.4,
+     -0.4,
+     10
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode six, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 6
+   }
+  }
+ ]
+}

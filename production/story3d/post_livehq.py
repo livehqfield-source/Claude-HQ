@@ -58,12 +58,12 @@ def main():
         raise SystemExit(f"missing {video}")
     name = spec["series"].title().replace("'S", "'s")
     tag = "".join(w.capitalize() for w in spec["series"].replace("'", "").split())
-    last = a.ep == 10
+    last = a.ep == spec.get("episodes", 10)
     text = (f"{spec['description']}\n\n" + ("Season 2 coming soon. Follow so you don't miss it!" if last else "New episode every day at 17:00. Follow so you don't miss the next one!")
             + f"\n\n{name} is an original Story Me Bro series. Story, characters and 3D animation are original; names and events are fictional."
-            + f"\n\n#Shorts #{tag} #AnimatedStory #Superhero #Comedy #Episode{a.ep}")
+            + f"\n\n#Shorts #{tag} #AnimatedStory " + spec.get("tags", "#Superhero #Comedy") + f" #Episode{a.ep}")
     # skip if this episode is already in LiveHQ
-    for p in req("GET", f"/posts?brand={a.brand}&from=2026-12-01&to=2027-02-01"):
+    for p in req("GET", f"/posts?brand={a.brand}&from=2026-12-01&to=2027-03-01"):
         if (p.get("youtube") or {}).get("title") == spec["title"]:
             if p["status"] == "scheduled" and p.get("clip"):
                 print("already scheduled:", p["id"], p["scheduledAt"]); return
@@ -72,7 +72,7 @@ def main():
             finish(p["id"], video); return
     post = req("POST", "/posts", {"brandId": a.brand, "text": text, "platforms": ["yt", "tt"], "scheduledAt": a.at, "status": "draft",
                                   "youtubeTitle": spec["title"],
-                                  "tiktok": {"mode": "direct", "privacy": "PUBLIC_TO_EVERYONE", "comment": True, "duet": True, "stitch": True,
+                                  "tiktok": {"mode": os.environ.get("TIKTOK_MODE", "inbox"), "privacy": "PUBLIC_TO_EVERYONE", "comment": True, "duet": True, "stitch": True,
                                              "disclose": False, "yourBrand": False, "branded": False}})
     pid = post["id"]; print("post", pid)
     upload_yt(pid, video, spec["title"])

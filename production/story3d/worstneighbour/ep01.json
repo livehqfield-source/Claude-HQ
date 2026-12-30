@@ -1,0 +1,564 @@
+{
+ "ep": 1,
+ "title": "My New Neighbour Is On His Roof... With A GLOWING Casserole (Ep 1)",
+ "description": "Sam finally buys his first house on a perfect, quiet street. Then he meets Mr Jenkins next door. Episode 1 of The Worst Neighbour Ever, an original animated comedy-mystery series.",
+ "beats": [
+  {
+   "set": "lane",
+   "time": "golden",
+   "cam": "crane:jenkins",
+   "cast": [
+    [
+     "jenkins",
+     "hold",
+     4.0,
+     -1.9,
+     "sam",
+     {
+      "y": 2.72
+     }
+    ],
+    [
+     "sam",
+     "shock",
+     -1.4,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "say": "It's six a.m. My new neighbour is on his *roof*. Waving at me. Holding a *glowing* casserole.",
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 1"
+   },
+   "sfx": [
+    [
+     "sting",
+     0.4
+    ]
+   ]
+  },
+  {
+   "time": "day",
+   "cam": "track:sam",
+   "cut": true,
+   "cast": [
+    [
+     "sam",
+     "walk",
+     -1.6,
+     2.6,
+     "move",
+     {
+      "to": [
+       -5.4,
+       0.6
+      ]
+     }
+    ]
+   ],
+   "props": [
+    [
+     "cardbox",
+     "sam",
+     0
+    ],
+    [
+     "dog",
+     -4.6,
+     1.4,
+     200
+    ]
+   ],
+   "say": "Let me back up. Three days ago, I moved to Maple Lane."
+  },
+  {
+   "cam": "wide",
+   "cast": [
+    [
+     "sam",
+     "proud",
+     -5.4,
+     0.6,
+     20
+    ]
+   ],
+   "props": [
+    [
+     "dog",
+     -4.4,
+     1.0,
+     -20
+    ],
+    [
+     "cardbox",
+     -6.2,
+     0.2,
+     10
+    ]
+   ],
+   "say": "Quiet street. Perfect lawns. Just me and my dog, Biscuit. Finally... *peace*."
+  },
+  {
+   "cam": "over:sam>jenkins",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     0.9,
+     1.3,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "dog",
+     -2.4,
+     1.9,
+     60
+    ]
+   ],
+   "by": "jenkins",
+   "say": "HELLO, NEIGHBOUR! Jenkins! Next door! Forty years on Maple Lane!",
+   "lower": [
+    "MR JENKINS",
+    "NEXT DOOR \u00b7 40 YEARS"
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     0.9,
+     1.3,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "say": "Lovely quiet street, this. Nothing strange *ever* happens here. Nothing at all."
+  },
+  {
+   "cam": "close:sam",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "proud",
+     0.9,
+     1.3,
+     "sam"
+    ]
+   ],
+   "say": "He winked when he said *nothing*."
+  },
+  {
+   "set": "bedroom",
+   "time": "night",
+   "cam": "push:sam",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     0.4,
+     -0.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     1.2
+    ],
+    [
+     "flash",
+     2.6
+    ]
+   ],
+   "say": "That night, I heard drilling. And beeping. And something that sounded like a *goat*.",
+   "sfx": [
+    [
+     "zap",
+     1.2
+    ],
+    [
+     "alarm",
+     2.2
+    ],
+    [
+     "boing",
+     3.4
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "night",
+   "cam": "side",
+   "cast": [
+    [
+     "sam",
+     "sneak",
+     -1.2,
+     2.2,
+     90
+    ]
+   ],
+   "fx": [
+    [
+     "flash",
+     0.6
+    ],
+    [
+     "flash",
+     1.5
+    ],
+    [
+     "shake",
+     1.5
+    ]
+   ],
+   "say": "Every light in his garage was *flashing*.",
+   "sfx": [
+    [
+     "zap",
+     0.6
+    ],
+    [
+     "laser",
+     1.5
+    ]
+   ]
+  },
+  {
+   "cam": "over:sam>jenkins",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.9,
+     2.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     0.8,
+     2.4,
+     "sam"
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ],
+   "by": "jenkins",
+   "say": "Can't sleep, lad? Me neither. Just doing a bit of *gardening*."
+  },
+  {
+   "cam": "push:sam",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -0.9,
+     2.2,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     0.8,
+     2.4,
+     "sam"
+    ]
+   ],
+   "say": "Gardening. At midnight. In his *slippers*."
+  },
+  {
+   "time": "golden",
+   "cam": "wide",
+   "cut": true,
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.4,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "hold",
+     4.0,
+     -1.9,
+     "sam",
+     {
+      "y": 2.72
+     }
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "say": "Which brings us back to this morning."
+  },
+  {
+   "cam": "low:jenkins",
+   "cast": [
+    [
+     "jenkins",
+     "hold",
+     4.0,
+     -1.9,
+     "sam",
+     {
+      "y": 2.72
+     }
+    ],
+    [
+     "sam",
+     "shock",
+     -1.4,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "say": "Welcome to the neighbourhood! I made you a casserole! Family recipe!"
+  },
+  {
+   "cam": "close:sam",
+   "cast": [
+    [
+     "sam",
+     "point",
+     -1.4,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "hold",
+     4.0,
+     -1.9,
+     "sam",
+     {
+      "y": 2.72
+     }
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "say": "Mr Jenkins... why is it *glowing*?"
+  },
+  {
+   "cam": "close:jenkins",
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     4.0,
+     -1.9,
+     "sam",
+     {
+      "y": 2.72
+     }
+    ],
+    [
+     "sam",
+     "idle",
+     -1.4,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "casserole",
+     "jenkins",
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "say": "Ha! Just don't eat it after dark."
+  },
+  {
+   "set": "kitchen",
+   "time": "day",
+   "cam": "wide",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -0.9,
+     -1.0,
+     40
+    ]
+   ],
+   "props": [
+    [
+     "casserole@0.94",
+     0.0,
+     -2.2,
+     0
+    ],
+    [
+     "dog",
+     0.6,
+     -1.3,
+     -150
+    ]
+   ],
+   "say": "Biscuit eats *socks*. Biscuit eats *rocks*. Biscuit would not go near it.",
+   "sfx": [
+    [
+     "boing",
+     2.6
+    ]
+   ]
+  },
+  {
+   "time": "night",
+   "cam": "side",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -0.9,
+     -0.6,
+     150
+    ]
+   ],
+   "props": [
+    [
+     "casserole@0.94",
+     0.0,
+     -2.2,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.6,
+     "0,0.95,-2.2",
+     "#7af07a",
+     3.0
+    ]
+   ],
+   "say": "And at midnight... the casserole started to *hum*.",
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ],
+    [
+     "powerdown",
+     2.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "night",
+   "cam": "side",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -2.8,
+     0.4,
+     20
+    ]
+   ],
+   "props": [
+    [
+     "gnome",
+     -2.0,
+     2.2,
+     -15
+    ]
+   ],
+   "say": "Then I looked outside. His garden gnome was standing on *my* lawn. Staring at my window.",
+   "sfx": [
+    [
+     "sting",
+     1.2
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode two, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 2
+   }
+  }
+ ]
+}

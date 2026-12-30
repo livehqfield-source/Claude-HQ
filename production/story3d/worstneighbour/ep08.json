@@ -1,0 +1,408 @@
+{
+ "ep": 8,
+ "title": "I Woke Up And My Entire Street Had DISAPPEARED (Ep 8)",
+ "description": "Sam wakes up and the whole street is gone. Only two houses are left: his and Mr Jenkins's. Episode 8 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "drone:24",
+   "say": "I woke up, walked outside... and my *street* was *gone*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.8,
+     2.0,
+     0
+    ]
+   ],
+   "set": "laneempty",
+   "time": "day",
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 8"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "No houses. No road. No Mrs Pearl. Just *my* house. And *his*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -1.8,
+     2.0,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "dog",
+     -1.0,
+     2.6,
+     30
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Even the *birds* were gone. Biscuit wouldn't stop barking.",
+   "cast": [
+    [
+     "sam",
+     "sad",
+     -1.8,
+     2.0,
+     90
+    ]
+   ],
+   "props": [
+    [
+     "dog",
+     -1.0,
+     2.6,
+     60
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>sam",
+   "say": "Mr Jenkins! The street! It's *gone*!",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -1.6,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.6,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Ah. Yes. I see. That's... not *ideal*.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.6,
+     1.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "sfx": [
+    [
+     "sadtrombone",
+     2.0
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "NOT IDEAL? Two hundred people just *vanished*!",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -1.6,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.6,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Mrs Pearl too? Ha. Well... we mustn't celebrate.",
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     1.6,
+     1.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "side",
+   "say": "Then he saw something on the ground. A tiny *mushroom*. Glowing green.",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.6,
+     1.6,
+     0
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.8,
+     "0.2,0.0,2.6",
+     "#9ac040",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "He's *here*. After all these years.",
+   "cast": [
+    [
+     "jenkins",
+     "scared",
+     1.6,
+     1.6,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:sam",
+   "say": "Who's here?",
+   "cast": [
+    [
+     "sam",
+     "think",
+     -1.6,
+     1.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "scared",
+     1.6,
+     1.6,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Mr Jenkins ran. In his slippers. *Fast*. Straight into his garden shed.",
+   "cast": [
+    [
+     "jenkins",
+     "sprint",
+     1.6,
+     1.6,
+     "move",
+     {
+      "to": [
+       3.0,
+       0.4
+      ]
+     }
+    ],
+    [
+     "sam",
+     "shock",
+     -1.6,
+     1.6,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "shed",
+     3.0,
+     -0.8,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.6
+    ],
+    [
+     "impact",
+     2.2
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "I waited. Five minutes. Ten. He didn't come out.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     0.6,
+     2.0,
+     30
+    ]
+   ],
+   "props": [
+    [
+     "shed",
+     3.0,
+     -0.8,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "So I opened the shed door.",
+   "cast": [
+    [
+     "sam",
+     "sneak",
+     2.0,
+     1.8,
+     150
+    ]
+   ],
+   "props": [
+    [
+     "shed:open",
+     3.0,
+     -0.8,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.6,
+     "3.0,0.4,0.2",
+     "#b46aff",
+     3.0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "No lawnmower. No rake. Just stairs. Going down. *A long way down*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     1.6,
+     1.8,
+     20
+    ]
+   ],
+   "props": [
+    [
+     "shed:open",
+     3.0,
+     -0.8,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "And at the bottom, something was *glowing purple*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     2.4,
+     1.4,
+     160
+    ]
+   ],
+   "props": [
+    [
+     "shed:open",
+     3.0,
+     -0.8,
+     0
+    ]
+   ],
+   "time": "dusk"
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode nine, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 9
+   }
+  }
+ ]
+}

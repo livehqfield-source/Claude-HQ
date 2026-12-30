@@ -1,0 +1,424 @@
+{
+ "ep": 7,
+ "title": "My Neighbour's Barbecue Turned Sausages Into DIAMONDS (Ep 7)",
+ "description": "It's the Maple Lane block party, and Mr Jenkins brings his own very special barbecue. But someone is watching the street. Episode 7 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "wide",
+   "say": "The Maple Lane block party. Mrs Pearl's favourite day of the year.",
+   "cast": [
+    [
+     "pearl",
+     "cheer",
+     0.0,
+     2.6,
+     0
+    ],
+    [
+     "sam",
+     "proud",
+     -1.8,
+     1.8,
+     "pearl"
+    ]
+   ],
+   "set": "lane",
+   "time": "golden",
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 7"
+   },
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close:pearl",
+   "say": "Everyone brings a dish! *No* gadgets! *No* lasers! *No* dinosaurs!",
+   "cast": [
+    [
+     "pearl",
+     "point",
+     0.0,
+     2.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.8,
+     1.8,
+     "pearl"
+    ]
+   ],
+   "by": "pearl"
+  },
+  {
+   "cam": "side",
+   "say": "Mr Jenkins brought a barbecue.",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     1.8,
+     1.6,
+     0
+    ],
+    [
+     "sam",
+     "think",
+     -0.6,
+     2.2,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "toaster@0",
+     1.0,
+     2.2,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "low:jenkins",
+   "say": "Ninety-nine sausages, cooked in point three seconds!",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.8,
+     1.6,
+     "sam"
+    ],
+    [
+     "sam",
+     "shock",
+     -0.6,
+     2.2,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "flash",
+     1.4
+    ],
+    [
+     "glowat",
+     1.4,
+     "1.0,0.4,2.2",
+     "#ff7a1a",
+     2.0
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     1.4
+    ],
+    [
+     "impact",
+     1.6
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "They came out... a bit *crunchy*. Because they'd turned into *diamonds*.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -0.6,
+     2.2,
+     "jenkins"
+    ]
+   ],
+   "fx": [
+    [
+     "confetti",
+     1.4
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Diamond sausages! *Best party ever!*",
+   "cast": [
+    [
+     "pearl",
+     "cheer",
+     0.0,
+     2.8,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "laugh",
+     1.8,
+     1.6,
+     "pearl"
+    ],
+    [
+     "sam",
+     "laugh",
+     -1.6,
+     2.0,
+     "pearl"
+    ]
+   ],
+   "by": "pearl",
+   "crowd": 8,
+   "sfx": [
+    [
+     "cheer",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "crane:jenkins",
+   "say": "For one afternoon, my neighbour was a *hero*.",
+   "cast": [
+    [
+     "jenkins",
+     "heropose",
+     1.8,
+     1.6,
+     0
+    ],
+    [
+     "sam",
+     "clap",
+     -1.6,
+     2.0,
+     "jenkins"
+    ]
+   ],
+   "crowd": 8,
+   "sfx": [
+    [
+     "cheer",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Then a green van drove past. *Slowly*.",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.8,
+     2.4,
+     180
+    ],
+    [
+     "sam",
+     "idle",
+     -0.6,
+     2.4,
+     "jenkins"
+    ]
+   ],
+   "time": "dusk",
+   "sfx": [
+    [
+     "sting",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Jenkins went *pale*.",
+   "cast": [
+    [
+     "jenkins",
+     "scared",
+     1.8,
+     2.4,
+     180
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "On his doormat, there was a card. A *mushroom*. And one letter: *M*.",
+   "cast": [
+    [
+     "sam",
+     "think",
+     3.6,
+     -0.6,
+     160
+    ]
+   ],
+   "panel": {
+    "type": "card",
+    "at": 1.4,
+    "kicker": "A CALLING CARD",
+    "title": "M",
+    "lines": [
+     "'SEE YOU SOON, OLD FRIEND.'"
+    ],
+    "color": "#4a6a2a"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>sam",
+   "say": "Who's M? Mr Jenkins, what's going on?",
+   "cast": [
+    [
+     "sam",
+     "point",
+     2.6,
+     0.6,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "scared",
+     4.0,
+     0.2,
+     "sam"
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Go home, lad. Lock your doors. And whatever happens tonight... stay *inside*.",
+   "cast": [
+    [
+     "jenkins",
+     "sad",
+     4.0,
+     0.2,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     2.6,
+     0.6,
+     "jenkins"
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "close:sam",
+   "say": "I'd never seen him serious before. It scared me more than the *dinosaur*.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     2.6,
+     0.6,
+     "jenkins"
+    ]
+   ],
+   "time": "night"
+  },
+  {
+   "cam": "drone:20",
+   "say": "At midnight, a green fog rolled down Maple Lane.",
+   "cast": [
+    [
+     "sam",
+     "scared",
+     -1.8,
+     2.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "glowat",
+     0.3,
+     "-1.8,0.0,4.6",
+     "#9ac040",
+     4.0
+    ]
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.5
+    ]
+   ]
+  },
+  {
+   "cam": "push:sam",
+   "say": "And from somewhere in the fog... somebody *laughed*.",
+   "cast": [
+    [
+     "sam",
+     "cower",
+     -1.8,
+     2.6,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "shake",
+     1.6
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "mildew",
+     "proud",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode eight, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 8
+   }
+  }
+ ]
+}

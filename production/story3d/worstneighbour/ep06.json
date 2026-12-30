@@ -1,0 +1,589 @@
+{
+ "ep": 6,
+ "title": "It's SNOWING... But Only On My House (Ep 6)",
+ "description": "In the middle of a summer heatwave, it starts snowing on Sam's house. Only Sam's house. Episode 6 of The Worst Neighbour Ever.",
+ "beats": [
+  {
+   "cam": "drone:18",
+   "say": "It was thirty-five degrees. Middle of summer. And it was *snowing*. On *my house*. Only my house.",
+   "cast": [
+    [
+     "sam",
+     "shock",
+     -1.8,
+     2.4,
+     0
+    ]
+   ],
+   "set": "lane",
+   "time": "day",
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "panel": {
+    "type": "title",
+    "text": "THE WORST NEIGHBOUR EVER",
+    "sub": "EPISODE 6"
+   },
+   "sfx": [
+    [
+     "sting",
+     1.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "Everyone else? Sunbathing.",
+   "cast": [
+    [
+     "pearl",
+     "proud",
+     3.0,
+     3.4,
+     0
+    ],
+    [
+     "sam",
+     "shock",
+     -1.8,
+     2.4,
+     "pearl"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:sam",
+   "say": "Me? I had *icicles* on my *eyebrows*.",
+   "cast": [
+    [
+     "sam",
+     "sad",
+     -1.8,
+     2.4,
+     0
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "sadtrombone",
+     1.6
+    ]
+   ]
+  },
+  {
+   "cam": "over:jenkins>sam",
+   "say": "Mr Jenkins! Why is it snowing on my house?",
+   "cast": [
+    [
+     "sam",
+     "shout",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "idle",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Ah. My weather machine. For the tomatoes. They like it cool.",
+   "cast": [
+    [
+     "jenkins",
+     "think",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "panel": {
+    "type": "card",
+    "at": 1.6,
+    "kicker": "WEATHER-O-MATIC 9000",
+    "title": "SETTING: BLIZZARD",
+    "lines": [
+     "TARGET: TOMATOES",
+     "(ACTUAL TARGET: SAM'S HOUSE)"
+    ],
+    "color": "#46e0ff"
+   }
+  },
+  {
+   "cam": "close:sam",
+   "say": "He'd set it to *blizzard*. And pointed it at the wrong house.",
+   "cast": [
+    [
+     "sam",
+     "facepalm",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "shrug",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "Don't worry, lad! I'll just turn it *down* a little\u2014",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "shock",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "by": "jenkins",
+   "fx": [
+    [
+     "beam",
+     1.6,
+     "jenkins>-1.6,1.0,1.4",
+     "#9fe8ff",
+     1.0
+    ],
+    [
+     "flash",
+     2.2
+    ]
+   ],
+   "sfx": [
+    [
+     "zap",
+     1.6
+    ],
+    [
+     "impact",
+     2.2
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "zapcast",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "He froze me. In a *block of ice*.",
+   "cast": [
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ],
+    [
+     "iceblock",
+     -1.6,
+     1.4,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Oh dear. Oh dear, oh dear. Hold on, lad! I've got a hair dryer!",
+   "cast": [
+    [
+     "jenkins",
+     "scared",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ],
+    [
+     "iceblock",
+     -1.6,
+     1.4,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "push:sam",
+   "say": "Forty minutes later, I could feel my *toes* again.",
+   "cast": [
+    [
+     "sam",
+     "sad",
+     -1.6,
+     1.4,
+     40
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "time": "golden"
+  },
+  {
+   "cam": "over:sam>pearl",
+   "say": "Snow in summer is a *violation*. Section nineteen!",
+   "cast": [
+    [
+     "sam",
+     "idle",
+     -1.6,
+     1.4,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "point",
+     -0.2,
+     3.6,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "by": "pearl",
+   "sfx": [
+    [
+     "sadtrombone",
+     1.8
+    ]
+   ]
+  },
+  {
+   "cam": "wide",
+   "say": "And then Mr Jenkins threw a snowball. At *Mrs Pearl*.",
+   "cast": [
+    [
+     "jenkins",
+     "idle",
+     1.6,
+     1.8,
+     "pearl"
+    ],
+    [
+     "pearl",
+     "shock",
+     -0.2,
+     3.6,
+     "jenkins"
+    ],
+    [
+     "sam",
+     "laugh",
+     -1.6,
+     1.4,
+     "pearl"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.8
+    ],
+    [
+     "impact",
+     1.3
+    ]
+   ],
+   "acts": [
+    [
+     "jenkins",
+     "toss",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "side",
+   "say": "I laughed so hard I fell over. First time I'd laughed since I moved in.",
+   "cast": [
+    [
+     "sam",
+     "laugh",
+     -1.6,
+     1.4,
+     "jenkins"
+    ],
+    [
+     "jenkins",
+     "laugh",
+     1.4,
+     1.4,
+     "sam"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "fx": [
+    [
+     "confetti",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Not bad, neighbour. Not bad at all.",
+   "cast": [
+    [
+     "jenkins",
+     "proud",
+     1.4,
+     1.4,
+     "sam"
+    ],
+    [
+     "sam",
+     "proud",
+     -1.6,
+     1.4,
+     "jenkins"
+    ]
+   ],
+   "props": [
+    [
+     "snowcap",
+     -5.2,
+     0,
+     0
+    ]
+   ],
+   "by": "jenkins"
+  },
+  {
+   "cam": "wide",
+   "say": "That night, we watched the news together.",
+   "cast": [
+    [
+     "sam",
+     "sit",
+     -0.6,
+     0.4,
+     30
+    ],
+    [
+     "jenkins",
+     "sit",
+     1.0,
+     0.4,
+     -30
+    ]
+   ],
+   "set": "kitchen",
+   "time": "night"
+  },
+  {
+   "cam": "push:jenkins",
+   "say": "Breaking news. Supervillain *Baron Mildew* has escaped from prison. Police say he is looking for an old *rival*.",
+   "cast": [
+    [
+     "jenkins",
+     "shock",
+     1.0,
+     0.4,
+     -30
+    ],
+    [
+     "sam",
+     "idle",
+     -0.6,
+     0.4,
+     30
+    ]
+   ],
+   "by": "news",
+   "panel": {
+    "type": "card",
+    "at": 0.5,
+    "kicker": "CHANNEL 9 \u00b7 BREAKING",
+    "title": "BARON MILDEW ESCAPES",
+    "lines": [
+     "'HE SMELLED OF MUSHROOMS'"
+    ],
+    "color": "#e62e3d"
+   },
+   "sfx": [
+    [
+     "sting",
+     2.0
+    ]
+   ]
+  },
+  {
+   "cam": "close:jenkins",
+   "say": "Mr Jenkins dropped his tea. His hands were *shaking*.",
+   "cast": [
+    [
+     "jenkins",
+     "scared",
+     1.0,
+     0.4,
+     -30
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.6
+    ]
+   ]
+  },
+  {
+   "set": "lane",
+   "time": "day",
+   "cam": "end",
+   "crowd": 0,
+   "cast": [
+    [
+     "jenkins",
+     "laugh",
+     0,
+     0,
+     0
+    ]
+   ],
+   "say": "Follow for episode seven, tomorrow.",
+   "panel": {
+    "type": "end",
+    "next": 7
+   }
+  }
+ ]
+}
