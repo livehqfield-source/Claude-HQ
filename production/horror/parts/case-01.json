@@ -17,7 +17,7 @@
  ],
  "lines": [
   {
-   "say": "In nineteen seventy-one, a man jumped out of a passenger jet, at night, with two hundred thousand dollars.",
+   "say": "In nineteen seventy-one, a man jumped out of a passenger jet with two hundred thousand dollars.",
    "shot": {
     "set": "sky",
     "cam": "tail",
@@ -35,12 +35,12 @@
     },
     {
      "type": "boom",
-     "at": 0.75
+     "at": 0.7
     }
    ],
    "flash": [],
    "shake": [
-    0.75
+    0.7
    ]
   },
   {
@@ -63,7 +63,7 @@
    "shake": []
   },
   {
-   "say": "November twenty-fourth. He buys a one-way ticket from Portland to Seattle, under the name Dan Cooper.",
+   "say": "He bought a one-way ticket, Portland to Seattle, as Dan Cooper.",
    "shot": {
     "set": "photo",
     "cam": "photo",
@@ -83,61 +83,43 @@
    "shake": []
   },
   {
-   "say": "Business suit. Black tie. He takes a seat near the back.",
-   "shot": {
-    "set": "cabin",
-    "cam": "aisle"
-   },
-   "hot": [
-    "BACK"
-   ],
-   "sfx": [
-    {
-     "type": "jet",
-     "at": 0.0
-    }
-   ],
-   "flash": [],
-   "shake": []
-  },
-  {
-   "say": "Soon after takeoff, he hands a flight attendant a note. She puts it away without reading it.",
+   "say": "After takeoff, he handed a flight attendant a note. He had a bomb.",
    "shot": {
     "set": "cabin",
     "cam": "seat",
     "attendant": true
    },
    "hot": [
-    "NOTE"
-   ],
-   "sfx": [],
-   "flash": [],
-   "shake": []
-  },
-  {
-   "say": "He tells her she'd better read it. He has a bomb.",
-   "shot": {
-    "set": "photo",
-    "cam": "photo",
-    "photo": "c_note",
-    "flat": true
-   },
-   "hot": [
     "BOMB"
    ],
    "sfx": [
     {
+     "type": "jet",
+     "at": 0.0
+    },
+    {
      "type": "stinger",
-     "at": 0.6
+     "at": 0.8
     }
    ],
    "flash": [],
    "shake": [
-    0.6
+    0.8
+   ],
+   "cuts": [
+    {
+     "at": 0.62,
+     "shot": {
+      "set": "photo",
+      "cam": "photo",
+      "photo": "c_note",
+      "flat": true
+     }
+    }
    ]
   },
   {
-   "say": "He wants two hundred thousand dollars and parachutes, waiting in Seattle.",
+   "say": "He wanted two hundred thousand dollars and parachutes.",
    "shot": {
     "set": "photo",
     "cam": "photo",
@@ -152,13 +134,13 @@
    "shake": []
   },
   {
-   "say": "The airline pays. On the ground in Seattle, he lets all thirty-six passengers go.",
+   "say": "In Seattle, he let the passengers go, and sent the plane back into the night.",
    "shot": {
     "set": "tarmac",
     "cam": "wide"
    },
    "hot": [
-    "THIRTY-SIX"
+    "NIGHT"
    ],
    "sfx": [
     {
@@ -167,28 +149,19 @@
     }
    ],
    "flash": [],
-   "shake": []
-  },
-  {
-   "say": "Then he orders the plane back into the air, heading south, into the night.",
-   "shot": {
-    "set": "sky",
-    "cam": "side"
-   },
-   "hot": [
-    "SOUTH"
-   ],
-   "sfx": [
+   "shake": [],
+   "cuts": [
     {
-     "type": "jet",
-     "at": 0.0
+     "at": 0.55,
+     "shot": {
+      "set": "sky",
+      "cam": "side"
+     }
     }
-   ],
-   "flash": [],
-   "shake": []
+   ]
   },
   {
-   "say": "Somewhere over southwest Washington, he lowers the rear stairs.",
+   "say": "Over southwest Washington, he lowered the rear stairs.",
    "shot": {
     "set": "cabin",
     "cam": "rear",
@@ -209,7 +182,7 @@
    "shake": []
   },
   {
-   "say": "And jumps.",
+   "say": "And jumped.",
    "shot": {
     "set": "sky",
     "cam": "stairs",
@@ -218,7 +191,7 @@
     "jump": true
    },
    "hot": [
-    "JUMPS"
+    "JUMPED"
    ],
    "sfx": [
     {
@@ -232,25 +205,10 @@
    "shake": [
     0.4
    ],
-   "pause": 0.5
+   "pause": 0.4
   },
   {
-   "say": "The FBI investigated for decades. More than a hundred suspects. No answer.",
-   "shot": {
-    "set": "photo",
-    "cam": "photo",
-    "photo": "c_unknown",
-    "flat": true
-   },
-   "hot": [
-    "NO"
-   ],
-   "sfx": [],
-   "flash": [],
-   "shake": []
-  },
-  {
-   "say": "In nineteen eighty, an eight-year-old boy digging on a Columbia River beach found five thousand eight hundred dollars, buried in the sand.",
+   "say": "In nineteen eighty, a boy digging on a Columbia River beach found five thousand eight hundred dollars.",
    "shot": {
     "set": "river",
     "cam": "wide"
@@ -263,7 +221,7 @@
    "shake": [],
    "cuts": [
     {
-     "at": 0.62,
+     "at": 0.6,
      "shot": {
       "set": "river",
       "cam": "close"
@@ -272,7 +230,7 @@
    ]
   },
   {
-   "say": "The serial numbers matched the ransom.",
+   "say": "The serial numbers matched.",
    "shot": {
     "set": "photo",
     "cam": "photo",
@@ -285,16 +243,16 @@
    "sfx": [
     {
      "type": "stinger",
-     "at": 0.4
+     "at": 0.3
     }
    ],
    "flash": [],
    "shake": [
-    0.4
+    0.3
    ]
   },
   {
-   "say": "The rest of the money has never turned up. In twenty sixteen, the FBI stopped actively investigating.",
+   "say": "The rest was never found. Nobody knows who he was.",
    "shot": {
     "set": "photo",
     "cam": "photo",
@@ -302,29 +260,15 @@
     "flat": true
    },
    "hot": [
-    "SIXTEEN"
-   ],
-   "sfx": [],
-   "flash": [],
-   "shake": []
-  },
-  {
-   "say": "Nobody knows who he was.",
-   "shot": {
-    "set": "sky",
-    "cam": "below",
-    "stairs": true
-   },
-   "hot": [
     "NOBODY"
    ],
    "sfx": [],
    "flash": [],
    "shake": [],
-   "pause": 0.6
+   "pause": 0.5
   }
  ],
  "endcard": "DID HE\nSURVIVE?",
  "endsub": "Alive or dead? Tell me in the comments",
- "endsay": "Did he survive the jump? Tell me in the comments."
+ "endsay": "Did he survive the jump? Comment below."
 }

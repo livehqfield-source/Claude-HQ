@@ -1,6 +1,6 @@
 # UNSOLVED (Midnight Archives): real cases, one per Short
 
-STATUS: Case 1 rendered for owner review (30 Dec 2026). Not uploaded or scheduled yet.
+STATUS: Case 1 rendered for owner review (30 Dec 2026), Shorts cut 42.7 s. Not uploaded or scheduled yet.
 
 ## Why this format (from the December review)
 Keeps what won: standalone episodes, one-contradiction titles, the daily 20:00 SAST slot. Fixes what lost: ends on a
