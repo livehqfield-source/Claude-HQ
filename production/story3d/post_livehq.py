@@ -4,8 +4,8 @@
     python3 story3d/post_livehq.py --series worstsuper --ep 1 --at 2026-12-23T15:00:00Z
 
 Creates a LiveHQ post for the brand's YouTube and TikTok accounts, uploads the full video to YouTube
-(private until it publishes), attaches a TikTok-sized copy (<8 MB) that goes to the TikTok inbox at
-the scheduled time, then sets the post to scheduled. The LiveHQ API key is injected by the proxy.
+(private until it publishes), attaches a TikTok-sized copy (<8 MB) that TikTok Direct Post publishes to the
+profile at the scheduled time, then sets the post to scheduled. The LiveHQ API key is injected by the proxy.
 """
 import argparse
 import json
@@ -15,13 +15,13 @@ import sys
 import urllib.error
 import urllib.request
 
-API = "https://hqlive.hq-live-639.workers.dev/api"
+API = os.environ.get("LIVEHQ_API", "https://hqlive.hq-live-639.workers.dev/api")
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
 
 
 def req(method, path, data=None, headers=None, raw=None):
-    h = {"Content-Type": raw or "application/json"}
+    h = {"Content-Type": raw or "application/json", "User-Agent": "curl/8.5.0"}  # Cloudflare blocks Python's default agent
     if raw:
         h["x-livehq-upload"] = "1"
     h.update(headers or {})
@@ -71,7 +71,9 @@ def main():
                 upload_yt(p["id"], video, spec["title"])
             finish(p["id"], video); return
     post = req("POST", "/posts", {"brandId": a.brand, "text": text, "platforms": ["yt", "tt"], "scheduledAt": a.at, "status": "draft",
-                                  "youtubeTitle": spec["title"], "tiktok": {"mode": "inbox"}})
+                                  "youtubeTitle": spec["title"],
+                                  "tiktok": {"mode": "direct", "privacy": "PUBLIC_TO_EVERYONE", "comment": True, "duet": True, "stitch": True,
+                                             "disclose": False, "yourBrand": False, "branded": False}})
     pid = post["id"]; print("post", pid)
     upload_yt(pid, video, spec["title"])
     finish(pid, video)
