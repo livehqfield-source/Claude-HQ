@@ -281,8 +281,8 @@ export function makeCooperSets(K: Kit) {
       // the boy, kneeling, digging (child-sized silhouette, back to camera)
       this.kid = person(true, 0x3a4a2a, 1980); this.kid.scale.setScalar(0.62); this.kid.position.set(0.2, 0, 0.6); this.kid.rotation.y = Math.PI * 0.95; s.add(this.kid);
       this.bundles = new THREE.Group(); this.bundles.position.set(0.1, 0, -0.1); s.add(this.bundles);
-      for (let i = 0; i < 3; i++) { const b = box(0.16, 0.05, 0.07, std(0x5a6248, 1), (i - 1) * 0.12, 0.0, (i % 2) * 0.05); b.rotation.y = i * 0.5; this.bundles.add(b); b.add(box(0.02, 0.055, 0.075, std(0xb8a888, 1), 0, 0, 0)); }
-      const hole = new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), std(0x4a3e2e, 1)); hole.rotation.x = -Math.PI / 2; hole.position.set(0.1, 0.012, -0.05); s.add(hole);
+      for (let i = 0; i < 3; i++) { const b = box(0.16, 0.05, 0.07, std(0x5a6248, 1), (i - 1) * 0.12, 0.05, (i % 2) * 0.05); b.rotation.y = i * 0.5; this.bundles.add(b); b.add(box(0.02, 0.055, 0.075, std(0xb8a888, 1), 0, 0, 0)); }
+      const hole = new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), std(0x4a3e2e, 1)); hole.rotation.x = -Math.PI / 2; hole.position.set(0.1, 0.045, -0.05); s.add(hole);
       this.cams = {
         wide: { from: [-6, 2.2, 7], to: [-5, 2.0, 5.5], look: [0, 0.4, 0], look2: [0.1, 0.2, -0.1], fov: 42, shake: 0.5 },
         close: { from: [0.55, 0.65, 0.55], to: [0.4, 0.5, 0.35], look: [0.1, 0.02, -0.1], fov: 40, shake: 0.4 },
