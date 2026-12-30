@@ -7,7 +7,9 @@
  */
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
-import { makeMotelSets, paperFor } from './motel';
+import { makeMotelSets, paperFor as motelPaper } from './motel';
+import { makeCooperSets, cooperPaper } from './cooper';
+const paperFor = (K: any, shot: Shot) => (String(shot.photo || '').startsWith('c_') ? cooperPaper(K, shot.photo, shot) : motelPaper(K, shot));
 
 const W = 1080, H = 1920;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -828,7 +830,7 @@ function render3D(t: number) {
   const set = sets[key]; (set as any).camRef = camera;
   placeCamera(set, shot, u, t);
   (set as any).update(t, u, shot, (set as any).camRef ? camera : seg);
-  const EXP: Record<string, number> = { motel: 1.2, desk: 1.3, room: 1.35, exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
+  const EXP: Record<string, number> = { cabin: 1.25, sky: 1.3, tarmac: 1.2, river: 1.0, motel: 1.2, desk: 1.3, room: 1.35, exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
   renderer.toneMappingExposure = shot.exposure ?? EXP[key] ?? 1;
   renderer.render(set.scene, camera);
   return { seg, u };
@@ -892,6 +894,7 @@ function overlay(g: CanvasRenderingContext2D, t: number, seg: Seg, u: number, no
   g.font = '500 34px Oswald'; g.fillStyle = 'rgba(230,225,215,0.78)'; g.fillText((plan.series || 'THE ABANDONED FARMHOUSE').split('').join(' ').replace(/   /g, '   '), W / 2, 150);
   g.font = '64px Anton'; g.fillStyle = '#c8102e'; g.fillText((plan as any).badge || `PART ${plan.part}`, W / 2, 230);
   g.fillStyle = 'rgba(200,16,46,0.8)'; g.fillRect(W / 2 - 90, 250, 180, 4);
+  if ((plan as any).recon) { g.font = '500 26px Oswald'; g.fillStyle = 'rgba(230,225,215,0.6)'; g.fillText((plan as any).recon, W / 2, 292); }
 
   // end card
   const ec = plan.endcard;
@@ -942,6 +945,7 @@ window.__setup = async (p: Plan) => {
   sets = { exterior: new Exterior(), kitchen: new Kitchen(), corridor: new Corridor(), darkroom: new Darkroom(), photo: new Closeup(), bedroom: new Bedroom(), wall: new PhotoWall() };
   const KIT = { std, box, person, glowSprite, canvasTex, mk, boardsTex, wallpaperTex, grassTex, gravelTex, fogSprites, dust, Flashlight, noise1, speckle };
   const ms = makeMotelSets(KIT as any); (sets as any).motel = ms.motel; (sets as any).desk = ms.desk; (sets as any).room = ms.room;
+  const cs = makeCooperSets(KIT as any); Object.assign(sets as any, cs);
   KIT_REF = KIT;
   grain = makeGrain();
   return true;

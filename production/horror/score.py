@@ -221,6 +221,22 @@ SFX.update({"bell": bell_ding, "drip": drip, "slide": lambda: whoosh(0.4) * 0.4,
             "engine": engine, "hum": hum, "dial": dial, "breath": breath, "splash": splash, "tick": tick, "scratch": scratch, "buzz": neon_buzz})
 
 
+def jet_rumble(dur=3.2):
+    """Low airliner cabin roar (filtered noise with a slow swell)."""
+    n = int(dur * SR); x = lowpass_fast(rng.standard_normal(n), 380) * 2.2
+    x += lowpass_fast(rng.standard_normal(n), 120) * 3.0
+    return x * env(n, 0.5, dur * 0.4) * 0.5
+
+
+def wind_gust(dur=2.4):
+    """Air rushing past an open door."""
+    n = int(dur * SR); t = tt(n); x = band(rng.standard_normal(n), 400, 3200)
+    return x * (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t)) * env(n, 0.25, dur * 0.5) * 0.8
+
+
+SFX.update({"jet": jet_rumble, "wind": wind_gust})
+
+
 def sum_beats(k, gap):
     hb = heartbeat_one(); out = np.zeros(int((k * gap + 0.6) * SR))
     for i in range(k):
