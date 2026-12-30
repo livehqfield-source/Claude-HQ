@@ -26,12 +26,21 @@ TAGS = ["horror story", "scary stories", "creepy story", "abandoned farmhouse", 
         "scary shorts", "true horror style", "found photos", "midnight archives", "story series", "shorts"]
 
 
+ROOM9 = ("Room 9 at the Lowmoor Motor Lodge has been boarded up since 1987. A nineteen-year-old night clerk works the "
+         "desk alone, and every night something new happens at 3:07. Each night is a complete story.")
+
+
 def describe(p):
+    """YouTube/HQ description for a story part. Room 9 parts carry series 'ROOM 9'; anything else is the farmhouse."""
     n = p["part"]
+    fine = ("Dramatised horror story. Names and events are fictional.\n"
+            "Told in the style of a first-person true-life horror story. All visuals, narration and music are original and computer-generated.\n\n")
+    if p.get("series") == "ROOM 9":
+        nxt = "The last night at the Lowmoor." if n >= 15 else "A new night every day at 20:00 South Africa time."
+        return (f"{p['hook']}\n\nRoom 9, Night {n}. {ROOM9}\n\n{nxt}\n\n" + fine +
+                "#Shorts #HorrorStory #ScaryStories #CreepyStories #Motel #Room9 #MidnightArchives")
     nxt = "The final part. Thanks for following the story." if p.get("final") else "A new part every day at 20:00 South Africa time."
-    return (f"{p['hook']}\n\n{SERIES}, Part {n} of 15. {SUMMARY}\n\n{nxt}\n\n"
-            "Dramatised horror story. Names and events are fictional.\n"
-            "Told in the style of a first-person true-life horror story. All visuals, narration and music are original and computer-generated.\n\n"
+    return (f"{p['hook']}\n\n{SERIES}, Part {n} of 15. {SUMMARY}\n\n{nxt}\n\n" + fine +
             "#Shorts #HorrorStory #ScaryStories #CreepyStories #AbandonedFarmhouse #MidnightArchives")
 
 
