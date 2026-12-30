@@ -21,3 +21,6 @@ feedback_shots/
 # large skills: reinstall with npx skills (listed in skills-lock.json)
 .claude/skills/hyperframes-docs/
 .claude/skills/huashu-art-motion/
+
+# voice models are downloaded on demand (narrate.py for Kokoro, production/get_afrikaans_voice.sh for Piper)
+production/voices/
