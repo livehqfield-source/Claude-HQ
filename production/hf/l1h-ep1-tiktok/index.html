@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"hook-accent","type":"color","label":"Hook accent colour","default":"#ffcf3a"},{"id":"episode","type":"string","label":"Episode video","default":"assets/episode.mp4"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ground: #05060c; --hook-accent: #ffcf3a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #episode { z-index: 0; position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #follow { position: absolute; inset: 0; z-index: 5; }
+      #endcover { z-index: 2; position: absolute; left: 90px; top: 1060px; width: 900px; height: 390px; border-radius: 40px;
+        background: radial-gradient(120% 140% at 50% 40%, #1b1428 0%, #08070d 70%); }
+      #endtext { z-index: 6; position: absolute; left: 300px; top: 905px; width: 480px; text-align: center; font-family: "Archivo Black", sans-serif;
+        font-size: 54px; line-height: 1.05; color: #ffcf3a; padding: 10px 0; background: rgba(8,7,13,.82); border-radius: 22px; text-transform: uppercase; text-shadow: 0 0 24px rgba(255,207,58,.35); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.8" data-width="1080" data-height="1920">
+      <video id="episode" class="clip" src="assets/episode.mp4" data-var-src="episode" data-start="0" data-duration="46.8" data-media-start="0.3" data-track-index="0" data-track-kind="video" data-has-audio="true" playsinline></video>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="endcover" class="clip" data-start="43.5" data-duration="3.3" data-track-index="3" data-track-kind="graphics"></div>
+      <div id="endtext" class="clip" data-start="43.5" data-duration="3.3" data-track-index="4" data-track-kind="graphics">Part 2 is on<br>my profile</div>
+      <div id="follow" data-composition-id="tiktok-follow" data-composition-src="compositions/tiktok-follow.html" data-start="43.5" data-duration="3.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#endcover", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 43.5);
+      tl.fromTo("#endtext", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 43.7);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -17,3 +17,7 @@ production/voices/*.wav
 
 # screenshots downloaded by discord/read_feedback.py (local cache, not committed)
 feedback_shots/
+
+# large skills: reinstall with npx skills (listed in skills-lock.json)
+.claude/skills/hyperframes-docs/
+.claude/skills/huashu-art-motion/
