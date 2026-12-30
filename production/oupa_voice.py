@@ -34,7 +34,9 @@ def oupa(x, sr, f0_ratio=0.58, formant=0.84, tremble=0.03, breath=0.06, seed=7):
     y = pw.synthesize(np.ascontiguousarray(f0n), np.ascontiguousarray(spn), np.ascontiguousarray(apn), sr, frame_period=5.0)
     # warm EQ: gentle low boost, soften the top
     Y = np.fft.rfft(y); fr = np.fft.rfftfreq(len(y), 1 / sr)
-    gain = 1 + 0.35 * np.exp(-((fr - 180) / 160) ** 2) - 0.35 * np.clip((fr - 4500) / 4000, 0, 1)
+    # warmth at ~180 Hz, cut the 'blocked nose' band (~900-1300 Hz), add clarity/presence at ~3 kHz
+    gain = (1 + 0.30 * np.exp(-((fr - 180) / 160) ** 2) - 0.30 * np.exp(-((fr - 1100) / 260) ** 2)
+            + 0.30 * np.exp(-((fr - 3000) / 900) ** 2) - 0.15 * np.clip((fr - 7500) / 3000, 0, 1))
     y = np.fft.irfft(Y * gain, n=len(y))
     return y / (np.max(np.abs(y)) + 1e-9) * 0.92
 
