@@ -1,0 +1,159 @@
+{
+ "part": 1,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 1",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 2\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 2 tomorrow. Follow so you don't miss it.",
+ "title": "He Bought a One-Way Ticket. Then He Handed the Flight Attendant a Note. (D.B. Cooper Part 1)",
+ "hook": "November 24, 1971. A man calling himself Dan Cooper boards Flight 305 from Portland to Seattle, and hands a flight attendant a note.",
+ "lines": [
+  {
+   "say": "This is a true story. And nobody knows how it ends.",
+   "shot": {
+    "set": "sky",
+    "cam": "below",
+    "stairs": true
+   },
+   "hot": [
+    "TRUE"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "November twenty-fourth, nineteen seventy-one. The day before Thanksgiving.",
+   "shot": {
+    "set": "cabin",
+    "cam": "aisle"
+   },
+   "hot": [
+    "THANKSGIVING"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In Portland, a man buys a one-way ticket to Seattle. He gives his name as Dan Cooper.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_ticket",
+    "flat": true
+   },
+   "hot": [
+    "COOPER"
+   ],
+   "sfx": [
+    {
+     "type": "slide",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Business suit. Black tie. Dark glasses. He takes a seat near the back.",
+   "shot": {
+    "set": "cabin",
+    "cam": "seat"
+   },
+   "hot": [
+    "BACK"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Flight three oh five takes off at ten to three in the afternoon.",
+   "shot": {
+    "set": "cabin",
+    "cam": "aisle"
+   },
+   "hot": [
+    "THREE"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Soon after, he hands a flight attendant a note. She slips it into her pocket, unread.",
+   "shot": {
+    "set": "cabin",
+    "cam": "seat",
+    "attendant": true
+   },
+   "hot": [
+    "NOTE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He tells her she'd better read it.",
+   "shot": {
+    "set": "cabin",
+    "cam": "over",
+    "attendant": true
+   },
+   "hot": [
+    "READ"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  },
+  {
+   "say": "It says he has a bomb.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_note",
+    "flat": true
+   },
+   "hot": [
+    "BOMB"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ],
+   "pause": 0.5
+  }
+ ]
+}

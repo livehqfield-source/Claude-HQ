@@ -1,0 +1,147 @@
+{
+ "part": 11,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 11",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 12\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 12 tomorrow. Follow so you don't miss it.",
+ "title": "Seven Years Later, a Hunter Found a Piece of the Plane in the Woods (D.B. Cooper Part 11)",
+ "hook": "In 1978 a deer hunter found a rear-stair instruction placard from a Boeing 727 near Castle Rock, Washington. In 1980 a boy found $5,800 of the ransom.",
+ "lines": [
+  {
+   "say": "Part ten. The FBI thinks D.B. Cooper may never have opened his parachute.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "PARACHUTE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "November nineteen seventy-eight. A deer hunter is walking through the woods near Castle Rock, Washington.",
+   "shot": {
+    "set": "forest",
+    "cam": "hunter",
+    "hunter": true,
+    "sign": true
+   },
+   "hot": [
+    "HUNTER"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He finds a sign on the ground.",
+   "shot": {
+    "set": "forest",
+    "cam": "sign",
+    "sign": true
+   },
+   "hot": [
+    "SIGN"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "It's the instruction placard from the rear stairs of a Boeing seven twenty-seven. Investigators link it to Flight three oh five.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_placard",
+    "flat": true
+   },
+   "hot": [
+    "STAIRS"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.7
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then in nineteen eighty, an eight-year-old boy digging on a Columbia River beach finds five thousand eight hundred dollars.",
+   "shot": {
+    "set": "river",
+    "cam": "wide"
+   },
+   "hot": [
+    "THOUSAND"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "cuts": [
+    {
+     "at": 0.6,
+     "shot": {
+      "set": "river",
+      "cam": "close"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The serial numbers match the ransom.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_serial",
+    "flat": true
+   },
+   "hot": [
+    "MATCH"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ]
+  },
+  {
+   "say": "How did it get there? Nobody has ever been able to say.",
+   "shot": {
+    "set": "river",
+    "cam": "river",
+    "nokid": true
+   },
+   "hot": [
+    "NOBODY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

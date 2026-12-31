@@ -83,6 +83,66 @@ export function cooperPaper(K: Kit, kind: string, shot: Shot) {
     g.fillStyle = '#d8d2c2'; g.font = '700 120px Georgia, serif'; g.textAlign = 'center'; g.fillText('?', 280, 340); g.textAlign = 'left';
     type('"DAN COOPER"   1971', 130, 600, 24);
     lamp(280, 320, 400);
+  } else if (kind === 'c_briefcase') {
+    g.save(); g.translate(280, 360); g.rotate(-0.05);
+    g.fillStyle = '#2a1a12'; g.beginPath(); (g as any).roundRect(-220, -130, 440, 260, 16); g.fill();
+    g.strokeStyle = '#120a06'; g.lineWidth = 6; g.beginPath(); g.moveTo(-220, -40); g.lineTo(220, -40); g.stroke();
+    g.fillStyle = '#9a8a5a'; for (const x of [-140, 140]) g.fillRect(x - 22, -52, 44, 26);
+    g.fillStyle = '#1a100a'; g.beginPath(); (g as any).roundRect(-60, -175, 120, 50, 18); g.fill(); g.fillStyle = '#2a1a12'; g.fillRect(-40, -160, 80, 28);
+    g.restore(); lamp(280, 340, 360);
+  } else if (kind === 'c_film') {
+    g.fillStyle = '#0c0c0e'; g.fillRect(60, 0, 440, 680);
+    for (let y = 0; y < 680; y += 26) { g.fillStyle = '#2a2a2e'; g.fillRect(72, y + 6, 22, 14); g.fillRect(466, y + 6, 22, 14); }
+    for (let i = 0; i < 4; i++) { const y = 30 + i * 165; g.fillStyle = '#c8d0c0'; g.fillRect(110, y, 340, 140); g.fillStyle = '#5a6a52'; g.fillRect(124, y + 14, 312, 112);
+      g.fillStyle = '#c8d0c0'; g.font = '700 22px Courier New, monospace'; g.fillText(`L ●●●●●${i + 3}${(i * 7) % 10}A`, 150, y + 52); g.font = '700 40px Georgia, serif'; g.fillText('20', 360, y + 110); }
+    lamp(280, 340, 420);
+  } else if (kind === 'c_chutes') {
+    for (let i = 0; i < 4; i++) { g.save(); g.translate(150 + (i % 2) * 260, 200 + Math.floor(i / 2) * 260); g.rotate((i % 2 ? 0.08 : -0.06));
+      g.fillStyle = i < 2 ? '#4a5a3a' : '#5a4a3a'; g.beginPath(); (g as any).roundRect(-100, -90, 200, 180, 20); g.fill();
+      g.strokeStyle = '#2a2a22'; g.lineWidth = 8; g.beginPath(); g.moveTo(-70, -90); g.lineTo(-70, 120); g.moveTo(70, -90); g.lineTo(70, 120); g.stroke();
+      g.fillStyle = '#b0b0a0'; g.fillRect(-16, -10, 32, 20); g.restore(); }
+    type('4', 250, 640, 40, '#e8e0cc', 'Oswald, sans-serif', 700); lamp(280, 340, 420);
+  } else if (kind === 'c_orders') {
+    g.save(); g.translate(280, 340); g.rotate(0.04); g.fillStyle = '#e8e2c8'; g.fillRect(-200, -260, 400, 520);
+    g.strokeStyle = 'rgba(60,80,140,0.3)'; for (let y = -200; y < 260; y += 44) { g.beginPath(); g.moveTo(-200, y); g.lineTo(200, y); g.stroke(); }
+    const L = ['BELOW 10,000 FT', 'GEAR DOWN', 'FLAPS 15', 'CABIN', 'UNPRESSURIZED', 'REAR STAIRS'];
+    g.fillStyle = '#20243a'; g.font = 'italic 600 34px Georgia, serif'; L.forEach((s, i) => g.fillText(s, -170, -170 + i * 70));
+    g.restore(); lamp(280, 320, 400);
+  } else if (kind === 'c_light') {
+    g.fillStyle = '#16181a'; g.fillRect(0, 0, 560, 680);
+    for (let i = 0; i < 12; i++) { const x = 70 + (i % 4) * 110, y = 120 + Math.floor(i / 4) * 150; g.fillStyle = '#26282a'; g.fillRect(x, y, 90, 60); }
+    const gr = g.createRadialGradient(280, 420, 0, 280, 420, 200); gr.addColorStop(0, 'rgba(255,170,40,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 560, 680);
+    g.fillStyle = '#ffb030'; g.fillRect(170, 380, 220, 80); g.fillStyle = '#3a1a00'; g.font = '700 30px Oswald, sans-serif'; g.textAlign = 'center'; g.fillText('AFT STAIR', 280, 432); g.textAlign = 'left';
+  } else if (kind === 'c_map') {
+    g.fillStyle = '#cfc6a8'; g.fillRect(30, 30, 500, 620);
+    g.strokeStyle = '#7a9ab0'; g.lineWidth = 10; g.beginPath(); g.moveTo(30, 470); g.bezierCurveTo(180, 450, 260, 520, 530, 480); g.stroke(); // Columbia River
+    g.fillStyle = '#7a9ab0'; g.beginPath(); g.ellipse(210, 110, 40, 70, 0.2, 0, Math.PI * 2); g.fill(); // Puget Sound
+    const pt = (x: number, y: number, s: string) => { g.fillStyle = '#1c1a18'; g.beginPath(); g.arc(x, y, 8, 0, Math.PI * 2); g.fill(); type(s, x + 14, y + 8, 22, '#1c1a18', 'Oswald, sans-serif', 600); };
+    pt(250, 160, 'SEATTLE'); pt(250, 520, 'PORTLAND');
+    g.setLineDash([12, 10]); g.strokeStyle = '#a3161a'; g.lineWidth = 5; g.beginPath(); g.moveTo(250, 160); g.lineTo(285, 640); g.stroke(); g.setLineDash([]);
+    type('TO RENO ↓', 300, 630, 22, '#a3161a', 'Oswald, sans-serif', 700);
+    const show = (shot as any).x !== false; if (show) { g.strokeStyle = '#a3161a'; g.lineWidth = 7; g.beginPath(); g.moveTo(250, 360); g.lineTo(300, 410); g.moveTo(300, 360); g.lineTo(250, 410); g.stroke(); type('?', 312, 380, 36, '#a3161a', 'Georgia, serif', 700); }
+    lamp(280, 320, 420);
+  } else if (kind === 'c_placard') {
+    g.fillStyle = '#2a2418'; g.fillRect(0, 0, 560, 680); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(60,50,30,${0.3 + (i % 3) * 0.1})`; g.fillRect((i * 97) % 560, (i * 53) % 680, 18, 6); }
+    g.save(); g.translate(280, 340); g.rotate(-0.12); g.fillStyle = '#d8d0b4'; g.fillRect(-200, -110, 400, 220);
+    g.fillStyle = '#a3161a'; g.fillRect(-200, -110, 400, 40); type('CAUTION', -60, -80, 28, '#f4ecdc', 'Oswald, sans-serif', 700);
+    g.fillStyle = '#2a2018'; g.font = '600 24px Oswald, sans-serif'; ['THIS HATCH MUST', 'REMAIN TIGHTLY', 'CLOSED IN FLIGHT'].forEach((s, i) => g.fillText(s, -170, -20 + i * 40));
+    for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(70,55,30,${0.2 + (i % 4) * 0.08})`; g.beginPath(); g.ellipse(-180 + (i * 61) % 360, -90 + (i * 37) % 180, 20, 12, i, 0, Math.PI * 2); g.fill(); }
+    g.restore(); lamp(280, 320, 400);
+  } else if (kind === 'c_tie') {
+    g.fillStyle = '#23314a'; g.fillRect(0, 0, 560, 680); for (let y = 0; y < 680; y += 8) { g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(0, y, 560, 3); }
+    g.save(); g.translate(280, 330); g.rotate(0.35); g.fillStyle = '#060608';
+    g.beginPath(); g.moveTo(-34, -220); g.lineTo(34, -220); g.lineTo(24, -170); g.lineTo(-24, -170); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-22, -170); g.lineTo(22, -170); g.lineTo(62, 180); g.lineTo(0, 240); g.lineTo(-62, 180); g.closePath(); g.fill();
+    g.fillStyle = '#8a8a8a'; g.fillRect(-30, -232, 60, 12); g.fillStyle = '#c8a040'; g.fillRect(-46, -40, 92, 10); g.restore(); lamp(280, 320, 380);
+  } else if (kind === 'c_vane') {
+    g.fillStyle = '#d8dadc'; g.fillRect(0, 0, 560, 680);
+    g.strokeStyle = '#2a2a30'; g.lineWidth = 4; g.beginPath(); g.moveTo(40, 260); g.lineTo(520, 220); g.stroke(); // fuselage underside
+    g.beginPath(); g.moveTo(300, 240); g.lineTo(480, 420); g.stroke(); type('AIRSTAIR', 380, 380, 22, '#2a2a30', 'Oswald, sans-serif', 600);
+    g.fillStyle = '#a3161a'; g.beginPath(); g.moveTo(250, 245); g.lineTo(300, 240); g.lineTo(280, 300); g.closePath(); g.fill();
+    type('"COOPER VANE"', 120, 140, 40, '#a3161a', 'Oswald, sans-serif', 700); type('keeps the stairs shut in flight', 90, 560, 24, '#2a2a30');
+    g.strokeStyle = '#4a6a9a'; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(60, 300 + i * 30); g.lineTo(240, 290 + i * 20); g.stroke(); }
   }
   K.speckle(g, 560, 680, 3000, kind.length * 29, '#000', 2);
   const v = g.createRadialGradient(280, 340, 160, 280, 340, 460); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); g.fillStyle = v; g.fillRect(0, 0, 560, 680);
@@ -292,5 +352,39 @@ export function makeCooperSets(K: Kit) {
     update(_t: number, _u: number, shot: Shot) { this.kid.visible = !shot.nokid; }
   }
 
-  return { cabin: new Cabin(), sky: new Sky(), tarmac: new Tarmac(), river: new River() };
+  // ---------------------------------------------------------------- southwest Washington forest (the search, the 1978 find)
+  class Forest {
+    scene = new THREE.Scene(); cams: Record<string, CamPreset> = {}; searchers: THREE.Group[] = []; hunter: THREE.Group; sign: THREE.Mesh; fog: (t: number) => void;
+    constructor() {
+      const s = this.scene; s.background = new THREE.Color(0x6a7270); s.fog = new THREE.FogExp2(0x6a7270, 0.045);
+      s.add(new THREE.HemisphereLight(0xb8c0bc, 0x2a2a1e, 1.4)); const sun = new THREE.DirectionalLight(0xe8ecf0, 0.9); sun.position.set(-8, 20, 6); s.add(sun);
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std(0xffffff, 1, { map: canvasTex(K.grassTex(19), true, [40, 40]) })); ground.rotation.x = -Math.PI / 2; s.add(ground);
+      const bark = std(0x3a2c22, 1), needles = std(0x1c2c20, 1), needles2 = std(0x243826, 1);
+      for (let i = 0; i < 260; i++) {
+        const x = Math.sin(i * 12.9898) * 43758 % 1 * 90 - 45, z = Math.sin(i * 78.233) * 12543 % 1 * 90 - 60;
+        if (Math.abs(x) < 2.2 && z > -14 && z < 8) continue; // a clearing down the middle
+        const h = 9 + (i % 7) * 1.6; const tr = new THREE.Group(); tr.position.set(x, 0, z); s.add(tr);
+        tr.add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, h * 0.4, 6), bark)); (tr.children[0] as THREE.Mesh).position.y = h * 0.2;
+        for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(1.8 - k * 0.45, h * 0.38, 8), k % 2 ? needles2 : needles); c.position.y = h * (0.35 + k * 0.2); tr.add(c); }
+      }
+      for (let i = 0; i < 40; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.6, 6), needles2); f.position.set(Math.sin(i * 4.1) * 3, 0.3, -12 + i * 0.5); s.add(f); } // ferns / undergrowth
+      for (let i = 0; i < 7; i++) { const p = person(false, [0x5a4a2a, 0x3a4a2a, 0x6a2a1a][i % 3], 70 + i); p.position.set(-6 + i * 2, 0, -6 - (i % 2) * 2); s.add(p); this.searchers.push(p); }
+      this.hunter = person(false, 0x6a3a1a, 1978); this.hunter.position.set(0.6, 0, -2.2); this.hunter.rotation.y = 0.4; s.add(this.hunter);
+      const [pc] = K.mk(256, 140); const pg = pc.getContext('2d')!; pg.fillStyle = '#d8d0b4'; pg.fillRect(0, 0, 256, 140); pg.fillStyle = '#a3161a'; pg.fillRect(0, 0, 256, 28); pg.fillStyle = '#2a2018'; for (let i = 0; i < 3; i++) pg.fillRect(20, 44 + i * 28, 200 - i * 30, 10);
+      this.sign = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.17), new THREE.MeshStandardMaterial({ map: canvasTex(pc), roughness: 0.8 })); this.sign.rotation.set(-Math.PI / 2, 0, 0.5); this.sign.position.set(0.1, 0.03, -3); s.add(this.sign);
+      this.fog = K.fogSprites(s, 20, [-20, 20, -40, 10], [0.5, 4], 33, 0.18, 0xb0b8b4);
+      this.cams = {
+        search: { from: [0, 1.7, 8], to: [0, 1.7, 4], look: [0, 1.4, -10], fov: 50, shake: 0.9 },
+        canopy: { from: [0, 1.4, 0], to: [0, 1.4, -1], look: [0.5, 14, -6], fov: 60, shake: 0.4 },
+        hunter: { from: [-2.5, 1.6, 1.5], to: [-2.0, 1.5, 0.4], look: [0.3, 0.4, -2.8], fov: 46, shake: 0.6 },
+        sign: { from: [0.35, 0.8, -2.3], to: [0.25, 0.6, -2.6], look: [0.1, 0.03, -3], fov: 40, shake: 0.3 },
+      };
+    }
+    update(t: number, u: number, shot: Shot) {
+      this.searchers.forEach((p, i) => { p.visible = !!shot.searchers; p.position.z = -6 - (i % 2) * 2 + u * 3; p.position.y = Math.abs(Math.sin(t * 5 + i)) * 0.03; });
+      this.hunter.visible = !!shot.hunter; this.sign.visible = !!shot.sign; this.fog(t);
+    }
+  }
+
+  return { cabin: new Cabin(), sky: new Sky(), tarmac: new Tarmac(), river: new River(), forest: new Forest() };
 }

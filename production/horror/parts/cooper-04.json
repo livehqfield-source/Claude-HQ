@@ -1,0 +1,131 @@
+{
+ "part": 4,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 4",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 5\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 5 tomorrow. Follow so you don't miss it.",
+ "title": "He Let Every Passenger Off the Plane. Then He Kept the Plane. (D.B. Cooper Part 4)",
+ "hook": "In Seattle the ransom is carried aboard, and all 36 passengers are released. The hijacker keeps the crew and the plane.",
+ "lines": [
+  {
+   "say": "Part three. The money and four parachutes are waiting in Seattle.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_money",
+    "flat": true
+   },
+   "hot": [
+    "SEATTLE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The plane stops on the tarmac, away from the terminal.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "wide"
+   },
+   "hot": [
+    "TARMAC"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "A flight attendant makes trip after trip down the rear stairs, carrying the money and the parachutes up to him.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "walk"
+   },
+   "hot": [
+    "MONEY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then Cooper keeps his word.",
+   "shot": {
+    "set": "cabin",
+    "cam": "over",
+    "attendant": true
+   },
+   "hot": [
+    "WORD"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "All thirty-six passengers walk off the plane.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "walk"
+   },
+   "hot": [
+    "THIRTY-SIX"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But the crew stays aboard.",
+   "shot": {
+    "set": "cabin",
+    "cam": "empty"
+   },
+   "hot": [
+    "CREW"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The fuel truck pulls up. And Cooper starts telling the pilots exactly how to fly.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_orders",
+    "flat": true
+   },
+   "hot": [
+    "EXACTLY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

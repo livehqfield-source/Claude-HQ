@@ -830,7 +830,7 @@ function render3D(t: number) {
   const set = sets[key]; (set as any).camRef = camera;
   placeCamera(set, shot, u, t);
   (set as any).update(t, u, shot, (set as any).camRef ? camera : seg);
-  const EXP: Record<string, number> = { cabin: 1.25, sky: 1.3, tarmac: 1.2, river: 1.0, motel: 1.2, desk: 1.3, room: 1.35, exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
+  const EXP: Record<string, number> = { forest: 1.0, cabin: 1.25, sky: 1.3, tarmac: 1.2, river: 1.0, motel: 1.2, desk: 1.3, room: 1.35, exterior: 1.15, kitchen: 1.25, corridor: 1.6, darkroom: 1.35, photo: 1.25, bedroom: 1.3, wall: 1.0 };
   renderer.toneMappingExposure = shot.exposure ?? EXP[key] ?? 1;
   renderer.render(set.scene, camera);
   return { seg, u };

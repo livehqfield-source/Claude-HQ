@@ -1,0 +1,141 @@
+{
+ "part": 3,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 3",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 4\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 4 tomorrow. Follow so you don't miss it.",
+ "title": "The FBI Photographed Every Single Bill Before Handing Over the Ransom (D.B. Cooper Part 3)",
+ "hook": "While Flight 305 circles Seattle, the FBI gathers 10,000 twenty-dollar bills and records every serial number on microfilm.",
+ "lines": [
+  {
+   "say": "So far: a hijacker with a bomb wants two hundred thousand dollars and four parachutes.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_briefcase",
+    "flat": true
+   },
+   "hot": [
+    "BOMB"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "While it's gathered, Flight three oh five circles over Puget Sound.",
+   "shot": {
+    "set": "sky",
+    "cam": "side"
+   },
+   "hot": [
+    "CIRCLES"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The FBI collects ten thousand twenty-dollar bills.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_money",
+    "flat": true
+   },
+   "hot": [
+    "THOUSAND"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And before handing them over, they photograph every serial number onto microfilm.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_film",
+    "flat": true
+   },
+   "hot": [
+    "MICROFILM"
+   ],
+   "sfx": [
+    {
+     "type": "camera",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Every single bill, recorded. If one is ever spent, they'll know.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_film",
+    "flat": true
+   },
+   "hot": [
+    "KNOW"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Four parachutes are rushed to the airport.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "PARACHUTES"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At five thirty-nine in the evening, Flight three oh five lands in Seattle.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "wide"
+   },
+   "hot": [
+    "SEATTLE"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

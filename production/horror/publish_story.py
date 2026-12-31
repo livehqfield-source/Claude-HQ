@@ -35,6 +35,14 @@ def describe(p):
     n = p["part"]
     fine = ("Dramatised horror story. Names and events are fictional.\n"
             "Told in the style of a first-person true-life horror story. All visuals, narration and music are original and computer-generated.\n\n")
+    if p.get("series") == "THE D.B. COOPER CASE":
+        start = f"Start at Part 1: {p['part1_url']}\n\n" if p.get("part1_url") and n > 1 else ""
+        nxt = "The final part. Thanks for following the case." if n >= 12 else "A new part every day at 20:00 South Africa time."
+        return (f"{p['hook']}\n\nThe D.B. Cooper Case, Part {n} of 12. A real, unsolved 1971 hijacking, retold from public records. "
+                "Where sources disagree, we leave it out.\n\n" + start + f"{nxt}\n\n"
+                "True case. Visuals, narration and music are an original, computer-generated dramatised reconstruction; "
+                "people are shown as silhouettes.\nMain source: FBI, https://www.fbi.gov/news/stories/2006/november/dbcooper_112406\n\n"
+                "#Shorts #TrueCrime #DBCooper #Unsolved #Mystery #MidnightArchives")
     if p.get("series") == "ROOM 9":
         nxt = "The last night at the Lowmoor." if n >= 15 else "A new night every day at 20:00 South Africa time."
         return (f"{p['hook']}\n\nRoom 9, Night {n}. {ROOM9}\n\n{nxt}\n\n" + fine +

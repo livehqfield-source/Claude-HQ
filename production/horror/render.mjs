@@ -129,7 +129,7 @@ await browser.close();
 
 // 6) score + mux
 const eventsPath = base + '.events.json';
-fs.writeFileSync(eventsPath, JSON.stringify({ total, from: t0, to: t1, sfx, voice: voiceAt, tension: part.tension || [0.3, 1.0], final: !!part.final }));
+fs.writeFileSync(eventsPath, JSON.stringify({ total, from: t0, to: t1, sfx, voice: voiceAt, tension: part.tension || [0.3, 1.0], music: part.music, final: !!part.final }));
 const wav = base + '.wav';
 await run('python3', [path.join(here, 'score.py'), eventsPath, wav], { stdio: ['ignore', 'inherit', 'inherit'] });
 await new Promise((res) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outPath], { stdio: 'inherit' }).on('close', res));

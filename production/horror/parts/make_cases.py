@@ -41,7 +41,7 @@ CASES = [
 
 for i, e in enumerate(CASES, 1):
     d = {"part": i, "voice": "am_fenrir", "series": "UNSOLVED", "badge": f"CASE {i}", "recon": "TRUE CASE · DRAMATISED RECONSTRUCTION",
-         "tension": [0.35, 0.9], **e}
+         "tension": [0.5, 1.0], "music": "intense", **e}
     d["title"] = e["title"][:100]
     json.dump(d, open(os.path.join(HERE, f"case-{i:02d}.json"), "w"), indent=1)
 print(len(CASES), "cases")

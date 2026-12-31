@@ -1,0 +1,130 @@
+{
+ "part": 9,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 9",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 10\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 10 tomorrow. Follow so you don't miss it.",
+ "title": "Hundreds of Searchers Combed the Forest for Months. Nothing. (D.B. Cooper Part 9)",
+ "hook": "Searchers combed the forests near Ariel and Lake Merwin, Washington, for months. No body, no parachute, no money.",
+ "lines": [
+  {
+   "say": "Part eight. The hijacker vanished somewhere over southwest Washington.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_map",
+    "flat": true
+   },
+   "hot": [
+    "VANISHED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Investigators work out roughly where he must have jumped.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_map",
+    "flat": true
+   },
+   "hot": [
+    "WHERE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The forests near Ariel, Washington, and Lake Merwin.",
+   "shot": {
+    "set": "forest",
+    "cam": "canopy"
+   },
+   "hot": [
+    "FORESTS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Hundreds of searchers comb the woods for months.",
+   "shot": {
+    "set": "forest",
+    "cam": "search",
+    "searchers": true
+   },
+   "hot": [
+    "HUNDREDS"
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0.2
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "No body. No parachute. No money.",
+   "shot": {
+    "set": "forest",
+    "cam": "search"
+   },
+   "hot": [
+    "NO"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Meanwhile, a news report gets his name wrong. It calls him D.B. Cooper.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_unknown",
+    "flat": true
+   },
+   "hot": [
+    "D.B."
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He never used that name. But it sticks.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_unknown",
+    "flat": true
+   },
+   "hot": [
+    "STICKS"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

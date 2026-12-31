@@ -1,6 +1,6 @@
 # UNSOLVED (Midnight Archives): real cases, one per Short
 
-STATUS: Case 1 rendered for owner review (30 Dec 2026), Shorts cut 42.7 s. Not uploaded or scheduled yet.
+STATUS (31 Dec 2026): owner chose the Cooper case as a 12-part serial, one a day 2-13 Jan 2027 at 20:00 SAST, with more intense music. Parts rendered and queued from horror/parts/make_cooper12.py; results in out/cooper/queue.json. The standalone 43 s 'Case 1' cut is not being posted.
 
 ## Why this format (from the December review)
 Keeps what won: standalone episodes, one-contradiction titles, the daily 20:00 SAST slot. Fixes what lost: ends on a
@@ -31,3 +31,14 @@ Left out (sources disagree): exact note wording, jump time, number of parachutes
 ## Ideas for later cases (no deaths, well documented)
 Isabella Stewart Gardner Museum theft (1990), the Antwerp diamond heist (2003), the Baker Street bank robbery (1971),
 the Mona Lisa theft (1911), the Great Brink's Robbery (1950).
+
+## 12-part plan (2-13 Jan 2027)
+1 ticket and note · 2 briefcase and demands · 3 microfilmed ransom · 4 Seattle, passengers released · 5 flight orders ·
+6 stairs lowered in flight · 7 8:13 p.m. tail jolt · 8 Reno, cabin empty, tie left behind · 9 the search, the "D.B." name ·
+10 dummy reserve, FBI view · 11 1978 placard, 1980 money · 12 Cooper vane, DNA, 2016, "did he survive?"
+Extra sources: Biography (tie DNA, chutes) https://www.biography.com/crime-figure/db-cooper ;
+FBI 2007 "D.B. Cooper Redux" https://www.fbi.gov/news/stories/2007/december/dbcooper_123107/ ;
+This Day in Aviation (flight orders, 8:13 tail bob) https://www.thisdayinaviation.com/24-november-1971/ ;
+Cooper vane https://en.wikipedia.org/wiki/Cooper_vane ; HowStuffWorks (1978 placard) https://history.howstuffworks.com/historical-events/hunt-for-d-b-cooper-worked.htm
+Left out: Reno landing time (sources differ), bomb contents, sewn-shut reserve claim, suspects' names, crew/passenger names.
+Serial risk (December lesson): each part opens with a one-line recap and links Part 1 in its description.

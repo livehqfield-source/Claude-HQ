@@ -1,0 +1,153 @@
+{
+ "part": 12,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 12",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "DID HE\nSURVIVE?",
+ "endsub": "Alive or dead? Tell me in the comments",
+ "endsay": "Did he survive the jump? Tell me in the comments.",
+ "title": "The FBI Stopped Looking in 2016. Nobody Knows Who He Was. (D.B. Cooper Part 12)",
+ "hook": "Copycat hijackings led to the 'Cooper vane'. The FBI got a partial DNA profile from his tie, then ended its active investigation in 2016.",
+ "lines": [
+  {
+   "say": "A hijacking. A jump into the dark. A sign in the woods. Money on a riverbank.",
+   "shot": {
+    "set": "sky",
+    "cam": "tail",
+    "stairs": true
+   },
+   "hot": [
+    "JUMP"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The rest of the money has never turned up.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_money",
+    "flat": true
+   },
+   "hot": [
+    "NEVER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In nineteen seventy-two, copycat hijackers tried the same escape.",
+   "shot": {
+    "set": "sky",
+    "cam": "stairs",
+    "stairs": true
+   },
+   "hot": [
+    "COPYCAT"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "So Boeing seven twenty-sevens were fitted with a small device that keeps the rear stairs shut in flight. It's called the Cooper vane.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_vane",
+    "flat": true
+   },
+   "hot": [
+    "VANE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In the two thousands, the FBI got a partial DNA profile from his tie.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_tie",
+    "flat": true
+   },
+   "hot": [
+    "DNA"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In twenty sixteen, the FBI stopped actively investigating.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_file",
+    "flat": true
+   },
+   "hot": [
+    "SIXTEEN"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "More than a hundred suspects over the years. No answer.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_unknown",
+    "flat": true
+   },
+   "hot": [
+    "ANSWER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Nobody knows who he was.",
+   "shot": {
+    "set": "sky",
+    "cam": "below",
+    "stairs": true
+   },
+   "hot": [
+    "NOBODY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.6
+  }
+ ],
+ "final": true
+}

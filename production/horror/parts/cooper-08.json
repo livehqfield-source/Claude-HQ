@@ -1,0 +1,145 @@
+{
+ "part": 8,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 8",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 9\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 9 tomorrow. Follow so you don't miss it.",
+ "title": "They Landed in Reno With the Stairs Still Down. He Was Gone. (D.B. Cooper Part 8)",
+ "hook": "Flight 305 landed in Reno with its rear stairs down. The hijacker, the $200,000 and two of the four parachutes were gone.",
+ "lines": [
+  {
+   "say": "Part seven. At eight thirteen, the tail jolted. The crew believed he'd jumped.",
+   "shot": {
+    "set": "sky",
+    "cam": "tail",
+    "stairs": true
+   },
+   "hot": [
+    "JUMPED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But nobody in the cockpit knows for sure.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear",
+    "open": true,
+    "empty": true,
+    "gone": true
+   },
+   "hot": [
+    "SURE"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "They keep flying, all the way to Reno.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_map",
+    "flat": true,
+    "x": false
+   },
+   "hot": [
+    "RENO"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The plane lands with the rear stairs still down.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "wide"
+   },
+   "hot": [
+    "DOWN"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Agents go aboard. The cabin is empty.",
+   "shot": {
+    "set": "cabin",
+    "cam": "empty",
+    "gone": true
+   },
+   "hot": [
+    "EMPTY"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.6
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.6
+   ]
+  },
+  {
+   "say": "No Cooper. No money. Two of the four parachutes are gone.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "GONE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He left almost nothing behind. Cigarette butts. A hair. And a black clip-on tie.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_tie",
+    "flat": true
+   },
+   "hot": [
+    "TIE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

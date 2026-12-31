@@ -1,0 +1,152 @@
+{
+ "part": 6,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 6",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 7\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 7 tomorrow. Follow so you don't miss it.",
+ "title": "He Said He Would Lower the Stairs Himself. In Mid-Air. (D.B. Cooper Part 6)",
+ "hook": "The airline refused to take off with the rear stairs down. The hijacker said he'd lower them in flight. Around 8 p.m., a warning light came on.",
+ "lines": [
+  {
+   "say": "Part five. Cooper's orders all point to one thing: a door, open in flight.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_orders",
+    "flat": true
+   },
+   "hot": [
+    "DOOR"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He wants to take off with the rear stairs down. The airline refuses.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear"
+   },
+   "hot": [
+    "REFUSES"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Cooper doesn't argue. He says he'll lower them himself, in flight.",
+   "shot": {
+    "set": "cabin",
+    "cam": "seat"
+   },
+   "hot": [
+    "HIMSELF"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Flight three oh five takes off again, heading south into the dark.",
+   "shot": {
+    "set": "sky",
+    "cam": "side"
+   },
+   "hot": [
+    "SOUTH"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He sends the flight attendant up to the cockpit.",
+   "shot": {
+    "set": "cabin",
+    "cam": "empty"
+   },
+   "hot": [
+    "COCKPIT"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Now he's alone in the cabin.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear",
+    "empty": true
+   },
+   "hot": [
+    "ALONE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Around eight p.m., a warning light comes on in the cockpit.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_light",
+    "flat": true
+   },
+   "hot": [
+    "LIGHT"
+   ],
+   "sfx": [
+    {
+     "type": "buzz",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The rear stairs are open.",
+   "shot": {
+    "set": "sky",
+    "cam": "tail",
+    "stairs": true
+   },
+   "hot": [
+    "OPEN"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ],
+   "pause": 0.4
+  }
+ ]
+}

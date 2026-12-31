@@ -1,0 +1,131 @@
+{
+ "part": 10,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 10",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 11\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 11 tomorrow. Follow so you don't miss it.",
+ "title": "The Reserve Parachute He Took Was a Dummy (D.B. Cooper Part 10)",
+ "hook": "Years later the FBI revealed the hijacker took the older main parachute and a dummy reserve. An agent said he probably never got his chute open.",
+ "lines": [
+  {
+   "say": "Part nine. Months of searching. No trace of D.B. Cooper.",
+   "shot": {
+    "set": "forest",
+    "cam": "search"
+   },
+   "hot": [
+    "TRACE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "In two thousand seven, the FBI revealed something about the parachutes he took.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "PARACHUTES"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Of the two main chutes, he picked the older one.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "OLDER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And his reserve was a dummy. Not meant for a real jump.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "DUMMY"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.4
+   ]
+  },
+  {
+   "say": "The FBI said the chute he used could not be steered.",
+   "shot": {
+    "set": "sky",
+    "cam": "stairs",
+    "stairs": true
+   },
+   "hot": [
+    "STEERED"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "An agent on the case said he probably never even got his chute open.",
+   "shot": {
+    "set": "sky",
+    "cam": "below",
+    "stairs": true
+   },
+   "hot": [
+    "NEVER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "But if he died that night, where is he?",
+   "shot": {
+    "set": "forest",
+    "cam": "canopy"
+   },
+   "hot": [
+    "WHERE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.5
+  }
+ ]
+}

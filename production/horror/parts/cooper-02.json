@@ -1,0 +1,156 @@
+{
+ "part": 2,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 2",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 3\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 3 tomorrow. Follow so you don't miss it.",
+ "title": "He Opened His Briefcase Just Enough for Her to See Inside (D.B. Cooper Part 2)",
+ "hook": "The hijacker of Flight 305 shows a flight attendant his briefcase and makes his demands: $200,000 and four parachutes.",
+ "lines": [
+  {
+   "say": "Part one. A man calling himself Dan Cooper hijacked Flight three oh five with a note.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_note",
+    "flat": true
+   },
+   "hot": [
+    "COOPER"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "He has the flight attendant sit down beside him.",
+   "shot": {
+    "set": "cabin",
+    "cam": "seat",
+    "attendant": true
+   },
+   "hot": [
+    "BESIDE"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Then he opens his briefcase, just enough for her to see inside.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_briefcase",
+    "flat": true
+   },
+   "hot": [
+    "BRIEFCASE"
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The crew takes the threat seriously.",
+   "shot": {
+    "set": "cabin",
+    "cam": "over",
+    "attendant": true
+   },
+   "hot": [
+    "SERIOUSLY"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.5
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.5
+   ]
+  },
+  {
+   "say": "He wants two hundred thousand dollars, in twenty-dollar bills.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_money",
+    "flat": true
+   },
+   "hot": [
+    "TWENTY-DOLLAR"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Four parachutes.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_chutes",
+    "flat": true
+   },
+   "hot": [
+    "PARACHUTES"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "And a fuel truck waiting in Seattle.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "wide"
+   },
+   "hot": [
+    "FUEL"
+   ],
+   "sfx": [
+    {
+     "type": "engine",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The airline's president agrees. Pay him. Do what he says.",
+   "shot": {
+    "set": "cabin",
+    "cam": "aisle"
+   },
+   "hot": [
+    "PAY"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

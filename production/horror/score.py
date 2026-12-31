@@ -16,7 +16,7 @@ import wave
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from audio import SR, env, highpass, impact, lowpass_fast, place, saw, whoosh  # noqa: E402
+from audio import SR, env, highpass, impact, kick, lowpass_fast, place, saw, whoosh  # noqa: E402
 
 rng = np.random.default_rng(1313)
 
@@ -271,10 +271,51 @@ def bed(total, tension, final_at=None):
     return mix
 
 
+def bed_intense(total, tension, final_at=None, bpm=100):
+    """Driving true-crime bed: low drum pulse, ticking clock, D-minor bass ostinato, tremolo strings rising with the
+    tension, and braam hits every 4 bars. Louder and busier than bed()."""
+    n = int((total + 2) * SR); t = tt(n); ten = np.interp(t, [0, total], tension)
+    beat = 60.0 / bpm; mix = np.zeros(n)
+    # drums: deep hit on 1 and the "and" of 2, softer on 3; ticking 16ths from bar 2
+    hit = lowpass_fast(kick(), 900) * 1.6
+    tk = band(rng.standard_normal(int(0.03 * SR)), 3000, 9000) * env(int(0.03 * SR), 0.001, 0.02)
+    b = 0
+    while b * beat < total:
+        k = float(np.interp(b * beat, [0, total], tension))
+        if b % 4 == 0: place(mix, hit, b * beat, 0.9)
+        if b % 4 == 1: place(mix, hit, (b + 0.5) * beat, 0.55 * k)
+        if b % 4 == 2: place(mix, hit, b * beat, 0.6)
+        if b >= 4:
+            for q in range(4): place(mix, tk, (b + q / 4) * beat, (0.25 if q == 0 else 0.12) * (0.5 + k))
+        b += 1
+    # bass ostinato in eighths: D D F D Eb D C D (D2 = 73.4 Hz)
+    notes = [73.42, 73.42, 87.31, 73.42, 77.78, 73.42, 65.41, 73.42]
+    e = 0
+    while e * beat / 2 < total:
+        f = notes[e % 8]; d = beat / 2; m = int(d * SR)
+        nt = lowpass_fast(saw(f, m) + 0.5 * saw(f * 2.003, m), 420 + 600 * float(np.interp(e * d, [0, total], tension))) * env(m, 0.005, d * 0.8)
+        place(mix, nt * 0.32, e * d); e += 1
+    # tremolo strings: D minor cluster, rising an octave of brightness with tension
+    strings = sum(saw(f, n) for f in (293.7, 349.2, 440.0, 587.3)) / 4
+    strings = lowpass_fast(strings, 1800) * (0.55 + 0.45 * np.sin(2 * np.pi * 9 * t) ** 2) * (0.04 + 0.12 * ten ** 1.5)
+    # braams every 4 bars (low saw chord with a falling filter)
+    bm = int(2.4 * SR); bt = tt(bm)
+    braam = sum(saw(f, bm) for f in (36.71, 55.0, 73.42, 87.31)) / 4
+    braam = lowpass_fast(braam, 700) * np.exp(-bt * 1.1) * 1.4
+    p = 0.0
+    while p < total - 1:
+        place(mix, braam, p, 0.55 + 0.45 * float(np.interp(p, [0, total], tension))); p += beat * 16
+    mix += strings
+    mix *= 0.85 + 0.3 * ten
+    if final_at is not None:
+        mix *= np.where(t < final_at, 1.0, np.maximum(0.15, 1 - (t - final_at) / 2.0))
+    return mix
+
+
 def main(events_path, out_path):
     ev = json.load(open(events_path))
     total = ev["total"]; t0, t1 = ev.get("from", 0), ev.get("to", total)
-    music = bed(total, ev.get("tension", [0.3, 1.0]), final_at=[e["t"] for e in ev["sfx"] if e["type"] == "final"][0] if ev.get("final") else None)
+    music = (bed_intense if ev.get("music") == "intense" else bed)(total, ev.get("tension", [0.3, 1.0]), final_at=[e["t"] for e in ev["sfx"] if e["type"] == "final"][0] if ev.get("final") else None)
     sfx = np.zeros_like(music)
     for e in ev["sfx"]:
         f = SFX.get(e["type"])
@@ -299,7 +340,7 @@ def main(events_path, out_path):
     env_v = np.convolve(np.abs(voice), np.ones(int(0.06 * SR)) / int(0.06 * SR), mode="same")
     duck = np.where(env_v > 0.012, 0.45, 1.0)
     duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
-    mix = music * duck * 0.55 + sfx * 0.8 + voice * 1.2
+    mix = music * duck * (0.8 if ev.get("music") == "intense" else 0.55) + sfx * 0.8 + voice * 1.2
     mix = mix[int(t0 * SR):int(t1 * SR)]
     mix = np.tanh(mix * 1.1)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89

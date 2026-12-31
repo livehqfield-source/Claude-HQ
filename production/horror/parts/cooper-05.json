@@ -1,0 +1,135 @@
+{
+ "part": 5,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 5",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 6\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 6 tomorrow. Follow so you don't miss it.",
+ "title": "He Told the Pilots Exactly How to Fly. Every Order Had One Purpose. (D.B. Cooper Part 5)",
+ "hook": "The hijacker's flight orders: below 10,000 feet, gear down, flaps at 15, cabin unpressurized. Destination: Mexico City, via Reno.",
+ "lines": [
+  {
+   "say": "Part four. Cooper let the passengers go, and kept the plane.",
+   "shot": {
+    "set": "tarmac",
+    "cam": "walk"
+   },
+   "hot": [
+    "PLANE"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Fly toward Mexico City, he says, with a fuel stop in Reno.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_map",
+    "flat": true,
+    "x": false
+   },
+   "hot": [
+    "RENO"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Stay below ten thousand feet.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_orders",
+    "flat": true
+   },
+   "hot": [
+    "TEN"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Landing gear down. Flaps at fifteen degrees. Fly as slow as the plane safely can.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_orders",
+    "flat": true
+   },
+   "hot": [
+    "SLOW"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Keep the cabin unpressurized.",
+   "shot": {
+    "set": "photo",
+    "cam": "photo",
+    "photo": "c_orders",
+    "flat": true
+   },
+   "hot": [
+    "UNPRESSURIZED"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Every order makes one thing possible.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear"
+   },
+   "hot": [
+    "ONE"
+   ],
+   "sfx": [
+    {
+     "type": "stinger",
+     "at": 0.4
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Opening a door in mid-air.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear",
+    "open": true,
+    "empty": true,
+    "gone": true
+   },
+   "hot": [
+    "DOOR"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ],
+   "pause": 0.4
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "part": 7,
+ "voice": "am_fenrir",
+ "series": "THE D.B. COOPER CASE",
+ "badge": "PART 7",
+ "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
+ "tension": [
+  0.5,
+  1.0
+ ],
+ "music": "intense",
+ "endcard": "PART 8\nTOMORROW",
+ "endsub": "Follow so you don't miss the next part",
+ "endsay": "Part 8 tomorrow. Follow so you don't miss it.",
+ "title": "At 8:13 p.m. the Tail of the Plane Suddenly Jolted Upward (D.B. Cooper Part 7)",
+ "hook": "Over southwest Washington at about 8:13 p.m., the crew of Flight 305 felt the tail bob upward. They believed it was the moment he jumped.",
+ "lines": [
+  {
+   "say": "Part six. Cooper is alone at the back of the plane, and the rear stairs are open.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear",
+    "open": true,
+    "empty": true
+   },
+   "hot": [
+    "OPEN"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "The crew can't see him. They can only feel the plane.",
+   "shot": {
+    "set": "cabin",
+    "cam": "rear",
+    "open": true,
+    "empty": true,
+    "gone": true
+   },
+   "hot": [
+    "FEEL"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "Wind roars up the open stairway.",
+   "shot": {
+    "set": "sky",
+    "cam": "stairs",
+    "stairs": true
+   },
+   "hot": [
+    "WIND"
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "At about eight thirteen p.m., over the forests of southwest Washington,",
+   "shot": {
+    "set": "sky",
+    "cam": "side",
+    "stairs": true
+   },
+   "hot": [
+    "EIGHT"
+   ],
+   "sfx": [
+    {
+     "type": "jet",
+     "at": 0.0
+    }
+   ],
+   "flash": [],
+   "shake": []
+  },
+  {
+   "say": "the tail of the plane suddenly bobs upward.",
+   "shot": {
+    "set": "sky",
+    "cam": "tail",
+    "stairs": true
+   },
+   "hot": [
+    "UPWARD"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.3
+    }
+   ],
+   "flash": [],
+   "shake": [
+    0.3
+   ]
+  },
+  {
+   "say": "The crew feels the pressure change. They believe that's the moment he jumped.",
+   "shot": {
+    "set": "sky",
+    "cam": "stairs",
+    "stairs": true,
+    "figure": true,
+    "jump": true
+   },
+   "hot": [
+    "JUMPED"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "at": 0.75
+    }
+   ],
+   "flash": [
+    0.75
+   ],
+   "shake": [
+    0.75
+   ]
+  },
+  {
+   "say": "Below him: darkness, terrible weather, and miles of forest.",
+   "shot": {
+    "set": "forest",
+    "cam": "canopy"
+   },
+   "hot": [
+    "FOREST"
+   ],
+   "sfx": [],
+   "flash": [],
+   "shake": [],
+   "pause": 0.4
+  }
+ ]
+}

@@ -5,9 +5,10 @@
  "badge": "CASE 1",
  "recon": "TRUE CASE \u00b7 DRAMATISED RECONSTRUCTION",
  "tension": [
-  0.35,
-  0.9
+  0.5,
+  1.0
  ],
+ "music": "intense",
  "title": "He Jumped Out of a Plane With $200,000. The FBI Never Found Him.",
  "hook": "In 1971 a man hijacked a passenger jet, jumped out at night with $200,000, and was never identified.",
  "sources": [
