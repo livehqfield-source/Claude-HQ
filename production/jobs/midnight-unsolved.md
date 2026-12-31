@@ -42,3 +42,19 @@ This Day in Aviation (flight orders, 8:13 tail bob) https://www.thisdayinaviatio
 Cooper vane https://en.wikipedia.org/wiki/Cooper_vane ; HowStuffWorks (1978 placard) https://history.howstuffworks.com/historical-events/hunt-for-d-b-cooper-worked.htm
 Left out: Reno landing time (sources differ), bomb contents, sewn-shut reserve claim, suspects' names, crew/passenger names.
 Serial risk (December lesson): each part opens with a one-line recap and links Part 1 in its description.
+
+## Queue (HQ Live, scheduled 20:00 SAST)
+| Part | Date | Post | YouTube |
+|---|---|---|---|
+| 01 | 2027-01-02 | po_vM_G2P4Lq1JY | XcfXGhYTACU |
+| 02 | 2027-01-03 | po_ME0Km0TYyCsD | W6rS-qkrBzA |
+| 03 | 2027-01-04 | po_8o4N4CDEbju- | mltjSRbe4UI |
+| 04 | 2027-01-05 | po_Vrsj5ljsV2jD | yRrgCUSCClY |
+| 05 | 2027-01-06 | po_XfQt0mXA4cgd | 7BqndiIK04U |
+| 06 | 2027-01-07 | po_KwPT29ugzFKp | GqrYQzjKLqI |
+| 07 | 2027-01-08 | po_50wivccENNQr | qLKFBoZK3FI |
+| 08 | 2027-01-09 | po_3ezpBRbDIyQy | 04F3-yUm2jo |
+| 09 | 2027-01-10 | po_MV5E38ALXjUa | Q_D1TToMu_s |
+| 10 | 2027-01-11 | po_LIe-N7QzYl8I | h3YE8MASZ6s |
+| 11 | 2027-01-12 | po_7omN3jwAnIs8 (draft) | upload refused: YouTube daily limit, retry scheduled 31 Dec 21:00 UTC |
+| 12 | 2027-01-13 | - | rendered, waiting for the same retry |
