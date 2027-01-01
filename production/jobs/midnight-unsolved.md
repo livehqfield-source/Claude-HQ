@@ -1,6 +1,6 @@
 # UNSOLVED (Midnight Archives): real cases, one per Short
 
-STATUS (31 Dec 2026): owner chose the Cooper case as a 12-part serial, one a day 2-13 Jan 2027 at 20:00 SAST, with more intense music. Parts rendered and queued from horror/parts/make_cooper12.py; results in out/cooper/queue.json. The standalone 43 s 'Case 1' cut is not being posted.
+STATUS (1 Jan 2027): all 12 parts scheduled in HQ Live, 2-13 Jan. Next series must start 14 Jan. (31 Dec 2026: owner chose the Cooper case as a 12-part serial, one a day 2-13 Jan 2027 at 20:00 SAST, with more intense music. Parts rendered and queued from horror/parts/make_cooper12.py; results in out/cooper/queue.json. The standalone 43 s 'Case 1' cut is not being posted.
 
 ## Why this format (from the December review)
 Keeps what won: standalone episodes, one-contradiction titles, the daily 20:00 SAST slot. Fixes what lost: ends on a
@@ -56,5 +56,5 @@ Serial risk (December lesson): each part opens with a one-line recap and links P
 | 08 | 2027-01-09 | po_3ezpBRbDIyQy | 04F3-yUm2jo |
 | 09 | 2027-01-10 | po_MV5E38ALXjUa | Q_D1TToMu_s |
 | 10 | 2027-01-11 | po_LIe-N7QzYl8I | h3YE8MASZ6s |
-| 11 | 2027-01-12 | po_7omN3jwAnIs8 (draft) | upload refused: YouTube daily limit, retry scheduled 31 Dec 21:00 UTC |
-| 12 | 2027-01-13 | - | rendered, waiting for the same retry |
+| 11 | 2027-01-12 | po_7omN3jwAnIs8 | _Kb-evZs6HI |
+| 12 | 2027-01-13 | po_GGsDVd-My_Je | DnSH2jGu59g |
